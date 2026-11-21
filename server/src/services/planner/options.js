@@ -101,3 +101,5 @@ export const DEFAULT_PREFERENCES = deepFreeze({
   pace: "balanced",
   special: "",
 });
+
+export const ESTIMATE_DISCLAIMER = "Costs are sample estimates for demonstration, not live prices.";

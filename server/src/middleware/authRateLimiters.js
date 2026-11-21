@@ -32,6 +32,23 @@ export function createAuthLimiters(overrides = {}) {
       message: "Too many failed attempts. Please wait 15 minutes and try again.",
       ...overrides.credentials,
     }),
+        // Planner calculations that write nothing (preview, what-if, alternatives,
+    // compare, regenerate). More generous than creating trips.
+    planning: createRateLimiter({
+      windowMs: 15 * MINUTE,
+      limit: 200,
+      message: "Too many planning requests. Please wait a few minutes and try again.",
+      ...overrides.planning,
+    }),
+    // Creating a trip runs the planner and writes to the database.
+        // Creating a trip runs the planner and writes to the database.
+    tripCreate: createRateLimiter({
+      windowMs: 60 * MINUTE,
+      limit: 60,
+      message: "Too many trips were created from this connection. Please try again later.",
+      ...overrides.tripCreate,
+    }),
+    
     refresh: createRateLimiter({
       windowMs: 15 * MINUTE,
       limit: 120,

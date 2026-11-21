@@ -90,7 +90,11 @@ export class TestClient {
   post(path, body, options = {}) {
     return this.request("POST", path, { ...options, body });
   }
-  patch(path, body, options = {}) {
+    patch(path, body, options = {}) {
     return this.request("PATCH", path, { ...options, body });
   }
+  delete(path, options) {
+    return this.request("DELETE", path, options);
+  }
+  
 }

@@ -73,6 +73,7 @@ export function buildSampleTrips(catalog) {
     returnDate: "2027-03-13",
     travelers: { adults: 3, children: 0 },
     budget: { total: 45000, category: "budget" },
+    interests: ["nature", "adventure", "photography"],
     preferences: { accommodation: "hotel", transport: "tourist-bus", intensity: "moderate", pace: "balanced" },
     days: [
       makeDay({
@@ -105,6 +106,7 @@ export function buildSampleTrips(catalog) {
     returnDate: "2027-05-03",
     travelers: { adults: 2, children: 2 },
     budget: { total: 65000, category: "standard" },
+    interests: ["wildlife", "nature", "culture"],
     preferences: { accommodation: "hotel", transport: "tourist-bus", intensity: "easy", pace: "relaxed" },
     days: [
       makeDay({
@@ -133,6 +135,7 @@ export function buildSampleTrips(catalog) {
     returnDate: "2027-01-17",
     travelers: { adults: 2, children: 0 },
     budget: { total: 40000, category: "standard" },
+        interests: ["culture", "historical", "religious", "food"],
     preferences: { accommodation: "hotel", transport: "tourist-bus", intensity: "easy", pace: "balanced" },
     days: [
       makeDay({

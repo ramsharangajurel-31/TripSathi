@@ -53,3 +53,17 @@ export const RECORD_STATUSES = ["active", "inactive"];
 // A record is "estimated" until someone checks it against a real source.
 export const VERIFICATION_STATUSES = ["estimated", "verified"];
 export const DEFAULT_SOURCE_NAME = "TripSathi sample estimate";
+
+// Display names for the interest ids (used in suggestions and summaries).
+export const INTEREST_LABELS = {
+  adventure: "Adventure",
+  nature: "Nature",
+  culture: "Culture",
+  historical: "Historical places",
+  food: "Food",
+  relaxation: "Relaxation",
+  wildlife: "Wildlife",
+  photography: "Photography",
+  trekking: "Trekking",
+  religious: "Religious tourism",
+};
