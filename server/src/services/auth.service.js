@@ -1,6 +1,7 @@
 import { User } from "../models/index.js";
 import { conflict, forbidden, unauthorized } from "../utils/httpError.js";
 import { hashPassword, verifyAgainstDummy, verifyPassword } from "../utils/password.js";
+import { notifyWelcome } from "./notifications.service.js";
 import { startSession } from "./session.service.js";
 
 const EMAIL_TAKEN = () => conflict("An account with this email already exists.", "EMAIL_TAKEN");
@@ -21,10 +22,11 @@ export async function register({ fullName, email, phone, password }, userAgent) 
   } catch (error) {
     // Two registrations with the same email at the same moment: the unique
     // index lets only one through.
-    if (error?.code === 11000) throw EMAIL_TAKEN();
+       if (error?.code === 11000) throw EMAIL_TAKEN();
     throw error;
   }
 
+  await notifyWelcome(user._id);
   return { user, ...(await startSession(user, userAgent)) };
 }
 

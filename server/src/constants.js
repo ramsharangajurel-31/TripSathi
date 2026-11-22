@@ -67,3 +67,9 @@ export const INTEREST_LABELS = {
   trekking: "Trekking",
   religious: "Religious tourism",
 };
+
+export const NOTIFICATION_TYPES = ["trip", "budget", "tip", "system"];
+
+// Where the frontend shows a trip. Notifications carry this link so the page
+// can open the trip; it is the one place the server knows a frontend address.
+export const tripLink = (tripId) => `/dashboard/trips/${tripId}`;

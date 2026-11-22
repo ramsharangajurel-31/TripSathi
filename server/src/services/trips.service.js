@@ -12,6 +12,7 @@ import { todayISO } from "./planner/dates.js";
 import { PLANNER_VERSION, PlanningError, generateTrip } from "./planner/generator.js";
 import { ESTIMATE_DISCLAIMER } from "./planner/options.js";
 import { WHAT_IF_DISCLAIMER, getScenarioDefaults, simulateTrip as runSimulation } from "./planner/whatIf.js";
+import { notifyBudgetStatus, notifyTripCreated, notifyWhatIfCopy } from "./notifications.service.js";
 import { EditError, applyEdit, pickEditable } from "./tripEdit.js";
 import { planToTripData } from "./tripMapper.js";
 import { COST_SORTS, TRIP_SORTS, buildTripFilter } from "./tripQuery.js";
@@ -99,6 +100,7 @@ async function commitChange(userId, trip, baseVersion, { set, unset = [] }, reas
   }
 
   await recordVersionSafely(trip, reason);
+  await notifyBudgetStatus(userId, trip);
   return trip;
 }
 
@@ -121,6 +123,7 @@ export async function createTrip(user, requirements) {
   // it is left to surface as a 500, not blamed on the user.
   const trip = await Trip.create(planToTripData(user._id, plan));
   await recordVersionSafely(trip, "created");
+  await notifyTripCreated(user._id, trip);
   return trip;
 }
 
@@ -297,8 +300,9 @@ export async function saveSimulation(user, tripId, input) {
     generationMetadata: { generator: "what-if", plannerVersion: PLANNER_VERSION, fitBudget: false },
   };
 
-  const created = await Trip.create(planToTripData(user._id, plan, { origin: "what-if" }));
+    const created = await Trip.create(planToTripData(user._id, plan, { origin: "what-if" }));
   await recordVersionSafely(created, "created");
+  await notifyWhatIfCopy(user._id, created);
   return created;
 }
 

@@ -1,0 +1,25 @@
+import * as notifications from "../services/notifications.service.js";
+import { sendSuccess } from "../utils/apiResponse.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+
+export const list = asyncHandler(async (req, res) => {
+  const { items, meta } = await notifications.listNotifications(req.user._id, req.valid.query);
+  sendSuccess(res, items, { meta });
+});
+
+export const unreadCount = asyncHandler(async (req, res) => {
+  sendSuccess(res, { unreadCount: await notifications.countUnread(req.user._id) });
+});
+
+export const markRead = asyncHandler(async (req, res) => {
+  sendSuccess(res, await notifications.markRead(req.user._id, req.valid.params.id));
+});
+
+export const markAllRead = asyncHandler(async (req, res) => {
+  sendSuccess(res, { updated: await notifications.markAllRead(req.user._id) });
+});
+
+export const remove = asyncHandler(async (req, res) => {
+  await notifications.deleteNotification(req.user._id, req.valid.params.id);
+  sendSuccess(res, { deleted: true, id: req.valid.params.id });
+});

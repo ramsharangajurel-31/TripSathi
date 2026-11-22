@@ -6,6 +6,7 @@ import adminRoutes from "./admin.routes.js";
 import attractionRoutes from "./attractions.routes.js";
 import { createAuthRouter } from "./auth.routes.js";
 import destinationRoutes from "./destinations.routes.js";
+import notificationRoutes from "./notifications.routes.js";
 import { createTripsRouter } from "./trips.routes.js";
 import { createUsersRouter } from "./users.routes.js";
 
@@ -21,6 +22,7 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/auth", createAuthRouter(limiters));
   router.use("/users", createUsersRouter(limiters));
   router.use("/trips", createTripsRouter(limiters));
+  router.use("/notifications", notificationRoutes);
   router.use("/admin", adminRoutes);
   router.use("/destinations", destinationRoutes);
   router.use("/attractions", attractionRoutes);

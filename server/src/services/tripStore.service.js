@@ -4,6 +4,7 @@
 // not even administrators (trips are private).
 
 import { Trip, TripVersion } from "../models/index.js";
+import { cleanupTripNotifications } from "./notifications.service.js";
 import { notFound, unauthorized } from "../utils/httpError.js";
 
 const OBJECT_ID = /^[a-f0-9]{24}$/i;
@@ -69,7 +70,8 @@ export async function recordVersion(trip, reason) {
 export async function deleteOwnedTrip(userId, tripId) {
   const trip = await findOwnedTrip(userId, tripId);
 
-  await Trip.deleteOne({ _id: trip._id, user: userId });
+    await Trip.deleteOne({ _id: trip._id, user: userId });
   await TripVersion.deleteMany({ trip: trip._id });
+  await cleanupTripNotifications(userId, trip._id);
   return trip;
 }
