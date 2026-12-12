@@ -1,11 +1,12 @@
+import ErrorState from "../common/ErrorState";
+import SkeletonLoader from "../common/SkeletonLoader";
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
+import useServerQuery from "../../hooks/useServerQuery";
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
-import {
-  ALTERNATIVES_DISCLAIMER,
-  getAlternatives,
-} from "../../utils/alternativeUtils";
+import { fetchAlternatives } from "../../services/planningApi";
+import { ALTERNATIVES_DISCLAIMER } from "../../utils/alternativeUtils";
 
 function AltItem({ kicker, title, description, reason, action }) {
   return (
@@ -30,18 +31,41 @@ function Group({ title, text, children }) {
 }
 
 /**
- * Alternatives for a trip: cheaper activity swaps, more activities that
- * match the interests, other attractions in the same places, similar
- * destinations, and cheaper accommodation. Each suggestion says WHY it
- * might help (lower cost, shorter travel, matching interest).
+ * Alternatives for a trip, worked out by the server: cheaper activity swaps,
+ * more activities that match the interests, other attractions in the same
+ * places, similar destinations, and cheaper accommodation. Each suggestion
+ * says WHY it might help (lower cost, shorter travel, matching interest).
  *
- * Groups with nothing to suggest are left out. Suggestions are read-only
- * here; changes are made in the itinerary editor.
+ * The list is fetched again whenever the trip's version changes (an edit), so
+ * it never describes an outdated plan. Groups with nothing to suggest are
+ * left out. Suggestions are read-only here; changes are made in the
+ * itinerary editor.
  */
 export default function AlternativeSuggestions({ trip }) {
-  const alternatives = getAlternatives(trip);
-  const { swaps, explore } = alternatives.activities;
-  const { attractions, destinations, accommodation } = alternatives;
+  const { data, loading, error, reload } = useServerQuery(
+    `${trip.id}:${trip.version}`,
+    (signal) => fetchAlternatives(trip.id, signal)
+  );
+
+  if (!data) {
+    return (
+      <Card title="Alternatives and suggestions" headingLevel="h2">
+        {loading && <SkeletonLoader variant="list" rows={3} />}
+        {error && (
+          <ErrorState
+            title="Could not load suggestions"
+            message={error.message}
+            onRetry={reload}
+          />
+        )}
+      </Card>
+    );
+  }
+
+  const { swaps, explore } = data.activities;
+  const destinations = data.destinations;
+  const accommodation = data.accommodation;
+  const attractions = data.attractions.filter((item) => item.places.length > 0);
 
   const isEmpty =
     swaps.length === 0 &&
@@ -103,12 +127,12 @@ export default function AlternativeSuggestions({ trip }) {
             >
               <ul className="alt-places">
                 {attractions.map((item) => (
-                  <li key={item.id}>
+                  <li key={item.destinationId}>
                     <p className="alt-places__name">In {item.destinationName}</p>
                     <ul className="review-tags">
                       {item.places.map((place) => (
-                        <li key={place}>
-                          <Badge variant="neutral">{place}</Badge>
+                        <li key={place.id}>
+                          <Badge variant="neutral">{place.name}</Badge>
                         </li>
                       ))}
                     </ul>
@@ -165,7 +189,7 @@ export default function AlternativeSuggestions({ trip }) {
         </>
       )}
 
-      <p className="cost-notes">{ALTERNATIVES_DISCLAIMER}</p>
+      <p className="cost-notes">{data.disclaimer || ALTERNATIVES_DISCLAIMER}</p>
     </Card>
   );
 }

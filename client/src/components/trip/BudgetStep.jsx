@@ -1,4 +1,3 @@
-
 import {
   FiAlertCircle,
   FiAlertTriangle,
@@ -57,8 +56,11 @@ function getIndicativeDailyCost(tier, destinationIds = []) {
   return Math.round(total / list.length);
 }
 
-/** Counter component for adults and children. */
-function Counter({
+/**
+ * Counter component for adults and children.
+ * Exported because the What-if simulator uses it too.
+ */
+export function Counter({
   id,
   label,
   hint,

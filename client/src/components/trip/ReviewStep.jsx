@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { FiAlertTriangle, FiEdit2, FiInfo } from "react-icons/fi";
 
 import Badge from "../ui/Badge";
@@ -14,9 +13,9 @@ import {
 } from "../../data/tripOptions";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDateRange } from "../../utils/formatDate";
-import { generateTrip } from "../../utils/tripGenerator";
+import usePlanPreview from "../../hooks/usePlanPreview";
 import { DESCRIPTION_MAX } from "../../utils/tripValidation";
-import { getDurationDays, getTripCosts } from "../../utils/tripUtils";
+import { getDurationDays } from "../../utils/tripUtils";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
 const INTEREST_LABELS = Object.fromEntries(
@@ -60,8 +59,8 @@ function Row({ label, children }) {
  * (with "Edit" buttons that jump back to the right step) and a live cost
  * estimate for the itinerary that will be created.
  *
- * The estimate comes from the same generateTrip() the Create button uses,
- * so the numbers shown here are the numbers the new trip will have.
+ * The estimate is planned by the server (the same planner the Create button
+ * uses), so the numbers shown here are the numbers the new trip will have.
  *
  * Props
  *  values                the whole wizard form
@@ -79,18 +78,12 @@ export default function ReviewStep({
 }) {
   const preferences = values.preferences;
 
-  // Build the itinerary preview. A failure here means an earlier step is
-  // invalid, which the wizard's validation normally prevents.
-  const preview = useMemo(() => {
-    try {
-      const trip = generateTrip(values);
-      return { trip, costs: getTripCosts(trip), error: "" };
-    } catch (error) {
-      return { trip: null, costs: null, error: error.message };
-    }
-  }, [values]);
+  // A failure here means an earlier step is invalid, which the wizard's
+  // validation normally prevents.
+  const { plan, loading, error: previewError } = usePlanPreview(values);
+  const preview = { trip: plan, costs: plan ? plan.costs : null, error: previewError };
 
-  const orderedIds = preview.trip ? preview.trip.destinationIds : values.destinationIds;
+  const orderedIds = plan ? plan.destinationIds : values.destinationIds;
   const destinationNames = orderedIds
     .map((id) => getDestinationById(id)?.name)
     .filter(Boolean);
@@ -211,7 +204,11 @@ export default function ReviewStep({
       <div className="wizard__section">
         <h3 className="wizard__section-title">Estimated cost</h3>
 
-        {preview.error ? (
+        {loading ? (
+          <p className="wizard__note" role="status">
+            Calculating your estimate...
+          </p>
+        ) : preview.error ? (
           <div className="alert alert--danger" role="alert">
             <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
             <span>

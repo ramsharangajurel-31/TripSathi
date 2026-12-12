@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiClock, FiMapPin, FiStar } from "react-icons/fi";
 
+import ErrorState from "../common/ErrorState";
 import SafeImage from "../common/SafeImage";
+import SkeletonLoader from "../common/SkeletonLoader";
 import Button from "../ui/Button";
 import Badge from "../ui/Badge";
 import Card from "../ui/Card";
@@ -9,8 +11,8 @@ import {
   ESTIMATE_DISCLAIMER,
   INTERESTS,
   getDailyCost,
-  getPopularDestinations,
 } from "../../data/destinations";
+import useDestinations from "../../hooks/useDestinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 
 const INTEREST_LABELS = Object.fromEntries(
@@ -80,13 +82,14 @@ function DestinationCard({ destination }) {
 
 /**
  * "Popular destinations" section of the home page.
- * Data: destinations flagged `popular` in data/destinations.js.
+ * Data: destinations flagged `popular` by the server (GET /api/destinations).
  * The section id lets the navbar link "/#destinations" scroll here.
  */
 export default function PopularDestinations() {
-  const popular = getPopularDestinations();
+  const { destinations, loading, error, reload } = useDestinations();
+  const popular = destinations.filter((destination) => destination.popular);
 
-  if (popular.length === 0) return null;
+  if (!loading && !error && popular.length === 0) return null;
 
   return (
     <section id="destinations" className="section" aria-labelledby="popular-title">
@@ -102,13 +105,25 @@ export default function PopularDestinations() {
           </p>
         </div>
 
-        <ul className="destination-grid">
-          {popular.map((destination) => (
-            <li key={destination.id}>
-              <DestinationCard destination={destination} />
-            </li>
-          ))}
-        </ul>
+        {loading && <SkeletonLoader variant="card" count={3} />}
+
+        {error && (
+          <ErrorState
+            title="Could not load destinations"
+            message={error.message}
+            onRetry={reload}
+          />
+        )}
+
+        {!loading && !error && (
+          <ul className="destination-grid">
+            {popular.map((destination) => (
+              <li key={destination.id}>
+                <DestinationCard destination={destination} />
+              </li>
+            ))}
+          </ul>
+        )}
 
         <p className="estimate-note">{ESTIMATE_DISCLAIMER}</p>
 

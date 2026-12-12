@@ -3,7 +3,9 @@ import { FiAlertCircle, FiCalendar, FiCheck, FiX } from "react-icons/fi";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
-import destinations, { getDestinationById } from "../../data/destinations";
+import ErrorState from "../common/ErrorState";
+import SkeletonLoader from "../common/SkeletonLoader";
+import useDestinations from "../../hooks/useDestinations";
 import { START_LOCATIONS, TRIP_LIMITS } from "../../data/tripOptions";
 import { addDays, formatDate, todayISO } from "../../utils/formatDate";
 import { getMinimumTripDays, getSuggestedDays } from "../../utils/tripGenerator";
@@ -20,6 +22,7 @@ const START_OPTIONS = START_LOCATIONS.map((item) => item.value);
  *  onChange  function(changes): merges an object into the form values
  */
 export default function DestinationStep({ values, errors, onChange }) {
+  const { destinations, loading, error, reload, getById: getDestinationById } = useDestinations();
   const selected = values.destinationIds;
   const atLimit = selected.length >= TRIP_LIMITS.maxDestinations;
 
@@ -123,6 +126,16 @@ export default function DestinationStep({ values, errors, onChange }) {
                 );
               })}
             </ul>
+          )}
+
+          {loading && <SkeletonLoader variant="card" count={3} />}
+
+          {error && (
+            <ErrorState
+              title="Could not load destinations"
+              message={error.message}
+              onRetry={reload}
+            />
           )}
 
           <div className="option-grid">

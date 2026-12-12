@@ -3,18 +3,20 @@ import { FiCalendar, FiClock } from "react-icons/fi";
 
 import SafeImage from "../common/SafeImage";
 import classNames from "../../utils/classNames";
-import { getFeaturedDestinations } from "../../data/destinations";
+import useDestinations from "../../hooks/useDestinations";
 
 /**
  * "Featured destinations" section: large image cards with a text overlay.
- * Data: destinations flagged `featured` in data/destinations.js.
+ * Data: destinations flagged `featured` by the server. While loading, or if
+ * loading fails, the section stays hidden (the popular section shows errors).
  *
  * Layout rule: the grid has 3 columns. When the number of cards leaves two
  * in the last row (count % 3 === 2), the first card is made double-width so
  * no row has a gap. Otherwise all cards are equal width.
  */
 export default function FeaturedDestinations() {
-  const featured = getFeaturedDestinations();
+  const { destinations } = useDestinations();
+  const featured = destinations.filter((destination) => destination.featured);
 
   if (featured.length === 0) return null;
 

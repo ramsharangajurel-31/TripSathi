@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { toast } from "react-toastify";
 import {
   FiArrowDown,
   FiArrowUp,
@@ -29,46 +28,46 @@ import {
  * Props
  *  trip      the trip
  *  editing   shows Add / Edit / Remove / Move / day-note controls
- *  onChange  function(updater): updater is (trip) => newTrip. The page
- *            applies it to the latest saved trip.
+ *  onChange  function(updater, successMessage): updater is (trip) => newTrip.
+ *            The page sends the change to the server and shows the message
+ *            once the server has confirmed it.
  */
 export default function EditableItinerary({ trip, editing, onChange }) {
   const [activityEditor, setActivityEditor] = useState(null); // { mode, dayId, slot, item?, key }
-   const [noteDayId, setNoteDayId] = useState(null);
+  const [noteDayId, setNoteDayId] = useState(null);
   const [editorSerial, setEditorSerial] = useState(0); // gives each opened dialog a fresh key
   const [pendingRemove, setPendingRemove] = useState(null); // activity item
 
   if (!editing) return <ItineraryTimeline trip={trip} />;
 
-    const openEditor = (config) => {
+  const openEditor = (config) => {
     setEditorSerial(editorSerial + 1);
     setActivityEditor({ ...config, key: `${config.mode}-${editorSerial + 1}` });
   };
 
   const handleSaveActivity = (data, location) => {
     if (activityEditor.mode === "add") {
-      onChange((current) => addActivity(current, location.dayId, location.slot, data));
-      toast.success("Activity added.");
+      onChange((current) => addActivity(current, location.dayId, location.slot, data), "Activity added.");
     } else {
       const itemId = activityEditor.item.id;
-      onChange((current) => updateActivity(current, itemId, data, location));
-      toast.success("Activity updated.");
+      onChange((current) => updateActivity(current, itemId, data, location), "Activity updated.");
     }
     setActivityEditor(null);
   };
 
   const handleRemove = () => {
     const itemId = pendingRemove.id;
-    onChange((current) => removeActivity(current, itemId));
+    onChange((current) => removeActivity(current, itemId), "Activity removed.");
     setPendingRemove(null);
-    toast.info("Activity removed.");
   };
 
   const handleSaveNote = (note) => {
     const dayId = noteDayId;
-    onChange((current) => updateDayNote(current, dayId, note));
+    onChange(
+      (current) => updateDayNote(current, dayId, note),
+      note.trim() ? "Day note saved." : "Day note removed."
+    );
     setNoteDayId(null);
-    toast.success(note.trim() ? "Day note saved." : "Day note removed.");
   };
 
   const renderActivityActions = (item, day, slotId) => {
@@ -149,7 +148,7 @@ export default function EditableItinerary({ trip, editing, onChange }) {
 
   return (
     <>
-        <div
+      <div
         className="alert alert--info no-print"
         role="note"
         style={{ marginBottom: "1.5rem" }}

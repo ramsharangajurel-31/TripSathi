@@ -2,13 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import useAuth from "./useAuth";
 import useLocalStorage from "./useLocalStorage";
-import useNotifications from "./useNotifications";
-import useTrips from "./useTrips";
-import { tripPath } from "../data/dashboardData";
+import { refreshTrips } from "./useTrips";
+import { toApiError } from "../services/api";
+import { createTripRequest } from "../services/tripsApi";
 import { STORAGE_KEYS } from "../data/demoUsers";
 import { getDestinationById } from "../data/destinations";
 import { DEFAULT_PREFERENCES } from "../data/tripOptions";
-import { generateTrip } from "../utils/tripGenerator";
+import { toTripBody } from "../utils/tripPayload";
 import { DESCRIPTION_MAX, STEP_VALIDATORS } from "../utils/tripValidation";
 
 const LAST_STEP = STEP_VALIDATORS.length - 1;
@@ -115,17 +115,15 @@ function computeInitialState(draft, params) {
  *  back()
  *  goToStep(index, { fromReview })
  *  startOver()          discards the draft and resets the form
- *  submit()             validates every step, generates the trip and saves
- *                       it. Returns { ok, trip } or { ok: false, reason }
+ *  submit()             validates every step, then the SERVER builds and
+ *                       saves the trip. Returns a promise of { ok, trip }
+ *                       or { ok: false, reason }
  *
  * The draft (values + step) is saved to localStorage as the user types and
  * removed when the trip is created, so an unfinished plan survives a refresh.
  */
 export default function useTripForm(params = {}) {
   const { user } = useAuth();
-  const { addTrip } = useTrips();
-  const { addNotification } = useNotifications();
-
   const [draft, setDraft, clearDraft] = useLocalStorage(
     `${STORAGE_KEYS.tripDraft}.${user ? user.id : "guest"}`,
     null
@@ -221,7 +219,7 @@ export default function useTripForm(params = {}) {
     setReturnToReview(false);
   }, [clearDraft]);
 
-  const submit = useCallback(() => {
+  const submit = useCallback(async () => {
     if (submitting) return { ok: false, reason: "busy" };
     setSubmitError("");
 
@@ -242,31 +240,20 @@ export default function useTripForm(params = {}) {
     setSubmitting(true);
 
     try {
-      const trip = addTrip(generateTrip(values));
-      if (!trip) throw new Error("You need to be signed in to create a trip.");
+      const trip = await createTripRequest(toTripBody(values));
 
-      addNotification({
-        type: "trip",
-        title: `Itinerary ready: ${trip.title}`,
-        message:
-          "Review the day-by-day plan and the cost breakdown before you travel.",
-        link: tripPath(trip.id),
-      });
-
+      refreshTrips();
       clearDraft();
       dirtyRef.current = false;
 
       // `submitting` stays true: the page navigates away right after this.
       return { ok: true, trip };
     } catch (error) {
-      console.error("TripSathi trip creation error:", error);
-      setSubmitError(
-        error.message || "Something went wrong while creating your itinerary."
-      );
+      setSubmitError(toApiError(error).message);
       setSubmitting(false);
       return { ok: false, reason: "error" };
     }
-  }, [submitting, values, addTrip, addNotification, clearDraft]);
+  }, [submitting, values, clearDraft]);
 
   return {
     values,

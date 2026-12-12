@@ -18,6 +18,7 @@ import ReviewStep from "./ReviewStep";
 import TripProgress from "./TripProgress";
 import useTripForm from "../../hooks/useTripForm";
 import { tripPath } from "../../data/dashboardData";
+
 // Order matches STEP_VALIDATORS in utils/tripValidation.js and the step
 // indexes used by the review screen's "Edit" buttons.
 const STEPS = [
@@ -27,8 +28,6 @@ const STEPS = [
   { id: "preferences", label: "Preferences", Component: PreferencesStep },
   { id: "review", label: "Review", Component: ReviewStep },
 ];
-
-
 
 /**
  * The five-step trip planning wizard.
@@ -83,7 +82,7 @@ export default function TripForm({ initialParams }) {
     }
   }, [form.attempt]);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!form.isLastStep) {
@@ -91,11 +90,11 @@ export default function TripForm({ initialParams }) {
       return;
     }
 
-    const result = form.submit();
+    const result = await form.submit();
 
     if (result.ok) {
       toast.success("Your itinerary has been created.");
-       navigate(tripPath(result.trip.id));
+      navigate(tripPath(result.trip.id));
     } else if (result.reason === "invalid") {
       toast.error("Please fix the highlighted fields.");
     }

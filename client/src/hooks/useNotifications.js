@@ -1,130 +1,146 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
-import useAuth from "./useAuth";
-import useLocalStorage from "./useLocalStorage";
-import SEED_NOTIFICATIONS from "../data/notifications";
-import { STORAGE_KEYS } from "../data/demoUsers";
+import useResource from "./useResource";
+import { toApiError } from "../services/api";
+import {
+  deleteNotificationRequest,
+  fetchNotifications,
+  markAllReadRequest,
+  markReadRequest,
+} from "../services/notificationsApi";
+import { createResource } from "../services/resource";
+import { registerUserResource } from "../services/userData";
 
-const createNotificationId = () =>
-  `n-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const EMPTY = { items: [], unreadCount: 0 };
+const POLL_MS = 60 * 1000;
+
+// One shared list for the whole app (bell, sidebar, dashboard, the page). It
+// is forgotten whenever the signed-in user changes.
+const notificationsResource = registerUserResource(createResource(fetchNotifications, EMPTY));
+
+// While any component uses the hook, the list is refreshed every minute and
+// whenever the browser tab becomes visible again. The first user starts the
+// timer and the last one stops it.
+let watchers = 0;
+let timer = null;
+
+const refreshWhenVisible = () => {
+  if (document.visibilityState === "visible") notificationsResource.load(true);
+};
+
+function watchNotifications() {
+  watchers += 1;
+
+  if (watchers === 1) {
+    timer = window.setInterval(refreshWhenVisible, POLL_MS);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+  }
+
+  return () => {
+    watchers -= 1;
+
+    if (watchers === 0) {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    }
+  };
+}
+
+// Runs a server action and turns any failure into { ok: false, error }.
+async function attempt(action) {
+  try {
+    await action();
+    return { ok: true };
+  } catch (failure) {
+    return { ok: false, error: toApiError(failure).message };
+  }
+}
 
 /**
- * The signed-in user's notifications, with actions to change them.
+ * The signed-in user's notifications, from the server.
  *
- *   const { notifications, unreadCount, markAsRead, markAllAsRead,
- *           deleteNotification, addNotification } = useNotifications();
+ *   const { notifications, unreadCount, loading, error, reload,
+ *           markAsRead, markAllAsRead, deleteNotification } = useNotifications();
  *
- *  notifications       this user's notifications, newest first
- *  unreadCount         number of unread notifications (for the badge)
- *  markAsRead(id)
- *  markAllAsRead()
- *  deleteNotification(id)
- *  addNotification({ type, title, message, link })
- *                      for events the app creates itself, such as "trip
- *                      saved". type is one of NOTIFICATION_TYPES.
+ *  notifications       the newest 100, newest first
+ *  unreadCount         the server's count of unread notifications (the badge)
+ *  markAsRead(id), markAllAsRead(), deleteNotification(id)
+ *                      resolve to { ok: true } or { ok: false, error }
  *
- * Storage works like useTrips: one shared list ("tripsathi.notifications"),
- * and every action touches only the current user's entries. New accounts
- * start with an empty list.
+ * The server creates the notifications itself (welcome, trip created,
+ * what-if copy, over budget). The list is fetched again on every page change,
+ * every minute, and when the browser tab is shown again.
  */
 export default function useNotifications() {
-  const { user } = useAuth();
-  const userId = user ? user.id : null;
+  const { data, loading, error, reload } = useResource(notificationsResource);
+  const { pathname } = useLocation();
 
-  const [stored, setStored] = useLocalStorage(
-    STORAGE_KEYS.notifications,
-    SEED_NOTIFICATIONS
-  );
+  useEffect(() => watchNotifications(), []);
 
-  const all = useMemo(
-    () => (Array.isArray(stored) ? stored : SEED_NOTIFICATIONS),
-    [stored]
-  );
-
-  const notifications = useMemo(
-    () =>
-      all
-        .filter((item) => item.userId === userId)
-        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
-    [all, userId]
-  );
-
-  const unreadCount = useMemo(
-    () => notifications.filter((item) => !item.read).length,
-    [notifications]
-  );
-
-  const mutate = useCallback(
-    (updater) => {
-      setStored((previous) =>
-        updater(Array.isArray(previous) ? previous : SEED_NOTIFICATIONS)
-      );
-    },
-    [setStored]
-  );
+  // A trip was just created or edited? Its notification is already on the
+  // server by the time the next page shows.
+  useEffect(() => {
+    notificationsResource.load(true);
+  }, [pathname]);
 
   const markAsRead = useCallback(
-    (notificationId) => {
-      if (!userId) return;
-      mutate((list) =>
-        list.map((item) =>
-          item.id === notificationId && item.userId === userId
-            ? { ...item, read: true }
-            : item
-        )
-      );
-    },
-    [userId, mutate]
+    (id) =>
+      attempt(async () => {
+        await markReadRequest(id);
+
+        notificationsResource.update((current) => {
+          const target = current.items.find((item) => item.id === id);
+          const wasUnread = Boolean(target && !target.read);
+
+          return {
+            items: current.items.map((item) => (item.id === id ? { ...item, read: true } : item)),
+            unreadCount: Math.max(0, current.unreadCount - (wasUnread ? 1 : 0)),
+          };
+        });
+      }),
+    []
   );
 
-  const markAllAsRead = useCallback(() => {
-    if (!userId) return;
-    mutate((list) =>
-      list.map((item) =>
-        item.userId === userId && !item.read ? { ...item, read: true } : item
-      )
-    );
-  }, [userId, mutate]);
+  const markAllAsRead = useCallback(
+    () =>
+      attempt(async () => {
+        await markAllReadRequest();
+
+        notificationsResource.update((current) => ({
+          items: current.items.map((item) => ({ ...item, read: true })),
+          unreadCount: 0,
+        }));
+      }),
+    []
+  );
 
   const deleteNotification = useCallback(
-    (notificationId) => {
-      if (!userId) return;
-      mutate((list) =>
-        list.filter(
-          (item) => !(item.id === notificationId && item.userId === userId)
-        )
-      );
-    },
-    [userId, mutate]
-  );
+    (id) =>
+      attempt(async () => {
+        await deleteNotificationRequest(id);
 
-  const addNotification = useCallback(
-    ({ type = "system", title, message, link = null }) => {
-      if (!userId) return null;
+        notificationsResource.update((current) => {
+          const target = current.items.find((item) => item.id === id);
+          const wasUnread = Boolean(target && !target.read);
 
-      const notification = {
-        id: createNotificationId(),
-        userId,
-        type,
-        title,
-        message,
-        link,
-        createdAt: new Date().toISOString(),
-        read: false,
-      };
-
-      mutate((list) => [notification, ...list]);
-      return notification;
-    },
-    [userId, mutate]
+          return {
+            items: current.items.filter((item) => item.id !== id),
+            unreadCount: Math.max(0, current.unreadCount - (wasUnread ? 1 : 0)),
+          };
+        });
+      }),
+    []
   );
 
   return {
-    notifications,
-    unreadCount,
+    notifications: data.items,
+    unreadCount: data.unreadCount,
+    loading,
+    error,
+    reload,
     markAsRead,
     markAllAsRead,
     deleteNotification,
-    addNotification,
   };
 }

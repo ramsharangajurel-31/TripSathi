@@ -4,6 +4,8 @@ import { FiBell, FiCheckCircle } from "react-icons/fi";
 
 import PageHeader from "../components/common/PageHeader";
 import EmptyState from "../components/common/EmptyState";
+import ErrorState from "../components/common/ErrorState";
+import SkeletonLoader from "../components/common/SkeletonLoader";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -15,7 +17,8 @@ import { DASHBOARD_PATHS } from "../data/dashboardData";
 
 /**
  * Notifications page: filter (All / Unread), mark as read, mark all as read
- * and delete with confirmation. Data and actions come from useNotifications.
+ * and delete with confirmation. Data and actions come from useNotifications
+ * (the server).
  */
 export default function Notifications() {
   usePageTitle("Notifications");
@@ -23,6 +26,9 @@ export default function Notifications() {
   const {
     notifications,
     unreadCount,
+    loading,
+    error,
+    reload,
     markAsRead,
     markAllAsRead,
     deleteNotification,
@@ -44,17 +50,30 @@ export default function Notifications() {
     { id: "unread", label: "Unread", count: unreadCount },
   ];
 
-  const handleMarkAll = () => {
-    markAllAsRead();
-    toast.success("All notifications marked as read.");
+  const handleMarkRead = async (id) => {
+    const result = await markAsRead(id);
+    if (!result.ok) toast.error(result.error);
   };
 
-  const handleConfirmDelete = () => {
-    if (!pendingDelete) return;
-    deleteNotification(pendingDelete.id);
-    setPendingDelete(null);
-    toast.info("Notification deleted.");
+  const handleMarkAll = async () => {
+    const result = await markAllAsRead();
+    if (result.ok) toast.success("All notifications marked as read.");
+    else toast.error(result.error);
   };
+
+  const handleConfirmDelete = async () => {
+    if (!pendingDelete) return;
+    const target = pendingDelete;
+    setPendingDelete(null);
+
+    const result = await deleteNotification(target.id);
+    if (result.ok) toast.info("Notification deleted.");
+    else toast.error(result.error);
+  };
+
+  // A failed background refresh must not hide a list that is already shown.
+  const showLoading = loading && notifications.length === 0;
+  const showError = Boolean(error) && notifications.length === 0;
 
   return (
     <>
@@ -85,7 +104,15 @@ export default function Notifications() {
         }
       />
 
-      {notifications.length === 0 ? (
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={4} />
+      ) : showError ? (
+        <ErrorState
+          title="Could not load your notifications"
+          message={error.message}
+          onRetry={reload}
+        />
+      ) : notifications.length === 0 ? (
         <EmptyState
           icon={<FiBell />}
           title="No notifications"
@@ -130,7 +157,7 @@ export default function Notifications() {
                   <li key={item.id}>
                     <NotificationItem
                       notification={item}
-                      onMarkRead={markAsRead}
+                      onMarkRead={handleMarkRead}
                       onDelete={setPendingDelete}
                     />
                   </li>

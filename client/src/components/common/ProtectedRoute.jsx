@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
+import Loading from "./Loading";
 import useAuth from "../../hooks/useAuth";
 import { ROLES } from "../../data/demoUsers";
 import { getHomePath, resolveRedirect } from "../../utils/authRedirect";
@@ -25,8 +26,14 @@ import { getHomePath, resolveRedirect } from "../../utils/authRedirect";
  * `role` defaults to "user".
  */
 export function ProtectedRoute({ role = ROLES.user }) {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
   const location = useLocation();
+
+  // Wait for the first "who am I?" answer, so a page refresh does not
+  // flash the login page.
+  if (loading) {
+    return <Loading variant="fullscreen" message="Checking your session..." />;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace state={{ from: location }} />;
@@ -50,8 +57,12 @@ export function ProtectedRoute({ role = ROLES.user }) {
  *   </Route>
  */
 export function GuestRoute() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
   const location = useLocation();
+
+  if (loading) {
+    return <Loading variant="fullscreen" message="Loading TripSathi..." />;
+  }
 
   if (isAuthenticated) {
     return (

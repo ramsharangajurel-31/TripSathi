@@ -3,10 +3,8 @@ import { FiCompass } from "react-icons/fi";
 import SafeImage from "../common/SafeImage";
 import Button from "../ui/Button";
 import SearchTrip from "./SearchTrip";
-import destinations, {
-  BUDGET_TIERS,
-  INTERESTS,
-} from "../../data/destinations";
+import useDestinations from "../../hooks/useDestinations";
+import { BUDGET_TIERS, INTERESTS } from "../../data/destinations";
 
 // Optional background photo. Put a landscape image at
 // client/public/images/hero.jpg (about 1600 px wide, under 400 KB).
@@ -18,8 +16,10 @@ const HERO_IMAGE = "/images/hero.jpg";
  * and the natural-language trip box.
  */
 export default function HeroSection() {
+  const { destinations, loading, error } = useDestinations();
+
   const stats = [
-    { value: destinations.length, label: "Destinations across Nepal" },
+    { value: loading || error ? "–" : destinations.length, label: "Destinations across Nepal" },
     { value: INTERESTS.length, label: "Travel interests" },
     { value: BUDGET_TIERS.length, label: "Budget levels" },
   ];

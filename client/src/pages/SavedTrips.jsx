@@ -4,6 +4,8 @@ import { FiBookmark, FiColumns, FiPlus, FiSearch, FiTrash2 } from "react-icons/f
 
 import PageHeader from "../components/common/PageHeader";
 import EmptyState from "../components/common/EmptyState";
+import ErrorState from "../components/common/ErrorState";
+import SkeletonLoader from "../components/common/SkeletonLoader";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -13,6 +15,7 @@ import Select from "../components/ui/Select";
 import TripRow from "../components/trip/TripRow";
 import usePageTitle from "../hooks/usePageTitle";
 import useTrips from "../hooks/useTrips";
+import { toApiError } from "../services/api";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
 import { getTripCosts, getTripDestinationNames } from "../utils/tripUtils";
 
@@ -42,7 +45,7 @@ const SORTERS = {
 export default function SavedTrips() {
   usePageTitle("Saved trips");
 
-    const { trips, savedTrips, toggleSaved, deleteTrip } = useTrips();
+  const { trips, savedTrips, loading, error, reload, toggleSaved, deleteTrip } = useTrips();
 
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("newest");
@@ -75,16 +78,26 @@ export default function SavedTrips() {
     setPage(1);
   };
 
-  const handleUnsave = (trip) => {
-    toggleSaved(trip.id);
-    toast.success(`"${trip.title}" removed from saved trips. It is still on your dashboard.`);
+  const handleUnsave = async (trip) => {
+    try {
+      await toggleSaved(trip.id);
+      toast.success(`"${trip.title}" removed from saved trips. It is still on your dashboard.`);
+    } catch (failure) {
+      toast.error(toApiError(failure).message);
+    }
   };
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
     if (!pendingDelete) return;
-    deleteTrip(pendingDelete.id);
+    const trip = pendingDelete;
     setPendingDelete(null);
-    toast.info("Trip deleted.");
+
+    try {
+      await deleteTrip(trip.id);
+      toast.info("Trip deleted.");
+    } catch (failure) {
+      toast.error(toApiError(failure).message);
+    }
   };
 
   return (
@@ -100,7 +113,7 @@ export default function SavedTrips() {
           { label: "Dashboard", to: DASHBOARD_PATHS.home },
           { label: "Saved trips" },
         ]}
-                actions={
+        actions={
           <>
             {trips.length >= 2 && (
               <Button
@@ -118,7 +131,11 @@ export default function SavedTrips() {
         }
       />
 
-      {savedTrips.length === 0 ? (
+      {loading ? (
+        <SkeletonLoader variant="list" rows={4} />
+      ) : error ? (
+        <ErrorState title="Could not load your trips" message={error.message} onRetry={reload} />
+      ) : savedTrips.length === 0 ? (
         <EmptyState
           icon={<FiBookmark />}
           title="No saved trips"

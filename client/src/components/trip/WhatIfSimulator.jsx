@@ -17,6 +17,7 @@ import ConfirmDialog from "../common/ConfirmDialog";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
 import { Counter } from "./BudgetStep";
+import { ACTIVITY_SLOTS } from "../../data/activities";
 import {
   ACCOMMODATION_OPTIONS,
   INTENSITY_OPTIONS,
@@ -24,8 +25,12 @@ import {
   TRANSPORT_OPTIONS,
   TRIP_LIMITS,
 } from "../../data/tripOptions";
-import useNotifications from "../../hooks/useNotifications";
-import useTrips from "../../hooks/useTrips";
+import useServerQuery from "../../hooks/useServerQuery";
+import { refreshTrips } from "../../hooks/useTrips";
+import { toApiError } from "../../services/api";
+import { simulateRequest } from "../../services/planningApi";
+import { saveSimulationRequest } from "../../services/tripsApi";
+import { toScenarioBody } from "../../utils/tripPayload";
 import { tripPath } from "../../data/dashboardData";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { getMinimumTripDays } from "../../utils/tripGenerator";
@@ -37,12 +42,15 @@ import {
 import {
   WHAT_IF_DISCLAIMER,
   getScenarioDefaults,
-  toNewTripData,
-  simulateTrip,
+  hasChanges,
+  itemKey,
+  validateScenario,
 } from "../../utils/whatIfUtils";
 import classNames from "../../utils/classNames";
 
 const toOptions = (list) => list.map((item) => ({ value: item.id, label: item.label }));
+
+const SLOT_LABELS = Object.fromEntries(ACTIVITY_SLOTS.map((slot) => [slot.id, slot.label]));
 
 const COST_ROWS = [
   { key: "transport", label: "Transportation" },
@@ -71,6 +79,20 @@ const describeRemaining = (remaining) =>
     ? `Over by ${formatCurrency(Math.abs(remaining))}`
     : formatCurrency(remaining);
 
+// The checklist of the trip as it is now (shown until the server has answered).
+const listTripActivities = (trip) =>
+  trip.days.flatMap((day) =>
+    ACTIVITY_SLOTS.flatMap(({ id: slot, label }) =>
+      (day.slots?.[slot] || []).map((item) => ({
+        key: itemKey(item),
+        name: item.name,
+        dayNumber: day.dayNumber,
+        slotLabel: label,
+        costPerPerson: item.costPerPerson || 0,
+      }))
+    )
+  );
+
 function SimulatorBody({ trip, onClose }) {
   const initial = useMemo(() => {
     const defaults = getScenarioDefaults(trip);
@@ -79,37 +101,49 @@ function SimulatorBody({ trip, onClose }) {
 
   const [scenario, setScenario] = useState(initial);
 
-  const result = useMemo(() => simulateTrip(trip, scenario), [trip, scenario]);
+  // Field problems are found right away in the browser; the server is only
+  // asked about a scenario that passes these checks.
+  const fieldErrors = useMemo(() => validateScenario(trip, scenario), [trip, scenario]);
+  const hasFieldErrors = Object.keys(fieldErrors).length > 0;
+  const changed = hasChanges(trip, scenario);
 
-    const update = (changes) => setScenario((previous) => ({ ...previous, ...changes }));
+  const body = useMemo(() => toScenarioBody(scenario), [scenario]);
+
+  const {
+    data: result,
+    loading,
+    error: requestError,
+    reload,
+  } = useServerQuery(
+    `${trip.id}:${trip.version}:${JSON.stringify(body)}`,
+    (signal) => simulateRequest(trip.id, body, signal),
+    { delay: 400, enabled: !hasFieldErrors }
+  );
+
+  // The latest answer stays on screen while a newer one is on its way.
+  const view = hasFieldErrors ? null : result;
+  const hasFigures = Boolean(view);
+  const updating = loading && hasFigures;
+
+  const update = (changes) => setScenario((previous) => ({ ...previous, ...changes }));
 
   const navigate = useNavigate();
-  const { addTrip } = useTrips();
-  const { addNotification } = useNotifications();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const handleCreateTrip = () => {
-    if (!result.simulated) return;
-
-    const created = addTrip(toNewTripData(trip, result.simulated));
+  // The server plans the scenario again and saves it as a NEW trip.
+  const handleCreateTrip = async () => {
+    if (!hasFigures) return;
     setConfirmOpen(false);
 
-    if (!created) {
-      toast.error("We could not create the trip. Please sign in again and retry.");
-      return;
+    try {
+      const created = await saveSimulationRequest(trip.id, body);
+      refreshTrips();
+      toast.success("New trip created from your simulation.");
+      navigate(tripPath(created.id));
+    } catch (failure) {
+      toast.error(toApiError(failure).message);
     }
-
-    addNotification({
-      type: "trip",
-      title: `What-if trip created: ${created.title}`,
-      message: "Review the simulated itinerary. All figures are simulated estimates.",
-      link: tripPath(created.id),
-    });
-    toast.success("New trip created from your simulation.");
-    navigate(tripPath(created.id));
   };
-  const hasErrors = Object.keys(result.errors).length > 0;
-  const { before, after, deltas, counts } = result;
 
   const minDays = getMinimumTripDays((trip.destinationIds || []).length);
   const excluded = new Set(scenario.excluded);
@@ -122,9 +156,20 @@ function SimulatorBody({ trip, onClose }) {
     });
   };
 
+  const activityList = useMemo(
+    () =>
+      result
+        ? result.activityList.map((item) => ({
+            ...item,
+            slotLabel: SLOT_LABELS[item.slot] || item.slot,
+          }))
+        : listTripActivities(trip),
+    [result, trip]
+  );
+
   const budgetAfter = Number(scenario.budgetTotal) || 0;
-  const remainingDelta = describeDelta(deltas.remaining, true);
-  const totalDelta = describeDelta(deltas.total);
+  const remainingDelta = hasFigures ? describeDelta(view.deltas.remaining, true) : null;
+  const totalDelta = hasFigures ? describeDelta(view.deltas.total) : null;
 
   return (
     <>
@@ -138,26 +183,26 @@ function SimulatorBody({ trip, onClose }) {
         <div className="budget-summary__item budget-summary__item--highlight">
           <span className="budget-summary__label">Simulated total</span>
           <span className="budget-summary__value">
-            {hasErrors ? "—" : formatCurrency(after.total)}
+            {hasFigures ? formatCurrency(view.after.total) : "—"}
           </span>
-          {!hasErrors && <span className={totalDelta.className}>{totalDelta.text}</span>}
+          {hasFigures && <span className={totalDelta.className}>{totalDelta.text}</span>}
         </div>
         <div className="budget-summary__item">
           <span className="budget-summary__label">Simulated budget</span>
           <span className="budget-summary__value">
-            {hasErrors ? "—" : formatCurrency(budgetAfter)}
+            {hasFigures ? formatCurrency(budgetAfter) : "—"}
           </span>
         </div>
         <div className="budget-summary__item">
           <span className="budget-summary__label">
-            {!hasErrors && after.isOverBudget ? "Over budget by" : "Remaining"}
+            {hasFigures && view.after.isOverBudget ? "Over budget by" : "Remaining"}
           </span>
           <span className="budget-summary__value">
-            {hasErrors
-              ? "—"
-              : formatCurrency(after.isOverBudget ? after.overBy : after.remaining)}
+            {hasFigures
+              ? formatCurrency(view.after.isOverBudget ? view.after.overBy : view.after.remaining)
+              : "—"}
           </span>
-          {!hasErrors && <span className={remainingDelta.className}>{remainingDelta.text}</span>}
+          {hasFigures && <span className={remainingDelta.className}>{remainingDelta.text}</span>}
         </div>
       </div>
 
@@ -178,7 +223,7 @@ function SimulatorBody({ trip, onClose }) {
                 maxLength={String(TRIP_LIMITS.maxBudget).length}
                 value={scenario.budgetTotal}
                 onChange={(event) => update({ budgetTotal: event.target.value.replace(/\D/g, "") })}
-                error={result.errors.budgetTotal}
+                error={fieldErrors.budgetTotal}
                 hint={
                   scenario.budgetTotal
                     ? `Currently ${formatCurrency(trip.budget?.total)}.`
@@ -221,8 +266,8 @@ function SimulatorBody({ trip, onClose }) {
               max={TRIP_LIMITS.maxDays}
               onChange={(value) => update({ days: value })}
             />
-            {result.errors.days && (
-              <p className="form-error">{result.errors.days}</p>
+            {fieldErrors.days && (
+              <p className="form-error">{fieldErrors.days}</p>
             )}
           </section>
 
@@ -272,11 +317,11 @@ function SimulatorBody({ trip, onClose }) {
               {scenario.excluded.length > 0 && ` ${scenario.excluded.length} unticked.`}
             </p>
 
-            {result.activityList.length === 0 ? (
+            {activityList.length === 0 ? (
               <p className="results-note">This plan has no activities.</p>
             ) : (
               <ul className="activity-check">
-                {result.activityList.map((item, index) => {
+                {activityList.map((item, index) => {
                   const included = !excluded.has(item.key);
 
                   return (
@@ -309,29 +354,46 @@ function SimulatorBody({ trip, onClose }) {
 
         {/* ---------- Results ---------- */}
         <div className="whatif__results">
-          {result.errors.general && (
+          {requestError && (
             <div className="alert alert--danger" role="alert">
               <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
-              <span>{result.errors.general}</span>
+              <span>
+                {requestError.message}{" "}
+                <Button variant="ghost" size="sm" onClick={reload}>
+                  Try again
+                </Button>
+              </span>
             </div>
           )}
 
-          {hasErrors ? (
+          {hasFieldErrors ? (
             <p className="results-note">
               Enter valid values to see the simulation.
             </p>
+          ) : !hasFigures ? (
+            !requestError && (
+              <p className="results-note" role="status">
+                Calculating the simulation...
+              </p>
+            )
           ) : (
             <>
-              {result.warnings.map((warning) => (
+              {view.warnings.map((warning) => (
                 <div key={warning} className="alert alert--warning" role="status">
                   <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
                   <span>{warning}</span>
                 </div>
               ))}
 
-              {!result.changed && (
+              {!changed && (
                 <p className="results-note">
                   Change a value on the left to see how it affects the estimate.
+                </p>
+              )}
+
+              {updating && (
+                <p className="results-note" role="status">
+                  Updating...
                 </p>
               )}
 
@@ -352,12 +414,12 @@ function SimulatorBody({ trip, onClose }) {
                     </thead>
                     <tbody>
                       {COST_ROWS.map((row) => {
-                        const delta = describeDelta(deltas[row.key]);
+                        const delta = describeDelta(view.deltas[row.key]);
                         return (
                           <tr key={row.key} className={row.strong ? "compare-table__strong" : undefined}>
                             <th scope="row">{row.label}</th>
-                            <td>{formatCurrency(before[row.key])}</td>
-                            <td>{formatCurrency(after[row.key])}</td>
+                            <td>{formatCurrency(view.before[row.key])}</td>
+                            <td>{formatCurrency(view.after[row.key])}</td>
                             <td className={delta.className}>{delta.text}</td>
                           </tr>
                         );
@@ -372,16 +434,16 @@ function SimulatorBody({ trip, onClose }) {
                       </tr>
                       <tr className="compare-table__strong">
                         <th scope="row">Remaining budget</th>
-                        <td>{describeRemaining(before.remaining)}</td>
-                        <td>{describeRemaining(after.remaining)}</td>
+                        <td>{describeRemaining(view.before.remaining)}</td>
+                        <td>{describeRemaining(view.after.remaining)}</td>
                         <td className={remainingDelta.className}>{remainingDelta.text}</td>
                       </tr>
                       <tr>
                         <th scope="row">Cost per person</th>
-                        <td>{formatCurrency(before.perPerson)}</td>
-                        <td>{formatCurrency(after.perPerson)}</td>
-                        <td className={describeDelta(deltas.perPerson).className}>
-                          {describeDelta(deltas.perPerson).text}
+                        <td>{formatCurrency(view.before.perPerson)}</td>
+                        <td>{formatCurrency(view.after.perPerson)}</td>
+                        <td className={describeDelta(view.deltas.perPerson).className}>
+                          {describeDelta(view.deltas.perPerson).text}
                         </td>
                       </tr>
                     </tbody>
@@ -392,7 +454,7 @@ function SimulatorBody({ trip, onClose }) {
                   <div className="meter__header">
                     <span>Simulated budget used</span>
                     <span>
-                      {after.usedPercent}%{after.isOverBudget && " (over budget)"}
+                      {view.after.usedPercent}%{view.after.isOverBudget && " (over budget)"}
                     </span>
                   </div>
                   <div
@@ -401,18 +463,18 @@ function SimulatorBody({ trip, onClose }) {
                     aria-label="Share of the simulated budget used"
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={Math.min(after.usedPercent, 100)}
+                    aria-valuenow={Math.min(view.after.usedPercent, 100)}
                   >
                     <span
                       className={classNames(
                         "meter__fill",
-                        after.isOverBudget
+                        view.after.isOverBudget
                           ? "meter__fill--over"
-                          : after.usedPercent >= 90
+                          : view.after.usedPercent >= 90
                             ? "meter__fill--warn"
                             : ""
                       )}
-                      style={{ width: `${Math.min(after.usedPercent, 100)}%` }}
+                      style={{ width: `${Math.min(view.after.usedPercent, 100)}%` }}
                     />
                   </div>
                 </div>
@@ -424,43 +486,43 @@ function SimulatorBody({ trip, onClose }) {
                   <div className="info-list__row">
                     <dt>Trip length</dt>
                     <dd>
-                      {counts.daysBefore === counts.daysAfter
-                        ? `${counts.daysAfter} days`
-                        : `${counts.daysBefore} → ${counts.daysAfter} days`}
+                      {view.counts.daysBefore === view.counts.daysAfter
+                        ? `${view.counts.daysAfter} days`
+                        : `${view.counts.daysBefore} → ${view.counts.daysAfter} days`}
                     </dd>
                   </div>
                   <div className="info-list__row">
                     <dt>Activities planned</dt>
                     <dd>
-                      {counts.activitiesBefore === counts.activitiesAfter
-                        ? counts.activitiesAfter
-                        : `${counts.activitiesBefore} → ${counts.activitiesAfter}`}
+                      {view.counts.activitiesBefore === view.counts.activitiesAfter
+                        ? view.counts.activitiesAfter
+                        : `${view.counts.activitiesBefore} → ${view.counts.activitiesAfter}`}
                     </dd>
                   </div>
                   <div className="info-list__row">
                     <dt>Activities available at this intensity</dt>
                     <dd>
-                      {counts.availableAfter.total} ({counts.availableAfter.matching} match your
-                      interests)
+                      {view.counts.availableAfter.total} ({view.counts.availableAfter.matching} match
+                      your interests)
                     </dd>
                   </div>
                 </dl>
 
                 <details className="whatif__outline">
                   <summary>
-                    Simulated day-by-day outline ({counts.daysAfter}{" "}
-                    {counts.daysAfter === 1 ? "day" : "days"})
+                    Simulated day-by-day outline ({view.counts.daysAfter}{" "}
+                    {view.counts.daysAfter === 1 ? "day" : "days"})
                   </summary>
                   <ol>
-                    {result.simulated.days.map((day) => (
-                      <li key={day.id}>
+                    {view.simulated.days.map((day) => (
+                      <li key={day.id || day.dayNumber}>
                         <strong>
                           Day {day.dayNumber}: {day.title}
                         </strong>
                         <span>
                           {getDayActivities(day).length}{" "}
                           {getDayActivities(day).length === 1 ? "activity" : "activities"} ·{" "}
-                          {formatCurrency(getDayCosts(result.simulated, day).total)} for the day
+                          {formatCurrency(getDayCosts(view.simulated, day).total)} for the day
                         </span>
                       </li>
                     ))}
@@ -477,14 +539,14 @@ function SimulatorBody({ trip, onClose }) {
           variant="ghost"
           leftIcon={<FiRotateCcw />}
           onClick={() => setScenario(initial)}
-          disabled={!result.changed}
+          disabled={!changed}
         >
           Reset changes
         </Button>
-                <Button
+        <Button
           leftIcon={<FiCopy />}
           onClick={() => setConfirmOpen(true)}
-          disabled={!result.changed || hasErrors}
+          disabled={!changed || hasFieldErrors || !hasFigures || loading}
         >
           Save as a new trip
         </Button>

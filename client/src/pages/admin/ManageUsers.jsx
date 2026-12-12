@@ -1,24 +1,18 @@
 import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import {
-  FiEye,
-  FiShield,
-  FiTrash2,
-  FiUserCheck,
-  FiUserX,
-  FiUsers,
-} from "react-icons/fi";
+import { FiEye, FiShield, FiTrash2, FiUserCheck, FiUserX, FiUsers } from "react-icons/fi";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
-import AdminNotice from "../../components/admin/AdminNotice";
+import ErrorState from "../../components/common/ErrorState";
+import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AdminStats from "../../components/admin/AdminStats";
 import DataTable from "../../components/admin/DataTable";
 import UserDetailsModal from "../../components/admin/UserDetailsModal";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import useAdminUsers from "../../hooks/useAdminUsers";
 import useAuth from "../../hooks/useAuth";
+import useManagedUsers from "../../hooks/useManagedUsers";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
 import { ROLES, USER_STATUS } from "../../data/demoUsers";
@@ -30,22 +24,21 @@ const joinedText = (user) => formatDate(toISODate(new Date(user.createdAt)));
 
 /**
  * Admin page: list, search, filter, view, activate, deactivate and delete
- * accounts. Works on the real account list, so the changes take effect for
- * real: a deactivated user can no longer log in.
+ * accounts. It works on the real accounts through the server, so a change
+ * takes effect for real: a deactivated person is signed out at once.
  */
 export default function ManageUsers() {
   usePageTitle("Manage users");
 
   const { user: currentUser } = useAuth();
-  const { users, allTrips, setUserStatus, deleteUser } = useAdminUsers();
+  const { users, loading, error, reload, setUserStatus, deleteUser } = useManagedUsers();
 
   const [viewingId, setViewingId] = useState(null);
   const [pending, setPending] = useState(null); // { type: "deactivate" | "delete", user }
+  const [busy, setBusy] = useState(false);
 
   const isSelf = (user) => Boolean(currentUser) && currentUser.id === user.id;
   const viewing = users.find((user) => user.id === viewingId);
-
-  const tripsOf = (userId) => allTrips.filter((trip) => trip.userId === userId);
 
   // ---------- Statistics ----------
   const counts = useMemo(() => {
@@ -62,35 +55,38 @@ export default function ManageUsers() {
   ];
 
   // ---------- Actions ----------
-  const activate = (user) => {
-    const result = setUserStatus(user.id, USER_STATUS.active);
+  const activate = async (user) => {
+    setBusy(true);
+    const result = await setUserStatus(user.id, USER_STATUS.active);
+    setBusy(false);
+
     if (result.ok) toast.success(`${user.fullName} is active again.`);
     else toast.error(result.error);
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!pending) return;
     const { type, user } = pending;
 
+    setBusy(true);
     if (type === "deactivate") {
-      const result = setUserStatus(user.id, USER_STATUS.inactive);
-      if (result.ok) toast.success(`${user.fullName} was deactivated.`);
+      const result = await setUserStatus(user.id, USER_STATUS.inactive);
+      if (result.ok) toast.success(`${user.fullName} was deactivated and signed out.`);
       else toast.error(result.error);
     } else {
-      const result = deleteUser(user.id);
+      const result = await deleteUser(user.id);
       if (result.ok) {
         if (viewingId === user.id) setViewingId(null);
         toast.info(
           `${user.fullName} was deleted${
-            result.removedTrips > 0
-              ? `, with ${plural(result.removedTrips, "trip", "trips")}`
-              : ""
+            result.removedTrips > 0 ? `, with ${plural(result.removedTrips, "trip", "trips")}` : ""
           }.`
         );
       } else {
         toast.error(result.error);
       }
     }
+    setBusy(false);
     setPending(null);
   };
 
@@ -138,12 +134,7 @@ export default function ManageUsers() {
       ),
     },
     { key: "tripCount", label: "Trips", sortable: true },
-    {
-      key: "createdAt",
-      label: "Joined",
-      sortable: true,
-      render: (row) => joinedText(row),
-    },
+    { key: "createdAt", label: "Joined", sortable: true, render: (row) => joinedText(row) },
     {
       key: "actions",
       label: "Actions",
@@ -151,6 +142,7 @@ export default function ManageUsers() {
       render: (row) => {
         const self = isSelf(row);
         const active = row.status === USER_STATUS.active;
+        const isAdmin = row.role === ROLES.admin;
 
         return (
           <div className="table__actions">
@@ -169,7 +161,7 @@ export default function ManageUsers() {
                 variant="ghost"
                 size="sm"
                 iconOnly
-                disabled={self}
+                disabled={self || busy}
                 title={self ? "You cannot deactivate your own account" : undefined}
                 onClick={() => setPending({ type: "deactivate", user: row })}
                 aria-label={
@@ -185,6 +177,7 @@ export default function ManageUsers() {
                 variant="ghost"
                 size="sm"
                 iconOnly
+                disabled={busy}
                 onClick={() => activate(row)}
                 aria-label={`Activate ${row.fullName}`}
               >
@@ -196,12 +189,18 @@ export default function ManageUsers() {
               variant="ghost"
               size="sm"
               iconOnly
-              disabled={self}
-              title={self ? "You cannot delete your own account" : undefined}
+              disabled={self || isAdmin || busy}
+              title={
+                self
+                  ? "You cannot delete your own account"
+                  : isAdmin
+                    ? "An administrator account cannot be deleted"
+                    : undefined
+              }
               onClick={() => setPending({ type: "delete", user: row })}
               aria-label={
-                self
-                  ? `Delete ${row.fullName} (not available for your own account)`
+                self || isAdmin
+                  ? `Delete ${row.fullName} (not available for this account)`
                   : `Delete ${row.fullName}`
               }
             >
@@ -235,56 +234,63 @@ export default function ManageUsers() {
   ];
 
   // ---------- Confirmation text ----------
-  const pendingTrips = pending ? tripsOf(pending.user.id).length : 0;
   const isDelete = pending?.type === "delete";
+  const showLoading = loading && users.length === 0;
+  const showError = Boolean(error) && users.length === 0;
 
   return (
     <>
       <PageHeader
         title="Manage users"
         subtitle="Registered accounts. Changes here take effect immediately."
-        breadcrumbs={[
-          { label: "Admin", to: ADMIN_PATHS.home },
-          { label: "Users" },
-        ]}
+        breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Users" }]}
       />
 
-      <AdminNotice />
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={5} />
+      ) : showError ? (
+        <ErrorState title="Could not load the users" message={error.message} onRetry={reload} />
+      ) : (
+        <>
+          <AdminStats stats={stats} />
 
-      <AdminStats stats={stats} />
+          <DataTable
+            caption="Registered users"
+            columns={columns}
+            rows={users}
+            getSearchText={(row) => `${row.fullName} ${row.email} ${row.phone || ""} ${row.location || ""}`}
+            searchLabel="Search users"
+            searchPlaceholder="Search by name, email or phone"
+            filters={filters}
+            initialSort={{ key: "name", direction: "asc" }}
+            pageSize={10}
+            itemLabel="users"
+            emptyState={{
+              icon: <FiUsers />,
+              title: "No users",
+              message: "Registered accounts will appear here.",
+            }}
+          />
 
-      <DataTable
-        caption="Registered users"
-        columns={columns}
-        rows={users}
-        getSearchText={(row) => `${row.fullName} ${row.email} ${row.phone || ""} ${row.location || ""}`}
-        searchLabel="Search users"
-        searchPlaceholder="Search by name, email or phone"
-        filters={filters}
-        initialSort={{ key: "name", direction: "asc" }}
-        pageSize={10}
-        itemLabel="users"
-        emptyState={{
-          icon: <FiUsers />,
-          title: "No users",
-          message: "Registered accounts will appear here.",
-        }}
-      />
-
-      <p className="cost-notes">
-        <span>
-          Deactivating an account stops that person from logging in and ends any open session.
-          Deleting an account also removes its trips and notifications.{" "}
-        </span>
-        <span>You cannot deactivate or delete your own account.</span>
-      </p>
+          <p className="cost-notes">
+            <span>
+              Deactivating an account stops that person from signing in and ends their open sessions at once.
+              Deleting an account also removes its trips and notifications, and cannot be undone.{" "}
+            </span>
+            <span>
+              You cannot deactivate or delete your own account, and an administrator account cannot be deleted. Trips
+              are private: only their number is shown here.
+            </span>
+          </p>
+        </>
+      )}
 
       {viewing && (
         <UserDetailsModal
           key={viewing.id}
           user={viewing}
-          trips={tripsOf(viewing.id)}
           isSelf={isSelf(viewing)}
+          busy={busy}
           onActivate={() => activate(viewing)}
           onDeactivate={() => setPending({ type: "deactivate", user: viewing })}
           onDelete={() => setPending({ type: "delete", user: viewing })}
@@ -295,16 +301,17 @@ export default function ManageUsers() {
       <ConfirmDialog
         isOpen={Boolean(pending)}
         variant={isDelete ? "danger" : "warning"}
+        loading={busy}
         title={isDelete ? "Delete this user?" : "Deactivate this user?"}
         message={
           pending
             ? isDelete
               ? `${pending.user.fullName} (${pending.user.email}) will be deleted together with ${plural(
-                  pendingTrips,
+                  pending.user.tripCount ?? 0,
                   "trip",
                   "trips"
                 )} and all notifications. This cannot be undone.`
-              : `${pending.user.fullName} will no longer be able to log in, and will be signed out if they are signed in now. You can activate the account again at any time.`
+              : `${pending.user.fullName} will no longer be able to sign in, and will be signed out if they are signed in now. You can activate the account again at any time.`
             : ""
         }
         confirmLabel={isDelete ? "Delete user" : "Deactivate"}

@@ -1,290 +1,208 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import { AuthContext } from "../hooks/useAuth";
-import useLocalStorage, {
-  readStorage,
-  removeStorage,
-  writeStorage,
-} from "../hooks/useLocalStorage";
+import { ROLES } from "../data/demoUsers";
+import { SESSION_ENDED_EVENT, toApiError } from "../services/api";
+import { resetUserData } from "../services/userData";
 import {
-  DEMO_USERS,
-  ROLES,
-  STORAGE_KEYS,
-  USER_STATUS,
-} from "../data/demoUsers";
-import { normalizePhone } from "../utils/validation";
+  changePasswordRequest,
+  fetchCurrentUser,
+  loginRequest,
+  logoutRequest,
+  registerRequest,
+  updateProfileRequest,
+} from "../services/authApi";
 
 // ==========================================================================
-// FRONTEND DEMONSTRATION AUTH. Not secure: passwords are kept in plain text
-// in localStorage. In the backend phase this file keeps its public API but
-// calls the server, which stores hashed passwords and returns JWT tokens.
+// Authentication, now backed by the real server.
+//
+// The public API of useAuth() is unchanged, so no page had to change:
+//   user, isAuthenticated, isAdmin, login, register, logout,
+//   updateProfile, changePassword
+// New: `loading` is true until the first "who am I?" answer arrives, so
+// route guards wait instead of flashing the login page on a page refresh.
+//
+// The login itself lives in httpOnly cookies set by the server. This file
+// only keeps the public user object in memory. Cached per-user data (the
+// trip list, later the notifications) is cleared on every login, logout and
+// ended session.
 // ==========================================================================
 
-const INVALID_LOGIN = "Incorrect email or password.";
-const INACTIVE_ACCOUNT =
-  "This account is inactive. Please contact the administrator.";
+// Turns a failed request into the { ok:false, error, field } shape pages use.
+function failure(error) {
+  const info = toApiError(error);
 
-// ---------- Session storage ----------
-// "Remember me" ON  -> session in localStorage (survives closing the browser)
-// "Remember me" OFF -> session in sessionStorage (ends with the browser tab)
-
-function readSessionUserId() {
-  const persistent = readStorage(STORAGE_KEYS.session, null);
-  if (persistent && persistent.userId) return persistent.userId;
-
-  try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEYS.session);
-    const parsed = raw ? JSON.parse(raw) : null;
-    return parsed && parsed.userId ? parsed.userId : null;
-  } catch {
-    return null;
-  }
-}
-
-function clearSession() {
-  removeStorage(STORAGE_KEYS.session);
-  try {
-    window.sessionStorage.removeItem(STORAGE_KEYS.session);
-  } catch {
-    // sessionStorage unavailable: nothing to clear
-  }
-}
-
-function saveSession(userId, remember) {
-  clearSession();
-
-  if (remember) {
-    writeStorage(STORAGE_KEYS.session, { userId });
-    return;
+  if (info.code === "EMAIL_TAKEN") {
+    return { ok: false, field: "email", error: info.message };
   }
 
-  try {
-    window.sessionStorage.setItem(STORAGE_KEYS.session, JSON.stringify({ userId }));
-  } catch (error) {
-    console.warn("TripSathi: could not save the session.", error);
-  }
+  return {
+    ok: false,
+    error: info.message,
+    ...(info.firstField ? { field: info.firstField } : {}),
+  };
 }
-
-// ---------- Helpers ----------
-
-const createId = () =>
-  `u-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-
-const normalizeEmail = (email) => (email || "").trim().toLowerCase();
-
-// Never expose the password to components.
-function toPublicUser(user) {
-  const copy = { ...user };
-  delete copy.password;
-  return copy;
-}
-
-// ---------- Provider ----------
 
 export default function AuthProvider({ children }) {
-  const [storedUsers, setStoredUsers] = useLocalStorage(
-    STORAGE_KEYS.users,
-    DEMO_USERS
-  );
-  const [sessionUserId, setSessionUserId] = useState(readSessionUserId);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [pendingLogout, setPendingLogout] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const [pendingLogout, setPendingLogout] = useState(false);
+  const hadUser = useRef(false);
 
-  // Guard against hand-edited storage holding something that is not a list.
-  const users = useMemo(
-    () => (Array.isArray(storedUsers) ? storedUsers : DEMO_USERS),
-    [storedUsers]
-  );
-
-  // First run: write the demo accounts to localStorage.
   useEffect(() => {
-    if (readStorage(STORAGE_KEYS.users, null) === null) {
-      writeStorage(STORAGE_KEYS.users, DEMO_USERS);
-    }
-  }, []);
+    hadUser.current = Boolean(user);
+  }, [user]);
 
-  // Logging out (or in) in another tab updates this tab too.
+  // First load: is there a valid session cookie? (The Axios layer quietly
+  // refreshes an expired access cookie before giving up.)
   useEffect(() => {
-    const handleStorage = (event) => {
-      if (event.key === STORAGE_KEYS.session || event.key === null) {
-        setSessionUserId(readSessionUserId());
-      }
+    let ignore = false;
+
+    fetchCurrentUser()
+      .then((current) => {
+        if (!ignore) setUser(current);
+      })
+      .catch(() => {
+        if (!ignore) setUser(null);
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
     };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
-  // The current user is derived from the users list, so profile edits and
-  // admin changes (for example deactivating an account) apply immediately.
-    // While a logout is in progress and the home page is already showing, the
-  // visitor counts as signed out straight away. The stored session is
-  // cleaned up a moment later by the effect below.
-  const effectiveSessionUserId =
-    pendingLogout && location.pathname === "/" ? null : sessionUserId;
+  // The server ended the session (refresh failed, account deactivated...).
+  useEffect(() => {
+    const handleEnded = () => {
+      if (hadUser.current) {
+        toast.info("Your session has ended. Please log in again.");
+      }
+      resetUserData();
+      setUser(null);
+    };
+    window.addEventListener(SESSION_ENDED_EVENT, handleEnded);
+    return () => window.removeEventListener(SESSION_ENDED_EVENT, handleEnded);
+  }, []);
 
-  const user = useMemo(() => {
-    if (!effectiveSessionUserId) return null;
-    const found = users.find((item) => item.id === effectiveSessionUserId);
-    return found && found.status === USER_STATUS.active
-      ? toPublicUser(found)
-      : null;
-  }, [users, effectiveSessionUserId]);
+  // While a logout is in progress and the home page is already showing, the
+  // visitor counts as signed out straight away.
+  const effectiveUser = pendingLogout && location.pathname === "/" ? null : user;
 
   // ---------- Actions ----------
 
-  const login = useCallback(
-    async (email, password, remember = false) => {
-      const found = users.find(
-        (item) => normalizeEmail(item.email) === normalizeEmail(email)
-      );
+  // `remember` is accepted for compatibility with the old demo build. The
+  // server decides how long a session lasts (refresh cookie lifetime).
+  const login = useCallback(async (email, password) => {
+    try {
+      const signedIn = await loginRequest(email, password);
+      resetUserData();
+      setUser(signedIn);
+      return { ok: true, user: signedIn };
+    } catch (error) {
+      return failure(error);
+    }
+  }, []);
 
-      // Same message for "no such email" and "wrong password", so the form
-      // cannot be used to discover which emails are registered.
-      if (!found || found.password !== password) {
-        return { ok: false, error: INVALID_LOGIN };
-      }
+  const register = useCallback(async ({ fullName, email, phone, password }) => {
+    try {
+      const created = await registerRequest({ fullName, email, phone, password });
+      resetUserData();
+      setUser(created);
+      return { ok: true, user: created };
+    } catch (error) {
+      return failure(error);
+    }
+  }, []);
 
-      if (found.status !== USER_STATUS.active) {
-        return { ok: false, error: INACTIVE_ACCOUNT };
-      }
-
-      saveSession(found.id, remember);
-      setSessionUserId(found.id);
-      return { ok: true, user: toPublicUser(found) };
-    },
-    [users]
-  );
-
-  const register = useCallback(
-    async ({ fullName, email, phone, password }) => {
-      const cleanEmail = normalizeEmail(email);
-
-      if (users.some((item) => normalizeEmail(item.email) === cleanEmail)) {
-        return {
-          ok: false,
-          field: "email",
-          error: "An account with this email already exists.",
-        };
-      }
-
-      const newUser = {
-        id: createId(),
-        fullName: fullName.trim(),
-        email: cleanEmail,
-        phone: normalizePhone(phone),
-        password,
-        role: ROLES.user,
-        status: USER_STATUS.active,
-        location: "",
-        createdAt: new Date().toISOString(),
-      };
-
-      setStoredUsers((previous) => [
-        ...(Array.isArray(previous) ? previous : DEMO_USERS),
-        newUser,
-      ]);
-
-      // New accounts are signed in for this browser session only.
-      saveSession(newUser.id, false);
-      setSessionUserId(newUser.id);
-      return { ok: true, user: toPublicUser(newUser) };
-    },
-    [users, setStoredUsers]
-  );
-
-  // Logging out takes two steps: go to the home page FIRST, then clear the
-  // session once the location has really changed. Clearing it earlier would
-  // let the route guard of the page being left redirect to /login.
+  // Two steps: go to the home page FIRST, then end the session once the
+  // location has really changed. Clearing it earlier would let the route
+  // guard of the page being left redirect to /login.
   const logout = useCallback(() => {
     setPendingLogout(true);
     navigate("/");
   }, [navigate]);
 
-    useEffect(() => {
+  useEffect(() => {
     if (!pendingLogout || location.pathname !== "/") return undefined;
 
-    const timer = window.setTimeout(() => {
-      clearSession();
-      setSessionUserId(null);
+    const timer = window.setTimeout(async () => {
+      try {
+        await logoutRequest(); // the server ends the session and clears cookies
+      } catch {
+        // Even if the call fails, this browser is treated as signed out.
+      }
+      resetUserData();
+      setUser(null);
       setPendingLogout(false);
     }, 0);
 
     return () => window.clearTimeout(timer);
   }, [pendingLogout, location.pathname]);
+
   const updateProfile = useCallback(
-    async ({ fullName, email, phone, location }) => {
+    async ({ fullName, email, phone, location: place, currentPassword }) => {
       if (!user) return { ok: false, error: "You need to be logged in." };
-
-      const cleanEmail = normalizeEmail(email);
-      const emailTaken = users.some(
-        (item) =>
-          item.id !== user.id && normalizeEmail(item.email) === cleanEmail
-      );
-
-      if (emailTaken) {
-        return {
-          ok: false,
-          field: "email",
-          error: "Another account already uses this email.",
-        };
-      }
 
       const changes = {
         fullName: fullName.trim(),
-        email: cleanEmail,
-        phone: normalizePhone(phone),
-        location: (location || "").trim(),
+        phone,
+        location: (place || "").trim(),
       };
 
-      setStoredUsers((previous) =>
-        (Array.isArray(previous) ? previous : DEMO_USERS).map((item) =>
-          item.id === user.id ? { ...item, ...changes } : item
-        )
-      );
+      // Only send the email when it really changes (that needs the password).
+      const cleanEmail = (email || "").trim().toLowerCase();
+      if (cleanEmail !== user.email) {
+        changes.email = cleanEmail;
+        changes.currentPassword = currentPassword || undefined;
+      }
 
-      return { ok: true, user: { ...user, ...changes } };
+      try {
+        const updated = await updateProfileRequest(changes);
+        setUser(updated);
+        return { ok: true, user: updated };
+      } catch (error) {
+        return failure(error);
+      }
     },
-    [user, users, setStoredUsers]
+    [user]
   );
 
   const changePassword = useCallback(
     async (currentPassword, newPassword) => {
       if (!user) return { ok: false, error: "You need to be logged in." };
 
-      const stored = users.find((item) => item.id === user.id);
-      if (!stored || stored.password !== currentPassword) {
-        return {
-          ok: false,
-          field: "currentPassword",
-          error: "Your current password is incorrect.",
-        };
+      try {
+        // The server ends every OTHER session and keeps this device signed in.
+        const updated = await changePasswordRequest(currentPassword, newPassword);
+        setUser(updated);
+        return { ok: true };
+      } catch (error) {
+        return failure(error);
       }
-
-      setStoredUsers((previous) =>
-        (Array.isArray(previous) ? previous : DEMO_USERS).map((item) =>
-          item.id === user.id ? { ...item, password: newPassword } : item
-        )
-      );
-
-      return { ok: true };
     },
-    [user, users, setStoredUsers]
+    [user]
   );
 
   const value = useMemo(
     () => ({
-      user,
-      isAuthenticated: Boolean(user),
-      isAdmin: user ? user.role === ROLES.admin : false,
+      user: effectiveUser,
+      loading,
+      isAuthenticated: Boolean(effectiveUser),
+      isAdmin: effectiveUser ? effectiveUser.role === ROLES.admin : false,
       login,
       register,
       logout,
       updateProfile,
       changePassword,
     }),
-    [user, login, register, logout, updateProfile, changePassword]
+    [effectiveUser, loading, login, register, logout, updateProfile, changePassword]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

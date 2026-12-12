@@ -8,7 +8,6 @@ import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import useAuth from "../hooks/useAuth";
 import usePageTitle from "../hooks/usePageTitle";
-import { DEMO_CREDENTIALS } from "../data/demoUsers";
 import {
   hasErrors,
   validateEmail,
@@ -21,7 +20,7 @@ const RULES = {
   password: (values) => validateLoginPassword(values.password),
 };
 
-const INITIAL_VALUES = { email: "", password: "", remember: false };
+const INITIAL_VALUES = { email: "", password: "" };
 
 /**
  * Login page.
@@ -62,17 +61,6 @@ export default function Login() {
     setErrors((previous) => ({ ...previous, [name]: RULES[name](values) }));
   };
 
-  // One-click fill for the demo accounts (demonstration build only).
-  const fillDemoAccount = (account) => {
-    setValues((previous) => ({
-      ...previous,
-      email: account.email,
-      password: account.password,
-    }));
-    setErrors({});
-    setFormError("");
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (submitting) return;
@@ -92,7 +80,7 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      const result = await login(values.email, values.password, values.remember);
+      const result = await login(values.email, values.password);
 
       if (!result.ok) {
         setFormError(result.error);
@@ -164,56 +152,10 @@ export default function Login() {
           error={errors.password}
         />
 
-        <div className="auth__row">
-          <label className="check">
-            <input
-              type="checkbox"
-              name="remember"
-              checked={values.remember}
-              onChange={handleChange}
-            />
-            Remember me
-          </label>
-        </div>
-
         <Button type="submit" size="lg" block loading={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>
       </form>
-
-      <section className="demo-accounts" aria-labelledby="demo-accounts-title">
-        <h2 id="demo-accounts-title" className="demo-accounts__title">
-          Demo accounts
-        </h2>
-        <p className="demo-accounts__note">
-          This is a demonstration build. Use one of these accounts to explore.
-        </p>
-        <ul className="demo-accounts__list">
-          {DEMO_CREDENTIALS.map((account) => (
-            <li key={account.email} className="demo-accounts__item">
-              <div className="demo-accounts__details">
-                <p className="font-semibold">
-                  {account.label}{" "}
-                  <span className="text-secondary font-medium">
-                    (opens {account.opens.toLowerCase()})
-                  </span>
-                </p>
-                <p className="demo-accounts__credentials">
-                  {account.email} / {account.password}
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => fillDemoAccount(account)}
-                aria-label={`Fill in the ${account.label} demo account`}
-              >
-                Use
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </section>
     </AuthShell>
   );
 }

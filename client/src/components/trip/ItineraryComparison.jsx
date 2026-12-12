@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import Badge from "../ui/Badge";
 import Card from "../ui/Card";
 import { tripPath } from "../../data/dashboardData";
-import { ESTIMATE_DISCLAIMER } from "../../data/destinations";
-import { INTENSITY_RULE_TEXT, compareTrips } from "../../utils/compareUtils";
+import { buildComparisonGroups } from "../../utils/comparisonView";
 
 function Cell({ value, isBetter, tag }) {
   return (
@@ -27,12 +26,17 @@ function Cell({ value, isBetter, tag }) {
  * Side-by-side comparison of two trips: a short plain-language summary, then
  * a table grouped into Overview, Cost and Plan. "Lower" / "Higher" tags mark
  * the better value only for cost rows and remaining budget.
+ * The numbers, the marks and the summary sentences come from the server.
  *
  * Props
- *  tripA, tripB   two different trip objects
+ *  comparison     the server's answer from POST /api/trips/compare
+ *  tripA, tripB   the two trip summaries (used for the traveller counts)
  */
-export default function ItineraryComparison({ tripA, tripB }) {
-  const comparison = useMemo(() => compareTrips(tripA, tripB), [tripA, tripB]);
+export default function ItineraryComparison({ comparison, tripA, tripB }) {
+  const groups = useMemo(
+    () => buildComparisonGroups(comparison, tripA, tripB),
+    [comparison, tripA, tripB]
+  );
 
   return (
     <Card title="Comparison" headingLevel="h2">
@@ -46,21 +50,21 @@ export default function ItineraryComparison({ tripA, tripB }) {
       <div className="table-wrapper">
         <table className="table compare-table compare-table--trips">
           <caption className="sr-only">
-            Side-by-side comparison of {tripA.title} and {tripB.title}
+            Side-by-side comparison of {comparison.a.title} and {comparison.b.title}
           </caption>
           <thead>
             <tr>
               <th scope="col">Item</th>
               <th scope="col">
-                <Link to={tripPath(tripA.id)}>{tripA.title}</Link>
+                <Link to={tripPath(comparison.a.id)}>{comparison.a.title}</Link>
               </th>
               <th scope="col">
-                <Link to={tripPath(tripB.id)}>{tripB.title}</Link>
+                <Link to={tripPath(comparison.b.id)}>{comparison.b.title}</Link>
               </th>
             </tr>
           </thead>
 
-          {comparison.groups.map((group) => (
+          {groups.map((group) => (
             <tbody key={group.title}>
               <tr className="compare-table__group">
                 <th scope="rowgroup" colSpan={3}>
@@ -87,8 +91,8 @@ export default function ItineraryComparison({ tripA, tripB }) {
           Lower and Higher mark the better value for costs and remaining budget
           only. A cheaper trip is not always the better one.
         </li>
-        <li>{INTENSITY_RULE_TEXT}</li>
-        <li>{ESTIMATE_DISCLAIMER}</li>
+        <li>{comparison.intensityRule}</li>
+        <li>{comparison.disclaimer}</li>
       </ul>
     </Card>
   );

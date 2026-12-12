@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import {
   FiAlertCircle,
   FiEdit2,
+  FiLock,
   FiMail,
   FiMapPin,
   FiPhone,
@@ -37,6 +38,7 @@ const toValues = (user) => ({
   email: user.email,
   phone: user.phone || "",
   location: user.location || "",
+  currentPassword: "",
 });
 
 /**
@@ -58,6 +60,9 @@ export default function ProfileForm({ user }) {
     values.email.trim().toLowerCase() !== user.email ||
     normalizePhone(values.phone) !== (user.phone || "") ||
     values.location.trim() !== (user.location || "");
+
+  // The server asks for the current password only when the email changes.
+  const emailChanged = values.email.trim().toLowerCase() !== user.email;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -90,6 +95,9 @@ export default function ProfileForm({ user }) {
 
     const form = event.currentTarget;
     const formErrors = validateForm(values, RULES);
+    if (emailChanged && !values.currentPassword) {
+      formErrors.currentPassword = "Enter your current password to change your email.";
+    }
     setErrors(formErrors);
     setFormError("");
 
@@ -205,6 +213,21 @@ export default function ProfileForm({ user }) {
             error={errors.location}
           />
         </div>
+
+        {isEditing && emailChanged && (
+          <Input
+            label="Current password"
+            name="currentPassword"
+            type="password"
+            required
+            leftIcon={<FiLock size={18} />}
+            autoComplete="current-password"
+            hint="Needed to change your email address."
+            value={values.currentPassword}
+            onChange={handleChange}
+            error={errors.currentPassword}
+          />
+        )}
 
         {isEditing && (
           <div className="form-actions">

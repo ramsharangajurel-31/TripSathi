@@ -14,8 +14,8 @@ import {
   FiZap,
 } from "react-icons/fi";
 
-import activities from "../../data/activities";
-import { INTERESTS, getDestinationById } from "../../data/destinations";
+import useDestinations, { useActivities } from "../../hooks/useDestinations";
+import { INTERESTS } from "../../data/destinations";
 
 // Interest ids come from data/destinations.js; icons are chosen here.
 const ICONS = {
@@ -46,6 +46,8 @@ const ICONS = {
 export default function InterestsStep({ values, errors, onChange }) {
   const selected = values.interests;
   const chosenIds = values.destinationIds;
+  const { activities, loading: activitiesLoading } = useActivities();
+  const { getById: getDestinationById } = useDestinations();
 
   const relevantActivities =
     chosenIds.length > 0
@@ -61,8 +63,9 @@ export default function InterestsStep({ values, errors, onChange }) {
 
   // Destinations where none of the chosen interests has an activity. The
   // generator then falls back to general activities for that destination.
+  // (Not worked out while the activities are still loading.)
   const uncovered =
-    selected.length > 0
+    selected.length > 0 && !activitiesLoading
       ? chosenIds
           .map(getDestinationById)
           .filter(Boolean)

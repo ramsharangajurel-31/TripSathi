@@ -3,13 +3,40 @@ import { FiColumns, FiRepeat } from "react-icons/fi";
 
 import PageHeader from "../components/common/PageHeader";
 import EmptyState from "../components/common/EmptyState";
+import ErrorState from "../components/common/ErrorState";
+import SkeletonLoader from "../components/common/SkeletonLoader";
 import Button from "../components/ui/Button";
 import Select from "../components/ui/Select";
 import ItineraryComparison from "../components/trip/ItineraryComparison";
 import usePageTitle from "../hooks/usePageTitle";
+import useServerQuery from "../hooks/useServerQuery";
 import useTrips from "../hooks/useTrips";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
+import { compareRequest } from "../services/planningApi";
 import { formatDateRange } from "../utils/formatDate";
+
+// The server compares the two trips. The versions are part of the key, so
+// editing a trip makes the comparison fresh again.
+function ComparePair({ tripA, tripB }) {
+  const { data, error, reload } = useServerQuery(
+    `${tripA.id}:${tripA.version}|${tripB.id}:${tripB.version}`,
+    (signal) => compareRequest(tripA.id, tripB.id, signal)
+  );
+
+  if (!data && error) {
+    return (
+      <ErrorState
+        title="Could not compare these trips"
+        message={error.message}
+        onRetry={reload}
+      />
+    );
+  }
+  if (!data) {
+    return <SkeletonLoader variant="block" height={320} />;
+  }
+  return <ItineraryComparison comparison={data} tripA={tripA} tripB={tripB} />;
+}
 
 /**
  * Compare two of the user's trips side by side.
@@ -22,7 +49,7 @@ import { formatDateRange } from "../utils/formatDate";
 export default function CompareTrips() {
   usePageTitle("Compare trips");
 
-  const { trips } = useTrips();
+  const { trips, loading, error, reload } = useTrips();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const header = (
@@ -35,6 +62,24 @@ export default function CompareTrips() {
       ]}
     />
   );
+
+  if (loading) {
+    return (
+      <>
+        {header}
+        <SkeletonLoader variant="block" height={200} />
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        {header}
+        <ErrorState title="Could not load your trips" message={error.message} onRetry={reload} />
+      </>
+    );
+  }
 
   if (trips.length < 2) {
     return (
@@ -116,7 +161,7 @@ export default function CompareTrips() {
         Choosing the trip shown on the other side swaps the two.
       </p>
 
-      <ItineraryComparison tripA={tripA} tripB={tripB} />
+      <ComparePair key={`${tripA.id}-${tripB.id}`} tripA={tripA} tripB={tripB} />
     </>
   );
 }

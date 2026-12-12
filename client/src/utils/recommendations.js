@@ -1,4 +1,4 @@
-import destinations, { INTERESTS } from "../data/destinations";
+import { INTERESTS } from "../data/destinations";
 
 const INTEREST_LABELS = Object.fromEntries(
   INTERESTS.map((interest) => [interest.id, interest.label])
@@ -12,9 +12,10 @@ const INTEREST_LABELS = Object.fromEntries(
  * rank by matches, then by rating. A user with no trips simply gets the
  * highest-rated destinations.
  *
+ * `destinations` is the list from useDestinations().
  * Returns [{ destination, matchedInterests: ["Nature", ...] }]
  */
-export function getRecommendedDestinations(trips = [], limit = 3) {
+export function getRecommendedDestinations(trips = [], destinations = [], limit = 3) {
   const plannedIds = new Set(trips.flatMap((trip) => trip.destinationIds || []));
   const userInterests = new Set(trips.flatMap((trip) => trip.interests || []));
 

@@ -10,6 +10,10 @@
 //  - Adults count as 1 paying traveller, children as CHILD_FACTOR (0.5).
 //  - Miscellaneous = MISC_RATE (5%) of all other costs, as a buffer.
 //
+// Trips from the server arrive with their own `costs` (the server is the one
+// place the numbers are decided); getTripCosts() returns those as they are
+// and only calculates for a trip that has none.
+//
 // Trip shape (see data/sampleTrips.js):
 //  days[]: { transport:{label,costPerPerson}, accommodation:{label,costPerPerson}|null,
 //            food:{label,costPerPerson}, slots:{morning:[],afternoon:[],evening:[]} }
@@ -28,6 +32,19 @@ export const TRIP_STATUS = {
   ongoing: "ongoing",
   completed: "completed",
 };
+
+/**
+ * A copy of a server trip without the values the SERVER calculated
+ * (`costs`, `activityCount`). Use it before building a changed copy of a
+ * trip locally, so the changed copy's numbers are worked out again instead
+ * of carrying the old ones.
+ */
+export function withoutServerValues(trip) {
+  const copy = { ...trip };
+  delete copy.costs;
+  delete copy.activityCount;
+  return copy;
+}
 
 // ---------- Travellers ----------
 
@@ -56,6 +73,10 @@ export const getDayActivityCost = (day) =>
  *   headcount, payingUnits }
  */
 export function getTripCosts(trip) {
+  // Trips from the server carry their own costs. Only a trip without them
+  // is calculated here.
+  if (trip?.costs) return { ...trip.costs };
+
   const days = Array.isArray(trip?.days) ? trip.days : [];
   const units = getPayingUnits(trip);
   const headcount = getHeadcount(trip);
@@ -120,8 +141,12 @@ export function getTripDestinationNames(trip) {
     .join(", ");
 }
 
+// Trip summaries (the list) carry `activityCount` from the server; full
+// trips are counted from their days.
 export const getActivityCount = (trip) =>
-  (trip?.days || []).reduce((sum, day) => sum + getDayActivities(day).length, 0);
+  typeof trip?.activityCount === "number"
+    ? trip.activityCount
+    : (trip?.days || []).reduce((sum, day) => sum + getDayActivities(day).length, 0);
 
 /**
  * Cost of ONE day for the whole group, in whole rupees:

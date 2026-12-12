@@ -13,6 +13,7 @@ import {
 
 import PageHeader from "../components/common/PageHeader";
 import ErrorState from "../components/common/ErrorState";
+import SkeletonLoader from "../components/common/SkeletonLoader";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -23,72 +24,116 @@ import EditTripModal from "../components/trip/EditTripModal";
 import ExportItinerary, { PrintHeader } from "../components/trip/ExportItinerary";
 import RouteMap from "../components/trip/RouteMap";
 import TripSummary from "../components/trip/TripSummary";
+import VersionHistory from "../components/trip/VersionHistory";
 import WeatherSection from "../components/trip/WeatherSection";
+import WhatIfSimulator from "../components/trip/WhatIfSimulator";
 import usePageTitle from "../hooks/usePageTitle";
-import useTrips from "../hooks/useTrips";
+import useTrip from "../hooks/useTrip";
+import { toApiError } from "../services/api";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
 import { updateTripInfo } from "../utils/tripEditUtils";
 
 /**
  * Itinerary results page at /dashboard/trips/:tripId.
  *
- * Only trips that belong to the signed-in user can be opened: useTrips
- * returns the current user's trips, so someone else's trip id shows the
- * same "not found" message as a deleted one.
+ * The server only returns trips that belong to the signed-in user: someone
+ * else's trip id gives the same "not found" as a deleted one.
  *
  * Editing: "Edit details" opens a dialog; "Edit itinerary" switches the
- * daily plan into edit mode. Every change is saved at once.
+ * daily plan into edit mode. Every change is saved on the server at once,
+ * and the page shows what the server confirmed (including the new costs).
+ * Below the plan: alternatives, the What-if simulator and the version history.
  */
 export default function TripDetails() {
   const { tripId } = useParams();
+  // `key` makes a different trip id start from a clean slate.
+  return <TripDetailsView key={tripId} tripId={tripId} />;
+}
+
+function TripDetailsView({ tripId }) {
   const navigate = useNavigate();
-  const { getTripById, updateTrip, toggleSaved, deleteTrip } = useTrips();
+  const { trip, status, error, reload, applyChange, toggleSaved, remove } = useTrip(tripId);
 
   const [editing, setEditing] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  const trip = getTripById(tripId);
-
-  usePageTitle(trip ? trip.title : "Trip not found");
+  usePageTitle(trip ? trip.title : status === "error" ? "Trip not found" : "Loading trip");
 
   // While a deletion finishes and the page navigates away, show nothing
   // instead of flashing "not found".
   if (deleting) return null;
 
-  if (!trip) {
-    return (
+  if (status === "loading") {
+    return <SkeletonLoader variant="block" height={360} />;
+  }
+
+  if (status === "error") {
+    const notFound = error.code === "TRIP_NOT_FOUND";
+
+    return notFound ? (
       <ErrorState
         title="Trip not found"
         message="This itinerary may have been deleted, or it belongs to a different account."
         secondaryLabel="Back to dashboard"
         secondaryTo={DASHBOARD_PATHS.home}
       />
+    ) : (
+      <ErrorState
+        title="Could not load this trip"
+        message={error.message}
+        onRetry={reload}
+        secondaryLabel="Back to dashboard"
+        secondaryTo={DASHBOARD_PATHS.home}
+      />
     );
   }
 
-  const handleToggleSaved = () => {
-    const updated = toggleSaved(trip.id);
-    if (updated) {
+  const handleToggleSaved = async () => {
+    try {
+      const updated = await toggleSaved();
       toast.success(updated.saved ? "Trip saved." : "Trip removed from saved trips.");
+    } catch (failure) {
+      toast.error(toApiError(failure).message);
     }
   };
 
-  // Applies an edit to the latest saved version of the trip.
-  const applyChange = (updater) => updateTrip(trip.id, updater);
+  // Sends the change to the server; reports a refusal, or a clash with an
+  // edit made in another tab (the page then shows the latest version).
+  const save = async (updater, successMessage) => {
+    const result = await applyChange(updater);
 
-  const handleSaveDetails = (values) => {
-    applyChange((current) => updateTripInfo(current, values));
-    setDetailsOpen(false);
-    toast.success("Trip details updated.");
+    if (result.ok) {
+      if (successMessage) toast.success(successMessage);
+    } else if (result.conflict) {
+      toast.warning("This trip was changed somewhere else. The latest version is shown. Please repeat your change.");
+    } else {
+      toast.error(result.error);
+    }
+    return result;
   };
 
-  const handleDelete = () => {
+  // The message is shown only once the server has confirmed the change.
+  const handleItineraryChange = (updater, successMessage) => save(updater, successMessage);
+
+  const handleSaveDetails = async (values) => {
+    const result = await save((current) => updateTripInfo(current, values), "Trip details updated.");
+    if (result.ok) setDetailsOpen(false);
+  };
+
+  const handleDelete = async () => {
+    setConfirmOpen(false);
     setDeleting(true);
-    navigate(DASHBOARD_PATHS.home);
-    deleteTrip(trip.id);
-    toast.info("Trip deleted.");
+
+    try {
+      await remove();
+      navigate(DASHBOARD_PATHS.home);
+      toast.info("Trip deleted.");
+    } catch (failure) {
+      setDeleting(false);
+      toast.error(toApiError(failure).message);
+    }
   };
 
   const notes = trip.generationNotes || [];
@@ -96,7 +141,7 @@ export default function TripDetails() {
 
   return (
     <>
-        <PageHeader
+      <PageHeader
         className="no-print"
         title={trip.title}
         subtitle="Your day-by-day plan with estimated costs."
@@ -121,7 +166,7 @@ export default function TripDetails() {
             >
               {editing ? "Done editing" : "Edit itinerary"}
             </Button>
-                                    <Button
+            <Button
               to={`${DASHBOARD_PATHS.compare}?a=${trip.id}`}
               variant="secondary"
               leftIcon={<FiColumns />}
@@ -147,10 +192,10 @@ export default function TripDetails() {
         }
       />
 
-          <div className="results">
+      <div className="results">
         <PrintHeader trip={trip} />
 
-        <TripSummary trip={trip} /> 
+        <TripSummary trip={trip} />
 
         {notes.length > 0 && (
           <div className="alert alert--info" role="note">
@@ -175,14 +220,23 @@ export default function TripDetails() {
 
         <BudgetBreakdown trip={trip} />
 
-        <EditableItinerary trip={trip} editing={editing} onChange={applyChange} />
+        <EditableItinerary trip={trip} editing={editing} onChange={handleItineraryChange} />
 
         <RouteMap trip={trip} />
 
         <WeatherSection trip={trip} />
 
-          <div className="no-print">
+        <div className="no-print">
           <AlternativeSuggestions trip={trip} />
+        </div>
+
+        <div className="no-print">
+          {/* The key changes with every edit, so the simulator never works from outdated figures. */}
+          <WhatIfSimulator key={trip.version} trip={trip} />
+        </div>
+
+        <div className="no-print">
+          <VersionHistory trip={trip} onRestored={reload} />
         </div>
 
         {hasPersonalText && (

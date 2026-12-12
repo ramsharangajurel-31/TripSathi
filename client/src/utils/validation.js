@@ -67,6 +67,7 @@ export function validatePhone(value, { required = true } = {}) {
 }
 
 export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MAX_BYTES = 72;
 
 export function validatePassword(value) {
   const password = value || "";
@@ -74,7 +75,11 @@ export function validatePassword(value) {
   if (password.length < PASSWORD_MIN_LENGTH) {
     return `Password must be at least ${PASSWORD_MIN_LENGTH} characters.`;
   }
-  if (password.length > 128) return "Password must be 128 characters or fewer.";
+  // The server hashes at most 72 BYTES (bcrypt), so the limit is in bytes:
+  // letters count 1, some symbols and accented letters count more.
+  if (new TextEncoder().encode(password).length > PASSWORD_MAX_BYTES) {
+    return `Password must be at most ${PASSWORD_MAX_BYTES} bytes (about ${PASSWORD_MAX_BYTES} characters).`;
+  }
   if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
     return "Password must include at least one letter and one number.";
   }

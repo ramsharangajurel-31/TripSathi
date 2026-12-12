@@ -29,7 +29,7 @@ import { formatCurrency } from "./formatCurrency";
 import { addDays } from "./formatDate";
 import { getRouteLeg, getStartDestinationId } from "./routeUtils";
 import { generateTrip, getMinimumTripDays } from "./tripGenerator";
-import { getActivityCount, getDurationDays, getTripCosts } from "./tripUtils";
+import { getActivityCount, getDurationDays, getTripCosts, withoutServerValues } from "./tripUtils";
 
 export const WHAT_IF_DISCLAIMER =
   "Simulated estimates calculated from sample data with fixed rules. This is not AI optimisation and nothing is booked or saved.";
@@ -343,7 +343,10 @@ function listActivities(trip) {
  *                 [{ key, name, dayNumber, slotLabel, costPerPerson }]
  * }
  */
-export function simulateTrip(trip, rawScenario) {
+export function simulateTrip(serverTrip, rawScenario) {
+  // Work on a copy without the server's numbers: every changed copy of the
+  // trip below must be priced again, not inherit the old costs.
+  const trip = withoutServerValues(serverTrip);
   const scenario = normalize(rawScenario);
   const errors = validateScenario(trip, scenario);
   const before = getTripCosts(trip);
@@ -434,13 +437,15 @@ export function simulateTrip(trip, rawScenario) {
 }
 
 /**
- * Turns a simulated trip into data for a NEW saved trip (useTrips().addTrip
- * sets the new id, owner and creation time).
+ * Turns a simulated trip into data for a NEW saved trip.
  *
  *  - The title gets a " (what-if)" suffix, never doubled
  *  - The new trip starts unsaved and without an "edited" mark
  *  - Generation notes are replaced by one honest line about where it came from
  *  - The original trip is not touched
+ *
+ * (Since the trips moved to the server, "Save as a new trip" asks the server
+ * to do this instead. This function is kept so nothing that imports it breaks.)
  */
 export function toNewTripData(original, simulated) {
   const base = original.title.replace(/\s*\(what-if\)$/i, "");
