@@ -6,9 +6,11 @@ import adminRoutes from "./admin.routes.js";
 import attractionRoutes from "./attractions.routes.js";
 import { createAuthRouter } from "./auth.routes.js";
 import destinationRoutes from "./destinations.routes.js";
+import mapsRoutes from "./maps.routes.js";
 import notificationRoutes from "./notifications.routes.js";
 import { createTripsRouter } from "./trips.routes.js";
 import { createUsersRouter } from "./users.routes.js";
+import weatherRoutes from "./weather.routes.js";
 
 /**
  * One router per feature, added as each is built. The health route is
@@ -27,6 +29,8 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/destinations", destinationRoutes);
   router.use("/attractions", attractionRoutes);
   router.use("/activities", activityRoutes);
+  router.use("/weather", weatherRoutes);
+  router.use("/maps", mapsRoutes);
 
   return router;
 }

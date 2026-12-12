@@ -1,6 +1,7 @@
 import { FiClock, FiCreditCard, FiInfo, FiNavigation } from "react-icons/fi";
 
 import Card from "../ui/Card";
+import TripMapView from "./TripMapView";
 import { ESTIMATE_DISCLAIMER } from "../../data/destinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 import {
@@ -61,9 +62,10 @@ function LegDetails({ leg }) {
 }
 
 /**
- * Route overview: the order of stops, and the estimated time, cost and road
- * distance of each leg between cities. A summary built from sample
- * estimates, NOT a live map (no map service is connected yet).
+ * Route overview: a real map of the route (OpenStreetMap), then the order of
+ * stops and the estimated time, cost and road distance of each leg between
+ * cities. The written summary is built from sample estimates, not a live
+ * timetable.
  *
  * The route is the trip's saved destination order, from the starting city
  * through every destination and back.
@@ -83,16 +85,21 @@ export default function RouteMap({ trip }) {
 
   const stops = [...route.legs.map((leg) => leg.fromId), route.legs[route.legs.length - 1].toId];
   const totalRoadKm = route.legs.reduce((sum, leg) => sum + describeLeg(leg).roadKm, 0);
+  // Each place once, in travel order: the return to the start is not drawn twice.
+  const mapStops = [...new Set(stops)];
 
   return (
     <Card title="Route overview" headingLevel="h2">
       <div className="alert alert--info" role="note" style={{ marginBottom: "1.5rem" }}>
         <FiInfo className="alert__icon" size={18} aria-hidden="true" />
         <span>
-          This is a route summary from sample estimates, not a live map or a live
-          timetable. A map service is connected in a later phase.
+          The map shows the driving route from OpenStreetMap data. The times,
+          costs and distances in the summary are sample estimates, not a live
+          timetable.
         </span>
       </div>
+
+      <TripMapView stopIds={mapStops} />
 
       <ol className="route" aria-label="Route stops in order">
         {stops.map((placeId, index) => {

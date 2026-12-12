@@ -4,6 +4,7 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
 import ErrorState from "../common/ErrorState";
+import WeatherNow from "../common/WeatherNow";
 import SkeletonLoader from "../common/SkeletonLoader";
 import useDestinations from "../../hooks/useDestinations";
 import { START_LOCATIONS, TRIP_LIMITS } from "../../data/tripOptions";
@@ -163,6 +164,7 @@ export default function DestinationStep({ values, errors, onChange }) {
                       About {destination.recommendedDays}{" "}
                       {destination.recommendedDays === 1 ? "day" : "days"}
                     </span>
+                    <WeatherNow destinationId={destination.id} />
                   </span>
                 </label>
               );

@@ -7,7 +7,7 @@ const ICONS = { user: <FiUserPlus />, trip: <FiMap /> };
 
 /**
  * Feed of recent events. Props: events from getRecentActivity().
- * It is built from account and trip creation dates, and says so.
+ * Built by the server from new accounts and newly planned trips.
  */
 export default function RecentActivity({ events }) {
   return (
@@ -33,8 +33,7 @@ export default function RecentActivity({ events }) {
       )}
 
       <p className="feed__note">
-        Built from account and trip creation dates. This demonstration does not
-        keep a separate activity log.
+        Newest sign-ups and planned trips. Trip titles stay private.
       </p>
     </Card>
   );

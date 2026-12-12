@@ -1,8 +1,7 @@
 import { useCallback } from "react";
 
 import useServerQuery from "./useServerQuery";
-import { deleteUserRequest, fetchAllUsers, setUserStatusRequest } from "../services/adminApi";
-import { toApiError } from "../services/api";
+import { deleteUserRequest, describeError, fetchAllUsers, setUserStatusRequest } from "../services/adminApi";
 
 const NO_USERS = [];
 
@@ -30,7 +29,7 @@ export default function useManagedUsers() {
         reload();
         return { ok: true };
       } catch (failure) {
-        return { ok: false, error: toApiError(failure).message };
+        return { ok: false, error: describeError(failure) };
       }
     },
     [reload]
@@ -43,7 +42,7 @@ export default function useManagedUsers() {
         reload();
         return { ok: true, removedTrips: result?.removed?.trips ?? 0 };
       } catch (failure) {
-        return { ok: false, error: toApiError(failure).message };
+        return { ok: false, error: describeError(failure) };
       }
     },
     [reload]

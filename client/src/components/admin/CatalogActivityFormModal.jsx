@@ -123,6 +123,7 @@ export default function CatalogActivityFormModal({
             name="destinationId"
             required
             placeholder="Select a destination"
+            disabled={isEdit}
             options={destinationOptions}
             value={values.destinationId}
             onChange={handleChange}

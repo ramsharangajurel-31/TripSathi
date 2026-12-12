@@ -2,8 +2,10 @@
 // edits. The entry fee is the only tricky field: blank = unknown (stored as
 // null), 0 = free, any other number = the fee in NPR.
 
+import { locationToValues, valuesToLocation } from "./destinationForm";
+
 export function emptyAttractionValues() {
-  return { name: "", destinationId: "", type: "", description: "", entryFee: "" };
+  return { name: "", destinationId: "", type: "", description: "", entryFee: "", latitude: "", longitude: "" };
 }
 
 export function attractionToValues(attraction) {
@@ -16,6 +18,7 @@ export function attractionToValues(attraction) {
       attraction.entryFee === null || attraction.entryFee === undefined
         ? ""
         : String(attraction.entryFee),
+    ...locationToValues(attraction.location),
   };
 }
 
@@ -26,6 +29,7 @@ export function valuesToAttraction(values) {
     type: values.type,
     description: values.description.trim(),
     entryFee: values.entryFee === "" ? null : Number(values.entryFee),
+    location: valuesToLocation(values),
   };
 }
 

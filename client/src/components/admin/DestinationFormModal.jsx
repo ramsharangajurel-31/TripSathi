@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
-import { FiTrash2, FiUpload } from "react-icons/fi";
+import { useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
 
 import Modal from "../common/Modal";
+import LocationField from "./LocationField";
 import SafeImage from "../common/SafeImage";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
@@ -17,7 +18,6 @@ import {
   focusField,
   valuesToDestination,
 } from "../../utils/destinationForm";
-import { fileToResizedDataUrl } from "../../utils/imageUtils";
 import { hasErrors } from "../../utils/validation";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
@@ -36,13 +36,11 @@ const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium"
  */
 export default function DestinationFormModal({ mode, destination, others, onSave, onClose }) {
   const isEdit = mode === "edit";
-  const fileRef = useRef(null);
 
   const [values, setValues] = useState(() =>
     isEdit ? destinationToValues(destination) : emptyDestinationValues()
   );
   const [errors, setErrors] = useState({});
-  const [uploading, setUploading] = useState(false);
 
   const clearError = (name) =>
     setErrors((previous) => (previous[name] ? { ...previous, [name]: "" } : previous));
@@ -59,6 +57,11 @@ export default function DestinationFormModal({ mode, destination, others, onSave
     clearError(name);
   };
 
+  const pickLocation = (latitude, longitude) => {
+    setValues((previous) => ({ ...previous, latitude: String(latitude), longitude: String(longitude) }));
+    setErrors((previous) => ({ ...previous, latitude: "", longitude: "" }));
+  };
+
   const toggleInterest = (id) => {
     setValues((previous) => ({
       ...previous,
@@ -67,23 +70,6 @@ export default function DestinationFormModal({ mode, destination, others, onSave
         : [...previous.interests, id],
     }));
     clearError("interests");
-  };
-
-  const handleFile = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = ""; // lets the same file be chosen again
-    if (!file) return;
-
-    setUploading(true);
-    try {
-      const dataUrl = await fileToResizedDataUrl(file);
-      setValues((previous) => ({ ...previous, image: dataUrl }));
-      clearError("image");
-    } catch (error) {
-      setErrors((previous) => ({ ...previous, image: error.message }));
-    } finally {
-      setUploading(false);
-    }
   };
 
   const handleSubmit = (event) => {
@@ -100,9 +86,7 @@ export default function DestinationFormModal({ mode, destination, others, onSave
     onSave(valuesToDestination(values));
   };
 
-  const isUploaded = values.image.startsWith("data:");
-
-  return (
+    return (
     <Modal
       isOpen
       onClose={onClose}
@@ -114,7 +98,7 @@ export default function DestinationFormModal({ mode, destination, others, onSave
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" form="destination-form" disabled={uploading}>
+          <Button type="submit" form="destination-form">
             {isEdit ? "Save changes" : "Add destination"}
           </Button>
         </>
@@ -178,15 +162,6 @@ export default function DestinationFormModal({ mode, destination, others, onSave
           <div className="image-field__controls">
             <p className="form-label">Image</p>
             <div className="image-field__buttons">
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={<FiUpload />}
-                loading={uploading}
-                onClick={() => fileRef.current?.click()}
-              >
-                Upload image
-              </Button>
               {values.image && (
                 <Button
                   variant="ghost"
@@ -200,27 +175,16 @@ export default function DestinationFormModal({ mode, destination, others, onSave
                   Remove image
                 </Button>
               )}
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
-                onChange={handleFile}
-              />
             </div>
 
             <Input
-              label="Or an image address"
+              label="Image address"
               name="image"
               placeholder="https://... or /images/pokhara.jpg"
-              value={isUploaded ? "" : values.image}
+              value={values.image}
               onChange={handleChange}
               error={errors.image}
-              hint={
-                isUploaded
-                  ? "Using an uploaded image. It is resized and kept in this browser."
-                  : "Optional. Uploaded images are resized and kept in this browser only."
-              }
+              hint="Optional. A web address or a path on this site. Images cannot be uploaded yet."
             />
           </div>
         </div>
@@ -343,6 +307,15 @@ export default function DestinationFormModal({ mode, destination, others, onSave
           />
         </fieldset>
 
+        {/* ---------- Location ---------- */}
+        <LocationField
+          values={values}
+          errors={errors}
+          onChange={handleChange}
+          onPick={pickLocation}
+          intro="Used for the weather and the maps."
+        />
+
         {/* ---------- Costs ---------- */}
         <fieldset className="fieldset">
           <legend className="fieldset__legend">Estimated cost per person per day (NPR)</legend>
@@ -392,8 +365,7 @@ export default function DestinationFormModal({ mode, destination, others, onSave
             </label>
           </div>
           <p className="wizard__note">
-            These labels are kept in the admin data only. The traveler pages read
-            their own copy in this demonstration.
+            Popular and featured destinations are highlighted on the traveler pages.
           </p>
         </fieldset>
       </form>

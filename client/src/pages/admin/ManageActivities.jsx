@@ -8,19 +8,22 @@ import {
   FiGift,
   FiInfo,
   FiPlus,
+  FiToggleLeft,
+  FiToggleRight,
   FiTrash2,
   FiTrendingUp,
 } from "react-icons/fi";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
-import AdminNotice from "../../components/admin/AdminNotice";
+import ErrorState from "../../components/common/ErrorState";
+import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AdminStats from "../../components/admin/AdminStats";
 import CatalogActivityFormModal from "../../components/admin/CatalogActivityFormModal";
 import DataTable from "../../components/admin/DataTable";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import useAdminData from "../../hooks/useAdminData";
+import { useAdminActivities, useAdminDestinations } from "../../hooks/useAdminCatalog";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ACTIVITY_INTENSITIES, ACTIVITY_SLOTS } from "../../data/activities";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
@@ -36,23 +39,18 @@ const TIME_LABELS = Object.fromEntries(ACTIVITY_SLOTS.map((slot) => [slot.id, sl
 const costText = (cost) => (cost === 0 ? "Free" : formatCurrency(cost));
 
 /**
- * Admin page: list, search, filter, add, edit and delete catalog activities,
- * with a cost summary on top.
+ * Admin page: list, search, filter, add, edit, hide and delete catalog
+ * activities, with a cost summary on top.
  */
 export default function ManageActivities() {
   usePageTitle("Manage activities");
 
-  const {
-    destinations,
-    activities,
-    addActivity,
-    updateActivity,
-    deleteActivity,
-    getDestinationName,
-  } = useAdminData();
+  const { items: activities, loading, error, reload, create, update, setStatus, remove } = useAdminActivities();
+  const { items: destinations, loading: loadingDestinations } = useAdminDestinations();
 
   const [editor, setEditor] = useState(null); // { mode, activity?, key }
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const canAdd = destinations.length > 0;
 
@@ -95,21 +93,41 @@ export default function ManageActivities() {
   ];
 
   // ---------- Actions ----------
-  const handleSave = (data) => {
-    if (editor.mode === "add") {
-      const created = addActivity(data);
-      toast.success(`"${created.name}" added to ${getDestinationName(created.destinationId)}.`);
-    } else {
-      updateActivity(editor.activity.id, data);
-      toast.success(`"${data.name}" updated.`);
+  const handleSave = async (data) => {
+    if (busy) return;
+    setBusy(true);
+    const result = editor.mode === "add" ? await create(data) : await update(editor.activity.id, data);
+    setBusy(false);
+
+    if (!result.ok) {
+      toast.error(result.error); // the form stays open so nothing typed is lost
+      return;
     }
+    toast.success(`"${data.name}" ${editor.mode === "add" ? "added" : "updated"}.`);
     setEditor(null);
   };
 
-  const handleConfirmDelete = () => {
+  const toggleStatus = async (row) => {
+    const next = row.status === "active" ? "inactive" : "active";
+
+    setBusy(true);
+    const result = await setStatus(row.id, next);
+    setBusy(false);
+
+    if (!result.ok) toast.error(result.error);
+    else if (next === "inactive") toast.info(`"${row.name}" is hidden from travelers and from planning.`);
+    else toast.success(`"${row.name}" is visible to travelers again.`);
+  };
+
+  const handleConfirmDelete = async () => {
     if (!pendingDelete) return;
-    deleteActivity(pendingDelete.id);
-    toast.info(`"${pendingDelete.name}" deleted.`);
+
+    setBusy(true);
+    const result = await remove(pendingDelete.id);
+    setBusy(false);
+
+    if (result.ok) toast.info(`"${pendingDelete.name}" deleted.`);
+    else toast.error(result.error);
     setPendingDelete(null);
   };
 
@@ -132,8 +150,8 @@ export default function ManageActivities() {
       key: "destination",
       label: "Destination",
       sortable: true,
-      sortValue: (row) => getDestinationName(row.destinationId).toLowerCase(),
-      render: (row) => getDestinationName(row.destinationId),
+      sortValue: (row) => row.destinationName.toLowerCase(),
+      render: (row) => row.destinationName,
     },
     {
       key: "category",
@@ -173,31 +191,57 @@ export default function ManageActivities() {
       render: (row) => costText(row.costPerPerson),
     },
     {
+      key: "status",
+      label: "Visibility",
+      sortable: true,
+      render: (row) => (
+        <Badge variant={row.status === "active" ? "success" : "warning"}>
+          {row.status === "active" ? "Visible" : "Hidden"}
+        </Badge>
+      ),
+    },
+    {
       key: "actions",
       label: "Actions",
       hideLabel: true,
-      render: (row) => (
-        <div className="table__actions">
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => openEditor({ mode: "edit", activity: row })}
-            aria-label={`Edit ${row.name}`}
-          >
-            <FiEdit2 aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => setPendingDelete(row)}
-            aria-label={`Delete ${row.name}`}
-          >
-            <FiTrash2 aria-hidden="true" />
-          </Button>
-        </div>
-      ),
+      render: (row) => {
+        const visible = row.status === "active";
+
+        return (
+          <div className="table__actions">
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => openEditor({ mode: "edit", activity: row })}
+              aria-label={`Edit ${row.name}`}
+            >
+              <FiEdit2 aria-hidden="true" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => toggleStatus(row)}
+              aria-label={visible ? `Hide ${row.name} from travelers` : `Show ${row.name} to travelers`}
+              title={visible ? "Hide from travelers" : "Show to travelers"}
+            >
+              {visible ? <FiToggleRight aria-hidden="true" /> : <FiToggleLeft aria-hidden="true" />}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => setPendingDelete(row)}
+              aria-label={`Delete ${row.name}`}
+            >
+              <FiTrash2 aria-hidden="true" />
+            </Button>
+          </div>
+        );
+      },
     },
   ];
 
@@ -223,6 +267,15 @@ export default function ManageActivities() {
       match: (row, value) => row.intensity === value,
     },
     {
+      id: "visibility",
+      label: "Visibility",
+      options: [
+        { value: "active", label: "Visible" },
+        { value: "inactive", label: "Hidden" },
+      ],
+      match: (row, value) => row.status === value,
+    },
+    {
       id: "cost",
       label: "Cost",
       options: [
@@ -241,15 +294,15 @@ export default function ManageActivities() {
     },
   ];
 
+  const showLoading = (loading && activities.length === 0) || (loadingDestinations && destinations.length === 0);
+  const showError = Boolean(error) && activities.length === 0;
+
   return (
     <>
       <PageHeader
         title="Manage activities"
-        subtitle="Things to do at each destination, with their estimated costs."
-        breadcrumbs={[
-          { label: "Admin", to: ADMIN_PATHS.home },
-          { label: "Activities" },
-        ]}
+        subtitle="Things to do at each destination, with their estimated costs. Hidden activities are not used when planning trips."
+        breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Activities" }]}
         actions={
           <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={!canAdd}>
             Add activity
@@ -257,53 +310,56 @@ export default function ManageActivities() {
         }
       />
 
-      <AdminNotice />
-
-      {!canAdd && (
+      {!showLoading && !canAdd && (
         <div className="alert alert--warning admin-notice" role="status">
           <FiInfo className="alert__icon" size={18} aria-hidden="true" />
           <span>
-            Activities belong to a destination. <Link to={ADMIN_PATHS.destinations}>Add a destination</Link>{" "}
-            first, or restore the demonstration catalog from the overview page.
+            Activities belong to a destination. <Link to={ADMIN_PATHS.destinations}>Add a destination</Link> first.
           </span>
         </div>
       )}
 
-      <AdminStats stats={stats} />
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={5} />
+      ) : showError ? (
+        <ErrorState title="Could not load the activities" message={error.message} onRetry={reload} />
+      ) : (
+        <>
+          <AdminStats stats={stats} />
 
-      <DataTable
-        caption="Activities"
-        columns={columns}
-        rows={activities}
-        getSearchText={(row) =>
-          `${row.name} ${getDestinationName(row.destinationId)} ${TYPE_LABELS[row.category] || ""} ${
-            row.description || ""
-          }`
-        }
-        searchLabel="Search activities"
-        searchPlaceholder="Search by name, destination or type"
-        filters={filters}
-        initialSort={{ key: "name", direction: "asc" }}
-        pageSize={10}
-        itemLabel="activities"
-        emptyState={{
-          icon: <FiActivity />,
-          title: "No activities",
-          message: canAdd
-            ? "Add an activity, or restore the demonstration catalog from the admin overview."
-            : "Add a destination first, then activities can be added to it.",
-          actionLabel: canAdd ? "Add activity" : undefined,
-          onAction: canAdd ? () => openEditor({ mode: "add" }) : undefined,
-        }}
-      />
+          <DataTable
+            caption="Activities"
+            columns={columns}
+            rows={activities}
+            getSearchText={(row) =>
+              `${row.name} ${row.destinationName} ${TYPE_LABELS[row.category] || ""} ${row.description || ""}`
+            }
+            searchLabel="Search activities"
+            searchPlaceholder="Search by name, destination or type"
+            filters={filters}
+            initialSort={{ key: "name", direction: "asc" }}
+            pageSize={10}
+            itemLabel="activities"
+            emptyState={{
+              icon: <FiActivity />,
+              title: "No activities",
+              message: canAdd
+                ? "Add an activity to one of your destinations."
+                : "Add a destination first, then activities can be added to it.",
+              actionLabel: canAdd ? "Add activity" : undefined,
+              onAction: canAdd ? () => openEditor({ mode: "add" }) : undefined,
+            }}
+          />
 
-      <p className="cost-notes">
-        <span>Costs are sample estimates per person, for demonstration. </span>
-        <span>
-          Trips that were already planned keep their own copy of each activity, so editing the
-          catalog does not change them.
-        </span>
-      </p>
+          <p className="cost-notes">
+            <span>Costs are estimates per person. </span>
+            <span>
+              New trips use the catalog as it is when they are planned. Trips that were already planned keep their own
+              copy of each activity, so editing the catalog does not change them.
+            </span>
+          </p>
+        </>
+      )}
 
       {editor && (
         <CatalogActivityFormModal
@@ -319,12 +375,11 @@ export default function ManageActivities() {
 
       <ConfirmDialog
         isOpen={Boolean(pendingDelete)}
+        loading={busy}
         title="Delete this activity?"
         message={
           pendingDelete
-            ? `"${pendingDelete.name}" in ${getDestinationName(
-                pendingDelete.destinationId
-              )} will be removed. You can bring the originals back with "Restore demonstration catalog" on the overview page.`
+            ? `"${pendingDelete.name}" in ${pendingDelete.destinationName} will be removed. This cannot be undone. To keep it but stop it being planned, hide it instead.`
             : ""
         }
         confirmLabel="Delete activity"

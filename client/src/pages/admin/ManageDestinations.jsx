@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { FiEdit2, FiEye, FiMapPin, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiEye, FiMapPin, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2 } from "react-icons/fi";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
+import ErrorState from "../../components/common/ErrorState";
 import SafeImage from "../../components/common/SafeImage";
-import AdminNotice from "../../components/admin/AdminNotice";
+import SkeletonLoader from "../../components/common/SkeletonLoader";
 import DataTable from "../../components/admin/DataTable";
 import DestinationDetailsModal from "../../components/admin/DestinationDetailsModal";
 import DestinationFormModal from "../../components/admin/DestinationFormModal";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import useAdminData from "../../hooks/useAdminData";
+import { useAdminDestinations } from "../../hooks/useAdminCatalog";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
 import { INTERESTS } from "../../data/destinations";
@@ -21,49 +22,71 @@ const MAX_INTEREST_BADGES = 2;
 
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
-/** Admin page: list, search, filter, add, edit, view and delete destinations. */
+/** Admin page: list, search, filter, add, edit, hide, view and delete destinations. */
 export default function ManageDestinations() {
   usePageTitle("Manage destinations");
 
-  const {
-    destinations,
-    addDestination,
-    updateDestination,
-    deleteDestination,
-    countsByDestination,
-  } = useAdminData();
+  const { items: destinations, loading, error, reload, create, update, setStatus, remove } = useAdminDestinations();
 
   const [editor, setEditor] = useState(null); // { mode, destination?, key }
   const [viewingId, setViewingId] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [busy, setBusy] = useState(false);
 
-  const countsOf = (id) => countsByDestination[id] || { attractions: 0, activities: 0 };
+  const countsOf = (row) => row.counts || { attractions: 0, activities: 0 };
   const viewing = destinations.find((item) => item.id === viewingId);
 
   const openEditor = (config) => setEditor({ ...config, key: `${config.mode}-${Date.now()}` });
 
-  const handleSave = (data) => {
-    if (editor.mode === "add") {
-      const created = addDestination(data);
-      toast.success(`"${created.name}" added.`);
-    } else {
-      updateDestination(editor.destination.id, data);
-      toast.success(`"${data.name}" updated.`);
+  const handleSave = async (data) => {
+    if (busy) return;
+    setBusy(true);
+    const result =
+      editor.mode === "add"
+        ? await create(data)
+        : await update(editor.destination.id, data, editor.destination);
+    setBusy(false);
+
+    if (!result.ok) {
+      toast.error(result.error); // the form stays open so nothing typed is lost
+      return;
     }
+    toast.success(`"${data.name}" ${editor.mode === "add" ? "added" : "updated"}.`);
     setEditor(null);
   };
 
-  const handleConfirmDelete = () => {
+  const toggleStatus = async (row) => {
+    const next = row.status === "active" ? "inactive" : "active";
+
+    setBusy(true);
+    const result = await setStatus(row.id, next);
+    setBusy(false);
+
+    if (!result.ok) toast.error(result.error);
+    else if (next === "inactive") toast.info(`"${row.name}" is hidden from travelers.`);
+    else toast.success(`"${row.name}" is visible to travelers again.`);
+  };
+
+  const handleConfirmDelete = async () => {
     if (!pendingDelete) return;
 
-    const removed = deleteDestination(pendingDelete.id);
-    toast.info(
-      `"${pendingDelete.name}" deleted, with ${plural(removed.attractions, "attraction", "attractions")} and ${plural(
-        removed.activities,
-        "activity",
-        "activities"
-      )}.`
-    );
+    setBusy(true);
+    const result = await remove(pendingDelete.id);
+    setBusy(false);
+
+    if (result.ok) {
+      const removed = result.result?.removed || { attractions: 0, activities: 0 };
+      toast.info(
+        `"${pendingDelete.name}" deleted, with ${plural(removed.attractions, "attraction", "attractions")} and ${plural(
+          removed.activities,
+          "activity",
+          "activities"
+        )}.`
+      );
+      if (viewingId === pendingDelete.id) setViewingId(null);
+    } else {
+      toast.error(result.error);
+    }
     setPendingDelete(null);
   };
 
@@ -113,18 +136,12 @@ export default function ManageDestinations() {
       render: (row) => `${row.recommendedDays} ${row.recommendedDays === 1 ? "day" : "days"}`,
     },
     {
-      key: "rating",
-      label: "Rating",
-      sortable: true,
-      render: (row) => Number(row.rating).toFixed(1),
-    },
-    {
       key: "content",
       label: "Content",
       sortable: true,
-      sortValue: (row) => countsOf(row.id).attractions + countsOf(row.id).activities,
+      sortValue: (row) => countsOf(row).attractions + countsOf(row).activities,
       render: (row) => {
-        const counts = countsOf(row.id);
+        const counts = countsOf(row);
         return `${plural(counts.attractions, "attraction", "attractions")} · ${plural(
           counts.activities,
           "activity",
@@ -146,40 +163,66 @@ export default function ManageDestinations() {
         ),
     },
     {
+      key: "status",
+      label: "Visibility",
+      sortable: true,
+      render: (row) => (
+        <Badge variant={row.status === "active" ? "success" : "warning"}>
+          {row.status === "active" ? "Visible" : "Hidden"}
+        </Badge>
+      ),
+    },
+    {
       key: "actions",
       label: "Actions",
       hideLabel: true,
-      render: (row) => (
-        <div className="table__actions">
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => setViewingId(row.id)}
-            aria-label={`View ${row.name}`}
-          >
-            <FiEye aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => openEditor({ mode: "edit", destination: row })}
-            aria-label={`Edit ${row.name}`}
-          >
-            <FiEdit2 aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => setPendingDelete(row)}
-            aria-label={`Delete ${row.name}`}
-          >
-            <FiTrash2 aria-hidden="true" />
-          </Button>
-        </div>
-      ),
+      render: (row) => {
+        const visible = row.status === "active";
+
+        return (
+          <div className="table__actions">
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => setViewingId(row.id)}
+              aria-label={`View ${row.name}`}
+            >
+              <FiEye aria-hidden="true" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => openEditor({ mode: "edit", destination: row })}
+              aria-label={`Edit ${row.name}`}
+            >
+              <FiEdit2 aria-hidden="true" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => toggleStatus(row)}
+              aria-label={visible ? `Hide ${row.name} from travelers` : `Show ${row.name} to travelers`}
+              title={visible ? "Hide from travelers" : "Show to travelers"}
+            >
+              {visible ? <FiToggleRight aria-hidden="true" /> : <FiToggleLeft aria-hidden="true" />}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => setPendingDelete(row)}
+              aria-label={`Delete ${row.name}`}
+            >
+              <FiTrash2 aria-hidden="true" />
+            </Button>
+          </div>
+        );
+      },
     },
   ];
 
@@ -193,6 +236,15 @@ export default function ManageDestinations() {
       match: (row, value) => row.province === value,
     },
     {
+      id: "visibility",
+      label: "Visibility",
+      options: [
+        { value: "active", label: "Visible" },
+        { value: "inactive", label: "Hidden" },
+      ],
+      match: (row, value) => row.status === value,
+    },
+    {
       id: "labels",
       label: "Labels",
       options: [
@@ -200,48 +252,51 @@ export default function ManageDestinations() {
         { value: "featured", label: "Featured" },
         { value: "none", label: "No label" },
       ],
-      match: (row, value) =>
-        value === "none" ? !row.popular && !row.featured : Boolean(row[value]),
+      match: (row, value) => (value === "none" ? !row.popular && !row.featured : Boolean(row[value])),
     },
   ];
+
+  const showLoading = loading && destinations.length === 0;
+  const showError = Boolean(error) && destinations.length === 0;
 
   return (
     <>
       <PageHeader
         title="Manage destinations"
-        subtitle="Places travelers can plan trips to."
-        breadcrumbs={[
-          { label: "Admin", to: ADMIN_PATHS.home },
-          { label: "Destinations" },
-        ]}
+        subtitle="Places travelers can plan trips to. Hidden destinations disappear from the traveler pages and from planning."
+        breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Destinations" }]}
         actions={
-          <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })}>
+          <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={showLoading || showError}>
             Add destination
           </Button>
         }
       />
 
-      <AdminNotice />
-
-      <DataTable
-        caption="Destinations"
-        columns={columns}
-        rows={destinations}
-        getSearchText={(row) => `${row.name} ${row.province} ${row.tagline}`}
-        searchLabel="Search destinations"
-        searchPlaceholder="Search by name, province or tagline"
-        filters={filters}
-        initialSort={{ key: "name", direction: "asc" }}
-        pageSize={8}
-        itemLabel="destinations"
-        emptyState={{
-          icon: <FiMapPin />,
-          title: "No destinations",
-          message: "Add a destination, or restore the demonstration catalog from the admin overview.",
-          actionLabel: "Add destination",
-          onAction: () => openEditor({ mode: "add" }),
-        }}
-      />
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={5} />
+      ) : showError ? (
+        <ErrorState title="Could not load the destinations" message={error.message} onRetry={reload} />
+      ) : (
+        <DataTable
+          caption="Destinations"
+          columns={columns}
+          rows={destinations}
+          getSearchText={(row) => `${row.name} ${row.province} ${row.tagline}`}
+          searchLabel="Search destinations"
+          searchPlaceholder="Search by name, province or tagline"
+          filters={filters}
+          initialSort={{ key: "name", direction: "asc" }}
+          pageSize={8}
+          itemLabel="destinations"
+          emptyState={{
+            icon: <FiMapPin />,
+            title: "No destinations",
+            message: "Add a destination so travelers can plan trips to it.",
+            actionLabel: "Add destination",
+            onAction: () => openEditor({ mode: "add" }),
+          }}
+        />
+      )}
 
       {editor && (
         <DestinationFormModal
@@ -258,7 +313,7 @@ export default function ManageDestinations() {
         <DestinationDetailsModal
           key={viewing.id}
           destination={viewing}
-          counts={countsOf(viewing.id)}
+          counts={countsOf(viewing)}
           onEdit={() => {
             setViewingId(null);
             openEditor({ mode: "edit", destination: viewing });
@@ -269,18 +324,19 @@ export default function ManageDestinations() {
 
       <ConfirmDialog
         isOpen={Boolean(pendingDelete)}
+        loading={busy}
         title="Delete this destination?"
         message={
           pendingDelete
             ? `"${pendingDelete.name}" will be removed together with its ${plural(
-                countsOf(pendingDelete.id).attractions,
+                countsOf(pendingDelete).attractions,
                 "attraction",
                 "attractions"
               )} and ${plural(
-                countsOf(pendingDelete.id).activities,
+                countsOf(pendingDelete).activities,
                 "activity",
                 "activities"
-              )}. You can bring the originals back with "Restore demonstration catalog" on the overview page.`
+              )}. This cannot be undone. Trips travelers already saved keep their own copy. To keep the data but stop travelers seeing it, hide the destination instead.`
             : ""
         }
         confirmLabel="Delete destination"

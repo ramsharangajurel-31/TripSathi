@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { FiEdit2, FiFlag, FiInfo, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiFlag, FiInfo, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
-import AdminNotice from "../../components/admin/AdminNotice";
+import ErrorState from "../../components/common/ErrorState";
+import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AttractionFormModal from "../../components/admin/AttractionFormModal";
 import DataTable from "../../components/admin/DataTable";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import useAdminData from "../../hooks/useAdminData";
+import { useAdminAttractions, useAdminDestinations } from "../../hooks/useAdminCatalog";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ATTRACTION_TYPES } from "../../data/adminData";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
@@ -19,41 +20,56 @@ import { formatCurrency } from "../../utils/formatCurrency";
 
 const feeText = (fee) => describeEntryFee(fee, formatCurrency);
 
-/** Admin page: list, search, filter, add, edit and delete attractions. */
+/** Admin page: list, search, filter, add, edit, hide and delete attractions. */
 export default function ManageAttractions() {
   usePageTitle("Manage attractions");
 
-  const {
-    destinations,
-    attractions,
-    addAttraction,
-    updateAttraction,
-    deleteAttraction,
-    getDestinationName,
-  } = useAdminData();
+  const { items: attractions, loading, error, reload, create, update, setStatus, remove } = useAdminAttractions();
+  const { items: destinations, loading: loadingDestinations } = useAdminDestinations();
 
   const [editor, setEditor] = useState(null); // { mode, attraction?, key }
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const canAdd = destinations.length > 0;
 
   const openEditor = (config) => setEditor({ ...config, key: `${config.mode}-${Date.now()}` });
 
-  const handleSave = (data) => {
-    if (editor.mode === "add") {
-      const created = addAttraction(data);
-      toast.success(`"${created.name}" added to ${getDestinationName(created.destinationId)}.`);
-    } else {
-      updateAttraction(editor.attraction.id, data);
-      toast.success(`"${data.name}" updated.`);
+  const handleSave = async (data) => {
+    if (busy) return;
+    setBusy(true);
+    const result = editor.mode === "add" ? await create(data) : await update(editor.attraction.id, data);
+    setBusy(false);
+
+    if (!result.ok) {
+      toast.error(result.error); // the form stays open so nothing typed is lost
+      return;
     }
+    toast.success(`"${data.name}" ${editor.mode === "add" ? "added" : "updated"}.`);
     setEditor(null);
   };
 
-  const handleConfirmDelete = () => {
+  const toggleStatus = async (row) => {
+    const next = row.status === "active" ? "inactive" : "active";
+
+    setBusy(true);
+    const result = await setStatus(row.id, next);
+    setBusy(false);
+
+    if (!result.ok) toast.error(result.error);
+    else if (next === "inactive") toast.info(`"${row.name}" is hidden from travelers.`);
+    else toast.success(`"${row.name}" is visible to travelers again.`);
+  };
+
+  const handleConfirmDelete = async () => {
     if (!pendingDelete) return;
-    deleteAttraction(pendingDelete.id);
-    toast.info(`"${pendingDelete.name}" deleted.`);
+
+    setBusy(true);
+    const result = await remove(pendingDelete.id);
+    setBusy(false);
+
+    if (result.ok) toast.info(`"${pendingDelete.name}" deleted.`);
+    else toast.error(result.error);
     setPendingDelete(null);
   };
 
@@ -75,8 +91,8 @@ export default function ManageAttractions() {
       key: "destination",
       label: "Destination",
       sortable: true,
-      sortValue: (row) => getDestinationName(row.destinationId).toLowerCase(),
-      render: (row) => getDestinationName(row.destinationId),
+      sortValue: (row) => row.destinationName.toLowerCase(),
+      render: (row) => row.destinationName,
     },
     {
       key: "type",
@@ -92,31 +108,57 @@ export default function ManageAttractions() {
       render: (row) => feeText(row.entryFee),
     },
     {
+      key: "status",
+      label: "Visibility",
+      sortable: true,
+      render: (row) => (
+        <Badge variant={row.status === "active" ? "success" : "warning"}>
+          {row.status === "active" ? "Visible" : "Hidden"}
+        </Badge>
+      ),
+    },
+    {
       key: "actions",
       label: "Actions",
       hideLabel: true,
-      render: (row) => (
-        <div className="table__actions">
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => openEditor({ mode: "edit", attraction: row })}
-            aria-label={`Edit ${row.name}`}
-          >
-            <FiEdit2 aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => setPendingDelete(row)}
-            aria-label={`Delete ${row.name}`}
-          >
-            <FiTrash2 aria-hidden="true" />
-          </Button>
-        </div>
-      ),
+      render: (row) => {
+        const visible = row.status === "active";
+
+        return (
+          <div className="table__actions">
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => openEditor({ mode: "edit", attraction: row })}
+              aria-label={`Edit ${row.name}`}
+            >
+              <FiEdit2 aria-hidden="true" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => toggleStatus(row)}
+              aria-label={visible ? `Hide ${row.name} from travelers` : `Show ${row.name} to travelers`}
+              title={visible ? "Hide from travelers" : "Show to travelers"}
+            >
+              {visible ? <FiToggleRight aria-hidden="true" /> : <FiToggleLeft aria-hidden="true" />}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              disabled={busy}
+              onClick={() => setPendingDelete(row)}
+              aria-label={`Delete ${row.name}`}
+            >
+              <FiTrash2 aria-hidden="true" />
+            </Button>
+          </div>
+        );
+      },
     },
   ];
 
@@ -136,6 +178,15 @@ export default function ManageAttractions() {
       match: (row, value) => row.type === value,
     },
     {
+      id: "visibility",
+      label: "Visibility",
+      options: [
+        { value: "active", label: "Visible" },
+        { value: "inactive", label: "Hidden" },
+      ],
+      match: (row, value) => row.status === value,
+    },
+    {
       id: "fee",
       label: "Entry fee",
       options: [
@@ -151,15 +202,15 @@ export default function ManageAttractions() {
     },
   ];
 
+  const showLoading = (loading && attractions.length === 0) || (loadingDestinations && destinations.length === 0);
+  const showError = Boolean(error) && attractions.length === 0;
+
   return (
     <>
       <PageHeader
         title="Manage attractions"
-        subtitle="Places and sights within each destination."
-        breadcrumbs={[
-          { label: "Admin", to: ADMIN_PATHS.home },
-          { label: "Attractions" },
-        ]}
+        subtitle="Places and sights within each destination. Hidden attractions disappear from the traveler pages."
+        breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Attractions" }]}
         actions={
           <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={!canAdd}>
             Add attraction
@@ -167,41 +218,42 @@ export default function ManageAttractions() {
         }
       />
 
-      <AdminNotice />
-
-      {!canAdd && (
+      {!showLoading && !canAdd && (
         <div className="alert alert--warning admin-notice" role="status">
           <FiInfo className="alert__icon" size={18} aria-hidden="true" />
           <span>
-            Attractions belong to a destination. <Link to={ADMIN_PATHS.destinations}>Add a destination</Link>{" "}
-            first, or restore the demonstration catalog from the overview page.
+            Attractions belong to a destination. <Link to={ADMIN_PATHS.destinations}>Add a destination</Link> first.
           </span>
         </div>
       )}
 
-      <DataTable
-        caption="Attractions"
-        columns={columns}
-        rows={attractions}
-        getSearchText={(row) =>
-          `${row.name} ${getDestinationName(row.destinationId)} ${row.type} ${row.description || ""}`
-        }
-        searchLabel="Search attractions"
-        searchPlaceholder="Search by name, destination or type"
-        filters={filters}
-        initialSort={{ key: "name", direction: "asc" }}
-        pageSize={10}
-        itemLabel="attractions"
-        emptyState={{
-          icon: <FiFlag />,
-          title: "No attractions",
-          message: canAdd
-            ? "Add an attraction, or restore the demonstration catalog from the admin overview."
-            : "Add a destination first, then attractions can be added to it.",
-          actionLabel: canAdd ? "Add attraction" : undefined,
-          onAction: canAdd ? () => openEditor({ mode: "add" }) : undefined,
-        }}
-      />
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={5} />
+      ) : showError ? (
+        <ErrorState title="Could not load the attractions" message={error.message} onRetry={reload} />
+      ) : (
+        <DataTable
+          caption="Attractions"
+          columns={columns}
+          rows={attractions}
+          getSearchText={(row) => `${row.name} ${row.destinationName} ${row.type} ${row.description || ""}`}
+          searchLabel="Search attractions"
+          searchPlaceholder="Search by name, destination or type"
+          filters={filters}
+          initialSort={{ key: "name", direction: "asc" }}
+          pageSize={10}
+          itemLabel="attractions"
+          emptyState={{
+            icon: <FiFlag />,
+            title: "No attractions",
+            message: canAdd
+              ? "Add an attraction to one of your destinations."
+              : "Add a destination first, then attractions can be added to it.",
+            actionLabel: canAdd ? "Add attraction" : undefined,
+            onAction: canAdd ? () => openEditor({ mode: "add" }) : undefined,
+          }}
+        />
+      )}
 
       {editor && (
         <AttractionFormModal
@@ -217,12 +269,11 @@ export default function ManageAttractions() {
 
       <ConfirmDialog
         isOpen={Boolean(pendingDelete)}
+        loading={busy}
         title="Delete this attraction?"
         message={
           pendingDelete
-            ? `"${pendingDelete.name}" in ${getDestinationName(
-                pendingDelete.destinationId
-              )} will be removed. You can bring the originals back with "Restore demonstration catalog" on the overview page.`
+            ? `"${pendingDelete.name}" in ${pendingDelete.destinationName} will be removed. This cannot be undone. To keep it but stop travelers seeing it, hide it instead.`
             : ""
         }
         confirmLabel="Delete attraction"

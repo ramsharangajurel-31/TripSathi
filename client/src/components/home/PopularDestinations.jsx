@@ -12,6 +12,7 @@ import {
   INTERESTS,
   getDailyCost,
 } from "../../data/destinations";
+import WeatherNow from "../common/WeatherNow";
 import useDestinations from "../../hooks/useDestinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 
@@ -55,6 +56,7 @@ function DestinationCard({ destination }) {
           {destination.province}
         </p>
         <p className="destination-card__tagline">{destination.tagline}</p>
+        <WeatherNow destinationId={destination.id} className="destination-card__province" />
 
         <div className="destination-card__tags">
           {tags.map((id) => (

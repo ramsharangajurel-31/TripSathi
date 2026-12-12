@@ -1,0 +1,59 @@
+/* The route map on the trip page (Leaflet). */
+
+.trip-map {
+  position: relative;
+  z-index: 0; /* keeps the map's own layers below the navbar and dialogs */
+  isolation: isolate;
+  height: 360px;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.trip-map--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+.trip-map__pin span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font: 600 13px/1 system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 640px) {
+  .trip-map {
+    height: 280px;
+  }
+}
+
+/* The Nepal map on the home page is taller than the trip map. */
+.trip-map--home {
+  height: 460px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .trip-map--home {
+    height: 340px;
+  }
+}
+
+/* The click-to-place map inside the admin forms. */
+.trip-map--picker {
+  height: 260px;
+  margin-bottom: 0.75rem;
+  cursor: crosshair;
+}

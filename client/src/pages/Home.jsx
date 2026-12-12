@@ -1,13 +1,14 @@
 import HeroSection from "../components/home/HeroSection";
 import PopularDestinations from "../components/home/PopularDestinations";
 import FeaturedDestinations from "../components/home/FeaturedDestinations";
+import ExploreMap from "../components/home/ExploreMap";
 import HowItWorks from "../components/home/HowItWorks";
 import WhyTripSathi from "../components/home/WhyTripSathi";
 import Button from "../components/ui/Button";
 
 /**
  * Landing page. Section order (backgrounds alternate white / grey):
- *   Hero → Popular destinations → Featured destinations →
+ *   Hero → Popular destinations → Featured destinations → Map →
  *   How it works → Why TripSathi → Call to action
  *
  * Each section owns its content and reads its data from data/destinations.js,
@@ -45,6 +46,7 @@ export default function Home() {
       <HeroSection />
       <PopularDestinations />
       <FeaturedDestinations />
+      <ExploreMap />
       <HowItWorks />
       <WhyTripSathi />
       <CallToAction />

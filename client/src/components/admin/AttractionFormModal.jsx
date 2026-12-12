@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import Modal from "../common/Modal";
+import LocationField from "./LocationField";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
@@ -11,7 +12,7 @@ import {
   emptyAttractionValues,
   valuesToAttraction,
 } from "../../utils/attractionForm";
-import { digitsOnly, focusField } from "../../utils/destinationForm";
+import { decimalOnly, digitsOnly, focusField } from "../../utils/destinationForm";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { hasErrors } from "../../utils/validation";
 
@@ -49,11 +50,22 @@ export default function AttractionFormModal({
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    const next = name === "entryFee" ? digitsOnly(value) : value;
+    const next =
+      name === "entryFee" ? digitsOnly(value) : name === "latitude" || name === "longitude" ? decimalOnly(value) : value;
 
     setValues((previous) => ({ ...previous, [name]: next }));
     setErrors((previous) => (previous[name] ? { ...previous, [name]: "" } : previous));
   };
+
+  const pickLocation = (latitude, longitude) => {
+    setValues((previous) => ({ ...previous, latitude: String(latitude), longitude: String(longitude) }));
+    setErrors((previous) => ({ ...previous, latitude: "", longitude: "" }));
+  };
+
+  // The map opens on the chosen destination when the attraction has no point yet.
+  const chosen = destinations.find((item) => item.id === values.destinationId);
+  const coordinates = chosen?.location?.coordinates;
+  const focus = coordinates ? { latitude: coordinates[1], longitude: coordinates[0] } : undefined;
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -109,6 +121,7 @@ export default function AttractionFormModal({
             name="destinationId"
             required
             placeholder="Select a destination"
+            disabled={isEdit}
             options={destinationOptions}
             value={values.destinationId}
             onChange={handleChange}
@@ -154,6 +167,15 @@ export default function AttractionFormModal({
                 ? "Entry is free."
                 : `${formatCurrency(fee)} per person. Check the current fee before relying on it.`
           }
+        />
+
+        <LocationField
+          values={values}
+          errors={errors}
+          onChange={handleChange}
+          onPick={pickLocation}
+          focus={focus}
+          intro="Used for the pins on trip maps."
         />
       </form>
     </Modal>

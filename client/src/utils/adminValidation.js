@@ -90,6 +90,31 @@ export function validateDestination(values, others = []) {
     });
   });
 
+  Object.assign(errors, validateLocation(values));
+
+  return errors;
+}
+
+/**
+ * Location is optional, but it is both numbers or neither. The ranges are
+ * Nepal's, the same as the server's, which also catches swapped values.
+ * Returns { latitude?, longitude? } error messages.
+ */
+export function validateLocation(values) {
+  const errors = {};
+  const hasLatitude = Boolean((values.latitude || "").trim());
+  const hasLongitude = Boolean((values.longitude || "").trim());
+  if (!hasLatitude && !hasLongitude) return errors;
+
+  const latitude = hasLatitude
+    ? validateNumberRange(values.latitude, { label: "Latitude", min: 26, max: 31 })
+    : "Enter the latitude too, or clear the longitude.";
+  const longitude = hasLongitude
+    ? validateNumberRange(values.longitude, { label: "Longitude", min: 80, max: 89 })
+    : "Enter the longitude too, or clear the latitude.";
+
+  if (latitude) errors.latitude = latitude;
+  if (longitude) errors.longitude = longitude;
   return errors;
 }
 
@@ -127,6 +152,8 @@ export function validateAttraction(values, { destinationIds = [], others = [] } 
   if ((values.description || "").trim().length > 400) {
     errors.description = "Keep this under 400 characters.";
   }
+
+  Object.assign(errors, validateLocation(values));
 
   // Blank is allowed: it means "unknown".
   if (values.entryFee !== "") {

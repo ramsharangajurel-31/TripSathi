@@ -22,6 +22,8 @@ export const NUMERIC_CLEANERS = {
   distanceKm: digitsOnly,
   rating: decimalOnly,
   hours: decimalOnly,
+  latitude: decimalOnly,
+  longitude: decimalOnly,
 };
 
 export function emptyDestinationValues() {
@@ -39,6 +41,8 @@ export function emptyDestinationValues() {
     distanceKm: "",
     hours: "",
     mode: "",
+    latitude: "",
+    longitude: "",
     popular: false,
     featured: false,
   };
@@ -69,6 +73,7 @@ export function destinationToValues(destination) {
     distanceKm: text(destination.fromKathmandu?.distanceKm),
     hours: text(destination.fromKathmandu?.hours),
     mode: destination.fromKathmandu?.mode || "",
+    ...locationToValues(destination.location),
     popular: Boolean(destination.popular),
     featured: Boolean(destination.featured),
   };
@@ -103,6 +108,9 @@ export function valuesToDestination(values) {
     altitudeM: Number(values.altitudeM),
     recommendedDays: Number(values.recommendedDays),
     rating: Math.round(Number(values.rating) * 10) / 10,
+    // Blank means "no location": the weather and map then use a built-in
+    // point if the place is a known one.
+    location: valuesToLocation(values),
     popular: values.popular,
     featured: values.featured,
     costPerDay,
@@ -113,6 +121,18 @@ export function valuesToDestination(values) {
     },
   };
 }
+
+/** The text a form edits for a stored location (GeoJSON is [longitude, latitude]). */
+export const locationToValues = (location) => ({
+  latitude: text(location?.coordinates?.[1]),
+  longitude: text(location?.coordinates?.[0]),
+});
+
+/** The location a form sends: a point, or null when both fields are blank. */
+export const valuesToLocation = (values) =>
+  values.latitude.trim() && values.longitude.trim()
+    ? { type: "Point", coordinates: [Number(values.longitude), Number(values.latitude)] }
+    : null;
 
 /** Moves keyboard focus to a field by name (works for checkbox groups too). */
 export function focusField(form, name) {

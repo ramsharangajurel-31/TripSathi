@@ -1,168 +1,156 @@
-import { useMemo, useState } from "react";
-import { toast } from "react-toastify";
-import { FiActivity, FiFlag, FiMap, FiMapPin, FiRotateCcw, FiUsers } from "react-icons/fi";
+import { useMemo } from "react";
+import { FiActivity, FiFlag, FiMap, FiMapPin, FiUsers } from "react-icons/fi";
 
 import PageHeader from "../../components/common/PageHeader";
-import ConfirmDialog from "../../components/common/ConfirmDialog";
-import Button from "../../components/ui/Button";
+import ErrorState from "../../components/common/ErrorState";
+import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AdminChart from "../../components/admin/AdminChart";
-import AdminNotice from "../../components/admin/AdminNotice";
 import AdminStats from "../../components/admin/AdminStats";
 import RecentActivity from "../../components/admin/RecentActivity";
 import RecentUsers from "../../components/admin/RecentUsers";
-import useAdminData from "../../hooks/useAdminData";
-import useAdminUsers from "../../hooks/useAdminUsers";
+import useServerQuery from "../../hooks/useServerQuery";
 import usePageTitle from "../../hooks/usePageTitle";
+import { fetchOverview } from "../../services/adminApi";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
-import { ROLES } from "../../data/demoUsers";
-import {
-  getActivitiesByType,
-  getBudgetLevelCounts,
-  getMostPlannedDestinations,
-  getRecentActivity,
-  getRecentUsers,
-  getTripsPerMonth,
-} from "../../utils/adminStats";
+import { INTERESTS } from "../../data/destinations";
 
-/** Admin overview: counts, charts, recent users and recent activity. */
+const INTEREST_LABELS = Object.fromEntries(INTERESTS.map((interest) => [interest.id, interest.label]));
+const LEVEL_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
+
+const monthFormatter = new Intl.DateTimeFormat("en-GB", { month: "short", year: "2-digit", timeZone: "UTC" });
+const monthLabel = (month) => monthFormatter.format(new Date(`${month}-01T00:00:00Z`));
+
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+// "12 hidden" for a catalog list, or nothing when everything is visible.
+const hiddenHint = (group) => (group.inactive > 0 ? `${group.inactive} hidden` : undefined);
+
+/** Admin overview: counts, charts, recent users and recent activity, from the server. */
 export default function AdminDashboard() {
   usePageTitle("Admin overview");
 
-  const { users, allTrips } = useAdminUsers();
-  const { destinations, attractions, activities, getDestinationName, resetData } = useAdminData();
-  const [confirmOpen, setConfirmOpen] = useState(false);
+  const { data, loading, error, reload } = useServerQuery("admin-overview", (signal) => fetchOverview(signal));
 
-  const travelers = users.filter((user) => user.role === ROLES.user).length;
-  const administrators = users.length - travelers;
-  const savedTrips = allTrips.filter((trip) => trip.saved).length;
+  const charts = useMemo(() => {
+    if (!data) return null;
 
-  const stats = [
-    {
-      id: "users",
-      label: "Registered users",
-      value: users.length,
-      hint: `${travelers} ${travelers === 1 ? "traveler" : "travelers"}, ${administrators} ${
-        administrators === 1 ? "administrator" : "administrators"
-      }`,
-      icon: <FiUsers />,
-      to: ADMIN_PATHS.users,
-    },
-    {
-      id: "destinations",
-      label: "Destinations",
-      value: destinations.length,
-      icon: <FiMapPin />,
-      to: ADMIN_PATHS.destinations,
-    },
-    {
-      id: "attractions",
-      label: "Attractions",
-      value: attractions.length,
-      icon: <FiFlag />,
-      to: ADMIN_PATHS.attractions,
-    },
-    {
-      id: "activities",
-      label: "Activities",
-      value: activities.length,
-      icon: <FiActivity />,
-      to: ADMIN_PATHS.activities,
-    },
-    {
-      id: "itineraries",
-      label: "Itineraries created",
-      value: allTrips.length,
-      hint: `${savedTrips} saved`,
-      icon: <FiMap />,
-    },
-  ];
+    return {
+      tripsPerMonth: data.tripsPerMonth.map((item) => ({ name: monthLabel(item.month), value: item.value })),
+      budgetLevels: data.budgetLevels.map((item) => ({ name: LEVEL_LABELS[item.level] || item.level, value: item.value })),
+      mostPlanned: data.mostPlanned.map((item) => ({ name: item.name, value: item.value })),
+      activityTypes: data.activitiesByType.map((item) => ({
+        name: INTEREST_LABELS[item.category] || item.category,
+        value: item.value,
+      })),
+    };
+  }, [data]);
 
-  const tripsPerMonth = useMemo(() => getTripsPerMonth(allTrips), [allTrips]);
-  const budgetLevels = useMemo(() => getBudgetLevelCounts(allTrips), [allTrips]);
-  const activityTypes = useMemo(() => getActivitiesByType(activities), [activities]);
-  const mostPlanned = useMemo(
-    () => getMostPlannedDestinations(allTrips, getDestinationName),
-    [allTrips, getDestinationName]
-  );
-  const recentUsers = useMemo(() => getRecentUsers(users), [users]);
-  const recentActivity = useMemo(() => getRecentActivity(users, allTrips), [users, allTrips]);
+  const showLoading = loading && !data;
+  const showError = Boolean(error) && !data;
 
-  const handleRestore = () => {
-    resetData();
-    setConfirmOpen(false);
-    toast.success("Demonstration catalog restored.");
-  };
+  let stats = [];
+  if (data) {
+    const { counts } = data;
+    stats = [
+      {
+        id: "users",
+        label: "Registered users",
+        value: counts.users,
+        hint: `${plural(counts.travelers, "traveler", "travelers")}, ${plural(
+          counts.administrators,
+          "administrator",
+          "administrators"
+        )}`,
+        icon: <FiUsers />,
+        to: ADMIN_PATHS.users,
+      },
+      {
+        id: "destinations",
+        label: "Destinations",
+        value: counts.destinations.total,
+        hint: hiddenHint(counts.destinations),
+        icon: <FiMapPin />,
+        to: ADMIN_PATHS.destinations,
+      },
+      {
+        id: "attractions",
+        label: "Attractions",
+        value: counts.attractions.total,
+        hint: hiddenHint(counts.attractions),
+        icon: <FiFlag />,
+        to: ADMIN_PATHS.attractions,
+      },
+      {
+        id: "activities",
+        label: "Activities",
+        value: counts.activities.total,
+        hint: hiddenHint(counts.activities),
+        icon: <FiActivity />,
+        to: ADMIN_PATHS.activities,
+      },
+      {
+        id: "itineraries",
+        label: "Itineraries created",
+        value: counts.trips,
+        hint: `${counts.savedTrips} saved`,
+        icon: <FiMap />,
+      },
+    ];
+  }
 
   return (
     <>
-      <PageHeader
-        title="Administration overview"
-        subtitle="System statistics, charts and recent activity."
-        actions={
-          <Button
-            variant="secondary"
-            leftIcon={<FiRotateCcw />}
-            onClick={() => setConfirmOpen(true)}
-          >
-            Restore demonstration catalog
-          </Button>
-        }
-      />
+      <PageHeader title="Administration overview" subtitle="System statistics, charts and recent activity." />
 
-            <AdminNotice />
+      {showLoading ? (
+        <SkeletonLoader variant="list" rows={5} />
+      ) : showError ? (
+        <ErrorState title="Could not load the overview" message={error.message} onRetry={reload} />
+      ) : (
+        <>
+          <AdminStats stats={stats} />
 
-      <AdminStats stats={stats} />
+          <div className="admin-grid">
+            <AdminChart
+              title="Itineraries created"
+              description="Per month, over the last six months."
+              type="bar"
+              data={charts.tripsPerMonth}
+              valueLabel="Itineraries"
+              emptyMessage="No itineraries have been created in the last six months."
+            />
+            <AdminChart
+              title="Trips by budget level"
+              description="How travelers set their budgets."
+              type="donut"
+              data={charts.budgetLevels}
+              valueLabel="Trips"
+              emptyMessage="No trips yet."
+            />
+            <AdminChart
+              title="Most planned destinations"
+              description="The places that appear in the most itineraries."
+              type="horizontal-bar"
+              data={charts.mostPlanned}
+              valueLabel="Itineraries"
+              emptyMessage="No itineraries have been created yet."
+            />
+            <AdminChart
+              title="Activities by type"
+              description="The activity catalog, grouped by type."
+              type="horizontal-bar"
+              data={charts.activityTypes}
+              valueLabel="Activities"
+              emptyMessage="The activity catalog is empty."
+            />
+          </div>
 
-      <div className="admin-grid">
-        <AdminChart
-          title="Itineraries created"
-          description="Per month, over the last six months."
-          type="bar"
-          data={tripsPerMonth}
-          valueLabel="Itineraries"
-          emptyMessage="No itineraries have been created in the last six months."
-        />
-        <AdminChart
-          title="Trips by budget level"
-          description="How travelers set their budgets."
-          type="donut"
-          data={budgetLevels}
-          valueLabel="Trips"
-          emptyMessage="No trips yet."
-        />
-        <AdminChart
-          title="Most planned destinations"
-          description="The places that appear in the most itineraries."
-          type="horizontal-bar"
-          data={mostPlanned}
-          valueLabel="Itineraries"
-          emptyMessage="No itineraries have been created yet."
-        />
-        <AdminChart
-          title="Activities by type"
-          description="The activity catalog, grouped by type."
-          type="horizontal-bar"
-          data={activityTypes}
-          valueLabel="Activities"
-          emptyMessage="The activity catalog is empty."
-        />
-      </div>
-
-      <div className="admin-grid">
-        <RecentUsers users={recentUsers} />
-        <RecentActivity events={recentActivity} />
-      </div>
-
-      <ConfirmDialog
-        isOpen={confirmOpen}
-        variant="warning"
-        icon={<FiRotateCcw />}
-        title="Restore the demonstration catalog?"
-        message="Destinations, attractions and activities return to the original demonstration lists, and your changes to them are lost. Users, trips and notifications are not affected."
-        confirmLabel="Restore"
-        onConfirm={handleRestore}
-        onCancel={() => setConfirmOpen(false)}
-      />
+          <div className="admin-grid">
+            <RecentUsers users={data.recentUsers} />
+            <RecentActivity events={data.recentActivity} />
+          </div>
+        </>
+      )}
     </>
   );
 }
