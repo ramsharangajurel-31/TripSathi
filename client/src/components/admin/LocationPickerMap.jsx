@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
+import { addNepalBasemap, lockMinZoomToNepal } from "../../utils/mapStyle";
 import "leaflet/dist/leaflet.css";
 import "../trip/tripMap.css";
 
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const NEPAL_CENTER = [28.3, 84.1];
 
 const round5 = (value) => Math.round(value * 100000) / 100000;
@@ -35,13 +34,17 @@ export default function LocationPickerMap({ point, focus, onPick }) {
       start ? [start.latitude, start.longitude] : NEPAL_CENTER,
       point ? 11 : focus ? 10 : 6
     );
-    L.tileLayer(TILES, { maxZoom: 18, attribution: ATTRIBUTION }).addTo(map);
+    addNepalBasemap(map);
+    lockMinZoomToNepal(map);
 
     map.on("click", (event) => pickRef.current(round5(event.latlng.lat), round5(event.latlng.lng)));
     mapRef.current = map;
 
     // The map may be created inside a dialog that is still opening.
-    const timer = window.setTimeout(() => map.invalidateSize(), 150);
+    const timer = window.setTimeout(() => {
+      map.invalidateSize();
+      lockMinZoomToNepal(map);
+    }, 150);
 
     return () => {
       window.clearTimeout(timer);

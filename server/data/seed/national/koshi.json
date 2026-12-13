@@ -1,0 +1,589 @@
+{
+  "province": "Koshi Province",
+  "destinations": [
+    {
+      "slug": "kanchenjunga-region",
+      "name": "Kanchenjunga Region",
+      "district": "Taplejung",
+      "category": "Mountain & trekking",
+      "tagline": "Remote trekking beneath the world's third-highest peak",
+      "description": "A remote trekking region in the far north-east, inside the Kanchenjunga Conservation Area. Treks lead through forests and Sherpa and Limbu villages toward the north and south base camps. It needs about two weeks, a permit and a licensed guide, and it suits experienced trekkers.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3400,
+      "recommendedDays": 14,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 700,
+        "hours": 14,
+        "mode": "Flight to Bhadrapur, then 10–12 h by road to Taplejung; the trek starts after that"
+      },
+      "lookup": "Kanchenjunga Conservation Area"
+    },
+    {
+      "slug": "pathibhara",
+      "name": "Pathibhara Devi Temple",
+      "district": "Taplejung",
+      "category": "Religious & pilgrimage",
+      "tagline": "A hilltop shrine with views of the eastern Himalaya",
+      "description": "A well-known Hindu shrine on a high ridge above Taplejung, visited by pilgrims from Nepal and India. The setting gives wide views of the eastern Himalaya in clear weather. The route is reached by road and a short climb.",
+      "interests": [
+        "religious",
+        "photography",
+        "nature"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3794,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 720,
+        "hours": 15,
+        "mode": "Flight to Bhadrapur, then a long road journey to Taplejung and a short climb"
+      },
+      "municipality": "Phaktanglung Rural Municipality",
+      "lookup": "Pathibhara Devi Temple"
+    },
+    {
+      "slug": "maipokhari",
+      "name": "Maipokhari",
+      "district": "Ilam",
+      "category": "Lake & water",
+      "tagline": "A sacred wetland lake in the Ilam hills",
+      "description": "A small lake and wetland in the hills of Ilam, protected as a Ramsar site and sacred to local Hindus and Buddhists. A path circles the water through rhododendron and oak forest, and the area is good for bird-watching.",
+      "interests": [
+        "nature",
+        "relaxation",
+        "religious",
+        "wildlife"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 2100,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 630,
+        "hours": 13,
+        "mode": "Flight to Bhadrapur, then road via Ilam town"
+      },
+      "municipality": "Maipokhari Rural Municipality",
+      "lookup": "Mai Pokhari"
+    },
+    {
+      "slug": "koshi-tappu",
+      "name": "Koshi Tappu Wildlife Reserve",
+      "district": "Sunsari",
+      "category": "National park & wildlife",
+      "tagline": "Wetlands for birds and Nepal's last wild water buffalo",
+      "description": "A lowland reserve on the floodplain of the Koshi River, best known for its wetland birds and the last wild water buffalo (arna) in Nepal. Visits are by jeep, boat and on foot with a guide, and most visitors stay in Kusaha or Lalmatiya.",
+      "interests": [
+        "wildlife",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Nov – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 3,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 550,
+        "hours": 12,
+        "mode": "Flight to Biratnagar or Bhadrapur, then road; or a long drive on the East–West Highway"
+      },
+      "lookup": "Koshi Tappu Wildlife Reserve"
+    },
+    {
+      "slug": "satasidham",
+      "name": "Satasidham",
+      "district": "Jhapa",
+      "category": "Religious & pilgrimage",
+      "tagline": "A temple complex in the eastern lowlands",
+      "description": "A Hindu pilgrimage site in Jhapa district with temples, a sacred pond and an assembly of statues, visited by families from across eastern Nepal. It combines well with a visit to the tea hills of Ilam.",
+      "interests": [
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 600,
+        "hours": 12,
+        "mode": "Flight to Bhadrapur (about 50 min), then a short road journey"
+      },
+      "lookup": "Satasidham"
+    },
+    {
+      "slug": "barahachhetra",
+      "name": "Barahachhetra",
+      "district": "Sunsari",
+      "category": "Religious & pilgrimage",
+      "tagline": "A pilgrimage site where the Koshi leaves the hills",
+      "description": "A Hindu pilgrimage site at the place where the Koshi River leaves the hills and enters the plains. A temple dedicated to Vishnu's boar avatar stands by the river, and a large fair is held in the autumn.",
+      "interests": [
+        "religious",
+        "culture",
+        "nature"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 150,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 500,
+        "hours": 10,
+        "mode": "Road from Dharan or Itahari; or fly to Biratnagar and continue by road"
+      },
+      "municipality": "Barahakshetra Municipality",
+      "lookup": "Barahakshetra"
+    },
+    {
+      "slug": "dharan",
+      "name": "Dharan",
+      "district": "Sunsari",
+      "category": "Religious & pilgrimage",
+      "tagline": "A hill-foot city of temples and forest trails",
+      "description": "A lively city at the foot of the Mahabharat hills, known for its temples on the hills above the town, the Bhedetar viewpoint and its role as a gateway to the eastern hills. It is also a good base for sampling the food of eastern Nepal.",
+      "interests": [
+        "religious",
+        "culture",
+        "food",
+        "nature"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 350,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 550,
+        "hours": 11,
+        "mode": "Flight to Biratnagar then road, or a long road journey via the East–West Highway"
+      },
+      "municipality": "Dharan Sub-Metropolitan City",
+      "lookup": "Dharan"
+    },
+    {
+      "slug": "dhankuta",
+      "name": "Dhankuta",
+      "district": "Dhankuta",
+      "category": "Village & local life",
+      "tagline": "A hill town known for its bazaar and cloth",
+      "description": "A calm hill town in eastern Nepal, known for its bazaar, for dhaka cloth and for views of the Himalaya from nearby ridges. Hile, a short drive uphill, is a cool stop on the highway toward Ilam and Taplejung.",
+      "interests": [
+        "culture",
+        "food",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1150,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 600,
+        "hours": 13,
+        "mode": "Flight to Biratnagar, then road via Dharan; or a long drive"
+      },
+      "municipality": "Dhankuta Municipality",
+      "lookup": "Dhankuta"
+    },
+    {
+      "slug": "basantapur",
+      "name": "Basantapur",
+      "district": "Terhathum",
+      "category": "Viewpoint & nature",
+      "tagline": "A ridge-top village with Himalayan sunrises",
+      "description": "A village on a high ridge in Terhathum, known for sunrise and sunset views over the Himalaya in clear weather. It is the start of the Tinjure–Milke–Jaljale ridge, famous for rhododendron blooms in spring.",
+      "interests": [
+        "nature",
+        "photography",
+        "trekking"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 2300,
+      "recommendedDays": 3,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 650,
+        "hours": 16,
+        "mode": "Road via Dhankuta and Hile, or a flight to Bhadrapur then road"
+      },
+      "lookup": "Basantapur"
+    },
+    {
+      "slug": "makalu-barun",
+      "name": "Makalu Barun National Park",
+      "district": "Sankhuwasabha",
+      "category": "Mountain & trekking",
+      "tagline": "Wild valleys beneath the world's fifth-highest peak",
+      "description": "A national park and buffer zone in the north-east, with deep valleys, rich forest and the route to Makalu Base Camp. The trek is demanding and remote, with few lodges, and suits well-prepared trekkers with a guide.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "wildlife"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 4870,
+      "recommendedDays": 16,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 550,
+        "hours": 12,
+        "mode": "Flight to Tumlingtar (about 45 min), then road to Num or Khandbari; the trek starts after that"
+      },
+      "lookup": "Makalu Barun National Park"
+    },
+    {
+      "slug": "salpa-pokhari",
+      "name": "Salpa Pokhari",
+      "district": "Bhojpur",
+      "category": "Lake & water",
+      "tagline": "A high sacred lake on a ridge walk",
+      "description": "A sacred lake high in the hills between Bhojpur and Solukhumbu, reached on a multi-day walk across the Salpa ridge. Local people gather at the lake for a festival each year. The area is also used as a quieter route toward the Everest region.",
+      "interests": [
+        "trekking",
+        "nature",
+        "religious"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3400,
+      "recommendedDays": 6,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 550,
+        "hours": 12,
+        "mode": "Flight to Tumlingtar or Bhadrapur, then road to Bhojpur; the walk starts after that"
+      },
+      "lookup": "Salpa Pokhari"
+    },
+    {
+      "slug": "halesi-mahadev",
+      "name": "Halesi Mahadev",
+      "district": "Khotang",
+      "category": "Religious & pilgrimage",
+      "tagline": "A cave temple sacred to Hindus and Buddhists",
+      "description": "A cave temple in Khotang district, sacred to both Hindus and Buddhists and sometimes called the Pashupati of the east. Pilgrims come especially at the Shivaratri and Balachaturdashi festivals.",
+      "interests": [
+        "religious",
+        "culture",
+        "adventure"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1300,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 300,
+        "hours": 10,
+        "mode": "Road via Sindhuli and Diktel, or a flight to Lamidanda and a short drive"
+      },
+      "municipality": "Halesi Tuwachung Municipality",
+      "lookup": "Halesi Mahadev"
+    },
+    {
+      "slug": "gokyo",
+      "name": "Gokyo Lakes",
+      "district": "Solukhumbu",
+      "category": "Lake & water",
+      "tagline": "Turquoise high-altitude lakes beneath Cho Oyu",
+      "description": "A series of high-altitude lakes in the Khumbu region, beside the Ngozumpa Glacier, the longest glacier in Nepal. A trek from Lukla leads up the Dudh Koshi valley, and the climb to Gokyo Ri gives views of four 8,000 m peaks. It needs several days of acclimatisation.",
+      "interests": [
+        "trekking",
+        "nature",
+        "photography",
+        "adventure"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 4790,
+      "recommendedDays": 10,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 140,
+        "hours": 0.6,
+        "mode": "Flight to Lukla (about 35 min), then trek"
+      },
+      "municipality": "Khumbu Pasanglhamu Rural Municipality",
+      "lookup": "Gokyo Lakes"
+    },
+    {
+      "slug": "bhojpur",
+      "name": "Bhojpur",
+      "district": "Bhojpur",
+      "category": "Village & local life",
+      "tagline": "A hill town of Rai culture and khukuri makers",
+      "description": "A hill town in eastern Nepal, historically a centre of Rai culture and known for its khukuri knives and for the ruins of Hatuwagadhi fort in the hills nearby. It is a quiet stop for travellers who like local life and walking.",
+      "interests": [
+        "culture",
+        "historical",
+        "food"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1600,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 550,
+        "hours": 12,
+        "mode": "Flight to Tumlingtar then road, or a long road journey via Dharan"
+      },
+      "municipality": "Bhojpur Municipality",
+      "lookup": "Bhojpur"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "kanchenjunga-region",
+      "name": "Pangpema (North Base Camp)",
+      "type": "Trail / trek",
+      "description": "The north base camp of Kanchenjunga, the end of the main trek.",
+      "entryFee": null,
+      "lookup": "Pangpema"
+    },
+    {
+      "destination": "kanchenjunga-region",
+      "name": "Ghunsa Village",
+      "type": "Cultural",
+      "description": "A Sherpa and Tibetan-influenced village on the trek, with a monastery.",
+      "entryFee": null,
+      "lookup": "Ghunsa"
+    },
+    {
+      "destination": "kanchenjunga-region",
+      "name": "Kanchenjunga Conservation Area",
+      "type": "Nature",
+      "description": "The protected area that covers the whole trekking region.",
+      "entryFee": null,
+      "lookup": "Kanchenjunga Conservation Area"
+    },
+    {
+      "destination": "pathibhara",
+      "name": "Pathibhara Devi Temple",
+      "type": "Religious site",
+      "description": "The hilltop shrine that gives the area its name.",
+      "entryFee": null,
+      "lookup": "Pathibhara Devi Temple"
+    },
+    {
+      "destination": "pathibhara",
+      "name": "Pathibhara Himalayan Viewpoint",
+      "type": "Viewpoint",
+      "description": "Wide views of the eastern Himalaya from the ridge in clear weather.",
+      "entryFee": null
+    },
+    {
+      "destination": "maipokhari",
+      "name": "Maipokhari Lake",
+      "type": "Nature",
+      "description": "A Ramsar-listed wetland lake with a walking path around it.",
+      "entryFee": null,
+      "lookup": "Mai Pokhari"
+    },
+    {
+      "destination": "maipokhari",
+      "name": "Maipokhari Forest Walk",
+      "type": "Trail / trek",
+      "description": "A short walk through rhododendron and oak forest around the lake.",
+      "entryFee": null
+    },
+    {
+      "destination": "koshi-tappu",
+      "name": "Koshi Tappu Wildlife Reserve",
+      "type": "Wildlife",
+      "description": "A lowland reserve known for wetland birds and wild water buffalo.",
+      "entryFee": null,
+      "lookup": "Koshi Tappu Wildlife Reserve"
+    },
+    {
+      "destination": "koshi-tappu",
+      "name": "Koshi Barrage",
+      "type": "Other",
+      "description": "A large barrage on the Koshi River at the edge of the reserve.",
+      "entryFee": null,
+      "lookup": "Koshi Barrage"
+    },
+    {
+      "destination": "koshi-tappu",
+      "name": "Bird-watching on the Koshi River",
+      "type": "Wildlife",
+      "description": "Boat and walking trips to watch resident and migratory birds.",
+      "entryFee": null
+    },
+    {
+      "destination": "satasidham",
+      "name": "Satasidham Temple Complex",
+      "type": "Religious site",
+      "description": "A Hindu pilgrimage complex with temples and a sacred pond.",
+      "entryFee": null,
+      "lookup": "Satasidham"
+    },
+    {
+      "destination": "barahachhetra",
+      "name": "Barahachhetra Temple",
+      "type": "Religious site",
+      "description": "A Vishnu temple beside the Koshi River.",
+      "entryFee": null,
+      "lookup": "Barahakshetra"
+    },
+    {
+      "destination": "barahachhetra",
+      "name": "Koshi River Confluence",
+      "type": "Nature",
+      "description": "The place where the Koshi River leaves the hills.",
+      "entryFee": null
+    },
+    {
+      "destination": "dharan",
+      "name": "Dantakali Temple",
+      "type": "Religious site",
+      "description": "A hilltop temple above Dharan.",
+      "entryFee": null,
+      "lookup": "Dantakali Temple"
+    },
+    {
+      "destination": "dharan",
+      "name": "Bindhyabasini Temple, Dharan",
+      "type": "Religious site",
+      "description": "A temple on a forested hill above the city.",
+      "entryFee": null,
+      "lookup": "Bindhyabasini Temple, Dharan"
+    },
+    {
+      "destination": "dharan",
+      "name": "Bhedetar",
+      "type": "Viewpoint",
+      "description": "A hill-top village above Dharan with views over the plains.",
+      "entryFee": null,
+      "lookup": "Bhedetar"
+    },
+    {
+      "destination": "dhankuta",
+      "name": "Dhankuta Bazaar",
+      "type": "Cultural",
+      "description": "The main bazaar, known for dhaka cloth and local food.",
+      "entryFee": null
+    },
+    {
+      "destination": "dhankuta",
+      "name": "Hile",
+      "type": "Viewpoint",
+      "description": "A cool highway town above Dhankuta with hill views.",
+      "entryFee": null,
+      "lookup": "Hile"
+    },
+    {
+      "destination": "basantapur",
+      "name": "Basantapur Sunrise Viewpoint",
+      "type": "Viewpoint",
+      "description": "A ridge-top viewpoint for sunrise and the eastern Himalaya.",
+      "entryFee": null
+    },
+    {
+      "destination": "basantapur",
+      "name": "Tinjure–Milke–Jaljale Ridge",
+      "type": "Trail / trek",
+      "description": "A ridge trail known for rhododendron bloom in spring.",
+      "entryFee": null,
+      "lookup": "Tinjure Milke Jaljale"
+    },
+    {
+      "destination": "makalu-barun",
+      "name": "Makalu Barun National Park",
+      "type": "Nature",
+      "description": "The protected area around Makalu, with forest and high valleys.",
+      "entryFee": null,
+      "lookup": "Makalu Barun National Park"
+    },
+    {
+      "destination": "makalu-barun",
+      "name": "Makalu Base Camp",
+      "type": "Trail / trek",
+      "description": "The high base camp reached on a remote multi-day trek.",
+      "entryFee": null,
+      "lookup": "Makalu Base Camp"
+    },
+    {
+      "destination": "makalu-barun",
+      "name": "Barun Valley",
+      "type": "Nature",
+      "description": "A deep glacial valley on the route to Makalu.",
+      "entryFee": null,
+      "lookup": "Barun Valley"
+    },
+    {
+      "destination": "salpa-pokhari",
+      "name": "Salpa Pokhari",
+      "type": "Nature",
+      "description": "A sacred lake high on the Salpa ridge.",
+      "entryFee": null,
+      "lookup": "Salpa Pokhari"
+    },
+    {
+      "destination": "salpa-pokhari",
+      "name": "Salpa Bhanjyang",
+      "type": "Viewpoint",
+      "description": "A high pass on the ridge between Bhojpur and Solukhumbu.",
+      "entryFee": null,
+      "lookup": "Salpa Bhanjyang"
+    },
+    {
+      "destination": "halesi-mahadev",
+      "name": "Halesi Mahadev Temple",
+      "type": "Religious site",
+      "description": "The cave temple sacred to Hindus and Buddhists.",
+      "entryFee": null,
+      "lookup": "Halesi Mahadev"
+    },
+    {
+      "destination": "halesi-mahadev",
+      "name": "Halesi Cave",
+      "type": "Religious site",
+      "description": "The cave at the heart of the complex.",
+      "entryFee": null
+    },
+    {
+      "destination": "gokyo",
+      "name": "Gokyo Lakes",
+      "type": "Nature",
+      "description": "A chain of turquoise lakes beside the Ngozumpa Glacier.",
+      "entryFee": null,
+      "lookup": "Gokyo Lakes"
+    },
+    {
+      "destination": "gokyo",
+      "name": "Gokyo Ri",
+      "type": "Viewpoint",
+      "description": "A climb above the lakes with views of four 8,000 m peaks.",
+      "entryFee": null,
+      "lookup": "Gokyo Ri"
+    },
+    {
+      "destination": "gokyo",
+      "name": "Ngozumpa Glacier",
+      "type": "Nature",
+      "description": "The longest glacier in Nepal, beside the lakes.",
+      "entryFee": null,
+      "lookup": "Ngozumpa Glacier"
+    },
+    {
+      "destination": "bhojpur",
+      "name": "Hatuwagadhi Fort",
+      "type": "Historical site",
+      "description": "The remains of an old hill fort near Bhojpur.",
+      "entryFee": null,
+      "lookup": "Hatuwagadhi"
+    },
+    {
+      "destination": "bhojpur",
+      "name": "Bhojpur Bazaar",
+      "type": "Cultural",
+      "description": "The bazaar, known for khukuri-making workshops.",
+      "entryFee": null
+    }
+  ]
+}

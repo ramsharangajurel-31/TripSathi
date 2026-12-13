@@ -45,7 +45,7 @@ export default function ExploreMap() {
   if (error || (places && places.length === 0)) return null;
 
   return (
-    <section ref={sectionRef} id="map" className="section" aria-labelledby="map-title">
+    <section ref={sectionRef} id="map" className="section section--muted" aria-labelledby="map-title">
       <div className="container">
         <div className="section-header">
           <span className="section-header__eyebrow">Explore Nepal</span>

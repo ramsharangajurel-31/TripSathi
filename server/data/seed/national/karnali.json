@@ -1,0 +1,380 @@
+{
+  "province": "Karnali Province",
+  "destinations": [
+    {
+      "slug": "rara-lake",
+      "name": "Rara Lake",
+      "district": "Mugu",
+      "category": "Lake & water",
+      "tagline": "Nepal's largest lake, in a quiet forest park",
+      "description": "A deep blue lake at about 3,000 m in the north-west, inside Rara National Park, which is Nepal's smallest national park. Pine and spruce forest surround the water, and a path circles it. Access is by flight to Talcha or a long walk, so it feels remote.",
+      "interests": [
+        "nature",
+        "trekking",
+        "photography",
+        "relaxation"
+      ],
+      "bestSeason": "Apr – Jun, Sep – Nov",
+      "altitudeM": 2990,
+      "recommendedDays": 5,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 560,
+        "hours": 5,
+        "mode": "Flight to Nepalgunj, then a flight to Talcha and a short drive; or a long road and trek journey"
+      },
+      "lookup": "Rara Lake"
+    },
+    {
+      "slug": "shey-phoksundo",
+      "name": "Shey Phoksundo National Park",
+      "district": "Dolpa",
+      "category": "Lake & water",
+      "tagline": "A turquoise lake beneath a tall waterfall",
+      "description": "Nepal's largest national park, in the dry trans-Himalaya, known for the turquoise Phoksundo Lake, a high waterfall and villages of Buddhist and Bon followers. The trek starts at Juphal and takes about a week, with simple lodges.",
+      "interests": [
+        "trekking",
+        "nature",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "May – Oct",
+      "altitudeM": 3611,
+      "recommendedDays": 7,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 520,
+        "hours": 6,
+        "mode": "Flight to Nepalgunj, then a flight to Juphal; the trek starts after that"
+      },
+      "municipality": "Shey Phoksundo Rural Municipality",
+      "lookup": "Shey Phoksundo National Park"
+    },
+    {
+      "slug": "upper-dolpo",
+      "name": "Upper Dolpo",
+      "district": "Dolpa",
+      "category": "Mountain & trekking",
+      "tagline": "A remote Tibetan-style plateau of high passes and old monasteries",
+      "description": "One of the most remote trekking areas in Nepal, a high, dry plateau with Bon and Buddhist monasteries and nomadic villages. The trek takes about two weeks to a month, camping in places, and lies in a restricted area, so a special permit and a licensed guide are required.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "May – Sep",
+      "altitudeM": 4500,
+      "recommendedDays": 18,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 520,
+        "hours": 6,
+        "mode": "Flight to Nepalgunj, then a flight to Juphal; the trek starts after that"
+      },
+      "lookup": "Upper Dolpo"
+    },
+    {
+      "slug": "jumla",
+      "name": "Jumla",
+      "district": "Jumla",
+      "category": "Heritage & culture",
+      "tagline": "A high valley town known for apples and old Khas capitals",
+      "description": "A town at about 2,500 m, known for apples, a unique red rice and the medieval Khas kingdom whose capital lay at Sinja. It is the usual gateway to Rara Lake, and a good base for walks to villages in the valley.",
+      "interests": [
+        "culture",
+        "historical",
+        "food",
+        "trekking"
+      ],
+      "bestSeason": "Apr – Oct",
+      "altitudeM": 2500,
+      "recommendedDays": 3,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 500,
+        "hours": 4,
+        "mode": "Flight to Nepalgunj, then a flight to Jumla"
+      },
+      "municipality": "Chandannath Municipality",
+      "lookup": "Jumla"
+    },
+    {
+      "slug": "surkhet",
+      "name": "Surkhet",
+      "district": "Surkhet",
+      "category": "Heritage & culture",
+      "tagline": "The capital of Karnali, with a ruined Buddhist vihara",
+      "description": "A valley city in the mid-hills, and the capital of Karnali Province. It has the Kakrebihar archaeological site, Bulbule Lake and an easy base for onward trips to Jumla, Rara and Dailekh.",
+      "interests": [
+        "culture",
+        "historical",
+        "relaxation",
+        "food"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 720,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 530,
+        "hours": 1.5,
+        "mode": "Flight to Surkhet (about 1 h) or a long road journey"
+      },
+      "municipality": "Birendranagar Municipality",
+      "lookup": "Birendranagar"
+    },
+    {
+      "slug": "limi-valley",
+      "name": "Limi Valley",
+      "district": "Humla",
+      "category": "Mountain & trekking",
+      "tagline": "A Tibetan-culture valley at the edge of the Himalaya",
+      "description": "A remote valley in Humla beside the border with Tibet, where villages follow Tibetan Buddhist traditions and the old Rinchenling Monastery stands at Halji. The trek is long and simple, and the area is restricted: a special permit and a licensed guide are required.",
+      "interests": [
+        "trekking",
+        "culture",
+        "adventure",
+        "photography"
+      ],
+      "bestSeason": "May – Sep",
+      "altitudeM": 3700,
+      "recommendedDays": 12,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 560,
+        "hours": 10,
+        "mode": "Flight to Nepalgunj, then a flight to Simikot; the trek starts after that"
+      },
+      "lookup": "Limi Valley"
+    },
+    {
+      "slug": "simikot",
+      "name": "Simikot",
+      "district": "Humla",
+      "category": "Mountain & trekking",
+      "tagline": "The mountain gateway of Humla",
+      "description": "A small hill town and the airport for Humla district, in the far north-west. Most visitors use it as the start of treks to Limi Valley and into the region. Pilgrims also set out from here toward Mount Kailash in Tibet, which needs Chinese permits and is not planned by TripSathi.",
+      "interests": [
+        "trekking",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "May – Sep",
+      "altitudeM": 2910,
+      "recommendedDays": 2,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 560,
+        "hours": 4,
+        "mode": "Flight to Nepalgunj, then a flight to Simikot"
+      },
+      "lookup": "Simikot"
+    },
+    {
+      "slug": "chhatreshwari",
+      "name": "Chhatreshwari Temple",
+      "district": "Salyan",
+      "category": "Religious & pilgrimage",
+      "tagline": "A Hindu temple in the western hills",
+      "description": "A temple in Salyan district, dedicated to the goddess Chhatreshwari and visited by people across the region. It stands on a hill in a rural area, so it makes a quiet stop on the road between the Terai and Karnali.",
+      "interests": [
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1000,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 500,
+        "hours": 14,
+        "mode": "Road via Dang or Surkhet"
+      },
+      "lookup": "Chhatreshwari Temple"
+    },
+    {
+      "slug": "dullu",
+      "name": "Dullu",
+      "district": "Dailekh",
+      "category": "Heritage & culture",
+      "tagline": "An ancient Khas capital with carved stone monuments",
+      "description": "A small town in Dailekh district, once a capital of the early Khas kingdom, with stone pillars carrying old inscriptions and a five-temple Panchadeval complex. It is a quiet site for visitors interested in medieval history.",
+      "interests": [
+        "historical",
+        "culture",
+        "religious"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 600,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 585,
+        "hours": 16,
+        "mode": "Road via Surkhet, then a short drive to Dullu"
+      },
+      "municipality": "Dullu Municipality",
+      "lookup": "Dullu"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "rara-lake",
+      "name": "Rara Lake",
+      "type": "Nature",
+      "description": "The deep blue lake with a trail around its shore.",
+      "entryFee": null,
+      "lookup": "Rara Lake"
+    },
+    {
+      "destination": "rara-lake",
+      "name": "Rara National Park",
+      "type": "Wildlife",
+      "description": "The small national park around the lake, with forest and birdlife.",
+      "entryFee": null,
+      "lookup": "Rara National Park"
+    },
+    {
+      "destination": "rara-lake",
+      "name": "Murma Top",
+      "type": "Viewpoint",
+      "description": "A high ridge above the lake with wide views.",
+      "entryFee": null,
+      "lookup": "Murma Top"
+    },
+    {
+      "destination": "shey-phoksundo",
+      "name": "Phoksundo Lake",
+      "type": "Nature",
+      "description": "A deep turquoise lake in the dry highlands.",
+      "entryFee": null,
+      "lookup": "Phoksundo Lake"
+    },
+    {
+      "destination": "shey-phoksundo",
+      "name": "Phoksundo Waterfall",
+      "type": "Nature",
+      "description": "A high waterfall that flows from the lake.",
+      "entryFee": null,
+      "lookup": "Phoksundo Falls"
+    },
+    {
+      "destination": "shey-phoksundo",
+      "name": "Ringmo Village",
+      "type": "Cultural",
+      "description": "A village on the lake shore with a Bon monastery.",
+      "entryFee": null,
+      "lookup": "Ringmo"
+    },
+    {
+      "destination": "shey-phoksundo",
+      "name": "Shey Phoksundo National Park",
+      "type": "Nature",
+      "description": "The largest national park in Nepal.",
+      "entryFee": null,
+      "lookup": "Shey Phoksundo National Park"
+    },
+    {
+      "destination": "upper-dolpo",
+      "name": "Shey Gompa",
+      "type": "Religious site",
+      "description": "A remote monastery at the foot of a holy mountain.",
+      "entryFee": null,
+      "lookup": "Shey Gompa"
+    },
+    {
+      "destination": "upper-dolpo",
+      "name": "Dho Tarap Valley",
+      "type": "Cultural",
+      "description": "A high valley of herding villages on the route.",
+      "entryFee": null,
+      "lookup": "Dho Tarap"
+    },
+    {
+      "destination": "jumla",
+      "name": "Chandannath Temple",
+      "type": "Religious site",
+      "description": "A temple at the centre of the town.",
+      "entryFee": null,
+      "lookup": "Chandannath Temple"
+    },
+    {
+      "destination": "jumla",
+      "name": "Sinja Valley",
+      "type": "Historical site",
+      "description": "The valley that held the capital of the medieval Khas kingdom.",
+      "entryFee": null,
+      "lookup": "Sinja Valley"
+    },
+    {
+      "destination": "jumla",
+      "name": "Jumla Bazaar",
+      "type": "Cultural",
+      "description": "The town market, where local apples, rice and woollens are sold.",
+      "entryFee": null
+    },
+    {
+      "destination": "surkhet",
+      "name": "Kakrebihar",
+      "type": "Historical site",
+      "description": "The remains of an old Buddhist vihara in a forested hill.",
+      "entryFee": null,
+      "lookup": "Kakrebihar"
+    },
+    {
+      "destination": "surkhet",
+      "name": "Bulbule Lake",
+      "type": "Nature",
+      "description": "A small lake and park in the city.",
+      "entryFee": null,
+      "lookup": "Bulbule Lake"
+    },
+    {
+      "destination": "limi-valley",
+      "name": "Halji Village",
+      "type": "Cultural",
+      "description": "The main village of the valley.",
+      "entryFee": null,
+      "lookup": "Halji"
+    },
+    {
+      "destination": "limi-valley",
+      "name": "Rinchenling Monastery",
+      "type": "Religious site",
+      "description": "An old Tibetan Buddhist monastery in Halji.",
+      "entryFee": null,
+      "lookup": "Rinchenling"
+    },
+    {
+      "destination": "simikot",
+      "name": "Simikot Village",
+      "type": "Cultural",
+      "description": "The hill town and its viewpoints over the surrounding mountains.",
+      "entryFee": null
+    },
+    {
+      "destination": "chhatreshwari",
+      "name": "Chhatreshwari Temple",
+      "type": "Religious site",
+      "description": "The hill temple of the goddess Chhatreshwari.",
+      "entryFee": null,
+      "lookup": "Chhatreshwari Temple"
+    },
+    {
+      "destination": "dullu",
+      "name": "Dullu Kirtikhamb",
+      "type": "Historical site",
+      "description": "Old inscribed stone pillars in the town.",
+      "entryFee": null,
+      "lookup": "Dullu"
+    },
+    {
+      "destination": "dullu",
+      "name": "Dullu Panchadeval Temple",
+      "type": "Religious site",
+      "description": "A complex of five small temples.",
+      "entryFee": null
+    }
+  ]
+}

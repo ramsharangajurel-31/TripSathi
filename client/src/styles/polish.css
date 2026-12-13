@@ -1,0 +1,376 @@
+/* ==========================================================================
+   TripSathi – Visual polish
+   A layer on top of the base styles: a calmer, more premium look for the
+   hero, cards, section headings, buttons and motion. Nothing here changes
+   layout structure, and every animation is switched off for people who
+   prefer reduced motion. Uses only the tokens in variables.css.
+   ========================================================================== */
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__inner > *,
+  .hero__inner .hero__eyebrow,
+  .hero__inner .hero__title,
+  .hero__inner .hero__text,
+  .hero__inner .hero__actions,
+  .hero__inner .hero__stats {
+    animation: none !important;
+  }
+
+  .province-card,
+  .nearby-card,
+  .destination-card,
+  .btn {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+}
+
+/* ---------- Navigation ---------- */
+.navbar {
+  box-shadow: 0 1px 0 rgba(11, 37, 56, 0.04), 0 10px 28px -20px rgba(11, 37, 56, 0.35);
+}
+
+/* ---------- Hero ---------- */
+.hero__media .safe-image {
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 46%),
+    radial-gradient(ellipse at 12% 90%, rgba(15, 118, 110, 0.55) 0%, rgba(15, 118, 110, 0) 55%),
+    linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+}
+
+/* A layered mountain edge between the hero and the page (the page colour is
+   --color-bg, #f4f7f6). Drawn in CSS, so it needs no image file. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 96px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70L120 40l100 35 120-50 130 55 130-45 120 50 140-55 120 48 120-40 100 32 110-25V120Z' fill='%23ffffff' fill-opacity='.10'/%3E%3Cpath d='M0 120V96l160-26 140 30 160-35 160 37 160-30 160 32 160-36 160 32 140-20v40Z' fill='%23f4f7f6'/%3E%3C/svg%3E");
+}
+
+.hero__inner {
+  padding-bottom: calc(var(--space-20) + 24px);
+}
+
+.hero__title {
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+}
+
+.hero__title span {
+  background: linear-gradient(90deg, var(--color-accent) 0%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--color-accent);
+}
+
+.hero__eyebrow {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.hero__inner .hero__eyebrow {
+  animation: fade-up 600ms ease both;
+}
+.hero__inner .hero__title {
+  animation: fade-up 600ms 90ms ease both;
+}
+.hero__inner .hero__text {
+  animation: fade-up 600ms 170ms ease both;
+}
+.hero__inner .hero__actions {
+  animation: fade-up 600ms 250ms ease both;
+}
+.hero__inner .hero__stats {
+  animation: fade-up 600ms 330ms ease both;
+}
+.hero__inner .trip-search {
+  animation: fade-up 700ms 200ms ease both;
+}
+
+.hero__stat-value {
+  letter-spacing: -0.02em;
+}
+
+.trip-search {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Section headings ---------- */
+.section-header__eyebrow {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-full);
+}
+
+.section-header__title {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Cards ---------- */
+.destination-card.card {
+  border-radius: var(--radius-xl);
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(11, 37, 56, 0.06), 0 8px 24px -16px rgba(11, 37, 56, 0.25);
+}
+
+.destination-card.card--hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 2px 4px rgba(11, 37, 56, 0.06), 0 22px 40px -18px rgba(11, 37, 56, 0.35);
+}
+
+.destination-card .card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 37, 56, 0) 0%, rgba(11, 37, 56, 0.28) 100%);
+}
+
+.destination-card__rating {
+  z-index: 1;
+}
+
+.destination-card__name {
+  letter-spacing: -0.01em;
+}
+
+.featured-card {
+  border-radius: var(--radius-xl);
+}
+
+/* ---------- Buttons ---------- */
+.btn--primary,
+.btn--accent,
+.btn--light {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.btn--primary:hover:not(:disabled),
+.btn--accent:hover:not(:disabled),
+.btn--light:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Closing call-to-action ---------- */
+.cta-band {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 50%),
+    linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary) 130%);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 3px solid var(--color-primary);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+  .hero::after {
+    height: 56px;
+  }
+
+  .hero__inner {
+    padding-bottom: calc(var(--space-16) + 8px);
+  }
+}
+
+/* ==========================================================================
+   Dashboard and forms
+   ========================================================================== */
+
+/* ---------- Forms ---------- */
+.form-label {
+  letter-spacing: 0.01em;
+}
+
+.form-control {
+  border-color: var(--color-border-strong);
+  box-shadow: inset 0 1px 0 rgba(11, 37, 56, 0.03);
+}
+
+.form-control:hover:not(:disabled):not(:focus) {
+  background-color: var(--color-surface-muted);
+}
+
+.form-control:focus {
+  background-color: var(--color-white);
+}
+
+.form-actions .btn {
+  min-width: 120px;
+}
+
+.fieldset {
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard__main {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(15, 118, 110, 0.06) 0%, rgba(15, 118, 110, 0) 45%),
+    var(--color-bg);
+}
+
+.dashboard-topbar {
+  box-shadow: 0 8px 24px -20px rgba(11, 37, 56, 0.35);
+}
+
+.dashboard-sidebar {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(15, 118, 110, 0.35) 0%, rgba(15, 118, 110, 0) 55%),
+    var(--color-navy);
+}
+
+.sidebar-nav__link.is-active {
+  box-shadow: 0 6px 16px -8px rgba(15, 118, 110, 0.9);
+}
+
+.page-header__title {
+  letter-spacing: -0.02em;
+}
+
+.stat-card {
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(11, 37, 56, 0.06), 0 8px 22px -16px rgba(11, 37, 56, 0.28);
+}
+
+.stat-card__icon {
+  background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-primary-light) 100%);
+}
+
+a.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(11, 37, 56, 0.06), 0 16px 30px -16px rgba(11, 37, 56, 0.3);
+}
+
+.stat-card__value {
+  letter-spacing: -0.02em;
+}
+
+.card {
+  border-radius: var(--radius-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.stat-card,
+  .form-control {
+    transition: none !important;
+  }
+
+  a.stat-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Phones, touch and high-contrast screens
+   ========================================================================== */
+
+/* Touch targets of at least 44px for the new controls. */
+@media (pointer: coarse) {
+  .view-toggle__btn {
+    min-height: 44px;
+  }
+
+  .selected-chip__remove,
+  .trip-map .leaflet-control-zoom a {
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .explore-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .explore-toolbar__actions {
+    justify-content: space-between;
+  }
+
+  .view-toggle {
+    flex: 1 1 auto;
+  }
+
+  .view-toggle__btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  /* Long words never push the page sideways. */
+  .destination-card__name,
+  .detail-hero__title,
+  .explore-hero__title {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* In Windows high-contrast mode the gradient headline would vanish: use normal text colour. */
+@media (forced-colors: active) {
+  .hero__title span {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    color: CanvasText;
+  }
+
+  .view-toggle__btn.is-active {
+    outline: 2px solid Highlight;
+  }
+}

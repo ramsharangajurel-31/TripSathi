@@ -7,6 +7,8 @@
 @import "./styles/components.css";
 @import "./styles/layout.css";
 @import "./styles/home.css";
+@import "./styles/explore.css";
+@import "./styles/polish.css";
 @import "./styles/auth.css";
 @import "./styles/dashboard.css";
 @import "./styles/wizard.css";

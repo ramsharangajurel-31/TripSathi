@@ -1,0 +1,886 @@
+{
+  "province": "Bagmati Province",
+  "destinations": [
+    {
+      "slug": "patan",
+      "name": "Patan",
+      "district": "Lalitpur",
+      "category": "Heritage & culture",
+      "tagline": "The city of fine arts, with a palace square of brick and carved wood",
+      "description": "One of the three old royal cities of the Kathmandu Valley, known for its Newar architecture, metalwork and temples. The Durbar Square, the Patan Museum and many courtyard monasteries are within walking distance of each other.",
+      "interests": [
+        "culture",
+        "historical",
+        "religious",
+        "photography",
+        "food"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1330,
+      "recommendedDays": 2,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 6,
+        "hours": 0.5,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Lalitpur Metropolitan City",
+      "lookup": "Patan"
+    },
+    {
+      "slug": "bhaktapur",
+      "name": "Bhaktapur",
+      "district": "Bhaktapur",
+      "category": "Heritage & culture",
+      "tagline": "A medieval city of brick squares, pottery and curd",
+      "description": "A well-preserved old city in the east of the Kathmandu Valley with brick-paved squares, tiered temples and working potters. It is also known for juju dhau, a sweet curd. Entry for visitors is through a ticket at the main gates.",
+      "interests": [
+        "culture",
+        "historical",
+        "food",
+        "photography"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1400,
+      "recommendedDays": 2,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 13,
+        "hours": 1,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Bhaktapur Municipality",
+      "lookup": "Bhaktapur"
+    },
+    {
+      "slug": "changu-narayan",
+      "name": "Changu Narayan",
+      "district": "Bhaktapur",
+      "category": "Heritage & culture",
+      "tagline": "A hilltop Vishnu temple, among the oldest in Nepal",
+      "description": "A temple complex on a ridge above the Kathmandu Valley, dedicated to Vishnu and listed as part of the Kathmandu Valley World Heritage Site. It has fine stone and wood carving, and the village below is quiet. It combines well with Bhaktapur.",
+      "interests": [
+        "culture",
+        "historical",
+        "religious",
+        "photography"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1500,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 12,
+        "hours": 1,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Changunarayan Municipality",
+      "lookup": "Changu Narayan"
+    },
+    {
+      "slug": "panauti",
+      "name": "Panauti",
+      "district": "Kavrepalanchok",
+      "category": "Heritage & culture",
+      "tagline": "An old Newar town where two rivers meet",
+      "description": "A small Newar town on the edge of the Kathmandu Valley, with old temples, a river confluence and quiet lanes. It is known for the Indreshwar Mahadev temple and for its slower pace than the valley's larger cities.",
+      "interests": [
+        "culture",
+        "historical",
+        "religious",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 800,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 32,
+        "hours": 1.5,
+        "mode": "Bus, taxi or private car"
+      },
+      "municipality": "Panauti Municipality",
+      "lookup": "Panauti"
+    },
+    {
+      "slug": "dhulikhel",
+      "name": "Dhulikhel",
+      "district": "Kavrepalanchok",
+      "category": "Viewpoint & nature",
+      "tagline": "A hill town with Himalayan views at the end of the valley",
+      "description": "A hill town on the Arniko Highway, known for sunrise views of the Himalaya from the Kali Temple hill and for its old Newar centre. It is a common first stop on the way to Namobuddha and Panauti.",
+      "interests": [
+        "nature",
+        "photography",
+        "relaxation",
+        "culture"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1550,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 30,
+        "hours": 1.5,
+        "mode": "Bus, taxi or private car"
+      },
+      "municipality": "Dhulikhel Municipality",
+      "lookup": "Dhulikhel"
+    },
+    {
+      "slug": "namobuddha",
+      "name": "Namobuddha",
+      "district": "Kavrepalanchok",
+      "category": "Religious & pilgrimage",
+      "tagline": "A Buddhist hilltop site linked to a story of compassion",
+      "description": "A Buddhist pilgrimage site on a hill east of the Kathmandu Valley, associated with a story in which Buddha, in an earlier life, offered himself to a hungry tigress. A stupa and a large monastery stand on the hill, and hiking trails lead there from Dhulikhel and Panauti.",
+      "interests": [
+        "religious",
+        "culture",
+        "trekking",
+        "nature"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1750,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 40,
+        "hours": 2,
+        "mode": "Bus or taxi to Dhulikhel, then a local jeep or a walk"
+      },
+      "municipality": "Namobuddha Municipality",
+      "lookup": "Namobuddha"
+    },
+    {
+      "slug": "shivapuri-nagarjun",
+      "name": "Shivapuri Nagarjun National Park",
+      "district": "Kathmandu",
+      "category": "National park & wildlife",
+      "tagline": "A forest park on the edge of Kathmandu, good for day walks",
+      "description": "A protected forest on the hills north of Kathmandu, close enough for a day trip. It has walking trails, birdlife, a watershed that supplies water to the city and views over the valley. Entry is through gates at Budhanilkantha, Sundarijal and Nagarjun.",
+      "interests": [
+        "nature",
+        "trekking",
+        "wildlife",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1800,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 12,
+        "hours": 1,
+        "mode": "Taxi, local bus or bike"
+      },
+      "lookup": "Shivapuri Nagarjun National Park"
+    },
+    {
+      "slug": "godawari",
+      "name": "Godawari",
+      "district": "Lalitpur",
+      "category": "Viewpoint & nature",
+      "tagline": "Gardens and forest at the southern edge of the valley",
+      "description": "A green area south of Lalitpur with the national botanical garden, a sacred spring and the road up Phulchoki, the highest hill around the Kathmandu Valley. Bird-watchers come for its forest birds.",
+      "interests": [
+        "nature",
+        "wildlife",
+        "relaxation",
+        "trekking"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1500,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 15,
+        "hours": 1,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Godawari Municipality",
+      "lookup": "Godawari"
+    },
+    {
+      "slug": "kakani",
+      "name": "Kakani",
+      "district": "Nuwakot",
+      "category": "Viewpoint & nature",
+      "tagline": "A ridge-top viewpoint northwest of Kathmandu",
+      "description": "A hill station on a ridge north-west of Kathmandu, known for clear-day views of the Ganesh Himal and Langtang ranges. It is a short day trip with a few lodges, and a good place to see sunrise.",
+      "interests": [
+        "nature",
+        "photography",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 2070,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 28,
+        "hours": 1.5,
+        "mode": "Bus or private car via Balaju"
+      },
+      "municipality": "Kakani Rural Municipality",
+      "lookup": "Kakani"
+    },
+    {
+      "slug": "nuwakot",
+      "name": "Nuwakot",
+      "district": "Nuwakot",
+      "category": "Heritage & culture",
+      "tagline": "The hill fort from which Nepal's unification began",
+      "description": "A historic hill town with a seven-storey palace, the Saat Tale Durbar, built by the king who began the unification of Nepal. Parts were damaged in the 2015 earthquake and have been rebuilt or repaired. It is an easy day trip along the Trishuli road.",
+      "interests": [
+        "historical",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1000,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 70,
+        "hours": 3,
+        "mode": "Bus or private car along the Trishuli road"
+      },
+      "municipality": "Bidur Municipality",
+      "lookup": "Nuwakot"
+    },
+    {
+      "slug": "langtang",
+      "name": "Langtang Valley",
+      "district": "Rasuwa",
+      "category": "Mountain & trekking",
+      "tagline": "A glacial valley trek close to Kathmandu",
+      "description": "A trekking region in the Langtang National Park, north of Kathmandu, with forest, high pastures and Tamang villages and views of Langtang Lirung. The trek goes to Kyanjin Gompa and takes about a week. The 2015 earthquake destroyed Langtang village, which has been rebuilt.",
+      "interests": [
+        "trekking",
+        "nature",
+        "adventure",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3870,
+      "recommendedDays": 8,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 130,
+        "hours": 8,
+        "mode": "Bus or jeep to Syabrubesi (7–8 h); the trek starts after that"
+      },
+      "lookup": "Langtang National Park"
+    },
+    {
+      "slug": "gosaikunda",
+      "name": "Gosaikunda",
+      "district": "Rasuwa",
+      "category": "Lake & water",
+      "tagline": "A sacred high-altitude lake in the Himalaya",
+      "description": "A group of alpine lakes at about 4,400 m, sacred to Hindus and Buddhists. Thousands of pilgrims walk there at the Janai Purnima festival in August. The trek is steep and cold, and needs time to acclimatise.",
+      "interests": [
+        "trekking",
+        "religious",
+        "nature",
+        "adventure"
+      ],
+      "bestSeason": "Mar – May, Sep – Nov",
+      "altitudeM": 4380,
+      "recommendedDays": 5,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 130,
+        "hours": 8,
+        "mode": "Bus or jeep to Dhunche or Syabrubesi; the trek starts after that"
+      },
+      "lookup": "Gosaikunda"
+    },
+    {
+      "slug": "helambu",
+      "name": "Helambu",
+      "district": "Sindhupalchok",
+      "category": "Mountain & trekking",
+      "tagline": "A short trek in Sherpa and Tamang villages near Kathmandu",
+      "description": "A trekking region just north of Kathmandu, with Hyolmo villages, rhododendron forest and views of the Langtang range. The trail starts at Sundarijal and takes about five days, which suits people who want a first Himalayan trek.",
+      "interests": [
+        "trekking",
+        "nature",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 2600,
+      "recommendedDays": 5,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 15,
+        "hours": 1,
+        "mode": "Taxi or local bus to Sundarijal; the trek starts after that"
+      },
+      "municipality": "Helambu Rural Municipality",
+      "lookup": "Helambu"
+    },
+    {
+      "slug": "rolwaling",
+      "name": "Rolwaling Valley",
+      "district": "Dolakha",
+      "category": "Mountain & trekking",
+      "tagline": "A remote valley of glacial lakes and Sherpa villages",
+      "description": "A remote trekking region in Gaurishankar Conservation Area, leading up to the Tsho Rolpa glacial lake. The trek is long and quiet, with simple lodges, and it needs good fitness and a guide.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 4580,
+      "recommendedDays": 10,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 180,
+        "hours": 9,
+        "mode": "Bus or jeep to Singati or Chhetchhet; the trek starts after that"
+      },
+      "municipality": "Gaurishankar Rural Municipality",
+      "lookup": "Rolwaling Himal"
+    },
+    {
+      "slug": "kalinchowk",
+      "name": "Kalinchowk",
+      "district": "Dolakha",
+      "category": "Religious & pilgrimage",
+      "tagline": "A mountain temple that gets snow in winter",
+      "description": "A high temple of the goddess Kalinchowk Bhagawati on a ridge in Dolakha, visited by pilgrims and, since a cable car was built, also by visitors who come for the winter snow. The climb gives wide views of the Himalaya on clear days.",
+      "interests": [
+        "religious",
+        "nature",
+        "photography",
+        "adventure"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 3842,
+      "recommendedDays": 3,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 150,
+        "hours": 7,
+        "mode": "Bus or jeep via Charikot to Kuri"
+      },
+      "municipality": "Kalinchok Rural Municipality",
+      "lookup": "Kalinchowk Bhagwati Temple"
+    },
+    {
+      "slug": "daman",
+      "name": "Daman",
+      "district": "Makwanpur",
+      "category": "Viewpoint & nature",
+      "tagline": "A high viewpoint on the Tribhuvan highway",
+      "description": "A hill village on the old Tribhuvan Highway, known for a viewing tower with a wide panorama of the Himalaya on clear days. It is a good stop for a night on the way to or from the plains.",
+      "interests": [
+        "nature",
+        "photography",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 2322,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 80,
+        "hours": 3,
+        "mode": "Bus or private car via the Tribhuvan Highway"
+      },
+      "lookup": "Daman"
+    },
+    {
+      "slug": "sindhuligadhi",
+      "name": "Sindhuligadhi",
+      "district": "Sindhuli",
+      "category": "Heritage & culture",
+      "tagline": "A hill fort with a place in Nepal's history",
+      "description": "The site of a hill fort in Sindhuli where, in 1767, Nepali troops defeated a British East India Company force. A small fort and memorial stand on the hill, with views over the hills of the Bagmati and Madhesh provinces. It is a stop on the road to Janakpur.",
+      "interests": [
+        "historical",
+        "culture",
+        "nature"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 1200,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 135,
+        "hours": 4,
+        "mode": "Road via the BP Highway"
+      },
+      "municipality": "Sindhuligadhi Municipality",
+      "lookup": "Sindhuligadhi"
+    },
+    {
+      "slug": "pharping",
+      "name": "Pharping",
+      "district": "Kathmandu",
+      "category": "Religious & pilgrimage",
+      "tagline": "Hindu and Buddhist caves and temples south of the valley",
+      "description": "A hill village south of Kathmandu with Dakshinkali, a major Kali temple, and the Asura Cave, where Guru Rinpoche is said to have meditated. Many Buddhist monasteries and a nearby Hindu temple lie within a short drive.",
+      "interests": [
+        "religious",
+        "culture",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1500,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 20,
+        "hours": 1,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Dakshinkali Municipality",
+      "lookup": "Pharping"
+    },
+    {
+      "slug": "bungamati",
+      "name": "Bungamati and Khokana",
+      "district": "Lalitpur",
+      "category": "Village & local life",
+      "tagline": "Newar villages of woodcarving and mustard oil",
+      "description": "Two old Newar villages on the southern edge of Lalitpur, with brick lanes, a famous chariot festival and woodcarvers. Bungamati is linked to the Rato Machhindranath festival, and Khokana is known for mustard oil milling.",
+      "interests": [
+        "culture",
+        "photography",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1300,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 8,
+        "hours": 0.75,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Lalitpur Metropolitan City",
+      "lookup": "Bungamati"
+    },
+    {
+      "slug": "budhanilkantha",
+      "name": "Budhanilkantha",
+      "district": "Kathmandu",
+      "category": "Religious & pilgrimage",
+      "tagline": "A large reclining Vishnu in a sacred pool",
+      "description": "A Hindu shrine in the northern part of the Kathmandu Valley, with a large reclining Vishnu stone figure resting in a pool of water. Non-Hindus may view the figure from outside the enclosure. It is close to the Shivapuri Nagarjun National Park.",
+      "interests": [
+        "religious",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Oct – Dec, Feb – Apr",
+      "altitudeM": 1350,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 9,
+        "hours": 0.7,
+        "mode": "Taxi, local bus or bike"
+      },
+      "municipality": "Budhanilkantha Municipality",
+      "lookup": "Budhanilkantha"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "patan",
+      "name": "Patan Durbar Square",
+      "type": "Historical site",
+      "description": "The old royal square, with temples, courtyards and the former palace.",
+      "entryFee": null,
+      "lookup": "Patan Durbar Square"
+    },
+    {
+      "destination": "patan",
+      "name": "Patan Museum",
+      "type": "Museum",
+      "description": "A museum of religious art in the former royal palace.",
+      "entryFee": null,
+      "lookup": "Patan Museum"
+    },
+    {
+      "destination": "patan",
+      "name": "Krishna Mandir",
+      "type": "Religious site",
+      "description": "A stone temple in the Durbar Square, built in the Shikhara style.",
+      "entryFee": null,
+      "lookup": "Krishna Mandir"
+    },
+    {
+      "destination": "patan",
+      "name": "Golden Temple (Hiranya Varna Mahavihar)",
+      "type": "Religious site",
+      "description": "A gilded Buddhist monastery in a courtyard.",
+      "entryFee": null,
+      "lookup": "Hiranya Varna Mahavihar"
+    },
+    {
+      "destination": "patan",
+      "name": "Mahabouddha Temple",
+      "type": "Religious site",
+      "description": "A terracotta Buddhist temple covered with small Buddha figures.",
+      "entryFee": null,
+      "lookup": "Mahabouddha"
+    },
+    {
+      "destination": "patan",
+      "name": "Kumbheshwar Temple",
+      "type": "Religious site",
+      "description": "A Shiva temple with a five-tiered roof.",
+      "entryFee": null,
+      "lookup": "Kumbheshwar Mahadev Temple"
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Bhaktapur Durbar Square",
+      "type": "Historical site",
+      "description": "The royal square, with the 55-window palace and many temples.",
+      "entryFee": null,
+      "lookup": "Bhaktapur Durbar Square"
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Nyatapola Temple",
+      "type": "Religious site",
+      "description": "A five-storey temple that is among the tallest in Nepal.",
+      "entryFee": null,
+      "lookup": "Nyatapola"
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Pottery Square",
+      "type": "Cultural",
+      "description": "A square where potters shape and dry clay pots in the open.",
+      "entryFee": null
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Dattatreya Temple",
+      "type": "Religious site",
+      "description": "An old temple at the east of the city, with carved struts.",
+      "entryFee": null,
+      "lookup": "Dattatreya Temple"
+    },
+    {
+      "destination": "changu-narayan",
+      "name": "Changu Narayan Temple",
+      "type": "Religious site",
+      "description": "A World Heritage temple to Vishnu with stone and metal carvings.",
+      "entryFee": null,
+      "lookup": "Changu Narayan"
+    },
+    {
+      "destination": "panauti",
+      "name": "Indreshwar Mahadev Temple",
+      "type": "Religious site",
+      "description": "A multi-tiered Shiva temple at the centre of the town.",
+      "entryFee": null,
+      "lookup": "Indreshwar Mahadev Temple"
+    },
+    {
+      "destination": "panauti",
+      "name": "Panauti Triveni Ghat",
+      "type": "Religious site",
+      "description": "The meeting point of two rivers, with bathing steps.",
+      "entryFee": null
+    },
+    {
+      "destination": "panauti",
+      "name": "Panauti Old Town",
+      "type": "Cultural",
+      "description": "Brick lanes, courtyards and small shrines.",
+      "entryFee": null
+    },
+    {
+      "destination": "dhulikhel",
+      "name": "Kali Temple Viewpoint, Dhulikhel",
+      "type": "Viewpoint",
+      "description": "A hill-top temple with sunrise views of the Himalaya.",
+      "entryFee": null
+    },
+    {
+      "destination": "dhulikhel",
+      "name": "Dhulikhel Old Bazaar",
+      "type": "Cultural",
+      "description": "A Newar town centre along the Arniko Highway.",
+      "entryFee": null
+    },
+    {
+      "destination": "namobuddha",
+      "name": "Namobuddha Stupa",
+      "type": "Religious site",
+      "description": "The hilltop stupa that gives the place its name.",
+      "entryFee": null,
+      "lookup": "Namobuddha"
+    },
+    {
+      "destination": "namobuddha",
+      "name": "Thrangu Tashi Yangtse Monastery",
+      "type": "Religious site",
+      "description": "A large Buddhist monastery on the hill.",
+      "entryFee": null,
+      "lookup": "Thrangu Tashi Yangtse Monastery"
+    },
+    {
+      "destination": "shivapuri-nagarjun",
+      "name": "Shivapuri Nagarjun National Park",
+      "type": "Nature",
+      "description": "The protected forest, with trails and birdlife.",
+      "entryFee": null,
+      "lookup": "Shivapuri Nagarjun National Park"
+    },
+    {
+      "destination": "shivapuri-nagarjun",
+      "name": "Shivapuri Peak",
+      "type": "Viewpoint",
+      "description": "The highest point of the park, reached on a half-day walk.",
+      "entryFee": null,
+      "lookup": "Shivapuri Peak"
+    },
+    {
+      "destination": "shivapuri-nagarjun",
+      "name": "Jamacho Monastery",
+      "type": "Religious site",
+      "description": "A hilltop stupa and monastery on Nagarjun hill.",
+      "entryFee": null,
+      "lookup": "Jamacho"
+    },
+    {
+      "destination": "shivapuri-nagarjun",
+      "name": "Sundarijal",
+      "type": "Nature",
+      "description": "A waterfall and reservoir at the foot of the park, and the start of the Helambu trek.",
+      "entryFee": null,
+      "lookup": "Sundarijal"
+    },
+    {
+      "destination": "godawari",
+      "name": "Godawari Botanical Garden",
+      "type": "Nature",
+      "description": "The national botanical garden, with plants and birds.",
+      "entryFee": null,
+      "lookup": "National Botanical Garden, Godawari"
+    },
+    {
+      "destination": "godawari",
+      "name": "Phulchoki Hill",
+      "type": "Viewpoint",
+      "description": "The highest hill around the Kathmandu Valley, with forest and views.",
+      "entryFee": null,
+      "lookup": "Phulchowki"
+    },
+    {
+      "destination": "godawari",
+      "name": "Godawari Kunda",
+      "type": "Religious site",
+      "description": "A sacred spring and a pilgrimage site in a twelve-year festival.",
+      "entryFee": null,
+      "lookup": "Godawari Kunda"
+    },
+    {
+      "destination": "kakani",
+      "name": "Kakani Viewpoint",
+      "type": "Viewpoint",
+      "description": "A ridge-top viewpoint for sunrise and the Ganesh Himal.",
+      "entryFee": null
+    },
+    {
+      "destination": "nuwakot",
+      "name": "Nuwakot Durbar (Saat Tale)",
+      "type": "Historical site",
+      "description": "A seven-storey palace on the hill, partly rebuilt after the 2015 earthquake.",
+      "entryFee": null,
+      "lookup": "Nuwakot Durbar"
+    },
+    {
+      "destination": "nuwakot",
+      "name": "Bhairabi Temple, Nuwakot",
+      "type": "Religious site",
+      "description": "A temple to the goddess Bhairabi in the old town.",
+      "entryFee": null
+    },
+    {
+      "destination": "langtang",
+      "name": "Kyanjin Gompa",
+      "type": "Religious site",
+      "description": "The monastery and village at the head of the valley.",
+      "entryFee": null,
+      "lookup": "Kyanjin Gompa"
+    },
+    {
+      "destination": "langtang",
+      "name": "Langtang National Park",
+      "type": "Nature",
+      "description": "The protected area that covers the valley.",
+      "entryFee": null,
+      "lookup": "Langtang National Park"
+    },
+    {
+      "destination": "langtang",
+      "name": "Kyanjin Ri",
+      "type": "Viewpoint",
+      "description": "A steep climb above Kyanjin Gompa with views of Langtang Lirung.",
+      "entryFee": null,
+      "lookup": "Kyanjin Ri"
+    },
+    {
+      "destination": "langtang",
+      "name": "Tserko Ri",
+      "type": "Viewpoint",
+      "description": "A high viewpoint above Kyanjin, reached on a long climb.",
+      "entryFee": null,
+      "lookup": "Tserko Ri"
+    },
+    {
+      "destination": "gosaikunda",
+      "name": "Gosaikunda Lake",
+      "type": "Nature",
+      "description": "The main alpine lake, held sacred by Hindus and Buddhists.",
+      "entryFee": null,
+      "lookup": "Gosaikunda"
+    },
+    {
+      "destination": "gosaikunda",
+      "name": "Laurebina Pass",
+      "type": "Viewpoint",
+      "description": "A high pass on the trek from Gosaikunda toward Helambu.",
+      "entryFee": null,
+      "lookup": "Laurebina Pass"
+    },
+    {
+      "destination": "helambu",
+      "name": "Helambu Trek",
+      "type": "Trail / trek",
+      "description": "A five-day trail through Hyolmo villages north of Kathmandu.",
+      "entryFee": null
+    },
+    {
+      "destination": "helambu",
+      "name": "Tharepati Pass",
+      "type": "Viewpoint",
+      "description": "A high ridge on the Helambu trail with mountain views.",
+      "entryFee": null,
+      "lookup": "Tharepati"
+    },
+    {
+      "destination": "helambu",
+      "name": "Sermathang",
+      "type": "Cultural",
+      "description": "A Hyolmo village with a monastery, a common stop on the trek.",
+      "entryFee": null,
+      "lookup": "Sermathang"
+    },
+    {
+      "destination": "rolwaling",
+      "name": "Tsho Rolpa Lake",
+      "type": "Nature",
+      "description": "A large glacial lake at the head of the valley.",
+      "entryFee": null,
+      "lookup": "Tsho Rolpa"
+    },
+    {
+      "destination": "rolwaling",
+      "name": "Beding Village",
+      "type": "Cultural",
+      "description": "A Sherpa village on the trail, the main base for the upper valley.",
+      "entryFee": null,
+      "lookup": "Beding"
+    },
+    {
+      "destination": "kalinchowk",
+      "name": "Kalinchowk Bhagawati Temple",
+      "type": "Religious site",
+      "description": "The mountain-top temple that draws pilgrims.",
+      "entryFee": null,
+      "lookup": "Kalinchowk Bhagwati Temple"
+    },
+    {
+      "destination": "kalinchowk",
+      "name": "Kalinchowk Viewpoint",
+      "type": "Viewpoint",
+      "description": "The ridge around the temple, with Himalayan views and winter snow.",
+      "entryFee": null
+    },
+    {
+      "destination": "daman",
+      "name": "Daman Viewing Tower",
+      "type": "Viewpoint",
+      "description": "A tower with a panorama of the Himalaya on clear days.",
+      "entryFee": null,
+      "lookup": "Daman"
+    },
+    {
+      "destination": "sindhuligadhi",
+      "name": "Sindhuli Gadhi Fort",
+      "type": "Historical site",
+      "description": "The hill-top fort and memorial of the 1767 battle.",
+      "entryFee": null,
+      "lookup": "Sindhuligadhi"
+    },
+    {
+      "destination": "pharping",
+      "name": "Dakshinkali Temple",
+      "type": "Religious site",
+      "description": "A major temple of the goddess Kali, busiest on Tuesdays and Saturdays.",
+      "entryFee": null,
+      "lookup": "Dakshinkali Temple"
+    },
+    {
+      "destination": "pharping",
+      "name": "Asura Cave",
+      "type": "Religious site",
+      "description": "A cave in the hill where Guru Rinpoche is said to have meditated.",
+      "entryFee": null,
+      "lookup": "Asura Cave"
+    },
+    {
+      "destination": "pharping",
+      "name": "Sekh Narayan Temple",
+      "type": "Religious site",
+      "description": "A cave-side temple to Vishnu at Pharping.",
+      "entryFee": null,
+      "lookup": "Sesh Narayan"
+    },
+    {
+      "destination": "bungamati",
+      "name": "Bungamati Village",
+      "type": "Cultural",
+      "description": "A Newar village of woodcarvers, home of the Rato Machhindranath temple.",
+      "entryFee": null,
+      "lookup": "Bungamati"
+    },
+    {
+      "destination": "bungamati",
+      "name": "Khokana Village",
+      "type": "Cultural",
+      "description": "A brick village known for mustard oil milling.",
+      "entryFee": null,
+      "lookup": "Khokana"
+    },
+    {
+      "destination": "bungamati",
+      "name": "Rato Machhindranath Temple, Bungamati",
+      "type": "Religious site",
+      "description": "The temple where the god Rato Machhindranath stays for part of the year.",
+      "entryFee": null
+    },
+    {
+      "destination": "budhanilkantha",
+      "name": "Budhanilkantha Temple",
+      "type": "Religious site",
+      "description": "The reclining Vishnu in a pool of water.",
+      "entryFee": null,
+      "lookup": "Budhanilkantha Temple"
+    }
+  ]
+}

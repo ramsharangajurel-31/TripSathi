@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Himalayan peaks above a valley lake at sunrise">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2538"/>
+      <stop offset="0.45" stop-color="#1d5a6b"/>
+      <stop offset="0.75" stop-color="#f2b66d"/>
+      <stop offset="1" stop-color="#fde6b8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.72" cy="0.62" r="0.35">
+      <stop offset="0" stop-color="#fff3c9" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#fcd34d" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fcd34d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8f1f5"/>
+      <stop offset="1" stop-color="#b9d3df"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c47f"/>
+      <stop offset="1" stop-color="#1d6f78"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="180" cy="90" r="2"/><circle cx="420" cy="150" r="1.6"/><circle cx="640" cy="60" r="2"/>
+    <circle cx="900" cy="120" r="1.5"/><circle cx="1180" cy="70" r="2"/><circle cx="1420" cy="140" r="1.6"/>
+    <circle cx="300" cy="230" r="1.4"/><circle cx="1050" cy="220" r="1.4"/>
+  </g>
+
+  <!-- far snow peaks -->
+  <path d="M0 560 L170 400 L250 460 L380 300 L470 420 L560 350 L700 520 L820 380 L930 470 L1060 290 L1170 430 L1290 340 L1420 460 L1600 380 V640 H0Z" fill="url(#snowShade)" opacity="0.85"/>
+  <path d="M380 300 L330 380 L360 372 L380 410 L405 366 L440 384Z M1060 290 L1010 372 L1040 364 L1062 404 L1088 360 L1122 378Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- mid ridge in rose haze -->
+  <path d="M0 640 L140 520 L300 600 L470 490 L640 610 L820 520 L1000 620 L1180 510 L1360 610 L1600 520 V720 H0Z" fill="#6f8fa3" opacity="0.8"/>
+
+  <!-- forested hills -->
+  <path d="M0 700 C160 610 300 640 440 690 C600 590 760 620 900 700 C1060 620 1240 640 1380 700 C1480 650 1550 660 1600 690 V780 H0Z" fill="#245a57"/>
+  <path d="M0 760 C200 700 360 730 520 770 C700 690 880 720 1020 780 C1200 710 1400 730 1600 770 V900 H0Z" fill="#0f4a4a"/>
+
+  <!-- lake with reflection -->
+  <path d="M0 790 C260 770 520 800 800 785 C1080 770 1340 800 1600 782 V900 H0Z" fill="url(#lake)" opacity="0.95"/>
+  <g stroke="#fff3c9" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+    <path d="M980 810 h160"/><path d="M1020 832 h110"/><path d="M930 850 h210"/>
+  </g>
+
+  <!-- prayer flags -->
+  <path d="M120 600 Q 260 640 400 590" fill="none" stroke="#0b2538" stroke-width="2" opacity="0.7"/>
+  <g opacity="0.95">
+    <path d="M150 612 l16 4 -2 18 -16 -4Z" fill="#2563eb"/>
+    <path d="M190 622 l16 3 -2 18 -16 -3Z" fill="#f8fafc"/>
+    <path d="M232 628 l16 2 -1 18 -16 -2Z" fill="#dc2626"/>
+    <path d="M276 630 l16 0 0 18 -16 0Z" fill="#16a34a"/>
+    <path d="M320 628 l16 -2 1 18 -16 2Z" fill="#f59e0b"/>
+    <path d="M362 622 l16 -4 2 18 -16 4Z" fill="#2563eb"/>
+  </g>
+  <path d="M110 575 v120 M410 570 v120" stroke="#0b2538" stroke-width="3" opacity="0.8"/>
+</svg>

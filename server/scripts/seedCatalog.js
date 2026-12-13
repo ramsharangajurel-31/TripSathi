@@ -20,6 +20,7 @@ import {
 import { scrubMongoCredentials } from "../src/config/mongoUri.js";
 import { Activity, Attraction, Destination, ensureIndexes } from "../src/models/index.js";
 import { makeNameKey } from "../src/models/shared.js";
+import { loadNationalCatalog } from "./lib/nationalSeed.js";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
@@ -74,11 +75,16 @@ const report = (name, stats) =>
   );
 
 try {
-  const [destinations, attractions, activities] = await Promise.all([
+  const [baseDestinations, baseAttractions, activities] = await Promise.all([
     load("destinations.json"),
     load("attractions.json"),
     load("activities.json"),
   ]);
+
+  // The nationwide files (data/seed/national/) are added to the original catalog.
+  const national = loadNationalCatalog();
+  const destinations = [...baseDestinations, ...national.destinations];
+  const attractions = [...baseAttractions, ...national.attractions];
 
   await connectDatabase();
   if (!dryRun) await ensureIndexes();

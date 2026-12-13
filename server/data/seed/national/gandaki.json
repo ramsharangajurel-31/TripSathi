@@ -1,0 +1,739 @@
+{
+  "province": "Gandaki Province",
+  "destinations": [
+    {
+      "slug": "annapurna-circuit",
+      "name": "Annapurna Circuit",
+      "district": "Lamjung",
+      "category": "Mountain & trekking",
+      "tagline": "A classic long trek around the Annapurna massif",
+      "description": "A long trek that crosses the Thorong La pass at about 5,400 m, between the green Marsyangdi valley and the dry Kali Gandaki valley. Roads now reach many parts of it, so many trekkers walk only sections. The Annapurna Conservation Area requires a permit.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 5416,
+      "recommendedDays": 14,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 175,
+        "hours": 7,
+        "mode": "Bus or jeep to Besisahar; the trek starts after that"
+      },
+      "lookup": "Annapurna Circuit"
+    },
+    {
+      "slug": "manang",
+      "name": "Manang",
+      "district": "Manang",
+      "category": "Mountain & trekking",
+      "tagline": "A high Himalayan valley village on the Annapurna Circuit",
+      "description": "A village at around 3,500 m in the rain shadow of the Annapurna range, with Tibetan-style houses, monasteries and several short acclimatisation walks. It is the usual rest stop before the Thorong La pass.",
+      "interests": [
+        "trekking",
+        "culture",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Sep – Nov",
+      "altitudeM": 3540,
+      "recommendedDays": 3,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 300,
+        "hours": 16,
+        "mode": "Bus or jeep to Besisahar, then a long jeep road to Manang; or trek from Besisahar"
+      },
+      "lookup": "Manang"
+    },
+    {
+      "slug": "annapurna-base-camp",
+      "name": "Annapurna Base Camp",
+      "district": "Kaski",
+      "category": "Mountain & trekking",
+      "tagline": "A trek into the sanctuary ringed by high peaks",
+      "description": "A trek of about a week through rhododendron forest and Gurung villages to a glacial basin surrounded by the Annapurna range and Machhapuchhre. Tea-houses line the route. Altitude and snow make the final days demanding.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 4130,
+      "recommendedDays": 9,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 250,
+        "hours": 9,
+        "mode": "Via Pokhara, then drive to Nayapul or Kimche; the trek starts after that"
+      },
+      "municipality": "Annapurna Rural Municipality",
+      "lookup": "Annapurna Base Camp"
+    },
+    {
+      "slug": "poon-hill",
+      "name": "Poon Hill",
+      "district": "Myagdi",
+      "category": "Viewpoint & nature",
+      "tagline": "A short trek for a sunrise over Dhaulagiri and Annapurna",
+      "description": "A hill viewpoint at about 3,200 m above Ghorepani, reached on a trek of four to five days. Sunrise gives wide views of the Dhaulagiri and Annapurna ranges, and the route passes rhododendron forest and Magar and Gurung villages. It suits first-time trekkers.",
+      "interests": [
+        "trekking",
+        "photography",
+        "nature"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3210,
+      "recommendedDays": 4,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 245,
+        "hours": 9,
+        "mode": "Via Pokhara, then drive to Nayapul; the trek starts after that"
+      },
+      "lookup": "Poon Hill"
+    },
+    {
+      "slug": "manakamana",
+      "name": "Manakamana",
+      "district": "Gorkha",
+      "category": "Religious & pilgrimage",
+      "tagline": "A hilltop temple reached by cable car",
+      "description": "A famous Hindu temple on a hill above the Trishuli river, where devotees come to ask for wishes. It is reached by a cable car from Kurintar or a long climb on foot, and fits well between Kathmandu and Pokhara.",
+      "interests": [
+        "religious",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1302,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 105,
+        "hours": 3.5,
+        "mode": "Bus or car to Kurintar, then the cable car"
+      },
+      "lookup": "Manakamana"
+    },
+    {
+      "slug": "gorkha",
+      "name": "Gorkha",
+      "district": "Gorkha",
+      "category": "Heritage & culture",
+      "tagline": "The hill town where the Shah kings began",
+      "description": "A hill town and the ancestral seat of the Shah dynasty, who unified Nepal in the 18th century. The Gorkha Durbar palace, the Gorakhkali temple and the Gorkha Museum sit on a hill above the bazaar.",
+      "interests": [
+        "historical",
+        "culture",
+        "religious",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1100,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 150,
+        "hours": 5,
+        "mode": "Bus or private car via the Prithvi Highway"
+      },
+      "municipality": "Gorkha Municipality",
+      "lookup": "Gorkha"
+    },
+    {
+      "slug": "manaslu",
+      "name": "Manaslu Circuit",
+      "district": "Gorkha",
+      "category": "Mountain & trekking",
+      "tagline": "A remote circuit around the eighth-highest mountain",
+      "description": "A trek of about two weeks around Manaslu, crossing the Larkya La pass at over 5,100 m. It passes Tibetan-influenced villages and monasteries. The route lies in a restricted area, so a special permit and a licensed guide are required.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3530,
+      "recommendedDays": 14,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 170,
+        "hours": 10,
+        "mode": "Bus or jeep to Soti Khola or Machha Khola; the trek starts after that"
+      },
+      "lookup": "Manaslu Conservation Area"
+    },
+    {
+      "slug": "tsum-valley",
+      "name": "Tsum Valley",
+      "district": "Gorkha",
+      "category": "Mountain & trekking",
+      "tagline": "A hidden Buddhist valley close to the Tibetan border",
+      "description": "A remote valley in the Manaslu region with old monasteries, mani walls and a Tibetan-influenced way of life. It is in a restricted area, so a special permit and a licensed guide are required, and the trail is long and simple.",
+      "interests": [
+        "trekking",
+        "culture",
+        "religious",
+        "photography"
+      ],
+      "bestSeason": "Mar – May, Oct – Nov",
+      "altitudeM": 3010,
+      "recommendedDays": 12,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 170,
+        "hours": 10,
+        "mode": "Bus or jeep to Soti Khola or Machha Khola; the trek starts after that"
+      },
+      "lookup": "Tsum Valley"
+    },
+    {
+      "slug": "begnas-rupa",
+      "name": "Begnas and Rupa Lakes",
+      "district": "Kaski",
+      "category": "Lake & water",
+      "tagline": "Two quiet lakes beside Pokhara",
+      "description": "A pair of lakes on the eastern side of Pokhara, calmer and less crowded than Phewa Lake. Visitors come for boating, fishing villages, lakeside walks and the view of the Annapurna range from the ridge above Begnas.",
+      "interests": [
+        "relaxation",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Oct – May",
+      "altitudeM": 650,
+      "recommendedDays": 1,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 215,
+        "hours": 7.5,
+        "mode": "Via Pokhara, then a short drive"
+      },
+      "municipality": "Pokhara Metropolitan City",
+      "lookup": "Begnas Lake"
+    },
+    {
+      "slug": "kushma",
+      "name": "Kushma",
+      "district": "Parbat",
+      "category": "Adventure",
+      "tagline": "A town known for a record-length suspension bridge",
+      "description": "A small town in Parbat district near the Kali Gandaki river. The Kushma–Gyadi suspension bridge, which links it to Baglung, is among the longest suspension footbridges in Nepal. It is a stop on the way to Beni and the Annapurna region.",
+      "interests": [
+        "adventure",
+        "photography",
+        "nature"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 850,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 270,
+        "hours": 9,
+        "mode": "Via Pokhara, then a road journey toward Beni"
+      },
+      "municipality": "Kushma Municipality",
+      "lookup": "Kushma"
+    },
+    {
+      "slug": "dhorpatan",
+      "name": "Dhorpatan Hunting Reserve",
+      "district": "Baglung",
+      "category": "National park & wildlife",
+      "tagline": "A high-altitude reserve in the western hills",
+      "description": "Nepal's only hunting reserve, in the hills west of the Dhaulagiri range. Its forests and meadows are home to blue sheep and many birds, and the reserve has quiet trekking trails. Access is by a long road journey from Pokhara.",
+      "interests": [
+        "wildlife",
+        "trekking",
+        "nature",
+        "adventure"
+      ],
+      "bestSeason": "Apr – Jun, Sep – Nov",
+      "altitudeM": 3000,
+      "recommendedDays": 4,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 480,
+        "hours": 16,
+        "mode": "Road via Pokhara and Beni; the road is rough in places"
+      },
+      "municipality": "Dhorpatan Municipality",
+      "lookup": "Dhorpatan Hunting Reserve"
+    },
+    {
+      "slug": "muktinath",
+      "name": "Muktinath",
+      "district": "Mustang",
+      "category": "Religious & pilgrimage",
+      "tagline": "A sacred high-altitude temple for Hindus and Buddhists",
+      "description": "A pilgrimage site at about 3,800 m, sacred to Hindus as Mukti Kshetra and to Buddhists as Chumig Gyatsa. It has a temple with 108 water spouts and an eternal flame. It is reached by flight to Jomsom and a jeep road, or on foot.",
+      "interests": [
+        "religious",
+        "culture",
+        "photography",
+        "trekking"
+      ],
+      "bestSeason": "Mar – Jun, Sep – Nov",
+      "altitudeM": 3800,
+      "recommendedDays": 3,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 360,
+        "hours": 12,
+        "mode": "Via Pokhara, then a flight to Jomsom and a jeep, or a long road journey"
+      },
+      "municipality": "Muktinath Rural Municipality",
+      "lookup": "Muktinath"
+    },
+    {
+      "slug": "kagbeni",
+      "name": "Kagbeni",
+      "district": "Mustang",
+      "category": "Village & local life",
+      "tagline": "A medieval village at the gate of Upper Mustang",
+      "description": "A walled village of mud-brick houses where the Kali Gandaki valley opens toward Upper Mustang. A monastery stands in the village, and the dry riverbed is known for ammonite fossils called shaligram.",
+      "interests": [
+        "culture",
+        "photography",
+        "trekking"
+      ],
+      "bestSeason": "Mar – Jun, Sep – Nov",
+      "altitudeM": 2810,
+      "recommendedDays": 2,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 345,
+        "hours": 11,
+        "mode": "Via Pokhara, then a flight to Jomsom and a jeep, or a road journey"
+      },
+      "lookup": "Kagbeni"
+    },
+    {
+      "slug": "upper-mustang",
+      "name": "Upper Mustang",
+      "district": "Mustang",
+      "category": "Heritage & culture",
+      "tagline": "The walled city of Lo Manthang and a hidden Tibetan kingdom",
+      "description": "A dry, wind-carved region north of Kagbeni, long closed to outsiders, with cliff caves, red-walled monasteries and the walled city of Lo Manthang. It is in a restricted area, so a special permit and a licensed guide are required.",
+      "interests": [
+        "culture",
+        "trekking",
+        "photography",
+        "historical"
+      ],
+      "bestSeason": "May – Oct",
+      "altitudeM": 3840,
+      "recommendedDays": 10,
+      "costLevel": 4,
+      "access": {
+        "distanceKm": 400,
+        "hours": 14,
+        "mode": "Via Pokhara and Jomsom, then a jeep or trek north"
+      },
+      "lookup": "Lo Manthang"
+    },
+    {
+      "slug": "tilicho",
+      "name": "Tilicho Lake",
+      "district": "Manang",
+      "category": "Lake & water",
+      "tagline": "One of the highest lakes in the world",
+      "description": "A glacial lake at about 4,900 m, reached on a hard side trip from Manang on the Annapurna Circuit. The trail is steep and exposed to rockfall in places, so it needs good weather and time to acclimatise.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "photography"
+      ],
+      "bestSeason": "Apr – May, Oct – Nov",
+      "altitudeM": 4919,
+      "recommendedDays": 4,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 320,
+        "hours": 18,
+        "mode": "Via Besisahar and Manang; the trek starts after that"
+      },
+      "lookup": "Tilicho Lake"
+    },
+    {
+      "slug": "sarangkot",
+      "name": "Sarangkot",
+      "district": "Kaski",
+      "category": "Viewpoint & nature",
+      "tagline": "A sunrise hill above Pokhara, also used for paragliding",
+      "description": "A hill north of Pokhara, famous for sunrise views of the Annapurna and Machhapuchhre ranges and as a take-off point for paragliding over Phewa Lake. It can be reached by road or on foot.",
+      "interests": [
+        "adventure",
+        "photography",
+        "nature",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1600,
+      "recommendedDays": 1,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 210,
+        "hours": 7,
+        "mode": "Via Pokhara, then a short taxi ride or a walk"
+      },
+      "municipality": "Pokhara Metropolitan City",
+      "lookup": "Sarangkot"
+    },
+    {
+      "slug": "ghalegaun",
+      "name": "Ghalegaun",
+      "district": "Lamjung",
+      "category": "Village & local life",
+      "tagline": "A Gurung homestay village with mountain views",
+      "description": "A Gurung village with a community homestay programme, terraced fields and views of the Annapurna and Manaslu ranges. Visitors can see Gurung dance and farm life. It is also reachable on a short walk near Besisahar.",
+      "interests": [
+        "culture",
+        "relaxation",
+        "photography"
+      ],
+      "bestSeason": "Oct – May",
+      "altitudeM": 2000,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 195,
+        "hours": 8,
+        "mode": "Bus or jeep to Besisahar, then a jeep or a walk"
+      },
+      "lookup": "Ghalegaun"
+    },
+    {
+      "slug": "sirubari",
+      "name": "Sirubari",
+      "district": "Syangja",
+      "category": "Village & local life",
+      "tagline": "A Gurung village that began Nepal's village homestays",
+      "description": "A Gurung village on a ridge in Syangja district, known as one of the first places in Nepal to host visitors in village homes. It has stone houses, farm life and views of the Annapurna range.",
+      "interests": [
+        "culture",
+        "relaxation",
+        "photography"
+      ],
+      "bestSeason": "Oct – May",
+      "altitudeM": 1600,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 270,
+        "hours": 10,
+        "mode": "Via Pokhara, then a road journey to Waling and a short drive or walk"
+      },
+      "lookup": "Sirubari"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "annapurna-circuit",
+      "name": "Thorong La Pass",
+      "type": "Trail / trek",
+      "description": "The highest point of the circuit, a long and cold crossing.",
+      "entryFee": null,
+      "lookup": "Thorong La"
+    },
+    {
+      "destination": "annapurna-circuit",
+      "name": "Annapurna Conservation Area",
+      "type": "Nature",
+      "description": "The large protected area that covers the whole circuit.",
+      "entryFee": null,
+      "lookup": "Annapurna Conservation Area"
+    },
+    {
+      "destination": "manang",
+      "name": "Gangapurna Lake",
+      "type": "Nature",
+      "description": "A glacial lake beside Manang village.",
+      "entryFee": null,
+      "lookup": "Gangapurna Lake"
+    },
+    {
+      "destination": "manang",
+      "name": "Braga Monastery",
+      "type": "Religious site",
+      "description": "An old cliff-side Buddhist monastery near Manang.",
+      "entryFee": null,
+      "lookup": "Braga Monastery"
+    },
+    {
+      "destination": "manang",
+      "name": "Ice Lake",
+      "type": "Nature",
+      "description": "A day walk above Braga, at about 4,600 m.",
+      "entryFee": null
+    },
+    {
+      "destination": "manang",
+      "name": "Manang Village",
+      "type": "Cultural",
+      "description": "A Tibetan-style stone village.",
+      "entryFee": null
+    },
+    {
+      "destination": "annapurna-base-camp",
+      "name": "Annapurna Base Camp",
+      "type": "Trail / trek",
+      "description": "The high camp in the sanctuary at the end of the trek.",
+      "entryFee": null,
+      "lookup": "Annapurna Base Camp"
+    },
+    {
+      "destination": "annapurna-base-camp",
+      "name": "Machhapuchhre Base Camp",
+      "type": "Trail / trek",
+      "description": "The camp below Machhapuchhre on the way to the sanctuary.",
+      "entryFee": null,
+      "lookup": "Machhapuchhre Base Camp"
+    },
+    {
+      "destination": "annapurna-base-camp",
+      "name": "Annapurna Sanctuary",
+      "type": "Nature",
+      "description": "The glacial basin ringed by high peaks.",
+      "entryFee": null,
+      "lookup": "Annapurna Sanctuary"
+    },
+    {
+      "destination": "poon-hill",
+      "name": "Poon Hill",
+      "type": "Viewpoint",
+      "description": "The sunrise viewpoint above Ghorepani.",
+      "entryFee": null,
+      "lookup": "Poon Hill"
+    },
+    {
+      "destination": "poon-hill",
+      "name": "Ghorepani",
+      "type": "Cultural",
+      "description": "A Magar village and tea-house stop with an old forest.",
+      "entryFee": null,
+      "lookup": "Ghorepani"
+    },
+    {
+      "destination": "manakamana",
+      "name": "Manakamana Temple",
+      "type": "Religious site",
+      "description": "The hill-top temple of the goddess Bhagwati.",
+      "entryFee": null,
+      "lookup": "Manakamana Temple"
+    },
+    {
+      "destination": "manakamana",
+      "name": "Manakamana Cable Car",
+      "type": "Other",
+      "description": "A cable car from Kurintar up to the temple hill.",
+      "entryFee": null,
+      "lookup": "Manakamana Cable Car"
+    },
+    {
+      "destination": "gorkha",
+      "name": "Gorkha Durbar",
+      "type": "Historical site",
+      "description": "The hill-top palace of the Shah kings' ancestors.",
+      "entryFee": null,
+      "lookup": "Gorkha Durbar"
+    },
+    {
+      "destination": "gorkha",
+      "name": "Gorkha Museum",
+      "type": "Museum",
+      "description": "A museum in the old palace area, about the history of the kingdom.",
+      "entryFee": null
+    },
+    {
+      "destination": "gorkha",
+      "name": "Gorakhkali Temple",
+      "type": "Religious site",
+      "description": "The temple of the goddess Gorakhkali, beside the palace.",
+      "entryFee": null
+    },
+    {
+      "destination": "manaslu",
+      "name": "Larkya La Pass",
+      "type": "Trail / trek",
+      "description": "The high pass that crosses the circuit.",
+      "entryFee": null,
+      "lookup": "Larkya La"
+    },
+    {
+      "destination": "manaslu",
+      "name": "Samagaon",
+      "type": "Cultural",
+      "description": "The main village of the upper valley, with a monastery.",
+      "entryFee": null,
+      "lookup": "Samagaun"
+    },
+    {
+      "destination": "manaslu",
+      "name": "Manaslu Conservation Area",
+      "type": "Nature",
+      "description": "The protected area around the mountain.",
+      "entryFee": null,
+      "lookup": "Manaslu Conservation Area"
+    },
+    {
+      "destination": "manaslu",
+      "name": "Birendra Lake",
+      "type": "Nature",
+      "description": "A glacial lake near Samagaon.",
+      "entryFee": null
+    },
+    {
+      "destination": "tsum-valley",
+      "name": "Mu Gompa",
+      "type": "Religious site",
+      "description": "A monastery near the border with Tibet.",
+      "entryFee": null,
+      "lookup": "Mu Gompa"
+    },
+    {
+      "destination": "tsum-valley",
+      "name": "Rachen Gompa",
+      "type": "Religious site",
+      "description": "A nunnery on the lower valley.",
+      "entryFee": null,
+      "lookup": "Rachen Gompa"
+    },
+    {
+      "destination": "begnas-rupa",
+      "name": "Begnas Lake",
+      "type": "Nature",
+      "description": "The larger of the two lakes, with boating and a lakeside walk.",
+      "entryFee": null,
+      "lookup": "Begnas Lake"
+    },
+    {
+      "destination": "begnas-rupa",
+      "name": "Rupa Lake",
+      "type": "Nature",
+      "description": "A smaller, quieter lake, known for fishing and birds.",
+      "entryFee": null,
+      "lookup": "Rupa Lake"
+    },
+    {
+      "destination": "kushma",
+      "name": "Kushma–Gyadi Suspension Bridge",
+      "type": "Adventure",
+      "description": "A long suspension footbridge across the Kali Gandaki river.",
+      "entryFee": null,
+      "lookup": "Kusma–Gyadi Suspension Bridge"
+    },
+    {
+      "destination": "dhorpatan",
+      "name": "Dhorpatan Hunting Reserve",
+      "type": "Wildlife",
+      "description": "The reserve itself, with meadows, forest and blue sheep.",
+      "entryFee": null,
+      "lookup": "Dhorpatan Hunting Reserve"
+    },
+    {
+      "destination": "muktinath",
+      "name": "Muktinath Temple",
+      "type": "Religious site",
+      "description": "The temple and its 108 water spouts.",
+      "entryFee": null,
+      "lookup": "Muktinath Temple"
+    },
+    {
+      "destination": "muktinath",
+      "name": "Jwala Mai Temple",
+      "type": "Religious site",
+      "description": "A shrine with a small flame that burns from the rock.",
+      "entryFee": null
+    },
+    {
+      "destination": "kagbeni",
+      "name": "Kagbeni Village",
+      "type": "Cultural",
+      "description": "The walled village, with a monastery and narrow lanes.",
+      "entryFee": null,
+      "lookup": "Kagbeni"
+    },
+    {
+      "destination": "kagbeni",
+      "name": "Kali Gandaki Riverbed",
+      "type": "Nature",
+      "description": "The dry riverbed where shaligram fossils are found.",
+      "entryFee": null
+    },
+    {
+      "destination": "upper-mustang",
+      "name": "Lo Manthang Walled City",
+      "type": "Historical site",
+      "description": "The old walled capital of the kingdom of Lo.",
+      "entryFee": null,
+      "lookup": "Lo Manthang"
+    },
+    {
+      "destination": "upper-mustang",
+      "name": "Thubchen Gompa",
+      "type": "Religious site",
+      "description": "A large old monastery in Lo Manthang.",
+      "entryFee": null,
+      "lookup": "Thubchen Gompa"
+    },
+    {
+      "destination": "upper-mustang",
+      "name": "Jampa Lhakhang",
+      "type": "Religious site",
+      "description": "An old temple in Lo Manthang, known for its wall paintings.",
+      "entryFee": null
+    },
+    {
+      "destination": "tilicho",
+      "name": "Tilicho Lake",
+      "type": "Nature",
+      "description": "The glacial lake at the end of the trail.",
+      "entryFee": null,
+      "lookup": "Tilicho Lake"
+    },
+    {
+      "destination": "tilicho",
+      "name": "Tilicho Base Camp",
+      "type": "Trail / trek",
+      "description": "The camp where most trekkers stay before the lake.",
+      "entryFee": null
+    },
+    {
+      "destination": "sarangkot",
+      "name": "Sarangkot Viewpoint",
+      "type": "Viewpoint",
+      "description": "The hill-top viewpoint for sunrise and the Annapurna range.",
+      "entryFee": null,
+      "lookup": "Sarangkot"
+    },
+    {
+      "destination": "sarangkot",
+      "name": "Paragliding from Sarangkot",
+      "type": "Adventure",
+      "description": "A tandem flight with a licensed pilot over Phewa Lake.",
+      "entryFee": null
+    },
+    {
+      "destination": "ghalegaun",
+      "name": "Ghalegaun Homestay Village",
+      "type": "Cultural",
+      "description": "A Gurung village that welcomes visitors in homes.",
+      "entryFee": null
+    },
+    {
+      "destination": "sirubari",
+      "name": "Sirubari Homestay Village",
+      "type": "Cultural",
+      "description": "A Gurung village with stone houses and home stays.",
+      "entryFee": null
+    }
+  ]
+}

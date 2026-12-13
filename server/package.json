@@ -12,6 +12,7 @@
     "db:verify": "node scripts/verifyConstraints.js",
     "seed:export": "node scripts/exportClientData.js",
     "seed:catalog": "node scripts/seedCatalog.js",
+    "data:locations": "node scripts/resolveLocations.js",
     "smoke:catalog": "node scripts/smokeCatalog.js",
     "admin:create": "node scripts/createAdmin.js"
   },

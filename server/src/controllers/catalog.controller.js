@@ -12,6 +12,14 @@ export const searchDestinations = asyncHandler(async (req, res) => {
   sendSuccess(res, items, { meta });
 });
 
+export const destinationFacets = asyncHandler(async (req, res) => {
+  sendSuccess(res, await catalog.getDestinationFacets());
+});
+
+export const nearbyDestinations = asyncHandler(async (req, res) => {
+  sendSuccess(res, await catalog.getNearbyDestinations(req.valid.params.id, req.valid.query));
+});
+
 export const getDestination = asyncHandler(async (req, res) => {
   sendSuccess(res, await catalog.getDestination(req.valid.params.id));
 });

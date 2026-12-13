@@ -10,7 +10,7 @@
 // the first field the user should fix.
 // ==========================================================================
 import { ACTIVITY_INTENSITIES, ACTIVITY_SLOTS } from "../data/activities";
-import { ATTRACTION_TYPES, PROVINCES } from "../data/adminData";
+import { ATTRACTION_TYPES, DESTINATION_CATEGORIES, PROVINCES } from "../data/adminData";
 import { BUDGET_TIERS, INTERESTS } from "../data/destinations";
 import { validateNumberRange } from "./validation";
 
@@ -61,6 +61,9 @@ export function validateDestination(values, others = []) {
   }
 
   if (!PROVINCES.includes(values.province)) errors.province = "Choose a province.";
+  if (values.district.trim().length > 60) errors.district = "District must be 60 characters or fewer.";
+  if (values.municipality.trim().length > 80) errors.municipality = "Municipality must be 80 characters or fewer.";
+  if (values.category && !DESTINATION_CATEGORIES.includes(values.category)) errors.category = "Choose a category from the list.";
 
   set("tagline", validateText(values.tagline, { label: "Tagline", min: 5, max: 100 }));
   set("description", validateText(values.description, { label: "Description", min: 20, max: 600 }));

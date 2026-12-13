@@ -10,6 +10,8 @@ import NotFound from "../pages/NotFound";
 // Everything below is loaded only when a visitor first opens it, so the
 // landing page stays small. The home page, its layout and the not-found
 // page stay in the main file because nearly every visit needs them.
+const Destinations = lazy(() => import("../pages/Destinations"));
+const DestinationDetails = lazy(() => import("../pages/DestinationDetails"));
 const Login = lazy(() => import("../pages/Login"));
 const Register = lazy(() => import("../pages/Register"));
 
@@ -48,6 +50,8 @@ export default function AppRoutes() {
         {/* Public site */}
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
+          <Route path="destinations" element={<Destinations />} />
+          <Route path="destinations/:slug" element={<DestinationDetails />} />
 
           {/* Only for signed-out visitors; signed-in users are redirected */}
           <Route element={<GuestRoute />}>

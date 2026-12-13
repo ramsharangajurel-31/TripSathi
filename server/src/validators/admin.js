@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   ACCOUNT_STATUSES,
   ATTRACTION_TYPES,
+  DESTINATION_CATEGORIES,
   INTENSITIES,
   INTERESTS,
   PROVINCES,
@@ -58,6 +59,8 @@ const destinationShape = {
   description: required(600, 20),
   province: z.enum(PROVINCES),
   district: text(60).optional(),
+  municipality: text(80).optional(),
+  category: z.enum(DESTINATION_CATEGORIES).optional(),
   region: text(60).optional(),
   location: point.nullable().optional(),
   images: z.array(image).max(10).optional(),

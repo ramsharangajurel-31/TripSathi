@@ -1,0 +1,1150 @@
+{
+  "patan": {
+    "latitude": 27.6833,
+    "longitude": 85.3333,
+    "approved": false,
+    "matched": "Lalitpur",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6647"
+  },
+  "bhaktapur": {
+    "latitude": 27.67222,
+    "longitude": 85.42778,
+    "approved": true,
+    "matched": "Bhaktapur",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q843138"
+  },
+  "changu-narayan": {
+    "latitude": 27.71639,
+    "longitude": 85.42778,
+    "approved": false,
+    "matched": "Changu Narayan Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1062150"
+  },
+  "panauti": {
+    "latitude": 27.58333,
+    "longitude": 85.51667,
+    "approved": true,
+    "matched": "Panauti",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2049147"
+  },
+  "dhulikhel": {
+    "latitude": 27.61667,
+    "longitude": 85.55,
+    "approved": true,
+    "matched": "Dhulikhel",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q576437"
+  },
+  "namobuddha": {
+    "latitude": 27.57111,
+    "longitude": 85.58417,
+    "approved": true,
+    "matched": "Namobuddha",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q96394821"
+  },
+  "shivapuri-nagarjun": {
+    "latitude": 27.795,
+    "longitude": 85.39,
+    "approved": true,
+    "matched": "Shivapuri Nagarjun National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3123431"
+  },
+  "godawari": {
+    "latitude": 27.59,
+    "longitude": 85.39,
+    "approved": true,
+    "matched": "Godawari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5576210"
+  },
+  "kakani": {
+    "latitude": 27.81667,
+    "longitude": 85.26667,
+    "approved": true,
+    "matched": "Kakani",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3418337"
+  },
+  "nuwakot": {
+    "latitude": 27.91667,
+    "longitude": 85.25,
+    "approved": false,
+    "matched": "Nuwakot District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28430"
+  },
+  "langtang": {
+    "latitude": 28.1738,
+    "longitude": 85.5531,
+    "approved": true,
+    "matched": "Langtang National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4351267"
+  },
+  "gosaikunda": {
+    "latitude": 28.08275,
+    "longitude": 85.41361,
+    "approved": true,
+    "matched": "Gosaikunda",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2565308"
+  },
+  "helambu": {
+    "latitude": 28.0188,
+    "longitude": 85.52528,
+    "approved": true,
+    "matched": "Helambu",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1519429"
+  },
+  "rolwaling": {
+    "latitude": 27.95,
+    "longitude": 86.33333,
+    "approved": true,
+    "matched": "Rolwaling Himal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7361436"
+  },
+  "kalinchowk": {
+    "latitude": 27.75778,
+    "longitude": 86.04139,
+    "approved": false,
+    "matched": "Kalinchowk Bhagwati Shrine",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13357831"
+  },
+  "sindhuligadhi": {
+    "latitude": 27.28076,
+    "longitude": 85.95538,
+    "approved": false,
+    "matched": "Sindhuligadhi War Museum",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q107695172"
+  },
+  "pharping": {
+    "latitude": 27.6,
+    "longitude": 85.26667,
+    "approved": true,
+    "matched": "Pharping",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4345800"
+  },
+  "bungamati": {
+    "latitude": 28.03333,
+    "longitude": 85.5,
+    "approved": true,
+    "matched": "Bungamati",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2608296"
+  },
+  "budhanilkantha": {
+    "latitude": 27.77583,
+    "longitude": 85.36194,
+    "approved": true,
+    "matched": "Budhanilkantha",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2385194"
+  },
+  "patan/patan-durbar-square": {
+    "latitude": 27.67307,
+    "longitude": 85.32571,
+    "approved": true,
+    "matched": "Patan Durbar Square",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7144236"
+  },
+  "patan/patan-museum": {
+    "latitude": 27.67344,
+    "longitude": 85.32522,
+    "approved": true,
+    "matched": "Patan Museum",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q17013603"
+  },
+  "patan/krishna-mandir": {
+    "latitude": 27.6736,
+    "longitude": 85.32492,
+    "approved": true,
+    "matched": "Krishna Mandir",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13183200"
+  },
+  "patan/golden-temple-hiranya-varna-mahavihar": {
+    "latitude": 27.67533,
+    "longitude": 85.32467,
+    "approved": true,
+    "matched": "Hiranya Varna Mahavihar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5769439"
+  },
+  "bhaktapur/bhaktapur-durbar-square": {
+    "latitude": 27.67218,
+    "longitude": 85.42845,
+    "approved": true,
+    "matched": "Bhaktapur Durbar Square",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4900869"
+  },
+  "bhaktapur/nyatapola-temple": {
+    "latitude": 27.6714,
+    "longitude": 85.4293,
+    "approved": false,
+    "matched": "Nyatapola Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1513892"
+  },
+  "changu-narayan/changu-narayan-temple": {
+    "latitude": 27.71639,
+    "longitude": 85.42778,
+    "approved": false,
+    "matched": "Changu Narayan Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1062150"
+  },
+  "panauti/indreshwar-mahadev-temple": {
+    "latitude": 27.58525,
+    "longitude": 85.51757,
+    "approved": true,
+    "matched": "Indreshwar Mahadev Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q108544599"
+  },
+  "namobuddha/namobuddha-stupa": {
+    "latitude": 27.57111,
+    "longitude": 85.58417,
+    "approved": true,
+    "matched": "Namobuddha",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q96394821"
+  },
+  "namobuddha/thrangu-tashi-yangtse-monastery": {
+    "latitude": 27.57111,
+    "longitude": 85.5825,
+    "approved": true,
+    "matched": "Thrangu Tashi Yangtse Monastery",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7797125"
+  },
+  "shivapuri-nagarjun/shivapuri-nagarjun-national-park": {
+    "latitude": 27.795,
+    "longitude": 85.39,
+    "approved": true,
+    "matched": "Shivapuri Nagarjun National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3123431"
+  },
+  "shivapuri-nagarjun/shivapuri-peak": {
+    "latitude": 27.81221,
+    "longitude": 85.38531,
+    "approved": true,
+    "matched": "Shivapuri Peak",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q31653178"
+  },
+  "shivapuri-nagarjun/sundarijal": {
+    "latitude": 27.7295,
+    "longitude": 85.40651,
+    "approved": true,
+    "matched": "Sundarijal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3415863"
+  },
+  "nuwakot/nuwakot-durbar-saat-tale": {
+    "latitude": 27.91376,
+    "longitude": 85.16475,
+    "approved": false,
+    "matched": "Nuwakot Palace",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q24960303"
+  },
+  "langtang/langtang-national-park": {
+    "latitude": 28.1738,
+    "longitude": 85.5531,
+    "approved": true,
+    "matched": "Langtang National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4351267"
+  },
+  "langtang/kyanjin-ri": {
+    "latitude": 28.21278,
+    "longitude": 85.6,
+    "approved": true,
+    "matched": "Kyanjin Ri",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q131765257"
+  },
+  "langtang/tserko-ri": {
+    "latitude": 28.21324,
+    "longitude": 85.60045,
+    "approved": true,
+    "matched": "Tserko Ri",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q106556789"
+  },
+  "gosaikunda/gosaikunda-lake": {
+    "latitude": 28.08275,
+    "longitude": 85.41361,
+    "approved": true,
+    "matched": "Gosaikunda",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2565308"
+  },
+  "helambu/sermathang": {
+    "latitude": 27.94432,
+    "longitude": 85.59508,
+    "approved": true,
+    "matched": "Sermathang",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q30675080"
+  },
+  "rolwaling/tsho-rolpa-lake": {
+    "latitude": 27.8667,
+    "longitude": 86.4667,
+    "approved": true,
+    "matched": "Tsho Rolpa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q248010"
+  },
+  "kalinchowk/kalinchowk-bhagawati-temple": {
+    "latitude": 27.75778,
+    "longitude": 86.04139,
+    "approved": false,
+    "matched": "Kalinchowk Bhagwati Shrine",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13357831"
+  },
+  "sindhuligadhi/sindhuli-gadhi-fort": {
+    "latitude": 27.28076,
+    "longitude": 85.95538,
+    "approved": false,
+    "matched": "Sindhuligadhi War Museum",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q107695172"
+  },
+  "pharping/dakshinkali-temple": {
+    "latitude": 27.58333,
+    "longitude": 85.25,
+    "approved": true,
+    "matched": "Dakshinkali Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5210100"
+  },
+  "bungamati/bungamati-village": {
+    "latitude": 28.03333,
+    "longitude": 85.5,
+    "approved": true,
+    "matched": "Bungamati",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2608296"
+  },
+  "bungamati/khokana-village": {
+    "latitude": 28.06667,
+    "longitude": 85.48333,
+    "approved": true,
+    "matched": "Khokana",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2603970"
+  },
+  "budhanilkantha/budhanilkantha-temple": {
+    "latitude": 27.77806,
+    "longitude": 85.36222,
+    "approved": true,
+    "matched": "Budhanilkantha Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1001415"
+  },
+  "annapurna-circuit": {
+    "latitude": 28.79467,
+    "longitude": 83.93737,
+    "approved": true,
+    "matched": "Annapurna Circuit",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q381683"
+  },
+  "manang": {
+    "latitude": 28.55194,
+    "longitude": 84.24083,
+    "approved": false,
+    "matched": "Manang District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28434"
+  },
+  "annapurna-base-camp": {
+    "latitude": 28.53006,
+    "longitude": 83.87795,
+    "approved": true,
+    "matched": "Annapurna Base Camp",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q135734974"
+  },
+  "poon-hill": {
+    "latitude": 28.40004,
+    "longitude": 83.68954,
+    "approved": true,
+    "matched": "Poon Hill",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q29015634"
+  },
+  "manakamana": {
+    "latitude": 27.90389,
+    "longitude": 84.58417,
+    "approved": true,
+    "matched": "Manakamana",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6746787"
+  },
+  "gorkha": {
+    "latitude": 28.28333,
+    "longitude": 84.68333,
+    "approved": false,
+    "matched": "Gorkha District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28476"
+  },
+  "manaslu": {
+    "latitude": 28.5,
+    "longitude": 84.83333,
+    "approved": true,
+    "matched": "Manaslu Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6747003"
+  },
+  "tsum-valley": {
+    "latitude": 28.7,
+    "longitude": 84.8,
+    "approved": true,
+    "matched": "Tsum Valley",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q98657828"
+  },
+  "begnas-rupa": {
+    "latitude": 28.17167,
+    "longitude": 84.1,
+    "approved": true,
+    "matched": "Begnas Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3451677"
+  },
+  "kushma": {
+    "latitude": 28.21806,
+    "longitude": 83.67944,
+    "approved": true,
+    "matched": "Kushma",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3429735"
+  },
+  "muktinath": {
+    "latitude": 28.8168,
+    "longitude": 83.8712,
+    "approved": true,
+    "matched": "Muktinath",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q11786543"
+  },
+  "kagbeni": {
+    "latitude": 28.83667,
+    "longitude": 83.78306,
+    "approved": true,
+    "matched": "Kagbeni",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7239055"
+  },
+  "upper-mustang": {
+    "latitude": 29.18306,
+    "longitude": 83.95611,
+    "approved": true,
+    "matched": "Lo Manthang",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2603964"
+  },
+  "ghalegaun": {
+    "latitude": 28.46389,
+    "longitude": 84.50556,
+    "approved": true,
+    "matched": "Ghalegaun",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q25098766"
+  },
+  "annapurna-circuit/thorong-la-pass": {
+    "latitude": 28.79361,
+    "longitude": 83.93889,
+    "approved": true,
+    "matched": "Thorong La",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q764344"
+  },
+  "annapurna-circuit/annapurna-conservation-area": {
+    "latitude": 28.78333,
+    "longitude": 83.96667,
+    "approved": true,
+    "matched": "Annapurna Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2982581"
+  },
+  "manang/gangapurna-lake": {
+    "latitude": 28.66389,
+    "longitude": 84.0175,
+    "approved": true,
+    "matched": "Gangapurna Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q106406206"
+  },
+  "annapurna-base-camp/annapurna-base-camp": {
+    "latitude": 28.53006,
+    "longitude": 83.87795,
+    "approved": true,
+    "matched": "Annapurna Base Camp",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q135734974"
+  },
+  "annapurna-base-camp/annapurna-sanctuary": {
+    "latitude": 28.53,
+    "longitude": 83.878,
+    "approved": true,
+    "matched": "Annapurna Sanctuary",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4768003"
+  },
+  "poon-hill/poon-hill": {
+    "latitude": 28.40004,
+    "longitude": 83.68954,
+    "approved": true,
+    "matched": "Poon Hill",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q29015634"
+  },
+  "poon-hill/ghorepani": {
+    "latitude": 28.39861,
+    "longitude": 83.69917,
+    "approved": true,
+    "matched": "Ghorepani",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5556953"
+  },
+  "manakamana/manakamana-temple": {
+    "latitude": 27.9,
+    "longitude": 84.58333,
+    "approved": true,
+    "matched": "Manakamana Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2385286"
+  },
+  "manaslu/larkya-la-pass": {
+    "latitude": 28.6407,
+    "longitude": 84.18234,
+    "approved": true,
+    "matched": "Larkya La",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q11752878"
+  },
+  "manaslu/manaslu-conservation-area": {
+    "latitude": 28.5,
+    "longitude": 84.83333,
+    "approved": true,
+    "matched": "Manaslu Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6747003"
+  },
+  "begnas-rupa/begnas-lake": {
+    "latitude": 28.17167,
+    "longitude": 84.1,
+    "approved": true,
+    "matched": "Begnas Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3451677"
+  },
+  "begnas-rupa/rupa-lake": {
+    "latitude": 28.14861,
+    "longitude": 84.11111,
+    "approved": true,
+    "matched": "Rupa Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3451065"
+  },
+  "muktinath/muktinath-temple": {
+    "latitude": 28.81667,
+    "longitude": 83.87083,
+    "approved": true,
+    "matched": "Muktinath Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1025465"
+  },
+  "kagbeni/kagbeni-village": {
+    "latitude": 28.83667,
+    "longitude": 83.78306,
+    "approved": true,
+    "matched": "Kagbeni",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7239055"
+  },
+  "upper-mustang/lo-manthang-walled-city": {
+    "latitude": 29.18306,
+    "longitude": 83.95611,
+    "approved": true,
+    "matched": "Lo Manthang",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2603964"
+  },
+  "tilicho/tilicho-lake": {
+    "latitude": 28.68333,
+    "longitude": 83.85667,
+    "approved": true,
+    "matched": "Tilicho Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q619766"
+  },
+  "sarangkot/sarangkot-viewpoint": {
+    "latitude": 28.24167,
+    "longitude": 83.96667,
+    "approved": true,
+    "matched": "Sarangkot",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q906285"
+  },
+  "rara-lake": {
+    "latitude": 29.52572,
+    "longitude": 82.09021,
+    "approved": true,
+    "matched": "Rara Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2120180"
+  },
+  "shey-phoksundo": {
+    "latitude": 29.3581,
+    "longitude": 82.8456,
+    "approved": true,
+    "matched": "Shey Phoksundo National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3236458"
+  },
+  "jumla": {
+    "latitude": 29.27528,
+    "longitude": 82.18333,
+    "approved": false,
+    "matched": "Jumla District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28619"
+  },
+  "surkhet": {
+    "latitude": 28.6,
+    "longitude": 81.63333,
+    "approved": true,
+    "matched": "Birendranagar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q865146"
+  },
+  "simikot": {
+    "latitude": 29.96667,
+    "longitude": 81.83333,
+    "approved": true,
+    "matched": "Simikot",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2152374"
+  },
+  "dullu": {
+    "latitude": 28.86,
+    "longitude": 81.62,
+    "approved": true,
+    "matched": "Dullu",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3411696"
+  },
+  "rara-lake/rara-lake": {
+    "latitude": 29.52572,
+    "longitude": 82.09021,
+    "approved": true,
+    "matched": "Rara Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2120180"
+  },
+  "rara-lake/rara-national-park": {
+    "latitude": 29.49167,
+    "longitude": 82.07222,
+    "approved": true,
+    "matched": "Rara National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3505873"
+  },
+  "shey-phoksundo/phoksundo-lake": {
+    "latitude": 29.2,
+    "longitude": 82.95222,
+    "approved": true,
+    "matched": "Phoksundo Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3215132"
+  },
+  "shey-phoksundo/ringmo-village": {
+    "latitude": 29.17333,
+    "longitude": 82.93667,
+    "approved": true,
+    "matched": "Ringmo",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7334938"
+  },
+  "shey-phoksundo/shey-phoksundo-national-park": {
+    "latitude": 29.3581,
+    "longitude": 82.8456,
+    "approved": true,
+    "matched": "Shey Phoksundo National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3236458"
+  },
+  "jumla/chandannath-temple": {
+    "latitude": 29.27421,
+    "longitude": 82.18351,
+    "approved": true,
+    "matched": "Chandannath Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5070967"
+  },
+  "jumla/sinja-valley": {
+    "latitude": 29.32444,
+    "longitude": 81.9825,
+    "approved": true,
+    "matched": "Sinja Valley",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7524492"
+  },
+  "surkhet/kakrebihar": {
+    "latitude": 28.91667,
+    "longitude": 82.06667,
+    "approved": false,
+    "matched": "Kankre Bihar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13179941"
+  },
+  "surkhet/bulbule-lake": {
+    "latitude": 28.58139,
+    "longitude": 81.61944,
+    "approved": true,
+    "matched": "Bulbule Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q19681783"
+  },
+  "limi-valley/rinchenling-monastery": {
+    "latitude": 30.22364,
+    "longitude": 81.51361,
+    "approved": false,
+    "matched": "Rinchenling monastery",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q104850862"
+  },
+  "dullu/dullu-kirtikhamb": {
+    "latitude": 28.86,
+    "longitude": 81.62,
+    "approved": true,
+    "matched": "Dullu",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3411696"
+  },
+  "kanchenjunga-region": {
+    "latitude": 27.7155,
+    "longitude": 87.9282,
+    "approved": true,
+    "matched": "Kanchenjunga Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q11060571"
+  },
+  "pathibhara": {
+    "latitude": 27.42944,
+    "longitude": 87.76772,
+    "approved": false,
+    "matched": "Pathibhara",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7144777"
+  },
+  "maipokhari": {
+    "latitude": 27.00694,
+    "longitude": 87.93,
+    "approved": true,
+    "matched": "Mai Pokhari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6735168"
+  },
+  "koshi-tappu": {
+    "latitude": 26.65,
+    "longitude": 87,
+    "approved": true,
+    "matched": "Koshi Tappu Wildlife Reserve",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6433109"
+  },
+  "satasidham": {
+    "latitude": 26.66,
+    "longitude": 87.84,
+    "approved": true,
+    "matched": "Satasidham",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3422867"
+  },
+  "dharan": {
+    "latitude": 26.81667,
+    "longitude": 87.26667,
+    "approved": true,
+    "matched": "Dharan",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q8254"
+  },
+  "dhankuta": {
+    "latitude": 26.98139,
+    "longitude": 87.34333,
+    "approved": false,
+    "matched": "Dhankuta District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28081"
+  },
+  "makalu-barun": {
+    "latitude": 27.75693,
+    "longitude": 87.11363,
+    "approved": true,
+    "matched": "Makalu Barun National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q964013"
+  },
+  "salpa-pokhari": {
+    "latitude": 27.44639,
+    "longitude": 86.93361,
+    "approved": true,
+    "matched": "Salpa Pokhari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q19712712"
+  },
+  "gokyo": {
+    "latitude": 27.98028,
+    "longitude": 86.66861,
+    "approved": true,
+    "matched": "Gokyo Lakes",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q135524"
+  },
+  "bhojpur": {
+    "latitude": 27.1725,
+    "longitude": 87.04806,
+    "approved": false,
+    "matched": "Bhojpur District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2284812"
+  },
+  "kanchenjunga-region/ghunsa-village": {
+    "latitude": 27.66667,
+    "longitude": 87.93333,
+    "approved": true,
+    "matched": "Ghunsa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q15221634"
+  },
+  "kanchenjunga-region/kanchenjunga-conservation-area": {
+    "latitude": 27.7155,
+    "longitude": 87.9282,
+    "approved": true,
+    "matched": "Kanchenjunga Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q11060571"
+  },
+  "pathibhara/pathibhara-devi-temple": {
+    "latitude": 27.42944,
+    "longitude": 87.76772,
+    "approved": false,
+    "matched": "Pathibhara",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7144777"
+  },
+  "maipokhari/maipokhari-lake": {
+    "latitude": 27.00694,
+    "longitude": 87.93,
+    "approved": true,
+    "matched": "Mai Pokhari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6735168"
+  },
+  "koshi-tappu/koshi-tappu-wildlife-reserve": {
+    "latitude": 26.65,
+    "longitude": 87,
+    "approved": true,
+    "matched": "Koshi Tappu Wildlife Reserve",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6433109"
+  },
+  "koshi-tappu/koshi-barrage": {
+    "latitude": 26.5263,
+    "longitude": 86.9269,
+    "approved": true,
+    "matched": "Koshi Barrage",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6433103"
+  },
+  "satasidham/satasidham-temple-complex": {
+    "latitude": 26.66,
+    "longitude": 87.84,
+    "approved": true,
+    "matched": "Satasidham",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3422867"
+  },
+  "dharan/dantakali-temple": {
+    "latitude": 26.8186,
+    "longitude": 87.2909,
+    "approved": true,
+    "matched": "Dantakali Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q60786069"
+  },
+  "dharan/bhedetar": {
+    "latitude": 26.85833,
+    "longitude": 87.32083,
+    "approved": true,
+    "matched": "Bhedetar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7917941"
+  },
+  "makalu-barun/makalu-barun-national-park": {
+    "latitude": 27.75693,
+    "longitude": 87.11363,
+    "approved": true,
+    "matched": "Makalu Barun National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q964013"
+  },
+  "makalu-barun/barun-valley": {
+    "latitude": 27.76667,
+    "longitude": 87.15,
+    "approved": true,
+    "matched": "Barun Valley",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4865916"
+  },
+  "salpa-pokhari/salpa-pokhari": {
+    "latitude": 27.44639,
+    "longitude": 86.93361,
+    "approved": true,
+    "matched": "Salpa Pokhari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q19712712"
+  },
+  "gokyo/gokyo-lakes": {
+    "latitude": 27.98028,
+    "longitude": 86.66861,
+    "approved": true,
+    "matched": "Gokyo Lakes",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q135524"
+  },
+  "gokyo/gokyo-ri": {
+    "latitude": 27.96111,
+    "longitude": 86.68333,
+    "approved": true,
+    "matched": "Gokyo Ri",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4141286"
+  },
+  "gokyo/ngozumpa-glacier": {
+    "latitude": 27.99167,
+    "longitude": 86.69167,
+    "approved": true,
+    "matched": "Ngozumpa Glacier",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7022650"
+  },
+  "bhojpur/hatuwagadhi-fort": {
+    "latitude": 27.02154,
+    "longitude": 87.12086,
+    "approved": true,
+    "matched": "Hatuwagadhi",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q55075056"
+  },
+  "tilaurakot": {
+    "latitude": 27.58,
+    "longitude": 83.08,
+    "approved": true,
+    "matched": "Tilaurakot",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3417973"
+  },
+  "gotihawa": {
+    "latitude": 27.51,
+    "longitude": 83.03,
+    "approved": true,
+    "matched": "Gotihawa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3425576"
+  },
+  "ramgram": {
+    "latitude": 27.49778,
+    "longitude": 83.68111,
+    "approved": true,
+    "matched": "Ramagrama stupa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7288751"
+  },
+  "tansen": {
+    "latitude": 27.86667,
+    "longitude": 83.55,
+    "approved": true,
+    "matched": "Tansen",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1499762"
+  },
+  "rani-mahal": {
+    "latitude": 27.9264,
+    "longitude": 83.5278,
+    "approved": false,
+    "matched": "Ranighat Palace",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13185406"
+  },
+  "resunga": {
+    "latitude": 28.06667,
+    "longitude": 83.25,
+    "approved": false,
+    "matched": "Resunga Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q20669600"
+  },
+  "bardia-national-park": {
+    "latitude": 28.47,
+    "longitude": 81.47,
+    "approved": true,
+    "matched": "Bardiya National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q808021"
+  },
+  "banke-national-park": {
+    "latitude": 28.1911,
+    "longitude": 81.9128,
+    "approved": true,
+    "matched": "Banke National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3695702"
+  },
+  "nepalgunj": {
+    "latitude": 28.05,
+    "longitude": 81.61667,
+    "approved": true,
+    "matched": "Nepalgunj",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1025462"
+  },
+  "butwal": {
+    "latitude": 27.7,
+    "longitude": 83.45,
+    "approved": true,
+    "matched": "Butwal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q11283"
+  },
+  "tilaurakot/tilaurakot-archaeological-site": {
+    "latitude": 27.58,
+    "longitude": 83.08,
+    "approved": true,
+    "matched": "Tilaurakot",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3417973"
+  },
+  "gotihawa/ashoka-pillar-gotihawa": {
+    "latitude": 27.51,
+    "longitude": 83.03,
+    "approved": true,
+    "matched": "Gotihawa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3425576"
+  },
+  "ramgram/ramgram-stupa": {
+    "latitude": 27.49778,
+    "longitude": 83.68111,
+    "approved": true,
+    "matched": "Ramagrama stupa",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7288751"
+  },
+  "tansen/tansen-durbar": {
+    "latitude": 27.86736,
+    "longitude": 83.54514,
+    "approved": true,
+    "matched": "Tansen Durbar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q19678683"
+  },
+  "rani-mahal/rani-mahal": {
+    "latitude": 27.9264,
+    "longitude": 83.5278,
+    "approved": false,
+    "matched": "Ranighat Palace",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13185406"
+  },
+  "resunga/resunga-hill": {
+    "latitude": 28.06667,
+    "longitude": 83.25,
+    "approved": false,
+    "matched": "Resunga Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q20669600"
+  },
+  "bardia-national-park/bardia-national-park": {
+    "latitude": 28.47,
+    "longitude": 81.47,
+    "approved": true,
+    "matched": "Bardiya National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q808021"
+  },
+  "banke-national-park/banke-national-park": {
+    "latitude": 28.1911,
+    "longitude": 81.9128,
+    "approved": true,
+    "matched": "Banke National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3695702"
+  },
+  "swargadwari/swargadwari-temple": {
+    "latitude": 28.15,
+    "longitude": 82.64,
+    "approved": false,
+    "matched": "Swargadwarikhal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3424826"
+  },
+  "janakpur": {
+    "latitude": 26.71222,
+    "longitude": 85.92167,
+    "approved": false,
+    "matched": "Janakpurdham",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q378649"
+  },
+  "dhanushadham": {
+    "latitude": 26.84,
+    "longitude": 86.07,
+    "approved": false,
+    "matched": "Dhanusadham",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3414091"
+  },
+  "gadhimai": {
+    "latitude": 26.9932,
+    "longitude": 85.0466,
+    "approved": false,
+    "matched": "Gadhimai",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5516371"
+  },
+  "simraungadh": {
+    "latitude": 26.88934,
+    "longitude": 85.11682,
+    "approved": true,
+    "matched": "Simraungadh",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q21013701"
+  },
+  "birgunj": {
+    "latitude": 27,
+    "longitude": 84.86667,
+    "approved": true,
+    "matched": "Birgunj",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q8252"
+  },
+  "jaleshwar": {
+    "latitude": 26.65,
+    "longitude": 85.8,
+    "approved": true,
+    "matched": "Jaleshwar",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2514515"
+  },
+  "janakpur/janaki-mandir": {
+    "latitude": 26.7304,
+    "longitude": 85.9257,
+    "approved": true,
+    "matched": "Janaki Mandir",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3161830"
+  },
+  "dhanushadham/dhanushadham-temple": {
+    "latitude": 26.84,
+    "longitude": 86.07,
+    "approved": false,
+    "matched": "Dhanusadham",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3414091"
+  },
+  "gadhimai/gadhimai-temple": {
+    "latitude": 26.9932,
+    "longitude": 85.0466,
+    "approved": false,
+    "matched": "Gadhimai",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5516371"
+  },
+  "simraungadh/simraungadh-fort-ruins": {
+    "latitude": 26.88934,
+    "longitude": 85.11682,
+    "approved": true,
+    "matched": "Simraungadh",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q21013701"
+  },
+  "shuklaphanta-national-park": {
+    "latitude": 28.8402,
+    "longitude": 80.229,
+    "approved": true,
+    "matched": "Shuklaphanta National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1573525"
+  },
+  "khaptad-national-park": {
+    "latitude": 29.27,
+    "longitude": 80.99,
+    "approved": true,
+    "matched": "Khaptad national park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2625399"
+  },
+  "api-nampa": {
+    "latitude": 29.875,
+    "longitude": 80.766,
+    "approved": true,
+    "matched": "Api Nampa Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q15183286"
+  },
+  "badimalika": {
+    "latitude": 29.34692,
+    "longitude": 81.47749,
+    "approved": true,
+    "matched": "Badimalika Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13183742"
+  },
+  "ramaroshan": {
+    "latitude": 29.2035,
+    "longitude": 81.4214,
+    "approved": false,
+    "matched": "Ramaroshan Rural Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q65410585"
+  },
+  "ghodaghodi-lake": {
+    "latitude": 28.68417,
+    "longitude": 80.94528,
+    "approved": true,
+    "matched": "Ghodaghodi Tal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5556813"
+  },
+  "dipayal-silgadhi": {
+    "latitude": 29.26667,
+    "longitude": 80.93333,
+    "approved": true,
+    "matched": "Dipayal Silgadhi",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2514694"
+  },
+  "dadeldhura": {
+    "latitude": 29.3,
+    "longitude": 80.58333,
+    "approved": false,
+    "matched": "Dadeldhura District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28594"
+  },
+  "shuklaphanta-national-park/shuklaphanta-national-park": {
+    "latitude": 28.8402,
+    "longitude": 80.229,
+    "approved": true,
+    "matched": "Shuklaphanta National Park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1573525"
+  },
+  "shuklaphanta-national-park/jhilmila-lake": {
+    "latitude": 29.06802,
+    "longitude": 80.18464,
+    "approved": true,
+    "matched": "Jhilmila Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q25099701"
+  },
+  "khaptad-national-park/khaptad-national-park": {
+    "latitude": 29.27,
+    "longitude": 80.99,
+    "approved": true,
+    "matched": "Khaptad national park",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2625399"
+  },
+  "api-nampa/api-nampa-conservation-area": {
+    "latitude": 29.875,
+    "longitude": 80.766,
+    "approved": true,
+    "matched": "Api Nampa Conservation Area",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q15183286"
+  },
+  "badimalika/badimalika-temple": {
+    "latitude": 29.34692,
+    "longitude": 81.47749,
+    "approved": true,
+    "matched": "Badimalika Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q13183742"
+  },
+  "ramaroshan/ramaroshan-hills": {
+    "latitude": 29.2035,
+    "longitude": 81.4214,
+    "approved": false,
+    "matched": "Ramaroshan Rural Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q65410585"
+  },
+  "ghodaghodi-lake/ghodaghodi-lake": {
+    "latitude": 28.68417,
+    "longitude": 80.94528,
+    "approved": true,
+    "matched": "Ghodaghodi Tal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5556813"
+  }
+}

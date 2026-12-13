@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
+import { NEPAL_BOUNDS, addNepalBasemap, lockMinZoomToNepal } from "../../utils/mapStyle";
 import "leaflet/dist/leaflet.css";
 import "../trip/tripMap.css";
 
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /**
  * A map of Nepal with one pin per destination. Loaded on demand by ExploreMap.
@@ -27,7 +26,7 @@ export default function NepalMap({ places, getWeather, onPlan }) {
 
   useEffect(() => {
     const map = L.map(containerRef.current, { scrollWheelZoom: false });
-    L.tileLayer(TILES, { maxZoom: 18, attribution: ATTRIBUTION }).addTo(map);
+    addNepalBasemap(map);
 
     // Popup content is built from text nodes only: a name can never be read as HTML.
     const buildPopup = (place) => {
@@ -63,7 +62,7 @@ export default function NepalMap({ places, getWeather, onPlan }) {
       return box;
     };
 
-    const points = places.map((place) => {
+    places.forEach((place) => {
       L.marker([place.latitude, place.longitude], {
         title: place.name,
         icon: L.divIcon({
@@ -75,11 +74,11 @@ export default function NepalMap({ places, getWeather, onPlan }) {
       })
         .addTo(map)
         .bindPopup(() => buildPopup(place));
-
-      return [place.latitude, place.longitude];
     });
 
-    if (points.length > 0) map.fitBounds(points, { padding: [30, 30], maxZoom: 9 });
+    // Always show all of Nepal, and never zoom out beyond it.
+    map.fitBounds(NEPAL_BOUNDS);
+    lockMinZoomToNepal(map);
 
     return () => map.remove();
   }, [places]);

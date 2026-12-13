@@ -1,0 +1,444 @@
+{
+  "province": "Lumbini Province",
+  "destinations": [
+    {
+      "slug": "tilaurakot",
+      "name": "Tilaurakot",
+      "district": "Kapilvastu",
+      "category": "Heritage & culture",
+      "tagline": "Ruins linked to the childhood of Siddhartha Gautama",
+      "description": "An archaeological site in Kapilvastu district, identified by many scholars as the ancient city of Kapilavastu where Siddhartha Gautama, the future Buddha, grew up. Brick walls, gateways and a stupa can be seen, and a small museum stands nearby. It combines well with Lumbini.",
+      "interests": [
+        "historical",
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 310,
+        "hours": 9,
+        "mode": "Flight to Bhairahawa, then road; or a long road journey"
+      },
+      "lookup": "Tilaurakot"
+    },
+    {
+      "slug": "gotihawa",
+      "name": "Gotihawa",
+      "district": "Kapilvastu",
+      "category": "Heritage & culture",
+      "tagline": "A broken Ashoka pillar beside a Buddhist stupa",
+      "description": "A small Buddhist site in Kapilvastu with the stump of an Ashoka pillar and a large mound thought to hold a stupa. It is associated with the birthplace of Krakuchchhanda, an earlier Buddha in the tradition. It is a quiet stop on a tour of the ancient sites near Lumbini.",
+      "interests": [
+        "historical",
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 320,
+        "hours": 10,
+        "mode": "Flight to Bhairahawa, then road; or a long road journey"
+      },
+      "lookup": "Gotihawa"
+    },
+    {
+      "slug": "ramgram",
+      "name": "Ramgram Stupa",
+      "district": "Parasi",
+      "category": "Religious & pilgrimage",
+      "tagline": "A relic stupa left undisturbed since ancient times",
+      "description": "A brick stupa in Parasi district, said to hold relics of the Buddha that have never been moved, and a Buddhist pilgrimage site. A monastery and a small park stand around the mound. It is on the Lumbini pilgrimage circuit.",
+      "interests": [
+        "religious",
+        "historical",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 250,
+        "hours": 7,
+        "mode": "Road via Narayanghat and the East–West Highway"
+      },
+      "municipality": "Ramgram Municipality",
+      "lookup": "Ramagrama stupa"
+    },
+    {
+      "slug": "tansen",
+      "name": "Tansen",
+      "district": "Palpa",
+      "category": "Heritage & culture",
+      "tagline": "A hill town of old Newar lanes and mountain views",
+      "description": "A hill town on the Siddhartha Highway, once the seat of the Palpa kingdom, with steep brick lanes, a palace and an old bazaar. It is known for Palpali dhaka cloth, and Srinagar Hill above the town gives views toward the Himalaya.",
+      "interests": [
+        "culture",
+        "historical",
+        "food",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1370,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 300,
+        "hours": 10,
+        "mode": "Road via Butwal and the Siddhartha Highway"
+      },
+      "municipality": "Tansen Municipality",
+      "lookup": "Tansen"
+    },
+    {
+      "slug": "rani-mahal",
+      "name": "Rani Mahal",
+      "district": "Palpa",
+      "category": "Heritage & culture",
+      "tagline": "A riverside palace built as a memorial",
+      "description": "A neoclassical palace on the bank of the Kali Gandaki river, built in the late 19th century by a Rana governor of Palpa in memory of his wife. It has been restored and stands in a quiet spot reached by a rough road or a river-side walk from Tansen.",
+      "interests": [
+        "historical",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 400,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 340,
+        "hours": 11,
+        "mode": "Road via Tansen, then a rough road to Rani Ghat"
+      },
+      "lookup": "Rani Mahal"
+    },
+    {
+      "slug": "resunga",
+      "name": "Resunga",
+      "district": "Gulmi",
+      "category": "Religious & pilgrimage",
+      "tagline": "A sacred hill with views over the western hills",
+      "description": "A forested hill above Tamghas, sacred to Hindus, with a temple at the top. On clear days the summit gives wide views of the Dhaulagiri and Annapurna ranges and the Kali Gandaki valley.",
+      "interests": [
+        "religious",
+        "nature",
+        "trekking",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 2200,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 350,
+        "hours": 12,
+        "mode": "Road via Butwal and Tamghas"
+      },
+      "municipality": "Resunga Municipality",
+      "lookup": "Resunga"
+    },
+    {
+      "slug": "ridi",
+      "name": "Ridi Bazaar",
+      "district": "Gulmi",
+      "category": "Religious & pilgrimage",
+      "tagline": "A pilgrimage town at the meeting of two rivers",
+      "description": "A small town on the Kali Gandaki river, famed for the Rishikesh temple and for the meeting point of the Ridi and Kali Gandaki rivers. A large fair is held here at Makar Sankranti, and pilgrims bathe at the confluence.",
+      "interests": [
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 400,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 350,
+        "hours": 11,
+        "mode": "Road via Tansen and Ridi Bazaar"
+      },
+      "lookup": "Ridi Bazaar"
+    },
+    {
+      "slug": "bardia-national-park",
+      "name": "Bardia National Park",
+      "district": "Bardiya",
+      "category": "National park & wildlife",
+      "tagline": "Nepal's largest lowland park, for tigers and rhinos",
+      "description": "A large protected area in the far west of the Terai, with sal forest, grassland and the Karnali river. It is known for tigers and has rhinos, wild elephants and the Gangetic dolphin. Visits are by jeep, on foot and by boat, and many lodges are near Thakurdwara.",
+      "interests": [
+        "wildlife",
+        "nature",
+        "adventure",
+        "photography"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 150,
+      "recommendedDays": 3,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 540,
+        "hours": 12,
+        "mode": "Flight to Nepalgunj, then about 2.5 h by road; or a long road journey"
+      },
+      "municipality": "Thakurbaba Municipality",
+      "lookup": "Bardiya National Park"
+    },
+    {
+      "slug": "banke-national-park",
+      "name": "Banke National Park",
+      "district": "Banke",
+      "category": "National park & wildlife",
+      "tagline": "A newer park beside Bardia, with quieter trails",
+      "description": "A national park in the western Terai, next to Bardia National Park, which protects forest, grassland and the Chure hills. It has tigers, leopards and many birds, and is quieter than its neighbour, so most visits are by guided jeep or on foot.",
+      "interests": [
+        "wildlife",
+        "nature",
+        "adventure"
+      ],
+      "bestSeason": "Nov – Apr",
+      "altitudeM": 300,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 520,
+        "hours": 12,
+        "mode": "Flight to Nepalgunj, then about 1 h by road"
+      },
+      "lookup": "Banke National Park"
+    },
+    {
+      "slug": "nepalgunj",
+      "name": "Nepalgunj",
+      "district": "Banke",
+      "category": "Heritage & culture",
+      "tagline": "The western Terai's main city and gateway to Bardia",
+      "description": "A large city on the Indian border and the main gateway to Bardia and the far west. It has the Bageshwari temple, a busy bazaar and the airport that serves Bardia, Humla and Jumla. Most visitors stay a night here or pass through.",
+      "interests": [
+        "culture",
+        "food",
+        "religious"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 150,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 530,
+        "hours": 1,
+        "mode": "Flight (about 55 min) or a long road journey (about 11 h)"
+      },
+      "municipality": "Nepalgunj Sub-Metropolitan City",
+      "lookup": "Nepalgunj"
+    },
+    {
+      "slug": "swargadwari",
+      "name": "Swargadwari",
+      "district": "Pyuthan",
+      "category": "Religious & pilgrimage",
+      "tagline": "A hill-top Hindu shrine reached on foot or by road",
+      "description": "A Hindu pilgrimage site on a high ridge in Pyuthan, known for its temple and for the many pilgrims who walk there at festival times. The setting is quiet, with views over the western hills.",
+      "interests": [
+        "religious",
+        "trekking",
+        "nature"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 2000,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 420,
+        "hours": 14,
+        "mode": "Road via Butwal and Pyuthan, then a short walk"
+      },
+      "lookup": "Swargadwari"
+    },
+    {
+      "slug": "butwal",
+      "name": "Butwal",
+      "district": "Rupandehi",
+      "category": "Heritage & culture",
+      "tagline": "A hill-foot trade city and gateway to Palpa and Lumbini",
+      "description": "A busy city where the Siddhartha Highway meets the East–West Highway, and the usual road stop between Kathmandu or Pokhara and Lumbini. It has the Siddhababa temple above the city and a lively market with good local food.",
+      "interests": [
+        "culture",
+        "food",
+        "religious"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 150,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 275,
+        "hours": 8,
+        "mode": "Road via Narayanghat"
+      },
+      "municipality": "Butwal Sub-Metropolitan City",
+      "lookup": "Butwal"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "tilaurakot",
+      "name": "Tilaurakot Archaeological Site",
+      "type": "Historical site",
+      "description": "The brick walls, gateways and stupa of the ancient city.",
+      "entryFee": null,
+      "lookup": "Tilaurakot"
+    },
+    {
+      "destination": "tilaurakot",
+      "name": "Kapilvastu Museum",
+      "type": "Museum",
+      "description": "A small museum near the site, with finds from the excavations.",
+      "entryFee": null
+    },
+    {
+      "destination": "gotihawa",
+      "name": "Ashoka Pillar, Gotihawa",
+      "type": "Historical site",
+      "description": "The stump of an Ashoka pillar beside a large mound.",
+      "entryFee": null,
+      "lookup": "Gotihawa"
+    },
+    {
+      "destination": "ramgram",
+      "name": "Ramgram Stupa",
+      "type": "Religious site",
+      "description": "The relic stupa on the Lumbini pilgrimage circuit.",
+      "entryFee": null,
+      "lookup": "Ramagrama stupa"
+    },
+    {
+      "destination": "tansen",
+      "name": "Srinagar Hill",
+      "type": "Viewpoint",
+      "description": "A forested hill above the town, with views toward the Himalaya.",
+      "entryFee": null,
+      "lookup": "Srinagar Hill"
+    },
+    {
+      "destination": "tansen",
+      "name": "Tansen Durbar",
+      "type": "Historical site",
+      "description": "The old palace of the Palpa rulers, since rebuilt.",
+      "entryFee": null,
+      "lookup": "Tansen Durbar"
+    },
+    {
+      "destination": "tansen",
+      "name": "Tansen Bazaar",
+      "type": "Cultural",
+      "description": "Steep brick lanes with shops selling dhaka cloth and metalware.",
+      "entryFee": null
+    },
+    {
+      "destination": "rani-mahal",
+      "name": "Rani Mahal",
+      "type": "Historical site",
+      "description": "The restored riverside palace.",
+      "entryFee": null,
+      "lookup": "Rani Mahal"
+    },
+    {
+      "destination": "rani-mahal",
+      "name": "Kali Gandaki at Rani Ghat",
+      "type": "Nature",
+      "description": "The river beside the palace, with a quiet bank for walking.",
+      "entryFee": null
+    },
+    {
+      "destination": "resunga",
+      "name": "Resunga Hill",
+      "type": "Viewpoint",
+      "description": "The summit, with views of the Dhaulagiri and Annapurna ranges.",
+      "entryFee": null,
+      "lookup": "Resunga"
+    },
+    {
+      "destination": "resunga",
+      "name": "Resunga Temple",
+      "type": "Religious site",
+      "description": "A Hindu temple on the hill, reached on foot.",
+      "entryFee": null
+    },
+    {
+      "destination": "ridi",
+      "name": "Rishikesh Temple, Ridi",
+      "type": "Religious site",
+      "description": "An old Vishnu temple that draws pilgrims.",
+      "entryFee": null,
+      "lookup": "Ridi Rishikesh"
+    },
+    {
+      "destination": "ridi",
+      "name": "Ridi Triveni",
+      "type": "Religious site",
+      "description": "The meeting point of the Ridi and Kali Gandaki rivers, used for bathing.",
+      "entryFee": null
+    },
+    {
+      "destination": "bardia-national-park",
+      "name": "Bardia National Park",
+      "type": "Wildlife",
+      "description": "The protected area, entered from Thakurdwara.",
+      "entryFee": null,
+      "lookup": "Bardiya National Park"
+    },
+    {
+      "destination": "bardia-national-park",
+      "name": "Karnali River Dolphin Watching",
+      "type": "Wildlife",
+      "description": "A guided trip on the Karnali river to look for Gangetic dolphins.",
+      "entryFee": null
+    },
+    {
+      "destination": "bardia-national-park",
+      "name": "Tharu Village Visit",
+      "type": "Cultural",
+      "description": "A visit to a Tharu village near the park, to see homes and daily life.",
+      "entryFee": null
+    },
+    {
+      "destination": "banke-national-park",
+      "name": "Banke National Park",
+      "type": "Wildlife",
+      "description": "The protected forest and grassland beside Bardia.",
+      "entryFee": null,
+      "lookup": "Banke National Park"
+    },
+    {
+      "destination": "nepalgunj",
+      "name": "Bageshwari Temple",
+      "type": "Religious site",
+      "description": "A well-known temple of the goddess Bageshwari in the city.",
+      "entryFee": null,
+      "lookup": "Bageshwari Temple"
+    },
+    {
+      "destination": "swargadwari",
+      "name": "Swargadwari Temple",
+      "type": "Religious site",
+      "description": "The ridge-top Hindu shrine.",
+      "entryFee": null,
+      "lookup": "Swargadwari"
+    },
+    {
+      "destination": "butwal",
+      "name": "Siddhababa Temple",
+      "type": "Religious site",
+      "description": "A temple on a hill above the city, beside the highway.",
+      "entryFee": null,
+      "lookup": "Siddhababa"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "province": "Sudurpashchim Province",
+  "destinations": [
+    {
+      "slug": "shuklaphanta-national-park",
+      "name": "Shuklaphanta National Park",
+      "district": "Kanchanpur",
+      "category": "National park & wildlife",
+      "tagline": "Open grassland, home to the largest herd of swamp deer",
+      "description": "A national park in the far south-west of Nepal, with some of the largest open grasslands in the Terai. It is best known for the barasingha (swamp deer), and also has tigers, elephants and many birds. Visits are by jeep and on foot with a guide.",
+      "interests": [
+        "wildlife",
+        "nature",
+        "photography",
+        "adventure"
+      ],
+      "bestSeason": "Nov – Apr",
+      "altitudeM": 150,
+      "recommendedDays": 3,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 700,
+        "hours": 4,
+        "mode": "Flight to Dhangadhi (about 1 h), then 2–3 h by road; or a very long road journey"
+      },
+      "municipality": "Shuklaphanta Municipality",
+      "lookup": "Shuklaphanta National Park"
+    },
+    {
+      "slug": "khaptad-national-park",
+      "name": "Khaptad National Park",
+      "district": "Bajhang",
+      "category": "National park & wildlife",
+      "tagline": "A high meadow plateau with a hermit's ashram",
+      "description": "A national park on a high plateau in the far west, with meadows, forest and a holy ashram founded by a hermit known as Khaptad Baba. Trails cross open grassland and oak forest, and the area is known for its flowers in summer.",
+      "interests": [
+        "trekking",
+        "nature",
+        "religious",
+        "photography"
+      ],
+      "bestSeason": "Mar – Jun, Sep – Nov",
+      "altitudeM": 3000,
+      "recommendedDays": 5,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 680,
+        "hours": 10,
+        "mode": "Flight to Dhangadhi, then a long road to Silgadhi or Sanfebagar; the trek starts after that"
+      },
+      "lookup": "Khaptad National Park"
+    },
+    {
+      "slug": "api-nampa",
+      "name": "Api Nampa Conservation Area",
+      "district": "Darchula",
+      "category": "Mountain & trekking",
+      "tagline": "A remote conservation area beneath Api Himal",
+      "description": "A remote protected area in the far north-west, below Api Himal and Nampa, near the borders with India and Tibet. Treks here are long and quiet, with few facilities and little tourism. It suits well-prepared trekkers with a local guide.",
+      "interests": [
+        "trekking",
+        "adventure",
+        "nature",
+        "culture"
+      ],
+      "bestSeason": "Apr – Jun, Sep – Nov",
+      "altitudeM": 4000,
+      "recommendedDays": 12,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 800,
+        "hours": 20,
+        "mode": "Flight to Dhangadhi, then a very long road journey to Darchula; the trek starts after that"
+      },
+      "lookup": "Api Nampa Conservation Area"
+    },
+    {
+      "slug": "badimalika",
+      "name": "Badimalika Temple",
+      "district": "Bajura",
+      "category": "Religious & pilgrimage",
+      "tagline": "A mountain temple that draws pilgrims in the monsoon",
+      "description": "A Hindu temple of the goddess Badimalika on a high hill in Bajura district. A large fair is held each year at the Janai Purnima festival, when pilgrims walk long distances to reach it. The surrounding hills have wide views.",
+      "interests": [
+        "religious",
+        "culture",
+        "trekking"
+      ],
+      "bestSeason": "Jul – Sep, Oct – Nov",
+      "altitudeM": 3200,
+      "recommendedDays": 3,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 600,
+        "hours": 6,
+        "mode": "Flight to Nepalgunj, then a flight to Kolti (Bajura) and a walk or drive"
+      },
+      "municipality": "Badimalika Municipality",
+      "lookup": "Badimalika Temple"
+    },
+    {
+      "slug": "ramaroshan",
+      "name": "Ramaroshan",
+      "district": "Achham",
+      "category": "Viewpoint & nature",
+      "tagline": "A high hill area of forest, lakes and pilgrim paths",
+      "description": "A scenic hill area in Achham district with forest, small lakes and meadows. Hindu pilgrims visit at festival times, and walkers come for the quiet trails and views over the hills of the far west.",
+      "interests": [
+        "nature",
+        "trekking",
+        "relaxation",
+        "religious"
+      ],
+      "bestSeason": "Apr – Jun, Sep – Nov",
+      "altitudeM": 2300,
+      "recommendedDays": 3,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 700,
+        "hours": 16,
+        "mode": "Flight to Dhangadhi, then road via Sanfebagar"
+      },
+      "municipality": "Ramaroshan Rural Municipality",
+      "lookup": "Ramaroshan"
+    },
+    {
+      "slug": "ghodaghodi-lake",
+      "name": "Ghodaghodi Lake",
+      "district": "Kailali",
+      "category": "Lake & water",
+      "tagline": "A Ramsar-listed lake area with forests and rare birds",
+      "description": "A group of wetlands and lakes in Kailali, listed as a Ramsar site and surrounded by forest. It is home to many birds, turtles and fish, and has a quiet visitor area with walking paths and a tower.",
+      "interests": [
+        "nature",
+        "wildlife",
+        "relaxation",
+        "photography"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 200,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 680,
+        "hours": 3,
+        "mode": "Flight to Dhangadhi (about 1 h), then about 1 h by road"
+      },
+      "municipality": "Ghodaghodi Municipality",
+      "lookup": "Ghodaghodi Tal"
+    },
+    {
+      "slug": "dipayal-silgadhi",
+      "name": "Dipayal Silgadhi",
+      "district": "Doti",
+      "category": "Religious & pilgrimage",
+      "tagline": "The hill town of Doti and its Shaileshwari temple",
+      "description": "The main town of Doti district, set on a ridge above the Seti river. It is known for the Shaileshwari temple and a festival linked to it, and for its position on the route to Khaptad and the western hills.",
+      "interests": [
+        "religious",
+        "culture",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 700,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 730,
+        "hours": 7,
+        "mode": "Flight to Dhangadhi, then about 4–5 h by road"
+      },
+      "municipality": "Dipayal Silgadhi Municipality",
+      "lookup": "Dipayal Silgadhi"
+    },
+    {
+      "slug": "dadeldhura",
+      "name": "Dadeldhura",
+      "district": "Dadeldhura",
+      "category": "Heritage & culture",
+      "tagline": "A hill town with an old fort and a hilltop goddess temple",
+      "description": "A hill town in the far west, with the Amargadhi fort and the Ugratara temple, which is visited by pilgrims from across the region. It lies on the East–West Highway route to the far west.",
+      "interests": [
+        "historical",
+        "religious",
+        "culture",
+        "nature"
+      ],
+      "bestSeason": "Oct – Apr",
+      "altitudeM": 1800,
+      "recommendedDays": 2,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 800,
+        "hours": 6,
+        "mode": "Flight to Dhangadhi, then about 4 h by road"
+      },
+      "municipality": "Amargadhi Municipality",
+      "lookup": "Dadeldhura"
+    },
+    {
+      "slug": "tikapur-park",
+      "name": "Tikapur Park",
+      "district": "Kailali",
+      "category": "Viewpoint & nature",
+      "tagline": "A riverside forest park in the western Terai",
+      "description": "A shaded park beside the Karnali river in the western Terai, with walking paths, bird life and picnic areas. It is a short stop for families and for people travelling between Dhangadhi, Bardia and Ghodaghodi.",
+      "interests": [
+        "nature",
+        "relaxation",
+        "wildlife"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 150,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 700,
+        "hours": 3,
+        "mode": "Flight to Dhangadhi, then about 45 min by road"
+      },
+      "municipality": "Tikapur Municipality",
+      "lookup": "Tikapur Park"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "shuklaphanta-national-park",
+      "name": "Shuklaphanta National Park",
+      "type": "Wildlife",
+      "description": "The park itself, with open grassland and forest.",
+      "entryFee": null,
+      "lookup": "Shuklaphanta National Park"
+    },
+    {
+      "destination": "shuklaphanta-national-park",
+      "name": "Swamp Deer (Barasingha) Viewing",
+      "type": "Wildlife",
+      "description": "A guided drive to see the large herds in the grassland.",
+      "entryFee": null
+    },
+    {
+      "destination": "shuklaphanta-national-park",
+      "name": "Jhilmila Lake",
+      "type": "Nature",
+      "description": "A lake and wetland near the park, good for birds.",
+      "entryFee": null,
+      "lookup": "Jhilmila Lake"
+    },
+    {
+      "destination": "khaptad-national-park",
+      "name": "Khaptad National Park",
+      "type": "Nature",
+      "description": "The protected plateau of meadows and forest.",
+      "entryFee": null,
+      "lookup": "Khaptad National Park"
+    },
+    {
+      "destination": "khaptad-national-park",
+      "name": "Khaptad Baba Ashram",
+      "type": "Religious site",
+      "description": "The hermit's ashram on the plateau.",
+      "entryFee": null,
+      "lookup": "Khaptad Baba Ashram"
+    },
+    {
+      "destination": "khaptad-national-park",
+      "name": "Khaptad Daha",
+      "type": "Nature",
+      "description": "A small lake on the plateau, sacred to local people.",
+      "entryFee": null
+    },
+    {
+      "destination": "api-nampa",
+      "name": "Api Nampa Conservation Area",
+      "type": "Nature",
+      "description": "The protected area, with forest, rivers and high pastures.",
+      "entryFee": null,
+      "lookup": "Api Nampa Conservation Area"
+    },
+    {
+      "destination": "api-nampa",
+      "name": "Api Himal",
+      "type": "Nature",
+      "description": "The high peak that gives the area its name.",
+      "entryFee": null,
+      "lookup": "Api"
+    },
+    {
+      "destination": "badimalika",
+      "name": "Badimalika Temple",
+      "type": "Religious site",
+      "description": "The hill-top temple of the goddess Badimalika.",
+      "entryFee": null,
+      "lookup": "Badimalika Temple"
+    },
+    {
+      "destination": "ramaroshan",
+      "name": "Ramaroshan Hills",
+      "type": "Nature",
+      "description": "Forest, meadows and small lakes.",
+      "entryFee": null,
+      "lookup": "Ramaroshan"
+    },
+    {
+      "destination": "ghodaghodi-lake",
+      "name": "Ghodaghodi Lake",
+      "type": "Nature",
+      "description": "The main wetland and its viewing tower.",
+      "entryFee": null,
+      "lookup": "Ghodaghodi Tal"
+    },
+    {
+      "destination": "ghodaghodi-lake",
+      "name": "Bird-watching at Ghodaghodi",
+      "type": "Wildlife",
+      "description": "A guided walk to see wetland and forest birds.",
+      "entryFee": null
+    },
+    {
+      "destination": "dipayal-silgadhi",
+      "name": "Shaileshwari Temple",
+      "type": "Religious site",
+      "description": "The town's main temple of the goddess Shaileshwari.",
+      "entryFee": null,
+      "lookup": "Shaileshwari Temple"
+    },
+    {
+      "destination": "dadeldhura",
+      "name": "Amargadhi Fort",
+      "type": "Historical site",
+      "description": "An old hill fort above the town.",
+      "entryFee": null,
+      "lookup": "Amargadhi Fort"
+    },
+    {
+      "destination": "dadeldhura",
+      "name": "Ugratara Temple",
+      "type": "Religious site",
+      "description": "A well-known goddess temple on a hill.",
+      "entryFee": null,
+      "lookup": "Ugratara"
+    },
+    {
+      "destination": "tikapur-park",
+      "name": "Tikapur Park",
+      "type": "Nature",
+      "description": "The park and the river bank.",
+      "entryFee": null,
+      "lookup": "Tikapur Park"
+    }
+  ]
+}

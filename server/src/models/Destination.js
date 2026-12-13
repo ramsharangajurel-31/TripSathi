@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-import { INTERESTS, PROVINCES, RECORD_STATUSES } from "../constants.js";
+import { DESTINATION_CATEGORIES, INTERESTS, PROVINCES, RECORD_STATUSES } from "../constants.js";
 import { slugify } from "../utils/slug.js";
 import {
   addDataQuality,
@@ -73,6 +73,9 @@ const destinationSchema = new Schema(
     },
     province: { type: String, enum: PROVINCES, required: [true, "Choose a province."] },
     district: { type: String, trim: true, maxlength: 60 },
+    // The municipality or rural municipality, when known.
+    municipality: { type: String, trim: true, maxlength: 80 },
+    category: { type: String, enum: DESTINATION_CATEGORIES },
     region: { type: String, trim: true, maxlength: 60 },
     location: pointField(),
     images: imagesField(),
@@ -109,6 +112,8 @@ destinationSchema.index({ slug: 1 }, { unique: true });
 destinationSchema.index({ status: 1, popular: 1 });
 destinationSchema.index({ status: 1, featured: 1 });
 destinationSchema.index({ province: 1 });
+destinationSchema.index({ province: 1, district: 1 });
+destinationSchema.index({ category: 1 });
 destinationSchema.index({ interests: 1 });
 destinationSchema.index({ location: "2dsphere" });
 // Search by words. "none" turns off English stemming, which would mangle

@@ -7,7 +7,7 @@ import SafeImage from "../common/SafeImage";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
-import { PROVINCES } from "../../data/adminData";
+import { DESTINATION_CATEGORIES, PROVINCES } from "../../data/adminData";
 import { BUDGET_TIERS, INTERESTS } from "../../data/destinations";
 import { COST_FIELDS, costKey, validateDestination } from "../../utils/adminValidation";
 import {
@@ -128,6 +128,37 @@ export default function DestinationFormModal({ mode, destination, others, onSave
             error={errors.province}
           />
         </div>
+
+        <div className="form-row">
+          <Input
+            label="District"
+            name="district"
+            maxLength={60}
+            placeholder="e.g. Kaski"
+            value={values.district}
+            onChange={handleChange}
+            error={errors.district}
+          />
+          <Input
+            label="Municipality"
+            name="municipality"
+            maxLength={80}
+            placeholder="e.g. Pokhara Metropolitan City"
+            value={values.municipality}
+            onChange={handleChange}
+            error={errors.municipality}
+          />
+        </div>
+
+        <Select
+          label="Category"
+          name="category"
+          placeholder="Select a category"
+          options={DESTINATION_CATEGORIES}
+          value={values.category}
+          onChange={handleChange}
+          error={errors.category}
+        />
 
         <Input
           label="Tagline"

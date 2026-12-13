@@ -1,0 +1,293 @@
+import { Suspense, lazy } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { FiArrowLeft, FiCalendar, FiClock, FiMapPin, FiNavigation, FiTrendingUp } from "react-icons/fi";
+
+import EmptyState from "../components/common/EmptyState";
+import ErrorState from "../components/common/ErrorState";
+import SafeImage from "../components/common/SafeImage";
+import SkeletonLoader from "../components/common/SkeletonLoader";
+import WeatherNow from "../components/common/WeatherNow";
+import DataQualityBadge from "../components/explore/DataQualityBadge";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
+import { BUDGET_TIERS, INTERESTS, getDailyCost } from "../data/destinations";
+import usePageTitle from "../hooks/usePageTitle";
+import useServerQuery from "../hooks/useServerQuery";
+import {
+  fetchAttractionsOf,
+  fetchDestinationDetails,
+  fetchNearbyDestinations,
+} from "../services/catalogApi";
+import { formatCurrency } from "../utils/formatCurrency";
+
+// The map library is large: it loads only when a destination page needs it.
+const PlaceMap = lazy(() => import("../components/explore/PlaceMap"));
+
+const INTEREST_LABELS = Object.fromEntries(INTERESTS.map((item) => [item.id, item.label]));
+const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
+
+const describeFee = (fee) => (fee === null ? "Entry fee unknown" : fee === 0 ? "Free entry" : `${formatCurrency(fee)} entry`);
+
+function Fact({ icon, label, children }) {
+  return (
+    <div className="detail-fact">
+      <span className="detail-fact__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <div>
+        <dt className="detail-fact__label">{label}</dt>
+        <dd className="detail-fact__value">{children}</dd>
+      </div>
+    </div>
+  );
+}
+
+function Attractions({ slug }) {
+  const { data, error, reload } = useServerQuery(`attractions-${slug}`, (signal) => fetchAttractionsOf(slug, signal));
+
+  if (error) return <ErrorState title="Could not load attractions" message={error.message} onRetry={reload} />;
+  if (!data) return <SkeletonLoader variant="list" count={3} />;
+  if (data.length === 0) {
+    return <p className="detail-muted">No attractions have been added for this place yet.</p>;
+  }
+
+  return (
+    <>
+      <ul className="detail-attractions">
+        {data.map((attraction) => (
+          <li key={attraction.id} className="detail-attraction">
+            <div className="detail-attraction__head">
+              <h3 className="detail-attraction__name">{attraction.name}</h3>
+              <Badge variant="neutral">{attraction.type}</Badge>
+            </div>
+            {attraction.description && <p className="detail-attraction__text">{attraction.description}</p>}
+            <p className="detail-attraction__fee">{describeFee(attraction.entryFee)}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="estimate-note">Entry fees are left unknown until they are checked. Ask locally before you go.</p>
+    </>
+  );
+}
+
+function MapAndNearby({ destination }) {
+  const navigate = useNavigate();
+  const nearby = useServerQuery(`nearby-${destination.id}`, (signal) =>
+    fetchNearbyDestinations(destination.id, { limit: 6, maxKm: 150 }, signal)
+  );
+
+  const center = destination.point && { name: destination.name, ...destination.point };
+
+  return (
+    <>
+      <section className="detail-section" aria-labelledby="map-heading">
+        <h2 id="map-heading" className="detail-section__title">
+          On the map
+        </h2>
+
+        {center ? (
+          <Suspense fallback={<div className="trip-map trip-map--place trip-map--loading" role="status">Loading map...</div>}>
+            <PlaceMap
+              center={center}
+              others={nearby.data ?? []}
+              onOpen={(slug) => navigate(`/destinations/${slug}`)}
+            />
+          </Suspense>
+        ) : (
+          <p className="detail-muted">The location of this place has not been added yet.</p>
+        )}
+      </section>
+
+      {nearby.data && nearby.data.length > 0 && (
+        <section className="detail-section" aria-labelledby="nearby-heading">
+          <h2 id="nearby-heading" className="detail-section__title">
+            Nearby destinations
+          </h2>
+          <ul className="nearby-list">
+            {nearby.data.map((place) => (
+              <li key={place.slug}>
+                <Link to={`/destinations/${place.slug}`} className="nearby-card">
+                  <span className="nearby-card__name">{place.name}</span>
+                  <span className="nearby-card__meta">
+                    {[place.district, place.category].filter(Boolean).join(" · ") || place.province}
+                  </span>
+                  <span className="nearby-card__distance">about {Math.round(place.distanceKm)} km away in a straight line</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+/** One destination: facts, estimated costs, attractions, map and nearby places. */
+export default function DestinationDetails() {
+  const { slug } = useParams();
+  const { data: destination, error, reload } = useServerQuery(`destination-${slug}`, (signal) =>
+    fetchDestinationDetails(slug, signal)
+  );
+  usePageTitle(destination && destination.id === slug ? destination.name : "Destination");
+
+  if (error?.code === "DESTINATION_NOT_FOUND" || error?.status === 404) {
+    return (
+      <section className="section">
+        <div className="container">
+          <EmptyState
+            title="Destination not found"
+            message="It may have been renamed or hidden."
+            actionLabel="Explore destinations"
+            actionTo="/destinations"
+          />
+        </div>
+      </section>
+    );
+  }
+
+  if (error && !destination) {
+    return (
+      <section className="section">
+        <div className="container">
+          <ErrorState title="Could not load this destination" message={error.message} onRetry={reload} />
+        </div>
+      </section>
+    );
+  }
+
+  if (!destination || destination.id !== slug) {
+    return (
+      <section className="section">
+        <div className="container">
+          <SkeletonLoader variant="card" count={1} />
+        </div>
+      </section>
+    );
+  }
+
+  const place = [destination.municipality, destination.district, destination.province].filter(Boolean).join(", ");
+  const photo = destination.images[0];
+  const access = destination.fromKathmandu;
+  const isKathmandu = access.distanceKm === 0;
+
+  return (
+    <>
+      <section className="detail-hero">
+        <div className="detail-hero__media" aria-hidden="true">
+          <SafeImage src={destination.image} alt="" priority />
+        </div>
+        <div className="detail-hero__overlay" aria-hidden="true" />
+
+        <div className="container detail-hero__inner">
+          <Link to="/destinations" className="detail-hero__back">
+            <FiArrowLeft aria-hidden="true" /> All destinations
+          </Link>
+
+          <div className="detail-hero__badges">
+            {destination.category && <Badge variant="primary">{destination.category}</Badge>}
+            <DataQualityBadge status={destination.verificationStatus} source={destination.dataSource?.name} />
+          </div>
+
+          <h1 className="detail-hero__title">{destination.name}</h1>
+          <p className="detail-hero__place">
+            <FiMapPin aria-hidden="true" /> {place}
+          </p>
+          <p className="detail-hero__tagline">{destination.tagline}</p>
+
+          <div className="detail-hero__actions">
+            <Button to={`/dashboard/create-trip?destination=${destination.id}`} variant="accent" size="lg">
+              Plan a trip here
+            </Button>
+            <WeatherNow destinationId={destination.id} className="detail-hero__weather" />
+          </div>
+        </div>
+      </section>
+
+      <div className="container detail-layout">
+        <div className="detail-main">
+          <section className="detail-section" aria-labelledby="about-heading">
+            <h2 id="about-heading" className="detail-section__title">
+              About {destination.name}
+            </h2>
+            <p className="detail-about">{destination.description}</p>
+
+            <ul className="detail-tags" aria-label="Good for">
+              {destination.interests.map((id) => (
+                <li key={id}>
+                  <Badge variant="neutral">{INTEREST_LABELS[id] || id}</Badge>
+                </li>
+              ))}
+            </ul>
+
+            <dl className="detail-facts">
+              <Fact icon={<FiCalendar />} label="Best season">
+                {destination.bestSeason}
+              </Fact>
+              <Fact icon={<FiClock />} label="Suggested stay">
+                {destination.recommendedDays} {destination.recommendedDays === 1 ? "day" : "days"}
+              </Fact>
+              <Fact icon={<FiTrendingUp />} label="Altitude">
+                About {destination.altitudeM.toLocaleString("en")} m
+              </Fact>
+              <Fact icon={<FiNavigation />} label="Getting there">
+                {isKathmandu
+                  ? "You start here when you come from Kathmandu."
+                  : `About ${access.distanceKm} km from Kathmandu, about ${access.hours} h. ${access.mode}.`}
+              </Fact>
+            </dl>
+          </section>
+
+          <section className="detail-section" aria-labelledby="attractions-heading">
+            <h2 id="attractions-heading" className="detail-section__title">
+              Things to see
+            </h2>
+            <Attractions slug={destination.id} />
+          </section>
+
+          <MapAndNearby destination={destination} />
+        </div>
+
+        <aside className="detail-side" aria-label="Costs and sources">
+          <Card title="Estimated daily cost" headingLevel="h2" actions={<Badge variant="warning">Estimate</Badge>}>
+            <ul className="detail-costs">
+              {BUDGET_TIERS.map((tier) => (
+                <li key={tier}>
+                  <span>{TIER_LABELS[tier]}</span>
+                  <strong>{formatCurrency(getDailyCost(destination, tier))}</strong>
+                </li>
+              ))}
+            </ul>
+            <p className="detail-muted">
+              Per person per day: stay, food and local transport together. Sample estimates, not quotes.
+            </p>
+            <Button to={`/dashboard/create-trip?destination=${destination.id}`} block>
+              Plan a trip here
+            </Button>
+          </Card>
+
+          <Card title="About this information" headingLevel="h2">
+            <p className="detail-muted">
+              {destination.verificationStatus === "verified"
+                ? "These details were checked against a source."
+                : "Costs, altitude and travel times on this page are estimates and may be out of date."}
+            </p>
+            {destination.dataSource?.name && (
+              <p className="detail-muted">
+                Source:{" "}
+                {destination.dataSource.url ? (
+                  <a href={destination.dataSource.url} target="_blank" rel="noreferrer noopener">
+                    {destination.dataSource.name}
+                  </a>
+                ) : (
+                  destination.dataSource.name
+                )}
+              </p>
+            )}
+            {photo?.credit && <p className="detail-muted">Photo: {photo.credit}</p>}
+          </Card>
+        </aside>
+      </div>
+    </>
+  );
+}

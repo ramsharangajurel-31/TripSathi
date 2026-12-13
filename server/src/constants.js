@@ -26,6 +26,18 @@ export const PROVINCES = [
   "Sudurpashchim Province",
 ];
 
+// What kind of place a destination mainly is, for browsing and filtering.
+export const DESTINATION_CATEGORIES = [
+  "Mountain & trekking",
+  "Lake & water",
+  "National park & wildlife",
+  "Religious & pilgrimage",
+  "Heritage & culture",
+  "Adventure",
+  "Village & local life",
+  "Viewpoint & nature",
+];
+
 export const ATTRACTION_TYPES = [
   "Religious site",
   "Historical site",

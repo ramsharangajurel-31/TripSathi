@@ -2,7 +2,10 @@
 //  1. Only ACTIVE records are visible.
 //  2. A record whose destination is inactive is hidden too.
 
+import { PROVINCES } from "../constants.js";
 import { Activity, Attraction, Destination } from "../models/index.js";
+import { coordinatesFor } from "./weather/coordinates.js";
+import { haversineKm } from "./maps/routing.service.js";
 import { notFound } from "../utils/httpError.js";
 import { getPaging, paginationMeta } from "../utils/pagination.js";
 import { escapeRegex } from "../utils/regex.js";
@@ -19,13 +22,22 @@ export function buildDestinationFilter(query) {
   const filter = { status: "active" };
 
   if (query.province) filter.province = query.province;
+  if (query.category) filter.category = query.category;
+  // A whole district name, in any letter case ("mustang" finds "Mustang").
+  if (query.district) filter.district = new RegExp(`^${escapeRegex(query.district)}$`, "i");
   if (query.interest) filter.interests = query.interest;
   if (query.popular !== undefined) filter.popular = query.popular;
   if (query.featured !== undefined) filter.featured = query.featured;
 
   if (query.q) {
     const pattern = contains(query.q);
-    filter.$or = [{ name: pattern }, { tagline: pattern }, { province: pattern }];
+    filter.$or = [
+      { name: pattern },
+      { tagline: pattern },
+      { province: pattern },
+      { district: pattern },
+      { municipality: pattern },
+    ];
   }
   return filter;
 }
@@ -140,7 +152,79 @@ export async function getDestination(idOrSlug) {
     Activity.countDocuments({ destination: destination._id, status: "active" }),
   ]);
 
-  return { ...destination.toJSON(), counts: { attractions, activities } };
+  // `point` is where to draw it on a map: its own location, or a built-in
+  // point for the original ten places (null when nothing is known).
+  return { ...destination.toJSON(), counts: { attractions, activities }, point: coordinatesFor(destination) };
+}
+
+/**
+ * Active destinations grouped for browsing: provinces (with their districts)
+ * and categories, each with a count. All seven provinces are always listed.
+ */
+export async function getDestinationFacets() {
+  const rows = await Destination.find({ status: "active" }).select("province district category").lean();
+
+  const provinces = new Map(PROVINCES.map((name) => [name, { name, count: 0, districts: new Map() }]));
+  const categories = new Map();
+
+  for (const row of rows) {
+    const province = provinces.get(row.province);
+    if (province) {
+      province.count += 1;
+      if (row.district) province.districts.set(row.district, (province.districts.get(row.district) ?? 0) + 1);
+    }
+    if (row.category) categories.set(row.category, (categories.get(row.category) ?? 0) + 1);
+  }
+
+  const byName = (a, b) => a.name.localeCompare(b.name);
+
+  return {
+    total: rows.length,
+    provinces: [...provinces.values()].map((province) => ({
+      name: province.name,
+      count: province.count,
+      districts: [...province.districts].map(([name, count]) => ({ name, count })).sort(byName),
+    })),
+    categories: [...categories].map(([name, count]) => ({ name, count })).sort(byName),
+  };
+}
+
+/**
+ * Other active destinations close to this one, nearest first. Distances are
+ * STRAIGHT-LINE kilometres (not road distance). A destination with no known
+ * point is skipped.
+ */
+export async function getNearbyDestinations(idOrSlug, { limit = 6, maxKm = 150 } = {}) {
+  const origin = await findActiveDestination(idOrSlug);
+  if (!origin) throw notFound("Destination not found.", "DESTINATION_NOT_FOUND");
+
+  const here = coordinatesFor(origin);
+  if (!here) return [];
+
+  const others = await Destination.find({ status: "active", _id: { $ne: origin._id } }).lean();
+
+  return others
+    .flatMap((other) => {
+      const point = coordinatesFor(other);
+      if (!point) return [];
+
+      const distanceKm = Math.round(haversineKm(here, point) * 10) / 10;
+      return distanceKm <= maxKm ? [{ other, distanceKm, point }] : [];
+    })
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .slice(0, limit)
+    .map(({ other, distanceKm, point }) => ({
+      slug: other.slug,
+      name: other.name,
+      province: other.province,
+      district: other.district ?? null,
+      category: other.category ?? null,
+      tagline: other.tagline,
+      image: other.images?.[0]?.url ?? "",
+      latitude: point.latitude,
+      longitude: point.longitude,
+      distanceKm,
+    }));
 }
 
 // ---------- Attractions ----------

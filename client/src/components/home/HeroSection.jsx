@@ -3,25 +3,27 @@ import { FiCompass } from "react-icons/fi";
 import SafeImage from "../common/SafeImage";
 import Button from "../ui/Button";
 import SearchTrip from "./SearchTrip";
-import useDestinations from "../../hooks/useDestinations";
-import { BUDGET_TIERS, INTERESTS } from "../../data/destinations";
+import useServerQuery from "../../hooks/useServerQuery";
+import { fetchDestinationFacets } from "../../services/catalogApi";
 
 // Optional background photo. Put a landscape image at
 // client/public/images/hero.jpg (about 1600 px wide, under 400 KB).
 // If the file is missing, the solid navy hero is shown instead.
-const HERO_IMAGE = "/images/hero.jpg";
+const HERO_IMAGE = "/images/hero.svg";
 
 /**
  * Landing page hero: headline, supporting text, primary actions, key facts
  * and the natural-language trip box.
  */
 export default function HeroSection() {
-  const { destinations, loading, error } = useDestinations();
+  // Counts come from the server, so they grow as destinations are added.
+  const { data: facets } = useServerQuery("destination-facets", fetchDestinationFacets);
+  const districts = facets ? new Set(facets.provinces.flatMap((item) => item.districts.map((d) => d.name))).size : 0;
 
   const stats = [
-    { value: loading || error ? "–" : destinations.length, label: "Destinations across Nepal" },
-    { value: INTERESTS.length, label: "Travel interests" },
-    { value: BUDGET_TIERS.length, label: "Budget levels" },
+    { value: facets ? facets.total : "–", label: "Destinations across Nepal" },
+    { value: facets ? facets.provinces.length : "–", label: "Provinces covered" },
+    { value: facets && districts > 0 ? districts : "–", label: "Districts with places to visit" },
   ];
 
   return (
@@ -52,7 +54,7 @@ export default function HeroSection() {
             <Button to="/dashboard/create-trip" variant="accent" size="lg">
               Plan your trip
             </Button>
-            <Button to="/#destinations" variant="outline-light" size="lg">
+            <Button to="/destinations" variant="outline-light" size="lg">
               Explore destinations
             </Button>
           </div>

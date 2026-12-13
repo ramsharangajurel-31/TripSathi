@@ -30,6 +30,9 @@ export function emptyDestinationValues() {
   const values = {
     name: "",
     province: "",
+    district: "",
+    municipality: "",
+    category: "",
     tagline: "",
     description: "",
     image: "",
@@ -62,6 +65,9 @@ export function destinationToValues(destination) {
   const values = {
     name: destination.name || "",
     province: destination.province || "",
+    district: destination.district || "",
+    municipality: destination.municipality || "",
+    category: destination.category || "",
     tagline: destination.tagline || "",
     description: destination.description || "",
     image: destination.image || "",
@@ -100,6 +106,10 @@ export function valuesToDestination(values) {
   return {
     name: values.name.trim(),
     province: values.province,
+    district: values.district.trim(),
+    municipality: values.municipality.trim(),
+    // Only sent when chosen: an old record without one keeps working.
+    ...(values.category ? { category: values.category } : {}),
     tagline: values.tagline.trim(),
     description: values.description.trim(),
     image: values.image.trim(),

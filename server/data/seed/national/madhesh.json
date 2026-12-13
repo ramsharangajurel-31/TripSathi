@@ -1,0 +1,328 @@
+{
+  "province": "Madhesh Province",
+  "destinations": [
+    {
+      "slug": "janakpur",
+      "name": "Janakpur",
+      "district": "Dhanusha",
+      "category": "Religious & pilgrimage",
+      "tagline": "The birthplace of Sita and the heart of Mithila culture",
+      "description": "A city of temples and sacred ponds in the Madhesh plains, believed in Hindu tradition to be the home of Sita and the place of her marriage to Ram. It is also the centre of Mithila art and culture. The Vivah Panchami festival, usually in November or December, draws large crowds.",
+      "interests": [
+        "religious",
+        "culture",
+        "food",
+        "photography"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 2,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 225,
+        "hours": 7,
+        "mode": "Road via Sindhuli (about 6–7 h) or a short flight to Janakpur"
+      },
+      "municipality": "Janakpurdham Sub-Metropolitan City",
+      "lookup": "Janakpur"
+    },
+    {
+      "slug": "dhanushadham",
+      "name": "Dhanushadham",
+      "district": "Dhanusha",
+      "category": "Religious & pilgrimage",
+      "tagline": "A quiet temple site linked to Shiva's bow",
+      "description": "A Hindu pilgrimage site north of Janakpur, where, according to tradition, a piece of Shiva's bow broken by Ram came to rest. A small temple stands among sacred ponds, and it is often visited together with Janakpur.",
+      "interests": [
+        "religious",
+        "culture",
+        "relaxation"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 240,
+        "hours": 7,
+        "mode": "Via Janakpur, then a short drive"
+      },
+      "municipality": "Dhanushadham Municipality",
+      "lookup": "Dhanushadham"
+    },
+    {
+      "slug": "gadhimai",
+      "name": "Gadhimai Temple",
+      "district": "Bara",
+      "category": "Religious & pilgrimage",
+      "tagline": "A major Hindu shrine known for a festival held every five years",
+      "description": "A temple in Bariyarpur, Bara, known for the Gadhimai festival held every five years, which draws very large crowds from Nepal and India. The festival has been the subject of public debate about animal sacrifice, so check current practice before you plan a visit around it.",
+      "interests": [
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 180,
+        "hours": 5,
+        "mode": "Road via Hetauda and Kalaiya"
+      },
+      "municipality": "Gadhimai Municipality",
+      "lookup": "Gadhimai Temple"
+    },
+    {
+      "slug": "parsa-national-park",
+      "name": "Parsa National Park",
+      "district": "Parsa",
+      "category": "National park & wildlife",
+      "tagline": "Forest and grassland of the Chure hills, home to wild elephants",
+      "description": "Nepal's largest protected area for wildlife in the lowlands, covering Chure hills, sal forest and grassland. It is known for wild elephants and has leopards, sloth bears, and a recovering tiger population. Visits are usually by jeep safari with a guide.",
+      "interests": [
+        "wildlife",
+        "nature",
+        "adventure",
+        "photography"
+      ],
+      "bestSeason": "Nov – Apr",
+      "altitudeM": 400,
+      "recommendedDays": 2,
+      "costLevel": 3,
+      "access": {
+        "distanceKm": 230,
+        "hours": 6,
+        "mode": "Road via Hetauda to Amlekhgunj, the usual entrance"
+      },
+      "lookup": "Parsa National Park"
+    },
+    {
+      "slug": "simraungadh",
+      "name": "Simraungadh",
+      "district": "Bara",
+      "category": "Heritage & culture",
+      "tagline": "The ruins of a medieval fortified capital",
+      "description": "The remains of a medieval walled town in Bara district, once the capital of the Karnata dynasty. Brick ramparts, mounds and old temple remains lie among the fields. It suits visitors who like history and quiet, unfinished sites.",
+      "interests": [
+        "historical",
+        "culture",
+        "photography"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 100,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 200,
+        "hours": 5.5,
+        "mode": "Road via Hetauda and Kalaiya"
+      },
+      "municipality": "Simraungadh Municipality",
+      "lookup": "Simraungadh"
+    },
+    {
+      "slug": "chhinnamasta",
+      "name": "Chhinnamasta Bhagawati Temple",
+      "district": "Saptari",
+      "category": "Religious & pilgrimage",
+      "tagline": "A Shakti temple in the eastern plains",
+      "description": "A Hindu temple in Saptari dedicated to the goddess Chhinnamasta, one of the Mahavidyas. It is visited by pilgrims from the plains, especially on festival days, and sits close to the town of Rajbiraj.",
+      "interests": [
+        "religious",
+        "culture"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 420,
+        "hours": 10,
+        "mode": "Flight to Rajbiraj, or a long road journey via Sindhuli and Janakpur"
+      },
+      "municipality": "Chhinnamasta Rural Municipality",
+      "lookup": "Chhinnamasta Bhagawati Temple"
+    },
+    {
+      "slug": "birgunj",
+      "name": "Birgunj",
+      "district": "Parsa",
+      "category": "Heritage & culture",
+      "tagline": "A busy border trading city and gateway to the plains",
+      "description": "Nepal's main trading gateway on the Indian border and the usual road entrance from India. It has a clock tower, the Gahawa Mai temple and a lively market. Most visitors stop here on the way to Parsa National Park or Janakpur.",
+      "interests": [
+        "culture",
+        "food",
+        "religious"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 1,
+      "costLevel": 2,
+      "access": {
+        "distanceKm": 190,
+        "hours": 6,
+        "mode": "Road via the Tribhuvan Rajpath and Hetauda"
+      },
+      "municipality": "Birgunj Metropolitan City",
+      "lookup": "Birgunj"
+    },
+    {
+      "slug": "jaleshwar",
+      "name": "Jaleshwar",
+      "district": "Mahottari",
+      "category": "Religious & pilgrimage",
+      "tagline": "A Mithila temple town beside Jaleshwarnath",
+      "description": "A town in Mahottari district known for the Jaleshwarnath Mahadev temple, a major Shiva shrine for people of the Mithila region. It is a calm stop for visitors who want to see Mithila life beyond the main route.",
+      "interests": [
+        "religious",
+        "culture",
+        "food"
+      ],
+      "bestSeason": "Oct – Mar",
+      "altitudeM": 75,
+      "recommendedDays": 1,
+      "costLevel": 1,
+      "access": {
+        "distanceKm": 290,
+        "hours": 8,
+        "mode": "Road via Sindhuli and Bardibas"
+      },
+      "municipality": "Jaleshwar Municipality",
+      "lookup": "Jaleshwar"
+    }
+  ],
+  "attractions": [
+    {
+      "destination": "janakpur",
+      "name": "Janaki Mandir",
+      "type": "Religious site",
+      "description": "A large marble-and-stone temple dedicated to Sita, the city's best-known landmark.",
+      "entryFee": null,
+      "lookup": "Janaki Mandir"
+    },
+    {
+      "destination": "janakpur",
+      "name": "Ram Janaki Vivah Mandap",
+      "type": "Religious site",
+      "description": "The site where the wedding of Ram and Sita is said to have taken place.",
+      "entryFee": null
+    },
+    {
+      "destination": "janakpur",
+      "name": "Dhanush Sagar",
+      "type": "Religious site",
+      "description": "A sacred pond next to the temple complex, used for ritual bathing.",
+      "entryFee": null,
+      "lookup": "Dhanush Sagar"
+    },
+    {
+      "destination": "janakpur",
+      "name": "Ganga Sagar",
+      "type": "Nature",
+      "description": "One of the large sacred ponds of the city, with steps along its edge.",
+      "entryFee": null,
+      "lookup": "Ganga Sagar"
+    },
+    {
+      "destination": "janakpur",
+      "name": "Mithila Art at the Janakpur Women's Development Center",
+      "type": "Cultural",
+      "description": "A workshop where women artists paint and sell Mithila art.",
+      "entryFee": null
+    },
+    {
+      "destination": "dhanushadham",
+      "name": "Dhanushadham Temple",
+      "type": "Religious site",
+      "description": "The temple that marks the place linked to Shiva's bow.",
+      "entryFee": null,
+      "lookup": "Dhanushadham"
+    },
+    {
+      "destination": "dhanushadham",
+      "name": "Dhanushadham Sacred Ponds",
+      "type": "Nature",
+      "description": "Ponds beside the temple, used in rituals.",
+      "entryFee": null
+    },
+    {
+      "destination": "gadhimai",
+      "name": "Gadhimai Temple",
+      "type": "Religious site",
+      "description": "The main temple at Bariyarpur.",
+      "entryFee": null,
+      "lookup": "Gadhimai Temple"
+    },
+    {
+      "destination": "gadhimai",
+      "name": "Gadhimai Festival",
+      "type": "Cultural",
+      "description": "A large festival held every five years; check dates and current practice before travelling.",
+      "entryFee": null
+    },
+    {
+      "destination": "parsa-national-park",
+      "name": "Parsa National Park",
+      "type": "Wildlife",
+      "description": "The protected area itself, entered through Amlekhgunj.",
+      "entryFee": null,
+      "lookup": "Parsa National Park"
+    },
+    {
+      "destination": "parsa-national-park",
+      "name": "Jeep Safari in Parsa",
+      "type": "Wildlife",
+      "description": "A guided drive through forest and grassland to look for elephants and other wildlife.",
+      "entryFee": null
+    },
+    {
+      "destination": "parsa-national-park",
+      "name": "Chure Hills Walk",
+      "type": "Trail / trek",
+      "description": "A guided forest walk in the Chure foothills.",
+      "entryFee": null
+    },
+    {
+      "destination": "simraungadh",
+      "name": "Simraungadh Fort Ruins",
+      "type": "Historical site",
+      "description": "The brick ramparts and mounds of the medieval walled town.",
+      "entryFee": null,
+      "lookup": "Simraungadh"
+    },
+    {
+      "destination": "chhinnamasta",
+      "name": "Chhinnamasta Bhagawati Temple",
+      "type": "Religious site",
+      "description": "The Shakti temple that gives the place its name.",
+      "entryFee": null,
+      "lookup": "Chhinnamasta Bhagawati Temple"
+    },
+    {
+      "destination": "birgunj",
+      "name": "Ghantaghar, Birgunj",
+      "type": "Historical site",
+      "description": "The clock tower at the centre of the city.",
+      "entryFee": null,
+      "lookup": "Ghantaghar, Birgunj"
+    },
+    {
+      "destination": "birgunj",
+      "name": "Gahawa Mai Temple",
+      "type": "Religious site",
+      "description": "A well-known temple in the city, visited by local families.",
+      "entryFee": null,
+      "lookup": "Gahawa Mai"
+    },
+    {
+      "destination": "jaleshwar",
+      "name": "Jaleshwarnath Mahadev Temple",
+      "type": "Religious site",
+      "description": "The Shiva temple for which the town is known.",
+      "entryFee": null,
+      "lookup": "Jaleshwarnath Temple"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+CHECK THIS  nuwakot  ->  "Nuwakot District" (27.91667, 85.25)  https://www.wikidata.org/wiki/Q28430
+OK          langtang  ->  "Langtang National Park" (28.1738, 85.5531)  https://www.wikidata.org/wiki/Q4351267
+PHOTO       langtang  Q-lieb-in, CC BY-SA 4.0, via Wikimedia Commons
+OK          gosaikunda  ->  "Gosaikunda" (28.08275, 85.41361)  https://www.wikidata.org/wiki/Q2565308
+PHOTO       gosaikunda  Bharat2, CC BY-SA 3.0, via Wikimedia Commons
+OK          helambu  ->  "Helambu" (28.0188, 85.52528)  https://www.wikidata.org/wiki/Q1519429
+PHOTO       helambu  Toppi68, CC BY 3.0, via Wikimedia Commons
+OK          rolwaling  ->  "Rolwaling Himal" (27.95, 86.33333)  https://www.wikidata.org/wiki/Q7361436
+PHOTO       rolwaling  www.viajar24h.com, CC BY 2.0, via Wikimedia Commons
+CHECK THIS  kalinchowk  ->  "Kalinchowk Bhagwati Shrine" (27.75778, 86.04139)  https://www.wikidata.org/wiki/Q13357831
+NOT FOUND   daman  (searched "Daman")
+CHECK THIS  sindhuligadhi  ->  "Sindhuligadhi War Museum" (27.28076, 85.95538)  https://www.wikidata.org/wiki/Q107695172
+OK          pharping  ->  "Pharping" (27.6, 85.26667)  https://www.wikidata.org/wiki/Q4345800
+PHOTO       pharping  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          bungamati  ->  "Bungamati" (28.03333, 85.5)  https://www.wikidata.org/wiki/Q2608296
+PHOTO       bungamati  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          budhanilkantha  ->  "Budhanilkantha" (27.77583, 85.36194)  https://www.wikidata.org/wiki/Q2385194
+PHOTO       budhanilkantha  Bharatahs, CC BY-SA 4.0, via Wikimedia Commons
+OK          patan/patan-durbar-square  ->  "Patan Durbar Square" (27.67307, 85.32571)  https://www.wikidata.org/wiki/Q7144236
+PHOTO       patan/patan-durbar-square  Bikram Pratap Singh, CC BY-SA 3.0, via Wikimedia Commons
+OK          patan/patan-museum  ->  "Patan Museum" (27.67344, 85.32522)  https://www.wikidata.org/wiki/Q17013603
+PHOTO       patan/patan-museum  Bijay Chaurasia, CC BY-SA 4.0, via Wikimedia Commons
+OK          patan/krishna-mandir  ->  "Krishna Mandir" (27.6736, 85.32492)  https://www.wikidata.org/wiki/Q13183200
+PHOTO       patan/krishna-mandir  Chainwit., CC BY-SA 4.0, via Wikimedia Commons
+OK          patan/golden-temple-hiranya-varna-mahavihar  ->  "Hiranya Varna Mahavihar" (27.67533, 85.32467)  https://www.wikidata.org/wiki/Q5769439
+PHOTO       patan/golden-temple-hiranya-varna-mahavihar  Allie_Caulfield from Germany, CC BY 2.0, via Wikimedia Commons
+NOT FOUND   patan/mahabouddha-temple  (searched "Mahabouddha")
+NOT FOUND   patan/kumbheshwar-temple  (searched "Kumbheshwar Mahadev Temple")
+OK          bhaktapur/bhaktapur-durbar-square  ->  "Bhaktapur Durbar Square" (27.67218, 85.42845)  https://www.wikidata.org/wiki/Q4900869
+PHOTO       bhaktapur/bhaktapur-durbar-square  Bikram Pratap Singh, CC BY-SA 3.0, via Wikimedia Commons
+CHECK THIS  bhaktapur/nyatapola-temple  ->  "Nyatapola Temple" (27.6714, 85.4293)  https://www.wikidata.org/wiki/Q1513892
+NOT FOUND   bhaktapur/dattatreya-temple  (searched "Dattatreya Temple")
+CHECK THIS  changu-narayan/changu-narayan-temple  ->  "Changu Narayan Temple" (27.71639, 85.42778)  https://www.wikidata.org/wiki/Q1062150
+OK          panauti/indreshwar-mahadev-temple  ->  "Indreshwar Mahadev Temple" (27.58525, 85.51757)  https://www.wikidata.org/wiki/Q108544599
+PHOTO       panauti/indreshwar-mahadev-temple  Roman Raghu Shrestha, CC BY-SA 4.0, via Wikimedia Commons
+OK          namobuddha/namobuddha-stupa  ->  "Namobuddha" (27.57111, 85.58417)  https://www.wikidata.org/wiki/Q96394821
+PHOTO       namobuddha/namobuddha-stupa  Mike Messer, CC BY 2.0, via Wikimedia Commons
+OK          namobuddha/thrangu-tashi-yangtse-monastery  ->  "Thrangu Tashi Yangtse Monastery" (27.57111, 85.5825)  https://www.wikidata.org/wiki/Q7797125
+PHOTO       namobuddha/thrangu-tashi-yangtse-monastery  Brian Dell, Public domain, via Wikimedia Commons
+OK          shivapuri-nagarjun/shivapuri-nagarjun-national-park  ->  "Shivapuri Nagarjun National Park" (27.795, 85.39)  https://www.wikidata.org/wiki/Q3123431
+PHOTO       shivapuri-nagarjun/shivapuri-nagarjun-national-park  Nabin K. Sapkota, CC BY-SA 4.0, via Wikimedia Commons
+OK          shivapuri-nagarjun/shivapuri-peak  ->  "Shivapuri Peak" (27.81221, 85.38531)  https://www.wikidata.org/wiki/Q31653178
+NOT FOUND   shivapuri-nagarjun/jamacho-monastery  (searched "Jamacho")
+OK          shivapuri-nagarjun/sundarijal  ->  "Sundarijal" (27.7295, 85.40651)  https://www.wikidata.org/wiki/Q3415863
+PHOTO       shivapuri-nagarjun/sundarijal  Dhilung Kirat from Santa Barbara, CA, CC BY 2.0, via Wikimedia Commons
+NOT FOUND   godawari/godawari-botanical-garden  (searched "National Botanical Garden, Godawari")
+NOT FOUND   godawari/phulchoki-hill  (searched "Phulchowki")
+NOT FOUND   godawari/godawari-kunda  (searched "Godawari Kunda")
+CHECK THIS  nuwakot/nuwakot-durbar-saat-tale  ->  "Nuwakot Palace" (27.91376, 85.16475)  https://www.wikidata.org/wiki/Q24960303
+NOT FOUND   langtang/kyanjin-gompa  (searched "Kyanjin Gompa")
+OK          langtang/langtang-national-park  ->  "Langtang National Park" (28.1738, 85.5531)  https://www.wikidata.org/wiki/Q4351267
+PHOTO       langtang/langtang-national-park  Q-lieb-in, CC BY-SA 4.0, via Wikimedia Commons
+OK          langtang/kyanjin-ri  ->  "Kyanjin Ri" (28.21278, 85.6)  https://www.wikidata.org/wiki/Q131765257
+OK          langtang/tserko-ri  ->  "Tserko Ri" (28.21324, 85.60045)  https://www.wikidata.org/wiki/Q106556789
+PHOTO       langtang/tserko-ri  Prakash Jamar Kattel, CC BY-SA 4.0, via Wikimedia Commons
+OK          gosaikunda/gosaikunda-lake  ->  "Gosaikunda" (28.08275, 85.41361)  https://www.wikidata.org/wiki/Q2565308
+PHOTO       gosaikunda/gosaikunda-lake  Bharat2, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   gosaikunda/laurebina-pass  (searched "Laurebina Pass")
+NOT FOUND   helambu/tharepati-pass  (searched "Tharepati")
+OK          helambu/sermathang  ->  "Sermathang" (27.94432, 85.59508)  https://www.wikidata.org/wiki/Q30675080
+OK          rolwaling/tsho-rolpa-lake  ->  "Tsho Rolpa" (27.8667, 86.4667)  https://www.wikidata.org/wiki/Q248010
+PHOTO       rolwaling/tsho-rolpa-lake  Kapilkhatri19, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   rolwaling/beding-village  (searched "Beding")
+CHECK THIS  kalinchowk/kalinchowk-bhagawati-temple  ->  "Kalinchowk Bhagwati Shrine" (27.75778, 86.04139)  https://www.wikidata.org/wiki/Q13357831
+NOT FOUND   daman/daman-viewing-tower  (searched "Daman")
+CHECK THIS  sindhuligadhi/sindhuli-gadhi-fort  ->  "Sindhuligadhi War Museum" (27.28076, 85.95538)  https://www.wikidata.org/wiki/Q107695172
+OK          pharping/dakshinkali-temple  ->  "Dakshinkali Temple" (27.58333, 85.25)  https://www.wikidata.org/wiki/Q5210100
+PHOTO       pharping/dakshinkali-temple  Ashim nep, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   pharping/asura-cave  (searched "Asura Cave")
+NOT FOUND   pharping/sekh-narayan-temple  (searched "Sesh Narayan")
+OK          bungamati/bungamati-village  ->  "Bungamati" (28.03333, 85.5)  https://www.wikidata.org/wiki/Q2608296
+PHOTO       bungamati/bungamati-village  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          bungamati/khokana-village  ->  "Khokana" (28.06667, 85.48333)  https://www.wikidata.org/wiki/Q2603970
+PHOTO       bungamati/khokana-village  Krish Dulal, CC BY-SA 3.0, via Wikimedia Commons
+OK          budhanilkantha/budhanilkantha-temple  ->  "Budhanilkantha Temple" (27.77806, 85.36222)  https://www.wikidata.org/wiki/Q1001415
+PHOTO       budhanilkantha/budhanilkantha-temple  Bharatahs, CC BY-SA 4.0, via Wikimedia Commons
+OK          annapurna-circuit  ->  "Annapurna Circuit" (28.79467, 83.93737)  https://www.wikidata.org/wiki/Q381683
+PHOTO       annapurna-circuit  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+CHECK THIS  manang  ->  "Manang District" (28.55194, 84.24083)  https://www.wikidata.org/wiki/Q28434
+OK          annapurna-base-camp  ->  "Annapurna Base Camp" (28.53006, 83.87795)  https://www.wikidata.org/wiki/Q135734974
+OK          poon-hill  ->  "Poon Hill" (28.40004, 83.68954)  https://www.wikidata.org/wiki/Q29015634
+PHOTO       poon-hill  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          manakamana  ->  "Manakamana" (27.90389, 84.58417)  https://www.wikidata.org/wiki/Q6746787
+PHOTO       manakamana  Santoshpudasaini, CC BY-SA 4.0, via Wikimedia Commons
+CHECK THIS  gorkha  ->  "Gorkha District" (28.28333, 84.68333)  https://www.wikidata.org/wiki/Q28476
+OK          manaslu  ->  "Manaslu Conservation Area" (28.5, 84.83333)  https://www.wikidata.org/wiki/Q6747003
+PHOTO       manaslu  Hemanta Kumari Chaudhary, CC BY-SA 4.0, via Wikimedia Commons
+OK          tsum-valley  ->  "Tsum Valley" (28.7, 84.8)  https://www.wikidata.org/wiki/Q98657828
+PHOTO       tsum-valley  Sharadgurung7711, CC BY-SA 4.0, via Wikimedia Commons
+OK          begnas-rupa  ->  "Begnas Lake" (28.17167, 84.1)  https://www.wikidata.org/wiki/Q3451677
+PHOTO       begnas-rupa  Rishav Adhikari, CC BY-SA 3.0, via Wikimedia Commons
+OK          kushma  ->  "Kushma" (28.21806, 83.67944)  https://www.wikidata.org/wiki/Q3429735
+PHOTO       kushma  Bishow11, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   dhorpatan  (searched "Dhorpatan Hunting Reserve")
+OK          muktinath  ->  "Muktinath" (28.8168, 83.8712)  https://www.wikidata.org/wiki/Q11786543
+PHOTO       muktinath  Arne Hückelheim, CC BY-SA 3.0, via Wikimedia Commons
+OK          kagbeni  ->  "Kagbeni" (28.83667, 83.78306)  https://www.wikidata.org/wiki/Q7239055
+PHOTO       kagbeni  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          upper-mustang  ->  "Lo Manthang" (29.18306, 83.95611)  https://www.wikidata.org/wiki/Q2603964
+PHOTO       upper-mustang  Wimbex, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   tilicho  (searched "Tilicho Lake")
+NOT FOUND   sarangkot  (searched "Sarangkot")
+OK          ghalegaun  ->  "Ghalegaun" (28.46389, 84.50556)  https://www.wikidata.org/wiki/Q25098766
+PHOTO       ghalegaun  Britti paudyal, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   sirubari  (searched "Sirubari")
+OK          annapurna-circuit/thorong-la-pass  ->  "Thorong La" (28.79361, 83.93889)  https://www.wikidata.org/wiki/Q764344
+PHOTO       annapurna-circuit/thorong-la-pass  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+OK          annapurna-circuit/annapurna-conservation-area  ->  "Annapurna Conservation Area" (28.78333, 83.96667)  https://www.wikidata.org/wiki/Q2982581
+PHOTO       annapurna-circuit/annapurna-conservation-area  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+OK          manang/gangapurna-lake  ->  "Gangapurna Lake" (28.66389, 84.0175)  https://www.wikidata.org/wiki/Q106406206
+PHOTO       manang/gangapurna-lake  Ameet Ranjit Photography, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   manang/braga-monastery  (searched "Braga Monastery")
+OK          annapurna-base-camp/annapurna-base-camp  ->  "Annapurna Base Camp" (28.53006, 83.87795)  https://www.wikidata.org/wiki/Q135734974
+NOT FOUND   annapurna-base-camp/machhapuchhre-base-camp  (searched "Machhapuchhre Base Camp")
+OK          annapurna-base-camp/annapurna-sanctuary  ->  "Annapurna Sanctuary" (28.53, 83.878)  https://www.wikidata.org/wiki/Q4768003
+PHOTO       annapurna-base-camp/annapurna-sanctuary  Nancy Collins, CC BY-SA 3.0, via Wikimedia Commons
+OK          poon-hill/poon-hill  ->  "Poon Hill" (28.40004, 83.68954)  https://www.wikidata.org/wiki/Q29015634
+PHOTO       poon-hill/poon-hill  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          poon-hill/ghorepani  ->  "Ghorepani" (28.39861, 83.69917)  https://www.wikidata.org/wiki/Q5556953
+PHOTO       poon-hill/ghorepani  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          manakamana/manakamana-temple  ->  "Manakamana Temple" (27.9, 84.58333)  https://www.wikidata.org/wiki/Q2385286
+PHOTO       manakamana/manakamana-temple  Bhupendra Shrestha, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   manakamana/manakamana-cable-car  (searched "Manakamana Cable Car")
+NOT FOUND   gorkha/gorkha-durbar  (searched "Gorkha Durbar")
+OK          manaslu/larkya-la-pass  ->  "Larkya La" (28.6407, 84.18234)  https://www.wikidata.org/wiki/Q11752878
+NOT FOUND   manaslu/samagaon  (searched "Samagaun")
+OK          manaslu/manaslu-conservation-area  ->  "Manaslu Conservation Area" (28.5, 84.83333)  https://www.wikidata.org/wiki/Q6747003
+PHOTO       manaslu/manaslu-conservation-area  Hemanta Kumari Chaudhary, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   tsum-valley/mu-gompa  (searched "Mu Gompa")
+NOT FOUND   tsum-valley/rachen-gompa  (searched "Rachen Gompa")
+OK          begnas-rupa/begnas-lake  ->  "Begnas Lake" (28.17167, 84.1)  https://www.wikidata.org/wiki/Q3451677
+PHOTO       begnas-rupa/begnas-lake  Rishav Adhikari, CC BY-SA 3.0, via Wikimedia Commons
+OK          begnas-rupa/rupa-lake  ->  "Rupa Lake" (28.14861, 84.11111)  https://www.wikidata.org/wiki/Q3451065
+PHOTO       begnas-rupa/rupa-lake  Dineshmanibhandari, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   kushma/kushma-gyadi-suspension-bridge  (searched "Kusma–Gyadi Suspension Bridge")
+NOT FOUND   dhorpatan/dhorpatan-hunting-reserve  (searched "Dhorpatan Hunting Reserve")
+OK          muktinath/muktinath-temple  ->  "Muktinath Temple" (28.81667, 83.87083)  https://www.wikidata.org/wiki/Q1025465
+PHOTO       muktinath/muktinath-temple  Faj2323, CC BY-SA 4.0, via Wikimedia Commons
+OK          kagbeni/kagbeni-village  ->  "Kagbeni" (28.83667, 83.78306)  https://www.wikidata.org/wiki/Q7239055
+PHOTO       kagbeni/kagbeni-village  Gerd Eichmann, CC BY-SA 4.0, via Wikimedia Commons
+OK          upper-mustang/lo-manthang-walled-city  ->  "Lo Manthang" (29.18306, 83.95611)  https://www.wikidata.org/wiki/Q2603964
+PHOTO       upper-mustang/lo-manthang-walled-city  Wimbex, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   upper-mustang/thubchen-gompa  (searched "Thubchen Gompa")
+OK          tilicho/tilicho-lake  ->  "Tilicho Lake" (28.68333, 83.85667)  https://www.wikidata.org/wiki/Q619766
+PHOTO       tilicho/tilicho-lake  SujanTamrakar, CC BY-SA 3.0, via Wikimedia Commons
+OK          sarangkot/sarangkot-viewpoint  ->  "Sarangkot" (28.24167, 83.96667)  https://www.wikidata.org/wiki/Q906285
+PHOTO       sarangkot/sarangkot-viewpoint  Farooq Mian, CC BY 3.0, via Wikimedia Commons
+OK          rara-lake  ->  "Rara Lake" (29.52572, 82.09021)  https://www.wikidata.org/wiki/Q2120180
+PHOTO       rara-lake  Prajina Khatiwada, CC BY-SA 4.0, via Wikimedia Commons
+OK          shey-phoksundo  ->  "Shey Phoksundo National Park" (29.3581, 82.8456)  https://www.wikidata.org/wiki/Q3236458
+PHOTO       shey-phoksundo  Carsten.nebel, Public domain, via Wikimedia Commons
+NOT FOUND   upper-dolpo  (searched "Upper Dolpo")
+CHECK THIS  jumla  ->  "Jumla District" (29.27528, 82.18333)  https://www.wikidata.org/wiki/Q28619
+OK          surkhet  ->  "Birendranagar" (28.6, 81.63333)  https://www.wikidata.org/wiki/Q865146
+PHOTO       surkhet  Krish Dulal, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   limi-valley  (searched "Limi Valley")
+OK          simikot  ->  "Simikot" (29.96667, 81.83333)  https://www.wikidata.org/wiki/Q2152374
+PHOTO       simikot  Unknown author, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   chhatreshwari  (searched "Chhatreshwari Temple")
+OK          dullu  ->  "Dullu" (28.86, 81.62)  https://www.wikidata.org/wiki/Q3411696
+OK          rara-lake/rara-lake  ->  "Rara Lake" (29.52572, 82.09021)  https://www.wikidata.org/wiki/Q2120180
+PHOTO       rara-lake/rara-lake  Prajina Khatiwada, CC BY-SA 4.0, via Wikimedia Commons
+OK          rara-lake/rara-national-park  ->  "Rara National Park" (29.49167, 82.07222)  https://www.wikidata.org/wiki/Q3505873
+PHOTO       rara-lake/rara-national-park  Patrick.drown, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   rara-lake/murma-top  (searched "Murma Top")
+OK          shey-phoksundo/phoksundo-lake  ->  "Phoksundo Lake" (29.2, 82.95222)  https://www.wikidata.org/wiki/Q3215132
+PHOTO       shey-phoksundo/phoksundo-lake  Carsten.nebel, Public domain, via Wikimedia Commons
+NOT FOUND   shey-phoksundo/phoksundo-waterfall  (searched "Phoksundo Falls")
+OK          shey-phoksundo/ringmo-village  ->  "Ringmo" (29.17333, 82.93667)  https://www.wikidata.org/wiki/Q7334938
+OK          shey-phoksundo/shey-phoksundo-national-park  ->  "Shey Phoksundo National Park" (29.3581, 82.8456)  https://www.wikidata.org/wiki/Q3236458
+PHOTO       shey-phoksundo/shey-phoksundo-national-park  Carsten.nebel, Public domain, via Wikimedia Commons
+NOT FOUND   upper-dolpo/shey-gompa  (searched "Shey Gompa")
+NOT FOUND   upper-dolpo/dho-tarap-valley  (searched "Dho Tarap")
+OK          jumla/chandannath-temple  ->  "Chandannath Temple" (29.27421, 82.18351)  https://www.wikidata.org/wiki/Q5070967
+PHOTO       jumla/chandannath-temple  Prashant Shahi, CC BY-SA 4.0, via Wikimedia Commons
+OK          jumla/sinja-valley  ->  "Sinja Valley" (29.32444, 81.9825)  https://www.wikidata.org/wiki/Q7524492
+PHOTO       jumla/sinja-valley  Soraj Shahi, CC BY-SA 4.0, via Wikimedia Commons
+CHECK THIS  surkhet/kakrebihar  ->  "Kankre Bihar" (28.91667, 82.06667)  https://www.wikidata.org/wiki/Q13179941
+OK          surkhet/bulbule-lake  ->  "Bulbule Lake" (28.58139, 81.61944)  https://www.wikidata.org/wiki/Q19681783
+NOT FOUND   limi-valley/halji-village  (searched "Halji")
+CHECK THIS  limi-valley/rinchenling-monastery  ->  "Rinchenling monastery" (30.22364, 81.51361)  https://www.wikidata.org/wiki/Q104850862
+NOT FOUND   chhatreshwari/chhatreshwari-temple  (searched "Chhatreshwari Temple")
+OK          dullu/dullu-kirtikhamb  ->  "Dullu" (28.86, 81.62)  https://www.wikidata.org/wiki/Q3411696
+OK          kanchenjunga-region  ->  "Kanchenjunga Conservation Area" (27.7155, 87.9282)  https://www.wikidata.org/wiki/Q11060571
+PHOTO       kanchenjunga-region  EJH, Public domain, via Wikimedia Commons
+CHECK THIS  pathibhara  ->  "Pathibhara" (27.42944, 87.76772)  https://www.wikidata.org/wiki/Q7144777
+OK          maipokhari  ->  "Mai Pokhari" (27.00694, 87.93)  https://www.wikidata.org/wiki/Q6735168
+PHOTO       maipokhari  Saroj Pandey, CC BY-SA 4.0, via Wikimedia Commons
+OK          koshi-tappu  ->  "Koshi Tappu Wildlife Reserve" (26.65, 87)  https://www.wikidata.org/wiki/Q6433109
+PHOTO       koshi-tappu  बिप्लब आनन्द, CC BY-SA 3.0, via Wikimedia Commons
+OK          satasidham  ->  "Satasidham" (26.66, 87.84)  https://www.wikidata.org/wiki/Q3422867
+NOT FOUND   barahachhetra  (searched "Barahakshetra")
+OK          dharan  ->  "Dharan" (26.81667, 87.26667)  https://www.wikidata.org/wiki/Q8254
+PHOTO       dharan  User: (WT-shared) Kaushik at wts wikivoyage, CC BY-SA 1.0, via Wikimedia Commons
+CHECK THIS  dhankuta  ->  "Dhankuta District" (26.98139, 87.34333)  https://www.wikidata.org/wiki/Q28081
+NOT FOUND   basantapur  (searched "Basantapur")
+OK          makalu-barun  ->  "Makalu Barun National Park" (27.75693, 87.11363)  https://www.wikidata.org/wiki/Q964013
+PHOTO       makalu-barun  Sergey Pashko, CC BY 3.0, via Wikimedia Commons
+OK          salpa-pokhari  ->  "Salpa Pokhari" (27.44639, 86.93361)  https://www.wikidata.org/wiki/Q19712712
+NOT FOUND   halesi-mahadev  (searched "Halesi Mahadev")
+OK          gokyo  ->  "Gokyo Lakes" (27.98028, 86.66861)  https://www.wikidata.org/wiki/Q135524
+PHOTO       gokyo  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+CHECK THIS  bhojpur  ->  "Bhojpur District" (27.1725, 87.04806)  https://www.wikidata.org/wiki/Q2284812
+NOT FOUND   kanchenjunga-region/pangpema-north-base-camp  (searched "Pangpema")
+OK          kanchenjunga-region/ghunsa-village  ->  "Ghunsa" (27.66667, 87.93333)  https://www.wikidata.org/wiki/Q15221634
+PHOTO       kanchenjunga-region/ghunsa-village  Nirmaljoshi, CC BY-SA 4.0, via Wikimedia Commons
+OK          kanchenjunga-region/kanchenjunga-conservation-area  ->  "Kanchenjunga Conservation Area" (27.7155, 87.9282)  https://www.wikidata.org/wiki/Q11060571
+PHOTO       kanchenjunga-region/kanchenjunga-conservation-area  EJH, Public domain, via Wikimedia Commons
+CHECK THIS  pathibhara/pathibhara-devi-temple  ->  "Pathibhara" (27.42944, 87.76772)  https://www.wikidata.org/wiki/Q7144777
+OK          maipokhari/maipokhari-lake  ->  "Mai Pokhari" (27.00694, 87.93)  https://www.wikidata.org/wiki/Q6735168
+PHOTO       maipokhari/maipokhari-lake  Saroj Pandey, CC BY-SA 4.0, via Wikimedia Commons
+OK          koshi-tappu/koshi-tappu-wildlife-reserve  ->  "Koshi Tappu Wildlife Reserve" (26.65, 87)  https://www.wikidata.org/wiki/Q6433109
+PHOTO       koshi-tappu/koshi-tappu-wildlife-reserve  बिप्लब आनन्द, CC BY-SA 3.0, via Wikimedia Commons
+OK          koshi-tappu/koshi-barrage  ->  "Koshi Barrage" (26.5263, 86.9269)  https://www.wikidata.org/wiki/Q6433103
+PHOTO       koshi-tappu/koshi-barrage  Krish Dulal, CC BY-SA 3.0, via Wikimedia Commons
+OK          satasidham/satasidham-temple-complex  ->  "Satasidham" (26.66, 87.84)  https://www.wikidata.org/wiki/Q3422867
+NOT FOUND   barahachhetra/barahachhetra-temple  (searched "Barahakshetra")
+OK          dharan/dantakali-temple  ->  "Dantakali Temple" (26.8186, 87.2909)  https://www.wikidata.org/wiki/Q60786069
+PHOTO       dharan/dantakali-temple  Original uploader was User: (WT-shared) Kaushik at wts wikivoyage, CC BY-SA 1.0, via Wikimedia Commons
+NOT FOUND   dharan/bindhyabasini-temple-dharan  (searched "Bindhyabasini Temple, Dharan")
+OK          dharan/bhedetar  ->  "Bhedetar" (26.85833, 87.32083)  https://www.wikidata.org/wiki/Q7917941
+PHOTO       dharan/bhedetar  Nawal Shrestha, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   dhankuta/hile  (searched "Hile")
+NOT FOUND   basantapur/tinjure-milke-jaljale-ridge  (searched "Tinjure Milke Jaljale")
+OK          makalu-barun/makalu-barun-national-park  ->  "Makalu Barun National Park" (27.75693, 87.11363)  https://www.wikidata.org/wiki/Q964013
+PHOTO       makalu-barun/makalu-barun-national-park  Sergey Pashko, CC BY 3.0, via Wikimedia Commons
+NOT FOUND   makalu-barun/makalu-base-camp  (searched "Makalu Base Camp")
+OK          makalu-barun/barun-valley  ->  "Barun Valley" (27.76667, 87.15)  https://www.wikidata.org/wiki/Q4865916
+PHOTO       makalu-barun/barun-valley  Roman Yahodka, CC BY-SA 4.0, via Wikimedia Commons
+OK          salpa-pokhari/salpa-pokhari  ->  "Salpa Pokhari" (27.44639, 86.93361)  https://www.wikidata.org/wiki/Q19712712
+NOT FOUND   salpa-pokhari/salpa-bhanjyang  (searched "Salpa Bhanjyang")
+NOT FOUND   halesi-mahadev/halesi-mahadev-temple  (searched "Halesi Mahadev")
+OK          gokyo/gokyo-lakes  ->  "Gokyo Lakes" (27.98028, 86.66861)  https://www.wikidata.org/wiki/Q135524
+PHOTO       gokyo/gokyo-lakes  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+OK          gokyo/gokyo-ri  ->  "Gokyo Ri" (27.96111, 86.68333)  https://www.wikidata.org/wiki/Q4141286
+PHOTO       gokyo/gokyo-ri  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+OK          gokyo/ngozumpa-glacier  ->  "Ngozumpa Glacier" (27.99167, 86.69167)  https://www.wikidata.org/wiki/Q7022650
+PHOTO       gokyo/ngozumpa-glacier  http://www.vascoplanet.com/world/ VascoPlanet Photography, CC BY 3.0, via Wikimedia Commons
+OK          bhojpur/hatuwagadhi-fort  ->  "Hatuwagadhi" (27.02154, 87.12086)  https://www.wikidata.org/wiki/Q55075056
+OK          tilaurakot  ->  "Tilaurakot" (27.58, 83.08)  https://www.wikidata.org/wiki/Q3417973
+PHOTO       tilaurakot  DiverDave, CC BY-SA 4.0, via Wikimedia Commons
+OK          gotihawa  ->  "Gotihawa" (27.51, 83.03)  https://www.wikidata.org/wiki/Q3425576
+OK          ramgram  ->  "Ramagrama stupa" (27.49778, 83.68111)  https://www.wikidata.org/wiki/Q7288751
+PHOTO       ramgram  Sukrat Gaud, CC BY-SA 4.0, via Wikimedia Commons
+OK          tansen  ->  "Tansen" (27.86667, 83.55)  https://www.wikidata.org/wiki/Q1499762
+PHOTO       tansen  Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons
+CHECK THIS  rani-mahal  ->  "Ranighat Palace" (27.9264, 83.5278)  https://www.wikidata.org/wiki/Q13185406
+CHECK THIS  resunga  ->  "Resunga Municipality" (28.06667, 83.25)  https://www.wikidata.org/wiki/Q20669600
+NOT FOUND   ridi  (searched "Ridi Bazaar")
+OK          bardia-national-park  ->  "Bardiya National Park" (28.47, 81.47)  https://www.wikidata.org/wiki/Q808021
+PHOTO       bardia-national-park  Ganesh Paudel, CC BY-SA 3.0, via Wikimedia Commons
+OK          banke-national-park  ->  "Banke National Park" (28.1911, 81.9128)  https://www.wikidata.org/wiki/Q3695702
+OK          nepalgunj  ->  "Nepalgunj" (28.05, 81.61667)  https://www.wikidata.org/wiki/Q1025462
+PHOTO       nepalgunj  Rabin Karki, CC BY 3.0, via Wikimedia Commons
+NOT FOUND   swargadwari  (searched "Swargadwari")
+OK          butwal  ->  "Butwal" (27.7, 83.45)  https://www.wikidata.org/wiki/Q11283
+PHOTO       butwal  Pravin.sharma.758, CC BY-SA 3.0, via Wikimedia Commons
+OK          tilaurakot/tilaurakot-archaeological-site  ->  "Tilaurakot" (27.58, 83.08)  https://www.wikidata.org/wiki/Q3417973
+PHOTO       tilaurakot/tilaurakot-archaeological-site  DiverDave, CC BY-SA 4.0, via Wikimedia Commons
+OK          gotihawa/ashoka-pillar-gotihawa  ->  "Gotihawa" (27.51, 83.03)  https://www.wikidata.org/wiki/Q3425576
+OK          ramgram/ramgram-stupa  ->  "Ramagrama stupa" (27.49778, 83.68111)  https://www.wikidata.org/wiki/Q7288751
+PHOTO       ramgram/ramgram-stupa  Sukrat Gaud, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   tansen/srinagar-hill  (searched "Srinagar Hill")
+OK          tansen/tansen-durbar  ->  "Tansen Durbar" (27.86736, 83.54514)  https://www.wikidata.org/wiki/Q19678683
+PHOTO       tansen/tansen-durbar  Amashim, CC BY-SA 4.0, via Wikimedia Commons
+CHECK THIS  rani-mahal/rani-mahal  ->  "Ranighat Palace" (27.9264, 83.5278)  https://www.wikidata.org/wiki/Q13185406
+CHECK THIS  resunga/resunga-hill  ->  "Resunga Municipality" (28.06667, 83.25)  https://www.wikidata.org/wiki/Q20669600
+NOT FOUND   ridi/rishikesh-temple-ridi  (searched "Ridi Rishikesh")
+OK          bardia-national-park/bardia-national-park  ->  "Bardiya National Park" (28.47, 81.47)  https://www.wikidata.org/wiki/Q808021
+PHOTO       bardia-national-park/bardia-national-park  Ganesh Paudel, CC BY-SA 3.0, via Wikimedia Commons
+OK          banke-national-park/banke-national-park  ->  "Banke National Park" (28.1911, 81.9128)  https://www.wikidata.org/wiki/Q3695702
+NOT FOUND   nepalgunj/bageshwari-temple  (searched "Bageshwari Temple")
+CHECK THIS  swargadwari/swargadwari-temple  ->  "Swargadwarikhal" (28.15, 82.64)  https://www.wikidata.org/wiki/Q3424826
+NOT FOUND   butwal/siddhababa-temple  (searched "Siddhababa")
+CHECK THIS  janakpur  ->  "Janakpurdham" (26.71222, 85.92167)  https://www.wikidata.org/wiki/Q378649
+CHECK THIS  dhanushadham  ->  "Dhanusadham" (26.84, 86.07)  https://www.wikidata.org/wiki/Q3414091
+CHECK THIS  gadhimai  ->  "Gadhimai" (26.9932, 85.0466)  https://www.wikidata.org/wiki/Q5516371
+NOT FOUND   parsa-national-park  (searched "Parsa National Park")
+OK          simraungadh  ->  "Simraungadh" (26.88934, 85.11682)  https://www.wikidata.org/wiki/Q21013701
+PHOTO       simraungadh  Scyfie, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   chhinnamasta  (searched "Chhinnamasta Bhagawati Temple")
+OK          birgunj  ->  "Birgunj" (27, 84.86667)  https://www.wikidata.org/wiki/Q8252
+PHOTO       birgunj  Global Photographer, CC BY-SA 3.0, via Wikimedia Commons
+OK          jaleshwar  ->  "Jaleshwar" (26.65, 85.8)  https://www.wikidata.org/wiki/Q2514515
+PHOTO       jaleshwar  Raaazzz, CC BY-SA 4.0, via Wikimedia Commons
+OK          janakpur/janaki-mandir  ->  "Janaki Mandir" (26.7304, 85.9257)  https://www.wikidata.org/wiki/Q3161830
+PHOTO       janakpur/janaki-mandir  Adutta.np at English Wikipedia, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   janakpur/dhanush-sagar  (searched "Dhanush Sagar")
+NOT FOUND   janakpur/ganga-sagar  (searched "Ganga Sagar")
+CHECK THIS  dhanushadham/dhanushadham-temple  ->  "Dhanusadham" (26.84, 86.07)  https://www.wikidata.org/wiki/Q3414091
+CHECK THIS  gadhimai/gadhimai-temple  ->  "Gadhimai" (26.9932, 85.0466)  https://www.wikidata.org/wiki/Q5516371
+NOT FOUND   parsa-national-park/parsa-national-park  (searched "Parsa National Park")
+OK          simraungadh/simraungadh-fort-ruins  ->  "Simraungadh" (26.88934, 85.11682)  https://www.wikidata.org/wiki/Q21013701
+PHOTO       simraungadh/simraungadh-fort-ruins  Scyfie, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   chhinnamasta/chhinnamasta-bhagawati-temple  (searched "Chhinnamasta Bhagawati Temple")
+NOT FOUND   birgunj/ghantaghar-birgunj  (searched "Ghantaghar, Birgunj")
+NOT FOUND   birgunj/gahawa-mai-temple  (searched "Gahawa Mai")
+NOT FOUND   jaleshwar/jaleshwarnath-mahadev-temple  (searched "Jaleshwarnath Temple")
+OK          shuklaphanta-national-park  ->  "Shuklaphanta National Park" (28.8402, 80.229)  https://www.wikidata.org/wiki/Q1573525
+PHOTO       shuklaphanta-national-park  Ganesh Paudel, CC BY-SA 3.0, via Wikimedia Commons
+OK          khaptad-national-park  ->  "Khaptad national park" (29.27, 80.99)  https://www.wikidata.org/wiki/Q2625399
+PHOTO       khaptad-national-park  Dwellers, CC BY-SA 4.0, via Wikimedia Commons
+OK          api-nampa  ->  "Api Nampa Conservation Area" (29.875, 80.766)  https://www.wikidata.org/wiki/Q15183286
+OK          badimalika  ->  "Badimalika Temple" (29.34692, 81.47749)  https://www.wikidata.org/wiki/Q13183742
+PHOTO       badimalika  sigdelsanjog, CC BY-SA 4.0, via Wikimedia Commons
+CHECK THIS  ramaroshan  ->  "Ramaroshan Rural Municipality" (29.2035, 81.4214)  https://www.wikidata.org/wiki/Q65410585
+OK          ghodaghodi-lake  ->  "Ghodaghodi Tal" (28.68417, 80.94528)  https://www.wikidata.org/wiki/Q5556813
+PHOTO       ghodaghodi-lake  Gagan Raj Rai, CC BY-SA 3.0, via Wikimedia Commons
+OK          dipayal-silgadhi  ->  "Dipayal Silgadhi" (29.26667, 80.93333)  https://www.wikidata.org/wiki/Q2514694
+CHECK THIS  dadeldhura  ->  "Dadeldhura District" (29.3, 80.58333)  https://www.wikidata.org/wiki/Q28594
+NOT FOUND   tikapur-park  (searched "Tikapur Park")
+OK          shuklaphanta-national-park/shuklaphanta-national-park  ->  "Shuklaphanta National Park" (28.8402, 80.229)  https://www.wikidata.org/wiki/Q1573525
+PHOTO       shuklaphanta-national-park/shuklaphanta-national-park  Ganesh Paudel, CC BY-SA 3.0, via Wikimedia Commons
+OK          shuklaphanta-national-park/jhilmila-lake  ->  "Jhilmila Lake" (29.06802, 80.18464)  https://www.wikidata.org/wiki/Q25099701
+OK          khaptad-national-park/khaptad-national-park  ->  "Khaptad national park" (29.27, 80.99)  https://www.wikidata.org/wiki/Q2625399
+PHOTO       khaptad-national-park/khaptad-national-park  Dwellers, CC BY-SA 4.0, via Wikimedia Commons
+NOT FOUND   khaptad-national-park/khaptad-baba-ashram  (searched "Khaptad Baba Ashram")
+OK          api-nampa/api-nampa-conservation-area  ->  "Api Nampa Conservation Area" (29.875, 80.766)  https://www.wikidata.org/wiki/Q15183286
+NOT FOUND   api-nampa/api-himal  (searched "Api")
+OK          badimalika/badimalika-temple  ->  "Badimalika Temple" (29.34692, 81.47749)  https://www.wikidata.org/wiki/Q13183742
+PHOTO       badimalika/badimalika-temple  sigdelsanjog, CC BY-SA 4.0, via Wikimedia Commons
+CHECK THIS  ramaroshan/ramaroshan-hills  ->  "Ramaroshan Rural Municipality" (29.2035, 81.4214)  https://www.wikidata.org/wiki/Q65410585
+OK          ghodaghodi-lake/ghodaghodi-lake  ->  "Ghodaghodi Tal" (28.68417, 80.94528)  https://www.wikidata.org/wiki/Q5556813
+PHOTO       ghodaghodi-lake/ghodaghodi-lake  Gagan Raj Rai, CC BY-SA 3.0, via Wikimedia Commons
+NOT FOUND   dipayal-silgadhi/shaileshwari-temple  (searched "Shaileshwari Temple")
+NOT FOUND   dadeldhura/amargadhi-fort  (searched "Amargadhi Fort")
+NOT FOUND   dadeldhura/ugratara-temple  (searched "Ugratara")
+NOT FOUND   tikapur-park/tikapur-park  (searched "Tikapur Park")

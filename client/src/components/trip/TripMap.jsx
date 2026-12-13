@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
+import { addNepalBasemap, lockMinZoomToNepal } from "../../utils/mapStyle";
 import "leaflet/dist/leaflet.css";
 import "./tripMap.css";
 
 const LINE_COLOR = "#0f766e";
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /**
  * An interactive map of the route: numbered stops joined by the road route.
@@ -25,7 +24,7 @@ export default function TripMap({ stops, legs }) {
 
   useEffect(() => {
     const map = L.map(containerRef.current, { scrollWheelZoom: false });
-    L.tileLayer(TILES, { maxZoom: 18, attribution: ATTRIBUTION }).addTo(map);
+    addNepalBasemap(map);
 
     const points = [];
 
@@ -59,6 +58,7 @@ export default function TripMap({ stops, legs }) {
     });
 
     if (points.length > 0) map.fitBounds(points, { padding: [30, 30], maxZoom: 11 });
+    lockMinZoomToNepal(map);
 
     return () => map.remove();
   }, [stops, legs]);

@@ -1,6 +1,13 @@
 import { z } from "zod";
 
-import { ATTRACTION_TYPES, INTENSITIES, INTERESTS, PROVINCES, TIME_SLOTS } from "../constants.js";
+import {
+  ATTRACTION_TYPES,
+  DESTINATION_CATEGORIES,
+  INTENSITIES,
+  INTERESTS,
+  PROVINCES,
+  TIME_SLOTS,
+} from "../constants.js";
 import {
   flagParam,
   intParam,
@@ -16,6 +23,8 @@ import {
 export const destinationListQuery = z.strictObject({
   ...pagingShape(),
   province: z.enum(PROVINCES).optional(),
+  district: textParam.optional(),
+  category: z.enum(DESTINATION_CATEGORIES).optional(),
   interest: z.enum(INTERESTS).optional(),
   popular: flagParam.optional(),
   featured: flagParam.optional(),
@@ -28,6 +37,11 @@ export const destinationListQuery = z.strictObject({
 export const destinationSearchQuery = z.strictObject({
   q: textParam,
   limit: intParam({ min: 1, max: 20, label: "limit" }).optional(),
+});
+
+export const nearbyQuery = z.strictObject({
+  limit: intParam({ min: 1, max: 12, label: "limit" }).optional(),
+  maxKm: intParam({ min: 1, max: 500, label: "maxKm" }).optional(),
 });
 
 export const slugOrIdParams = z.strictObject({ id: slugOrIdParam });

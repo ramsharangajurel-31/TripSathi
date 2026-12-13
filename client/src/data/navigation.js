@@ -3,7 +3,7 @@
 
 export const PUBLIC_NAV_LINKS = [
   { label: "Home", to: "/", end: true },
-  { label: "Destinations", to: "/#destinations" },
+  { label: "Destinations", to: "/destinations" },
   { label: "How it works", to: "/#how-it-works" },
   { label: "Features", to: "/#features" },
 ];
@@ -13,7 +13,7 @@ export const FOOTER_LINK_GROUPS = [
     title: "Explore",
     links: [
       { label: "Home", to: "/" },
-      { label: "Destinations", to: "/#destinations" },
+      { label: "Destinations", to: "/destinations" },
       { label: "How it works", to: "/#how-it-works" },
       { label: "Why TripSathi", to: "/#features" },
     ],

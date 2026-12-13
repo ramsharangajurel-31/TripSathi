@@ -5,6 +5,18 @@
 // (server/src/constants.js), which is the final check on every save.
 // ==========================================================================
 
+// What kind of place a destination mainly is (the same list as the server).
+export const DESTINATION_CATEGORIES = [
+  "Mountain & trekking",
+  "Lake & water",
+  "National park & wildlife",
+  "Religious & pilgrimage",
+  "Heritage & culture",
+  "Adventure",
+  "Village & local life",
+  "Viewpoint & nature",
+];
+
 export const ATTRACTION_TYPES = [
   "Religious site",
   "Historical site",
