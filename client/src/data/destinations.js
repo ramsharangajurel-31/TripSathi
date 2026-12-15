@@ -375,8 +375,20 @@ const destinations = [
 export default destinations;
 
 // ---------- Helpers ----------
+// The ten destinations above are built in. Every other destination comes from
+// the server: catalogApi registers them here when they are loaded, so code that
+// looks a place up by id (names, costs, access from Kathmandu) finds all of them.
+const loadedDestinations = new Map();
+
+export function registerDestinations(list) {
+  list.forEach((destination) => loadedDestinations.set(destination.id, destination));
+}
+
+/** Every destination loaded from the server so far. */
+export const getLoadedDestinations = () => [...loadedDestinations.values()];
+
 export const getDestinationById = (id) =>
-  destinations.find((destination) => destination.id === id) || null;
+  destinations.find((destination) => destination.id === id) || loadedDestinations.get(id) || null;
 
 export const getPopularDestinations = () =>
   destinations.filter((destination) => destination.popular);

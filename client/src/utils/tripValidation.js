@@ -12,13 +12,13 @@ import {
   ACCOMMODATION_OPTIONS,
   INTENSITY_OPTIONS,
   PACE_OPTIONS,
-  START_LOCATIONS,
   TRANSPORT_OPTIONS,
   TRIP_LIMITS,
 } from "../data/tripOptions";
 import { ACTIVITY_SLOTS } from "../data/activities";
 import { BUDGET_TIERS, INTERESTS } from "../data/destinations";
 import { parseDate } from "./formatDate";
+import { isGeo } from "./startLocation";
 import { formatCurrency } from "./formatCurrency";
 import { getMinimumTripDays } from "./tripGenerator";
 import { getDurationDays } from "./tripUtils";
@@ -33,7 +33,9 @@ const isOneOf = (options, id) => options.some((option) => option.id === id);
 export function validateDestinationStep(values) {
   const errors = {};
 
-  if (!START_LOCATIONS.some((item) => item.value === values.startingLocation)) {
+  // A listed place (the list is the catalog, so the server confirms the name) or "geo:lat,lng".
+  const start = String(values.startingLocation || "").trim();
+  if (!isGeo(start) && !(start.length >= 2 && start.length <= 40)) {
     errors.startingLocation = "Choose where your trip starts.";
   }
 

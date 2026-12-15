@@ -1,17 +1,28 @@
+import { useState } from "react";
+
+import AccountBenefits from "../components/common/AccountBenefits";
 import Reveal from "../components/common/Reveal";
+import BudgetMatches from "../components/home/BudgetMatches";
 import HeroSection from "../components/home/HeroSection";
+import TravelEssentials from "../components/home/TravelEssentials";
+import SampleItineraries from "../components/home/SampleItineraries";
+import TripTypes from "../components/home/TripTypes";
+import SeasonalPicks from "../components/home/SeasonalPicks";
 import PopularDestinations from "../components/home/PopularDestinations";
-import FeaturedDestinations from "../components/home/FeaturedDestinations";
+import Faq from "../components/home/Faq";
 import ExploreMap from "../components/home/ExploreMap";
 import ProvinceExplorer from "../components/home/ProvinceExplorer";
 import HowItWorks from "../components/home/HowItWorks";
 import WhyTripSathi from "../components/home/WhyTripSathi";
 import Button from "../components/ui/Button";
+import { FAQ_JSON_LD } from "../data/faq";
+import useSeo from "../hooks/useSeo";
 
 /**
- * Landing page. Section order (backgrounds alternate white / grey):
- *   Hero → Popular destinations → Featured destinations → Provinces → Map →
- *   How it works → Why TripSathi → Call to action
+ * Landing page. Section order:
+ *   Hero → (budget matches) → Best places this month → Trip types → Popular
+ *   destinations → Ready-made trips → Provinces → Map → Travel essentials →
+ *   How it works → Why TripSathi → Questions → Call to action
  *
  * Each section owns its content and reads its data from data/destinations.js,
  * so this file only composes them.
@@ -25,15 +36,15 @@ function CallToAction() {
             Ready to plan your Nepal trip?
           </h2>
           <p className="cta-band__text">
-            Create an account to build, compare and save itineraries that fit
-            your budget and your days.
+            Start now and see your itinerary and its cost without an account.
+            Create one later to save, compare and edit your plans.
           </p>
           <div className="cta-band__actions">
-            <Button to="/register" variant="light" size="lg">
-              Create an account
+            <Button to="/plan" variant="light" size="lg">
+              Plan a trip
             </Button>
-            <Button to="/login" variant="outline-light" size="lg">
-              Log in
+            <Button to="/register" variant="outline-light" size="lg">
+              Create an account
             </Button>
           </div>
         </div>
@@ -43,14 +54,25 @@ function CallToAction() {
 }
 
 export default function Home() {
+  // The budget planner's answer, shown right under the hero until it is hidden.
+  const [quickQuery, setQuickQuery] = useState(null);
+  useSeo({ jsonLd: FAQ_JSON_LD });
+
   return (
     <>
-      <HeroSection />
+      <HeroSection onQuickSearch={setQuickQuery} />
+      {quickQuery && <BudgetMatches query={quickQuery} onClose={() => setQuickQuery(null)} />}
+      <Reveal>
+        <SeasonalPicks />
+      </Reveal>
+      <Reveal>
+        <TripTypes />
+      </Reveal>
       <Reveal>
         <PopularDestinations />
       </Reveal>
       <Reveal>
-        <FeaturedDestinations />
+        <SampleItineraries />
       </Reveal>
       <Reveal>
         <ProvinceExplorer />
@@ -59,10 +81,19 @@ export default function Home() {
         <ExploreMap />
       </Reveal>
       <Reveal>
+        <TravelEssentials />
+      </Reveal>
+      <Reveal>
         <HowItWorks />
       </Reveal>
       <Reveal>
         <WhyTripSathi />
+      </Reveal>
+      <Reveal>
+        <AccountBenefits />
+      </Reveal>
+      <Reveal>
+        <Faq />
       </Reveal>
       <Reveal>
         <CallToAction />

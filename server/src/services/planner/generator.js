@@ -39,7 +39,7 @@ import {
   TRANSPORT_OPTIONS,
   TRIP_LIMITS,
 } from "./options.js";
-import { getRouteLeg, getStartDestinationId, orderDestinations } from "./route.js";
+import { getRouteLeg, getStartDestinationId, isInNepal, orderDestinations, parseGeoId, toGeoId } from "./route.js";
 
 export const PLANNER_VERSION = 1;
 
@@ -103,10 +103,24 @@ export function validateRequirements(catalog, input, { today = todayISO(), allow
   const source = isObject(input) ? input : {};
 
   // ----- Start -----
+  // The start is a listed city or destination (by name or slug), or the
+  // traveller's own position ("geo:27.7172,85.3240").
   const startText = typeof source.startingLocation === "string" ? source.startingLocation.trim().toLowerCase() : "";
-  const start = START_LOCATIONS.find((item) => item.value.toLowerCase() === startText);
-  if (!start) {
-    add("startingLocation", `Choose where the trip starts: ${listWithOr(START_LOCATIONS.map((item) => item.value))}.`);
+  let startValue = "";
+  const startPosition = parseGeoId(startText);
+  if (startPosition) {
+    if (isInNepal(startPosition)) startValue = toGeoId(startPosition);
+    else add("startingLocation", "Your location is outside Nepal. Choose the place where you will enter Nepal.");
+  } else {
+    const city = START_LOCATIONS.find((item) => item.value.toLowerCase() === startText);
+    const listed = catalog.destinations.find((item) => item.slug === startText || item.name.toLowerCase() === startText);
+    startValue = city ? city.value : listed ? listed.name : "";
+    if (!startValue) {
+      add(
+        "startingLocation",
+        `Choose where the trip starts: a place in Nepal, ${listWithOr(START_LOCATIONS.map((item) => item.value))}, or your current location.`
+      );
+    }
   }
 
   // ----- Destinations (sorted, so the result never depends on the order given) -----
@@ -224,7 +238,7 @@ export function validateRequirements(catalog, input, { today = todayISO(), allow
   return {
     errors,
     value: {
-      startingLocation: start ? start.value : "",
+      startingLocation: startValue,
       destinationIds,
       departureDate: source.departureDate,
       returnDate: source.returnDate,
@@ -360,7 +374,7 @@ export function generateTrip(catalog, input, options = {}) {
   const pace = PACE_OPTIONS.find((item) => item.id === preferences.pace);
   const maxRank = rankOf(preferences.intensity);
 
-  const startId = getStartDestinationId(value.startingLocation);
+  const startId = getStartDestinationId(value.startingLocation, catalog);
   const orderedIds = orderDestinations(catalog, startId, value.destinationIds, preferences.transport);
   const destinations = orderedIds.map((id) => catalog.getDestination(id));
   const allocation = allocateDays(destinations, totalDays);
@@ -450,7 +464,7 @@ export function generateTrip(catalog, input, options = {}) {
       if (arrives && departs) title = `Day trip to ${destination.name}`;
       else if (arrives) title = `Arrive in ${destination.name}`;
       else if (departs) {
-        title = firstActivity ? `${firstActivity.name} and return` : `Return to ${catalog.getPlaceName(startId)}`;
+        title = firstActivity ? `${firstActivity.name} and return` : `Return to ${startId.startsWith("geo:") ? "your starting point" : catalog.getPlaceName(startId)}`;
       }
 
       days.push({

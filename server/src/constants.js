@@ -80,7 +80,7 @@ export const INTEREST_LABELS = {
   religious: "Religious tourism",
 };
 
-export const NOTIFICATION_TYPES = ["trip", "budget", "tip", "system"];
+export const NOTIFICATION_TYPES = ["trip", "budget", "tip", "system", "reminder"];
 
 // Where the frontend shows a trip. Notifications carry this link so the page
 // can open the trip; it is the one place the server knows a frontend address.

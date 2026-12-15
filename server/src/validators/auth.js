@@ -66,3 +66,9 @@ export const adminPasswordField = newPasswordField.refine(
   (value) => value.length >= 12,
   "Administrator passwords must be at least 12 characters."
 );
+
+const linkToken = z.string().trim().min(20, "This link is not complete.").max(100, "This link is not valid.");
+
+export const forgotPasswordBody = z.strictObject({ email: emailField });
+export const resetPasswordBody = z.strictObject({ token: linkToken, password: newPasswordField });
+export const verifyEmailBody = z.strictObject({ token: linkToken });

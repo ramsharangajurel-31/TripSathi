@@ -13,6 +13,7 @@ import { tripPath } from "./dashboardData";
 export const NOTIFICATION_TYPES = {
   trip: { label: "Trip", variant: "primary", icon: "trip" },
   budget: { label: "Budget", variant: "warning", icon: "budget" },
+  reminder: { label: "Reminder", variant: "info", icon: "reminder" },
   tip: { label: "Tip", variant: "info", icon: "tip" },
   system: { label: "System", variant: "neutral", icon: "system" },
 };

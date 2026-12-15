@@ -4,15 +4,24 @@ import {
   compareTrips,
   createTrip,
   deleteTrip,
+  duplicateTrip,
   getAlternatives,
+  getChecklist,
+  getExpenses,
+  getShare,
   getTrip,
   getVersion,
   listTrips,
   listVersions,
   previewTrip,
   regenerateTrip,
+  resetChecklist,
   restoreVersion,
+  saveChecklist,
+  saveExpenses,
   saveSimulation,
+  startShare,
+  stopShare,
   setSaved,
   simulate,
   updateTrip,
@@ -21,8 +30,11 @@ import { requireAuth } from "../middleware/auth.js";
 import { noStore } from "../middleware/noStore.js";
 import { validate } from "../middleware/validate.js";
 import {
+  checklistBody,
+  expensesBody,
   compareBody,
   createTripBody,
+  duplicateBody,
   previewTripBody,
   regenerateBody,
   restoreBody,
@@ -60,7 +72,19 @@ export function createTripsRouter(limiters) {
     validate({ params: tripIdParams, body: scenarioBody }),
     saveSimulation
   );
+  router.post("/:id/duplicate", limiters.tripCreate, validate({ params: tripIdParams, body: duplicateBody }), duplicateTrip);
   router.post("/:id/regenerate", limiters.planning, validate({ params: tripIdParams, body: regenerateBody }), regenerateTrip);
+
+  router.get("/:id/checklist", validate({ params: tripIdParams }), getChecklist);
+  router.put("/:id/checklist", validate({ params: tripIdParams, body: checklistBody }), saveChecklist);
+  router.delete("/:id/checklist", validate({ params: tripIdParams }), resetChecklist);
+
+  router.get("/:id/expenses", validate({ params: tripIdParams }), getExpenses);
+  router.put("/:id/expenses", validate({ params: tripIdParams, body: expensesBody }), saveExpenses);
+
+  router.get("/:id/share", validate({ params: tripIdParams }), getShare);
+  router.post("/:id/share", validate({ params: tripIdParams }), startShare);
+  router.delete("/:id/share", validate({ params: tripIdParams }), stopShare);
 
   router.get("/:id/versions", validate({ params: tripIdParams }), listVersions);
   router.get("/:id/versions/:version", validate({ params: versionParams }), getVersion);

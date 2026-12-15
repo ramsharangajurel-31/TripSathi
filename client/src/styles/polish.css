@@ -78,7 +78,7 @@
     linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
 }
 
-/* A layered mountain edge between the hero and the page (the page colour is
+/* A soft curved edge between the hero and the page (the page colour is
    --color-bg, #f4f7f6). Drawn in CSS, so it needs no image file. */
 .hero::after {
   content: "";
@@ -91,7 +91,7 @@
   background-repeat: no-repeat;
   background-position: bottom center;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70L120 40l100 35 120-50 130 55 130-45 120 50 140-55 120 48 120-40 100 32 110-25V120Z' fill='%23ffffff' fill-opacity='.10'/%3E%3Cpath d='M0 120V96l160-26 140 30 160-35 160 37 160-30 160 32 160-36 160 32 140-20v40Z' fill='%23f4f7f6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 121V78C260 26 520 26 760 62S1190 98 1440 44V121Z' fill='%23f4f7f6'/%3E%3C/svg%3E");
 }
 
 .hero__inner {
@@ -372,5 +372,54 @@ a.stat-card:hover {
 
   .view-toggle__btn.is-active {
     outline: 2px solid Highlight;
+  }
+}
+
+/* Photo credit sits above the curved edge */
+.hero__credit {
+  bottom: 104px;
+}
+
+@media (max-width: 768px) {
+  .hero__credit {
+    bottom: 64px;
+  }
+}
+
+/* ---------- One card style across the home page ----------
+   Same corner, border, shadow and lift for destination cards, sample plans,
+   trip-type tiles and travel-essentials tiles. */
+.destination-card.card,
+.sample-trip.card,
+.trip-type {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.destination-card.card--hover:hover,
+.sample-trip.card--hover:hover,
+.trip-type:hover,
+.trip-type:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.destination-card__body,
+.sample-trip {
+  gap: var(--space-2);
+}
+
+.trip-type {
+  padding: var(--space-4) var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-card.card--hover:hover,
+  .sample-trip.card--hover:hover,
+  .trip-type:hover,
+  .trip-type:focus-visible {
+    transform: none;
   }
 }

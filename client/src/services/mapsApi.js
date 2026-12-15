@@ -16,3 +16,10 @@ export const fetchTripRoute = async (slugs, signal) =>
  *   [{ slug, name, province, tagline, latitude, longitude }]
  */
 export const fetchMapPlaces = async (signal) => (await api.get("/maps/places", { signal })).data.data;
+
+/**
+ * Every attraction that has a saved location (public). Attractions without a
+ * location are not included.
+ *   [{ id, name, type, destination, destinationName, province, latitude, longitude }]
+ */
+export const fetchMapAttractions = async (signal) => (await api.get("/maps/attractions", { signal })).data.data;

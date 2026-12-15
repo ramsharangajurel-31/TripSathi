@@ -12,12 +12,17 @@ const INTEREST_LABELS = Object.fromEntries(
  * rank by matches, then by rating. A user with no trips simply gets the
  * highest-rated destinations.
  *
- * `destinations` is the list from useDestinations().
+ * `destinations` is the list from useDestinations(); `preferences` is the optional
+ * user.travelPreferences (the interests they chose when they joined).
  * Returns [{ destination, matchedInterests: ["Nature", ...] }]
  */
-export function getRecommendedDestinations(trips = [], destinations = [], limit = 3) {
+export function getRecommendedDestinations(trips = [], destinations = [], limit = 3, preferences = null) {
   const plannedIds = new Set(trips.flatMap((trip) => trip.destinationIds || []));
-  const userInterests = new Set(trips.flatMap((trip) => trip.interests || []));
+  // Interests from the user's trips, plus the ones they chose in their profile.
+  const userInterests = new Set([
+    ...trips.flatMap((trip) => trip.interests || []),
+    ...(preferences?.interests || []),
+  ]);
 
   return destinations
     .filter((destination) => !plannedIds.has(destination.id))

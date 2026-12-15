@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
-import { FiBell, FiBookmark, FiCalendar, FiMap } from "react-icons/fi";
+import { FiBookmark, FiCalendar, FiFlag, FiMap } from "react-icons/fi";
 
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
 
 /**
- * Four statistic cards. Cards with a destination are links.
+ * Four statistic cards (trips, saved, upcoming, provinces planned). Cards with a destination are links.
  * Values are passed in, so this component has no data logic of its own.
  */
 export default function DashboardStats({
   totalTrips,
   savedTrips,
   upcomingTrips,
-  unreadNotifications,
+  provincesPlanned,
 }) {
   const stats = [
     { id: "total", label: "Trips created", value: totalTrips, icon: <FiMap /> },
@@ -29,11 +29,10 @@ export default function DashboardStats({
       icon: <FiCalendar />,
     },
     {
-      id: "unread",
-      label: "Unread notifications",
-      value: unreadNotifications,
-      icon: <FiBell />,
-      to: DASHBOARD_PATHS.notifications,
+      id: "provinces",
+      label: "Provinces in your plans",
+      value: `${provincesPlanned} of 7`,
+      icon: <FiFlag />,
     },
   ];
 

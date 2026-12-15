@@ -16,6 +16,8 @@ import { formatDateRange } from "../../utils/formatDate";
 import usePlanPreview from "../../hooks/usePlanPreview";
 import { DESCRIPTION_MAX } from "../../utils/tripValidation";
 import { getDurationDays } from "../../utils/tripUtils";
+import { describeStart } from "../../utils/startLocation";
+import useDestinations from "../../hooks/useDestinations";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
 const INTEREST_LABELS = Object.fromEntries(
@@ -76,6 +78,7 @@ export default function ReviewStep({
   onEditStep,
   prefilledFromSearch = false,
 }) {
+  const { destinations } = useDestinations(); // names and costs are then known for every destination
   const preferences = values.preferences;
 
   // A failure here means an earlier step is invalid, which the wizard's
@@ -133,7 +136,7 @@ export default function ReviewStep({
           onEdit={() => onEditStep(STEP.destination)}
         >
           <dl className="review-list">
-            <Row label="Starting from">{values.startingLocation || "—"}</Row>
+            <Row label="Starting from">{describeStart(values.startingLocation, destinations) || "—"}</Row>
             <Row label="Destinations (in visiting order)">
               {destinationNames.length > 0 ? destinationNames.join(" → ") : "—"}
             </Row>

@@ -12,7 +12,11 @@
     "db:verify": "node scripts/verifyConstraints.js",
     "seed:export": "node scripts/exportClientData.js",
     "seed:catalog": "node scripts/seedCatalog.js",
+    "seed:activities": "node scripts/seedDerivedActivities.js",
     "data:locations": "node scripts/resolveLocations.js",
+    "data:missing": "node scripts/resolveMissing.js",
+    "data:photos": "node scripts/findPhotos.js",
+    "sitemap": "node scripts/generateSitemap.js",
     "smoke:catalog": "node scripts/smokeCatalog.js",
     "admin:create": "node scripts/createAdmin.js"
   },

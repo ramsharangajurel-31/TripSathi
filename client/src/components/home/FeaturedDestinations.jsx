@@ -40,7 +40,7 @@ export default function FeaturedDestinations() {
           {featured.map((destination, index) => (
             <Link
               key={destination.id}
-              to={`/dashboard/create-trip?destination=${destination.id}`}
+              to={`/plan?destination=${destination.id}`}
               className={classNames(
                 "featured-card",
                 useWideFirst && index === 0 && "featured-card--wide"

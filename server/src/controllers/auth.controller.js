@@ -1,3 +1,4 @@
+import * as accountMail from "../services/accountMail.service.js";
 import * as authService from "../services/auth.service.js";
 import { endSession, rotateSession } from "../services/session.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -57,3 +58,24 @@ export const logout = asyncHandler(async (req, res) => {
 export const me = (req, res) => {
   sendSuccess(res, { user: req.user });
 };
+
+// Always the same answer, so nobody can learn which emails have an account.
+export const forgotPassword = asyncHandler(async (req, res) => {
+  await accountMail.requestPasswordReset(req.valid.body.email);
+  sendSuccess(res, { message: "If there is an account with that email, we have sent a link to reset the password." });
+});
+
+export const resetPassword = asyncHandler(async (req, res) => {
+  await accountMail.resetPassword(req.valid.body);
+  sendSuccess(res, { message: "Your password has been changed. Please sign in." });
+});
+
+export const verifyEmail = asyncHandler(async (req, res) => {
+  await accountMail.verifyEmail(req.valid.body.token);
+  sendSuccess(res, { message: "Your email is confirmed." });
+});
+
+export const resendVerification = asyncHandler(async (req, res) => {
+  const sent = await accountMail.sendVerification(req.user._id);
+  sendSuccess(res, { sent });
+});

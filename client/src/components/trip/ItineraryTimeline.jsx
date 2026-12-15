@@ -7,6 +7,7 @@ import { getDestinationById } from "../../data/destinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { addDays, formatWeekdayDate } from "../../utils/formatDate";
 import { MISC_RATE, getDayCosts, getPayingUnits } from "../../utils/tripUtils";
+import useDestinations from "../../hooks/useDestinations";
 
 function Logistic({ icon, title, children, cost }) {
   return (
@@ -152,6 +153,7 @@ export default function ItineraryTimeline({
   renderSlotFooter,
   renderDayFooter,
 }) {
+  useDestinations(); // loads every destination, so names and costs are known for all of them
   const days = Array.isArray(trip.days) ? trip.days : [];
   const units = getPayingUnits(trip);
 

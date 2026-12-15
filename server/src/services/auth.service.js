@@ -1,6 +1,7 @@
 import { User } from "../models/index.js";
 import { conflict, forbidden, unauthorized } from "../utils/httpError.js";
 import { hashPassword, verifyAgainstDummy, verifyPassword } from "../utils/password.js";
+import { sendVerification } from "./accountMail.service.js";
 import { notifyWelcome } from "./notifications.service.js";
 import { startSession } from "./session.service.js";
 
@@ -27,6 +28,7 @@ export async function register({ fullName, email, phone, password }, userAgent) 
   }
 
   await notifyWelcome(user._id);
+  await sendVerification(user._id); // never throws: a mail problem must not block sign-up
   return { user, ...(await startSession(user, userAgent)) };
 }
 

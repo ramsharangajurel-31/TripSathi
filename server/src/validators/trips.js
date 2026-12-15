@@ -9,6 +9,9 @@ import {
   TRANSPORT_TYPES,
 } from "../constants.js";
 import { MAX_ITEMS_PER_SLOT } from "../models/tripParts.js";
+import { EXPENSE_KEYS, MAX_EXPENSES, MAX_EXPENSE_AMOUNT } from "../services/expenseSummary.js";
+import { parseDate } from "../services/planner/dates.js";
+import { CHECKLIST_GROUPS, MAX_CHECKLIST_ITEMS } from "../services/checklistBuilder.js";
 import { formatCurrency } from "../services/planner/format.js";
 import { TRIP_LIMITS } from "../services/planner/options.js";
 import { flagParam, intParam, pagingShape, textParam } from "./common.js";
@@ -147,4 +150,46 @@ export const restoreBody = z.strictObject({ baseVersion });
 export const versionParams = z.strictObject({
   id: z.string().min(1).max(100),
   version: intParam({ min: 1, max: 1_000_000, label: "version" }),
+});
+
+// The whole packing list, sent back after every change.
+export const checklistBody = z.strictObject({
+  items: z
+    .array(
+      z.strictObject({
+        id: z.string().trim().min(1).max(40),
+        group: z.enum(CHECKLIST_GROUPS),
+        label: z.string().trim().min(1, "Write something for the item.").max(80, "Keep an item to 80 characters."),
+        done: z.boolean(),
+        custom: z.boolean().optional(),
+      })
+    )
+    .max(MAX_CHECKLIST_ITEMS, `A checklist can have up to ${MAX_CHECKLIST_ITEMS} items.`)
+    .refine((list) => new Set(list.map((entry) => entry.id)).size === list.length, "Each item needs its own id."),
+});
+
+// The whole list of expenses, sent back after every change.
+export const expensesBody = z.strictObject({
+  items: z
+    .array(
+      z.strictObject({
+        id: z.string().trim().min(1).max(40),
+        date: z.string().regex(DATE, "Use the format YYYY-MM-DD.").refine((value) => parseDate(value) !== null, "Enter a real date."),
+        category: z.enum(EXPENSE_KEYS),
+        amount: z
+          .number()
+          .int("Enter a whole number of rupees.")
+          .min(1, "The amount must be at least NPR 1.")
+          .max(MAX_EXPENSE_AMOUNT, "That amount is too large."),
+        note: z.string().trim().max(80, "Keep a note to 80 characters.").optional(),
+      })
+    )
+    .max(MAX_EXPENSES, `You can record up to ${MAX_EXPENSES} expenses for one trip.`)
+    .refine((list) => new Set(list.map((entry) => entry.id)).size === list.length, "Each expense needs its own id."),
+});
+
+// "Plan again": the new departure date (and, if wanted, a title).
+export const duplicateBody = z.strictObject({
+  departureDate: z.string().regex(DATE, "Use the format YYYY-MM-DD.").refine((value) => parseDate(value) !== null, "Enter a real date."),
+  title: z.string().trim().min(3, "Title must be at least 3 characters.").max(100, "Title must be 100 characters or fewer.").optional(),
 });

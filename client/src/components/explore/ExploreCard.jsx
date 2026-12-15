@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiClock, FiMapPin, FiStar } from "react-icons/fi";
 
+import FavoriteButton from "../common/FavoriteButton";
 import SafeImage from "../common/SafeImage";
 import Badge from "../ui/Badge";
 import Card from "../ui/Card";
@@ -15,6 +16,7 @@ export default function ExploreCard({ destination }) {
   const place = [destination.district, destination.province].filter(Boolean).join(", ");
 
   return (
+    <div className="favorite-host">
     <Card
       as={Link}
       to={`/destinations/${destination.id}`}
@@ -61,5 +63,7 @@ export default function ExploreCard({ destination }) {
         </div>
       </div>
     </Card>
+    <FavoriteButton slug={destination.id} name={destination.name} />
+    </div>
   );
 }

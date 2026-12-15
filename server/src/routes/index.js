@@ -8,6 +8,9 @@ import { createAuthRouter } from "./auth.routes.js";
 import destinationRoutes from "./destinations.routes.js";
 import mapsRoutes from "./maps.routes.js";
 import notificationRoutes from "./notifications.routes.js";
+import { createPlanRouter } from "./plan.routes.js";
+import { createSharedRouter } from "./shared.routes.js";
+import samplesRoutes from "./samples.routes.js";
 import { createTripsRouter } from "./trips.routes.js";
 import { createUsersRouter } from "./users.routes.js";
 import weatherRoutes from "./weather.routes.js";
@@ -24,6 +27,8 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/auth", createAuthRouter(limiters));
   router.use("/users", createUsersRouter(limiters));
   router.use("/trips", createTripsRouter(limiters));
+  router.use("/plan", createPlanRouter(limiters));
+  router.use("/shared", createSharedRouter(limiters));
   router.use("/notifications", notificationRoutes);
   router.use("/admin", adminRoutes);
   router.use("/destinations", destinationRoutes);
@@ -31,6 +36,7 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/activities", activityRoutes);
   router.use("/weather", weatherRoutes);
   router.use("/maps", mapsRoutes);
+  router.use("/samples", samplesRoutes);
 
   return router;
 }

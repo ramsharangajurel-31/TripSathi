@@ -21,6 +21,7 @@ import {
   getDurationDays,
   getPayingUnits,
 } from "../../utils/tripUtils";
+import useDestinations from "../../hooks/useDestinations";
 
 const TIER_INFO = {
   budget: {
@@ -138,6 +139,7 @@ export default function BudgetStep({
   errors,
   onChange,
 }) {
+  useDestinations(); // loads every destination, so names and costs are known for all of them
   const budget = Number(values.budgetTotal);
 
   const hasBudget =

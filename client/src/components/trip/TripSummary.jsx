@@ -23,6 +23,8 @@ import {
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDateRange } from "../../utils/formatDate";
 import { getDurationDays, getHeadcount, getTripCosts, getTripStatus } from "../../utils/tripUtils";
+import { describeStart } from "../../utils/startLocation";
+import useDestinations from "../../hooks/useDestinations";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
 const INTEREST_LABELS = Object.fromEntries(
@@ -58,6 +60,7 @@ function Fact({ icon, label, children, large = false }) {
  *  actions  React node placed beside the heading (Save, Edit, Print ...)
  */
 export default function TripSummary({ trip, actions }) {
+  useDestinations(); // loads every destination, so names and costs are known for all of them
   const costs = getTripCosts(trip);
   const status = TRIP_STATUS_BADGES[getTripStatus(trip)];
   const days = getDurationDays(trip.departureDate, trip.returnDate);
@@ -94,7 +97,7 @@ export default function TripSummary({ trip, actions }) {
           {destinationNames.length > 0 ? destinationNames.join(" → ") : "—"}
         </Fact>
         <Fact icon={<FiNavigation />} label="Starting from">
-          {trip.startingLocation || "—"}
+          {describeStart(trip.startingLocation) || "—"}
         </Fact>
         <Fact icon={<FiCalendar />} label="Travel dates">
           {formatDateRange(trip.departureDate, trip.returnDate)}

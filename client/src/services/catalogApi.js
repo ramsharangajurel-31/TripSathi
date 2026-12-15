@@ -1,4 +1,5 @@
 import api from "./api";
+import { registerDestinations } from "../data/destinations";
 
 // Reads of the public catalog (/api/destinations, /api/activities).
 // The server's records are reshaped here so components keep the same field
@@ -74,8 +75,11 @@ async function fetchEveryPage(path, params = {}) {
   return items;
 }
 
-export const fetchDestinations = async () =>
-  (await fetchEveryPage("/destinations", { sort: "name" })).map(toDestination);
+export const fetchDestinations = async () => {
+  const list = (await fetchEveryPage("/destinations", { sort: "name" })).map(toDestination);
+  registerDestinations(list);
+  return list;
+};
 
 export function toAttraction(record) {
   return {

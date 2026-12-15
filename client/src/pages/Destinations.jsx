@@ -11,7 +11,8 @@ import Input from "../components/ui/Input";
 import Pagination from "../components/ui/Pagination";
 import Select from "../components/ui/Select";
 import { INTERESTS } from "../data/destinations";
-import usePageTitle from "../hooks/usePageTitle";
+import useDestinations from "../hooks/useDestinations";
+import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
 import { fetchDestinationFacets, fetchDestinationPage, fetchDestinationsForMap } from "../services/catalogApi";
 
@@ -36,7 +37,15 @@ const withCount = (item) => ({ value: item.name, label: `${item.name} (${item.co
  * bookmarked and reached from the home page.
  */
 export default function Destinations() {
-  usePageTitle("Explore Nepal");
+  // Names offered while typing in the search box (the browser filters them).
+  const { destinations: everyDestination } = useDestinations();
+  const suggestions = everyDestination.map((item) => item.name);
+
+  useSeo({
+    title: "Explore Nepal",
+    description:
+      "Browse destinations and attractions in all seven provinces of Nepal. Filter by province, district and trip type, see them on a map and plan a trip.",
+  });
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const read = (key) => params.get(key) || "";
@@ -144,10 +153,16 @@ export default function Destinations() {
                 placeholder="A place, district or province"
                 maxLength={50}
                 autoComplete="off"
+                list="destination-suggestions"
                 value={filters.q}
                 onChange={handleChange}
                 leftIcon={<FiSearch />}
               />
+              <datalist id="destination-suggestions">
+                {suggestions.map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
             </div>
             <Select label="Province" name="province" options={provinceOptions} value={filters.province} onChange={handleChange} />
             <Select
@@ -207,7 +222,12 @@ export default function Destinations() {
           {mapView && mapQuery.data && (
             <>
               <Suspense fallback={<div className="trip-map trip-map--results trip-map--loading" role="status">Loading map...</div>}>
-                <ResultsMap places={mapPlaces} onOpen={(slug) => navigate(`/destinations/${slug}`)} />
+                <ResultsMap
+                  places={mapPlaces}
+                  activeProvince={filters.province}
+                  onProvince={(name) => update({ province: name === filters.province ? "" : name, district: "" })}
+                  onOpen={(slug) => navigate(`/destinations/${slug}`)}
+                />
               </Suspense>
               <p className="estimate-note">
                 {mapPlaces.length === mapQuery.data.length

@@ -31,6 +31,14 @@ const schema = z.object({
   BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
   COOKIE_SAMESITE: z.enum(["lax", "strict", "none"]).default("lax"),
   COOKIE_DOMAIN: blankIsUnset(z.string().trim().optional()),
+
+  // Email (password reset and verification). Leave SMTP_HOST empty in development:
+  // the message is then printed in the server console.
+  SMTP_HOST: blankIsUnset(z.string().trim().optional()),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_USER: blankIsUnset(z.string().trim().optional()),
+  SMTP_PASS: blankIsUnset(z.string().optional()),
+  MAIL_FROM: z.string().trim().default("TripSathi <no-reply@tripsathi.local>"),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -97,6 +105,13 @@ export const env = Object.freeze({
   rateLimit: Object.freeze({
     windowMs: data.RATE_LIMIT_WINDOW_MINUTES * 60 * 1000,
     max: data.RATE_LIMIT_MAX,
+  }),
+  mail: Object.freeze({
+    host: data.SMTP_HOST ?? null,
+    port: data.SMTP_PORT,
+    user: data.SMTP_USER ?? null,
+    pass: data.SMTP_PASS ?? null,
+    from: data.MAIL_FROM,
   }),
   auth: Object.freeze({
     accessSecret: data.JWT_ACCESS_SECRET ?? TEST_ONLY_SECRET,

@@ -15,10 +15,12 @@ import { formatCurrency } from "../../utils/formatCurrency";
 import {
   formatTravelTime,
   getStartDestinationId,
+  canEstimateRoute,
   getTripRoute,
   orderDestinations,
 } from "../../utils/routeUtils";
 import { NOTES_MAX, SPECIAL_REQUIREMENTS_MAX } from "../../utils/tripValidation";
+import useDestinations from "../../hooks/useDestinations";
 
 // ---------- Helper texts, built from the data so nothing is hard-coded ----------
 
@@ -111,6 +113,7 @@ function RadioGroup({ legend, hint, name, options, value, onSelect, error }) {
  *  onChange  function(changes): merges an object into the form values
  */
 export default function PreferencesStep({ values, errors, onChange }) {
+  useDestinations(); // loads every destination, so names and costs are known for all of them
   const preferences = values.preferences;
 
   const setPreference = (key) => (id) =>
@@ -119,6 +122,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
   // Estimated travel between cities for the chosen transport option.
   const route = useMemo(() => {
     if (values.destinationIds.length === 0) return null;
+    if (!canEstimateRoute(values.startingLocation, values.destinationIds)) return null;
 
     const startId = getStartDestinationId(values.startingLocation);
     const ordered = orderDestinations(startId, values.destinationIds, preferences.transport);

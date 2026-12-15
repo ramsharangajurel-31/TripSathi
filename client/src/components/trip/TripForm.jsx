@@ -33,14 +33,17 @@ const STEPS = [
  * The five-step trip planning wizard.
  *
  * Props
- *  initialParams  { q, destination } read from the URL by CreateTrip
+ *  initialParams  { q, destination } read from the URL by CreateTrip or PlanTrip
+ *  guest          true on the public planner: the last step shows the itinerary
+ *                 instead of saving it (onGuestPlan(plan, values) receives it)
+ *  onGuestPlan    function(plan, values)
  *
  * Enter on a text field acts like "Next" (it is a real <form>), and a
  * failed validation moves keyboard focus to the first problem.
  */
-export default function TripForm({ initialParams }) {
+export default function TripForm({ initialParams, guest = false, onGuestPlan }) {
   const navigate = useNavigate();
-  const form = useTripForm(initialParams);
+  const form = useTripForm(initialParams, { guest });
   const panelRef = useRef(null);
   const previousStep = useRef(form.stepIndex);
 
@@ -92,7 +95,9 @@ export default function TripForm({ initialParams }) {
 
     const result = await form.submit();
 
-    if (result.ok) {
+    if (result.ok && guest) {
+      onGuestPlan?.(result.plan, form.values);
+    } else if (result.ok) {
       toast.success("Your itinerary has been created.");
       navigate(tripPath(result.trip.id));
     } else if (result.reason === "invalid") {
@@ -161,7 +166,11 @@ export default function TripForm({ initialParams }) {
                 leftIcon={<FiMap />}
                 loading={form.submitting}
               >
-                {form.submitting ? "Creating itinerary..." : "Create itinerary"}
+                {form.submitting
+                  ? "Creating itinerary..."
+                  : guest
+                    ? "Show my itinerary"
+                    : "Create itinerary"}
               </Button>
             ) : (
               <Button type="submit" rightIcon={<FiArrowRight />}>

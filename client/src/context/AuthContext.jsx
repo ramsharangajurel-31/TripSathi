@@ -190,6 +190,23 @@ export default function AuthProvider({ children }) {
     [user]
   );
 
+  // Saves the travel preferences from the welcome questions (interests, budget
+  // level, pace). Passing null removes them.
+  const savePreferences = useCallback(
+    async (travelPreferences) => {
+      if (!user) return { ok: false, error: "You need to be logged in." };
+
+      try {
+        const updated = await updateProfileRequest({ travelPreferences });
+        setUser(updated);
+        return { ok: true, user: updated };
+      } catch (error) {
+        return failure(error);
+      }
+    },
+    [user]
+  );
+
   const value = useMemo(
     () => ({
       user: effectiveUser,
@@ -200,9 +217,10 @@ export default function AuthProvider({ children }) {
       register,
       logout,
       updateProfile,
+      savePreferences,
       changePassword,
     }),
-    [effectiveUser, loading, login, register, logout, updateProfile, changePassword]
+    [effectiveUser, loading, login, register, logout, updateProfile, savePreferences, changePassword]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

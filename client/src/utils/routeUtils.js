@@ -15,7 +15,8 @@
 //   Kathmandu, so it has two segments. An empty leg (same place) has none.
 // ==========================================================================
 
-import { getDestinationById } from "../data/destinations";
+import { getDestinationById, getLoadedDestinations } from "../data/destinations";
+import { nearestDestination, parseGeo, toGeo } from "./startLocation";
 import {
   FLIGHT_ROUTES,
   MUST_FLY_DESTINATIONS,
@@ -35,7 +36,11 @@ const pairKey = (a, b) => [a, b].sort().join("|");
 const roundToHalf = (value) => Math.round(value * 2) / 2;
 const roundToFifty = (value) => Math.round(value / 50) * 50;
 
-export const getPlaceName = (id) => getDestinationById(id)?.name || id;
+export const getPlaceName = (id) => (parseGeo(id) ? "Your location" : getDestinationById(id)?.name || id);
+
+// Same rules as the server (options.js): a start that is a position is joined to
+// the nearest listed place by an estimated road (straight line x roadFactor).
+const ACCESS = { roadFactor: 1.4, minKm: 3 };
 
 /** "30 min", "1 hour", "6.5 hours" */
 export function formatTravelTime(hours) {
@@ -45,9 +50,20 @@ export function formatTravelTime(hours) {
   return `${hours} ${hours === 1 ? "hour" : "hours"}`;
 }
 
-/** Maps the text of the "starting location" field to a destination id. */
+/**
+ * Maps the text of the "starting location" field to a place id: a destination
+ * id, or a "geo:" position. Any listed destination can be the start.
+ */
 export function getStartDestinationId(startingLocation) {
   const text = (startingLocation || "").trim().toLowerCase();
+
+  const position = parseGeo(text);
+  if (position) return toGeo(position);
+
+  const listed = [...getLoadedDestinations()].find(
+    (item) => item.id === text || item.name.toLowerCase() === text
+  );
+  if (listed) return listed.id;
 
   const fromList = START_LOCATIONS.find(
     (item) => item.value.toLowerCase() === text
@@ -116,9 +132,81 @@ const emptyLeg = (fromId, toId) => ({
   label: "",
 });
 
-/** Estimated travel between two places (ids from data/destinations.js). */
+// The road between a position and a listed place, from the straight line.
+function resolveAccessSegment(fromId, toId, km, transportId) {
+  if (km < ACCESS.minKm) return null;
+
+  const mode = transportId === "private-car" ? "private-car" : "tourist-bus";
+  const option = TRANSPORT_OPTIONS.find((item) => item.id === mode);
+  const distanceKm = Math.max(1, Math.round(km * ACCESS.roadFactor));
+
+  return {
+    from: fromId,
+    to: toId,
+    mode,
+    distanceKm,
+    hours: roundToHalf(distanceKm / option.speedKmh),
+    costPerPerson: Math.max(100, roundToFifty(distanceKm * option.costPerKm)),
+  };
+}
+
+function buildLeg(fromId, toId, segments) {
+  const distanceKm = segments.reduce((sum, item) => sum + item.distanceKm, 0);
+  const hours = segments.reduce((sum, item) => sum + item.hours, 0);
+  const costPerPerson = segments.reduce((sum, item) => sum + item.costPerPerson, 0);
+
+  const modes = [...new Set(segments.map((item) => MODE_LABELS[item.mode]))];
+  const path = [fromId, ...segments.map((item) => item.to)].map(getPlaceName);
+
+  return {
+    fromId,
+    toId,
+    segments,
+    distanceKm,
+    hours,
+    costPerPerson,
+    label: `${modes.join(" + ")} ${path.join(" → ")} (about ${formatTravelTime(hours)})`,
+  };
+}
+
+// A leg that starts or ends at a position.
+function getPositionLeg(fromId, toId, transportId) {
+  const fromPosition = parseGeo(fromId);
+  const toPosition = parseGeo(toId);
+  if (fromPosition && toPosition) return emptyLeg(fromId, toId);
+
+  const near = nearestDestination(getLoadedDestinations(), fromPosition ?? toPosition);
+  if (!near) return emptyLeg(fromId, toId);
+  const gatewayId = near.destination.id;
+
+  if (fromPosition) {
+    const access = resolveAccessSegment(fromId, gatewayId, near.km, transportId);
+    const onward = getRouteLeg(gatewayId, toId, transportId);
+    if (gatewayId !== toId && onward.segments.length === 0) return emptyLeg(fromId, toId);
+    return buildLeg(fromId, toId, [...(access ? [access] : []), ...onward.segments]);
+  }
+
+  const access = resolveAccessSegment(gatewayId, toId, near.km, transportId);
+  const onward = getRouteLeg(fromId, gatewayId, transportId);
+  if (gatewayId !== fromId && onward.segments.length === 0) return emptyLeg(fromId, toId);
+  return buildLeg(fromId, toId, [...onward.segments, ...(access ? [access] : [])]);
+}
+
+/**
+ * True when the start and every destination are known here, so the written
+ * route can be worked out in the browser. Otherwise the server's plan is the
+ * only source of travel details.
+ */
+export function canEstimateRoute(startingLocation, destinationIds) {
+  const startId = getStartDestinationId(startingLocation);
+  const startKnown = Boolean(parseGeo(startId)) || Boolean(getDestinationById(startId));
+  return startKnown && destinationIds.every((id) => Boolean(getDestinationById(id)));
+}
+
+/** Estimated travel between two places (ids from data/destinations.js, or a "geo:" position). */
 export function getRouteLeg(fromId, toId, transportId = "tourist-bus") {
   if (fromId === toId) return emptyLeg(fromId, toId);
+  if (parseGeo(fromId) || parseGeo(toId)) return getPositionLeg(fromId, toId, transportId);
 
   const direct = resolveDirectSegment(fromId, toId, transportId);
 

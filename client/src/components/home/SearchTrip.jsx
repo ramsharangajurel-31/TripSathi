@@ -18,7 +18,7 @@ const EXAMPLES = [
  * Natural-language trip box shown in the hero.
  *
  * On submit it opens the trip wizard with the typed text in the URL:
- *   /dashboard/create-trip?q=<text>
+ *   /plan?q=<text>
  * The wizard (Phase 4) reads `q` and pre-fills its description field.
  *
  * In this frontend phase no AI is called. The text is only passed along.
@@ -55,7 +55,7 @@ export default function SearchTrip() {
     }
 
     const params = new URLSearchParams({ q: trimmed });
-    navigate(`/dashboard/create-trip?${params.toString()}`);
+    navigate(`/plan?${params.toString()}`);
   };
 
   return (

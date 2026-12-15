@@ -16,6 +16,7 @@ export const DASHBOARD_PATHS = {
   createTrip: `${USER_HOME}/create-trip`,
   savedTrips: `${USER_HOME}/saved-trips`,
   compare: `${USER_HOME}/compare`,
+  favorites: `${USER_HOME}/favorites`,
   profile: `${USER_HOME}/profile`,
   notifications: `${USER_HOME}/notifications`,
 };
@@ -31,6 +32,7 @@ export const DASHBOARD_NAV = [
   { label: "Create trip", to: DASHBOARD_PATHS.createTrip, icon: "create" },
   { label: "Saved trips", to: DASHBOARD_PATHS.savedTrips, icon: "saved" },
   { label: "Compare trips", to: DASHBOARD_PATHS.compare, icon: "compare" },
+  { label: "Favourite places", to: DASHBOARD_PATHS.favorites, icon: "favorites" },
   {
     label: "Notifications",
     to: DASHBOARD_PATHS.notifications,

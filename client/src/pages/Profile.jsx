@@ -1,6 +1,7 @@
 import PageHeader from "../components/common/PageHeader";
 import AccountSummary from "../components/dashboard/AccountSummary";
 import ChangePasswordForm from "../components/dashboard/ChangePasswordForm";
+import TravelPreferences from "../components/dashboard/TravelPreferences";
 import ProfileForm from "../components/dashboard/ProfileForm";
 import useAuth from "../hooks/useAuth";
 import usePageTitle from "../hooks/usePageTitle";
@@ -28,6 +29,7 @@ export default function Profile() {
 
         <div className="profile-layout__main">
           <ProfileForm user={user} />
+          <TravelPreferences />
           <ChangePasswordForm />
         </div>
       </div>

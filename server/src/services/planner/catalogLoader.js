@@ -1,4 +1,5 @@
 import { Activity, Destination } from "../../models/index.js";
+import { coordinatesFor } from "../weather/coordinates.js";
 import { createCatalog } from "./catalog.js";
 
 const byName = (a, b) => a.name.localeCompare(b.name) || String(a.id).localeCompare(String(b.id));
@@ -29,6 +30,7 @@ export async function loadCatalog() {
       recommendedDays: doc.recommendedDays,
       costPerDay: doc.costPerDay,
       fromKathmandu: doc.fromKathmandu,
+      point: coordinatesFor(doc),
       verificationStatus: doc.verificationStatus,
     })),
     activities: activityDocs

@@ -64,3 +64,24 @@ export function serializePlan(plan) {
     costs: getTripCosts(plan),
   };
 }
+
+/**
+ * A trip for someone who only has the share link. Explicit list of what is
+ * shown: no owner, no id, no personal notes or description, no checklist.
+ */
+export function serializeSharedTrip(trip) {
+  return {
+    title: trip.title,
+    destinationIds: trip.destinationIds,
+    startingLocation: trip.startingLocation,
+    departureDate: trip.departureDate,
+    returnDate: trip.returnDate,
+    durationDays: getDurationDays(trip.departureDate, trip.returnDate),
+    travelers: trip.travelers,
+    budget: trip.budget,
+    interests: trip.interests,
+    days: trip.days,
+    costs: getTripCosts(trip),
+    generationNotes: [],
+  };
+}

@@ -618,3 +618,74 @@ button.progress__step:focus-visible {
   margin-top: var(--space-6);
   margin-bottom: 0;
 }
+/* ---------- Plan a trip without an account ---------- */
+.plan-page {
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.plan-page__intro {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-secondary);
+}
+
+.plan-page__title {
+  font-size: var(--font-size-3xl);
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.plan-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.plan-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.plan-save__title {
+  font-size: var(--font-size-xl);
+}
+
+.plan-save__text {
+  max-width: 56ch;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.plan-save__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Start location ---------- */
+.start-field__locate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.start-field__note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.start-field__note--warn {
+  color: var(--color-danger, #b91c1c);
+}
+
+@media print {
+  .plan-save {
+    display: none;
+  }
+}

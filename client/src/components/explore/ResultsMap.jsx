@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
-import { NEPAL_BOUNDS, addNepalBasemap, lockMinZoomToNepal } from "../../utils/mapStyle";
+import { NEPAL_BOUNDS, limitToNepal, lockMinZoomToNepal } from "../../utils/mapStyle";
+import { BOUNDARY_CREDIT, addProvinceLayer } from "./provinceLayer";
 import "leaflet/dist/leaflet.css";
 import "../trip/tripMap.css";
 
@@ -12,18 +13,32 @@ import "../trip/tripMap.css";
  * Props
  *  places  [{ slug, name, province, district, tagline, latitude, longitude }]
  *  onOpen  function(slug): a pin's "View details" link was chosen
+ *  activeProvince  name of the province being filtered, or ""
+ *  onProvince      function(name): a province was clicked
  */
-export default function ResultsMap({ places, onOpen }) {
+export default function ResultsMap({ places, onOpen, activeProvince = "", onProvince }) {
   const containerRef = useRef(null);
   const openRef = useRef(onOpen);
+  const provinceRef = useRef(onProvince);
 
   useEffect(() => {
     openRef.current = onOpen;
+    provinceRef.current = onProvince;
   });
 
   useEffect(() => {
-    const map = L.map(containerRef.current, { scrollWheelZoom: false });
-    addNepalBasemap(map);
+    const map = L.map(containerRef.current, {
+      scrollWheelZoom: false,
+      attributionControl: false,
+      zoomSnap: 0.25,
+      maxZoom: 10,
+    });
+    L.control.attribution({ prefix: false }).addAttribution(BOUNDARY_CREDIT).addTo(map);
+    limitToNepal(map);
+    const provinces = addProvinceLayer(map, {
+      active: activeProvince,
+      onSelect: (name) => provinceRef.current?.(name),
+    });
 
     const points = [];
 
@@ -65,18 +80,18 @@ export default function ResultsMap({ places, onOpen }) {
       points.push([place.latitude, place.longitude]);
     });
 
-    if (points.length > 1) map.fitBounds(points, { padding: [30, 30], maxZoom: 11 });
-    else if (points.length === 1) map.setView(points[0], 10);
-    else map.fitBounds(NEPAL_BOUNDS);
+    // The chosen province fills the map; otherwise all of Nepal does.
+    const focus = activeProvince ? provinces.boundsOf(activeProvince) : null;
+    map.fitBounds(focus ?? NEPAL_BOUNDS, { padding: [20, 20] });
     lockMinZoomToNepal(map);
 
     return () => map.remove();
-  }, [places]);
+  }, [places, activeProvince]);
 
   return (
     <div
       ref={containerRef}
-      className="trip-map trip-map--results"
+      className="trip-map trip-map--results trip-map--vector"
       role="region"
       aria-label={`Map of ${places.length} destinations`}
     />

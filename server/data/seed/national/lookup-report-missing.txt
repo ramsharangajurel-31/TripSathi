@@ -1,0 +1,67 @@
+CHECK THIS  daman  ->  "Dumān, Thaha-12, Thaha, Makwanpur, Bagamati Province, Nepal" (27.68942, 85.11176)  via OpenStreetMap search  https://www.openstreetmap.org/node/3497165162
+STILL NOT FOUND  patan/mahabouddha-temple
+CHECK THIS  patan/kumbheshwar-temple  ->  "Kumbheshwar Temple" (27.6767, 85.3258)  via Wikidata, as "Kumbheshwar Temple"  https://www.wikidata.org/wiki/Q18344056
+STILL NOT FOUND  bhaktapur/dattatreya-temple
+STILL NOT FOUND  shivapuri-nagarjun/jamacho-monastery
+CHECK THIS  godawari/godawari-botanical-garden  ->  "Godawari" (27.59, 85.39)  via Wikidata, as "Godawari"  https://www.wikidata.org/wiki/Q5576210
+STILL NOT FOUND  godawari/phulchoki-hill
+STILL NOT FOUND  godawari/godawari-kunda
+CHECK THIS  langtang/kyanjin-gompa  ->  "Kyanjin Ri" (28.21278, 85.6)  via Wikidata, as "Kyanjin"  https://www.wikidata.org/wiki/Q131765257
+CHECK THIS  gosaikunda/laurebina-pass  ->  "Laurebina Pass, Ducheshwar, Nuwakot, Bagamati Province, Nepal" (28.07331, 85.42928)  via OpenStreetMap search  https://www.openstreetmap.org/node/603105166
+STILL NOT FOUND  helambu/tharepati-pass
+STILL NOT FOUND  rolwaling/beding-village
+STILL NOT FOUND  daman/daman-viewing-tower
+STILL NOT FOUND  pharping/asura-cave
+STILL NOT FOUND  pharping/sekh-narayan-temple
+CHECK THIS  dhorpatan  ->  "Dhorpatan Municipality" (28.48333, 83.06667)  via Wikidata, as "Dhorpatan"  https://www.wikidata.org/wiki/Q5269781
+CHECK THIS  sirubari  ->  "Sirubari, Aandhikhola, Syangja, Gandaki Province, Nepal" (28.13153, 83.75952)  via OpenStreetMap search  https://www.openstreetmap.org/node/10559199810
+STILL NOT FOUND  manang/braga-monastery
+CHECK THIS  annapurna-base-camp/machhapuchhre-base-camp  ->  "Machhapuchhre" (28.495, 83.94917)  via Wikidata, as "Machhapuchhre"  https://www.wikidata.org/wiki/Q1051394
+CHECK THIS  manakamana/manakamana-cable-car  ->  "Manakamana" (27.90389, 84.58417)  via Wikidata, as "Manakamana"  https://www.wikidata.org/wiki/Q6746787
+CHECK THIS  gorkha/gorkha-durbar  ->  "Gorkha District" (28.28333, 84.68333)  via Wikidata, as "Gorkha"  https://www.wikidata.org/wiki/Q28476
+STILL NOT FOUND  tsum-valley/mu-gompa
+CHECK THIS  tsum-valley/rachen-gompa  ->  "Rachen gompa, Tsum Valley Path, Bursi, Chum Nubri-07, Chhokāng, Chum Nubri, Gorkha, Gandaki Province, Nepal" (28.51044, 85.08186)  via OpenStreetMap search  https://www.openstreetmap.org/node/3490311054
+STILL NOT FOUND  kushma/kushma-gyadi-suspension-bridge
+CHECK THIS  dhorpatan/dhorpatan-hunting-reserve  ->  "Dhorpatan Municipality" (28.48333, 83.06667)  via Wikidata, as "Dhorpatan"  https://www.wikidata.org/wiki/Q5269781
+STILL NOT FOUND  upper-mustang/thubchen-gompa
+STILL NOT FOUND  upper-dolpo
+STILL NOT FOUND  limi-valley
+STILL NOT FOUND  chhatreshwari
+CHECK THIS  rara-lake/murma-top  ->  "Murma Top, Murma to Murma Top, Chhayanath Rara-09, Murma, Chhayanath Rara, Mugu, Karnali Province, Nepal" (29.53622, 82.03966)  via OpenStreetMap search  https://www.openstreetmap.org/node/8597712317
+CHECK THIS  shey-phoksundo/phoksundo-waterfall  ->  "Phoksundo" (29.2, 82.89)  via Wikidata, as "Phoksundo"  https://www.wikidata.org/wiki/Q3425765
+CHECK THIS  upper-dolpo/shey-gompa  ->  "Shey Gompa, Shey to Saldang, Shey, Shey Phoksundo, Dolpa, Karnali Province, Nepal" (29.35242, 82.96551)  via OpenStreetMap search  https://www.openstreetmap.org/way/735281201
+STILL NOT FOUND  upper-dolpo/dho-tarap-valley
+CHECK THIS  limi-valley/halji-village  ->  "Halji, Namkha, Humla, Karnali Province, Nepal" (30.22388, 81.51399)  via OpenStreetMap search  https://www.openstreetmap.org/node/7025258801
+STILL NOT FOUND  chhatreshwari/chhatreshwari-temple
+CHECK THIS  barahachhetra  ->  "Barahachhetra" (26.83, 87.18)  via Wikidata, as "Barahachhetra"  https://www.wikidata.org/wiki/Q4858196
+STILL NOT FOUND  basantapur
+CHECK THIS  halesi-mahadev  ->  "Halesi mahadev, Madhya Pahadi Lokmarg, Halesi Tuwachung-07, Halesi Tuwachung, Khotang, Koshi Province, Nepal" (27.19227, 86.62001)  via OpenStreetMap search  https://www.openstreetmap.org/node/5289071221
+STILL NOT FOUND  kanchenjunga-region/pangpema-north-base-camp
+CHECK THIS  barahachhetra/barahachhetra-temple  ->  "Barahachhetra" (26.83, 87.18)  via Wikidata, as "Barahachhetra"  https://www.wikidata.org/wiki/Q4858196
+STILL NOT FOUND  dharan/bindhyabasini-temple-dharan
+CHECK THIS  dhankuta/hile  ->  "Hile, Dhankuta, Koshi Province, Nepal" (27.03268, 87.3142)  via OpenStreetMap search  https://www.openstreetmap.org/node/2591119641
+STILL NOT FOUND  basantapur/tinjure-milke-jaljale-ridge
+CHECK THIS  makalu-barun/makalu-base-camp  ->  "Makalu" (27.88917, 87.08861)  via Wikidata, as "Makalu"  https://www.wikidata.org/wiki/Q169986
+CHECK THIS  salpa-pokhari/salpa-bhanjyang  ->  "Salpa Bhanjyang, Salpasilichho-05, Salpasilichho, Bhojpur, Koshi Province, Nepal" (27.44073, 86.92463)  via OpenStreetMap search  https://www.openstreetmap.org/node/1920650337
+STILL NOT FOUND  halesi-mahadev/halesi-mahadev-temple
+CHECK THIS  ridi  ->  "Ridi Bāzār, Ruru, Gulmi, Lumbini Province, Nepal" (27.93693, 83.43662)  via OpenStreetMap search  https://www.openstreetmap.org/node/5674461654
+STILL NOT FOUND  tansen/srinagar-hill
+STILL NOT FOUND  ridi/rishikesh-temple-ridi
+CHECK THIS  nepalgunj/bageshwari-temple  ->  "Bageswari" (28.14, 81.6)  via Wikidata, as "Bageshwari"  https://www.wikidata.org/wiki/Q4841552
+CHECK THIS  butwal/siddhababa-temple  ->  "Siddhababa Temple, Chaura, Bangad Kupinde-12, Bangad Kupinde, Salyan, Karnali Province, Nepal" (28.39261, 82.00147)  via OpenStreetMap search  https://www.openstreetmap.org/node/11268469092
+CHECK THIS  parsa-national-park  ->  "Parsa District" (27.21667, 84.81667)  via Wikidata, as "Parsa"  https://www.wikidata.org/wiki/Q28625
+STILL NOT FOUND  chhinnamasta
+STILL NOT FOUND  janakpur/dhanush-sagar
+CHECK THIS  janakpur/ganga-sagar  ->  "Ganga Sagar, Janakpur-04, Janakpur, Dhanusha, Madhesh Province, Nepal" (26.72834, 85.93022)  via OpenStreetMap search  https://www.openstreetmap.org/way/89406697
+CHECK THIS  parsa-national-park/parsa-national-park  ->  "Parsa District" (27.21667, 84.81667)  via Wikidata, as "Parsa"  https://www.wikidata.org/wiki/Q28625
+STILL NOT FOUND  chhinnamasta/chhinnamasta-bhagawati-temple
+CHECK THIS  birgunj/ghantaghar-birgunj  ->  "Birgunj Clock Tower, Main Road, Birgunj-09, Birgunj, Parsa, Madhesh Province, 44300, Nepal" (27.01482, 84.87879)  via OpenStreetMap search  https://www.openstreetmap.org/node/7888845823
+CHECK THIS  birgunj/gahawa-mai-temple  ->  "Gahawa Mai Temple, Street No. 2, Birgunj-06, Birgunj, Parsa, Madhesh Province, 44300, Nepal" (27.01234, 84.87837)  via OpenStreetMap search  https://www.openstreetmap.org/node/2498216370
+STILL NOT FOUND  jaleshwar/jaleshwarnath-mahadev-temple
+CHECK THIS  tikapur-park  ->  "Tikapur City-Park, Tikapur-01, Tikapur, Kailali, Sudurpashchim Province, Nepal" (28.53171, 81.12009)  via OpenStreetMap search  https://www.openstreetmap.org/way/840476134
+CHECK THIS  khaptad-national-park/khaptad-baba-ashram  ->  "Khaptad Baba Ashram, Khaptda Trekking Trail, Doti, Sudurpashchim Province, Nepal" (29.38619, 81.13716)  via OpenStreetMap search  https://www.openstreetmap.org/way/480999246
+CHECK THIS  api-nampa/api-himal  ->  "Api Himal Rural Municipality" (29.86022, 80.9067)  via Wikidata, as "Api Himal"  https://www.wikidata.org/wiki/Q65410115
+STILL NOT FOUND  dipayal-silgadhi/shaileshwari-temple
+CHECK THIS  dadeldhura/amargadhi-fort  ->  "Amargadhi" (29.3, 80.57972)  via Wikidata, as "Amargadhi"  https://www.wikidata.org/wiki/Q3428727
+CHECK THIS  dadeldhura/ugratara-temple  ->  "Ugratara Temple area, Amargadhi-08, Pokhara, Amargadhi, Dadeldhura, Sudurpashchim Province, Nepal" (29.3319, 80.60451)  via OpenStreetMap search  https://www.openstreetmap.org/way/842712045
+CHECK THIS  tikapur-park/tikapur-park  ->  "Tikapur City-Park, Tikapur-01, Tikapur, Kailali, Sudurpashchim Province, Nepal" (28.53171, 81.12009)  via OpenStreetMap search  https://www.openstreetmap.org/way/840476134

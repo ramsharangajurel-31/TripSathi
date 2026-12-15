@@ -4,6 +4,7 @@
 export const PUBLIC_NAV_LINKS = [
   { label: "Home", to: "/", end: true },
   { label: "Destinations", to: "/destinations" },
+  { label: "Travel guide", to: "/travel-guide" },
   { label: "How it works", to: "/#how-it-works" },
   { label: "Features", to: "/#features" },
 ];
@@ -14,6 +15,7 @@ export const FOOTER_LINK_GROUPS = [
     links: [
       { label: "Home", to: "/" },
       { label: "Destinations", to: "/destinations" },
+      { label: "Travel guide", to: "/travel-guide" },
       { label: "How it works", to: "/#how-it-works" },
       { label: "Why TripSathi", to: "/#features" },
     ],
@@ -23,15 +25,16 @@ export const FOOTER_LINK_GROUPS = [
     links: [
       { label: "Log in", to: "/login" },
       { label: "Create account", to: "/register" },
-      { label: "Plan a trip", to: "/dashboard/create-trip" },
+      { label: "Plan a trip", to: "/plan" },
     ],
   },
   {
     title: "Travel tools",
     links: [
-      { label: "Itinerary planner", to: "/dashboard/create-trip" },
-      { label: "Budget estimates", to: "/#features" },
-      { label: "What-if simulator", to: "/#features" },
+      { label: "Itinerary planner", to: "/plan" },
+      { label: "Best places this month", to: "/#when-to-go" },
+      { label: "Travel guide", to: "/travel-guide" },
+      { label: "Questions and answers", to: "/#faq" },
     ],
   },
 ];

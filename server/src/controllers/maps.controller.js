@@ -1,4 +1,4 @@
-import { getMapPlaces } from "../services/maps/places.service.js";
+import { getMapAttractions, getMapPlaces } from "../services/maps/places.service.js";
 import { getRoute } from "../services/maps/routing.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -9,4 +9,8 @@ export const route = asyncHandler(async (req, res) => {
 
 export const places = asyncHandler(async (req, res) => {
   sendSuccess(res, await getMapPlaces());
+});
+
+export const attractions = asyncHandler(async (req, res) => {
+  sendSuccess(res, await getMapAttractions());
 });

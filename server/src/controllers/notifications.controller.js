@@ -1,8 +1,10 @@
 import * as notifications from "../services/notifications.service.js";
+import { sendDueReminders } from "../services/reminders.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const list = asyncHandler(async (req, res) => {
+  await sendDueReminders(req.user._id); // creates what is due first, so it is in this answer
   const { items, meta } = await notifications.listNotifications(req.user._id, req.valid.query);
   sendSuccess(res, items, { meta });
 });

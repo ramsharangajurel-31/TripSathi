@@ -754,5 +754,19 @@
     "credit": "Gagan Raj Rai, CC BY-SA 3.0, via Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghoda_ghodi_lake,_Kailali.JPG",
     "approved": true
+  },
+  "tilicho": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilichofotolake.jpg?width=1280",
+    "alt": "Tilicho Lake, Nepal",
+    "credit": "SujanTamrakar, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilichofotolake.jpg",
+    "approved": true
+  },
+  "sarangkot": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarangkot_(230032757).jpeg?width=1280",
+    "alt": "Sarangkot, Nepal",
+    "credit": "Farooq Mian, CC BY 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarangkot_(230032757).jpeg",
+    "approved": true
   }
 }

@@ -148,7 +148,7 @@ function findSimilarDestinations(catalog, trip) {
   const tier = trip.budget?.category || "standard";
   const transport = trip.preferences?.transport || DEFAULT_PREFERENCES.transport;
   const interests = trip.interests || [];
-  const startId = getStartDestinationId(trip.startingLocation);
+  const startId = getStartDestinationId(trip.startingLocation, catalog);
 
   if (tripIds.length === 0) return [];
 

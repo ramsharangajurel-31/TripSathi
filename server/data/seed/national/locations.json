@@ -100,14 +100,14 @@
   "kalinchowk": {
     "latitude": 27.75778,
     "longitude": 86.04139,
-    "approved": false,
+    "approved": true,
     "matched": "Kalinchowk Bhagwati Shrine",
     "sourceUrl": "https://www.wikidata.org/wiki/Q13357831"
   },
   "sindhuligadhi": {
     "latitude": 27.28076,
     "longitude": 85.95538,
-    "approved": false,
+    "approved": true,
     "matched": "Sindhuligadhi War Museum",
     "sourceUrl": "https://www.wikidata.org/wiki/Q107695172"
   },
@@ -170,14 +170,14 @@
   "bhaktapur/nyatapola-temple": {
     "latitude": 27.6714,
     "longitude": 85.4293,
-    "approved": false,
+    "approved": true,
     "matched": "Nyatapola Temple",
     "sourceUrl": "https://www.wikidata.org/wiki/Q1513892"
   },
   "changu-narayan/changu-narayan-temple": {
     "latitude": 27.71639,
     "longitude": 85.42778,
-    "approved": false,
+    "approved": true,
     "matched": "Changu Narayan Temple",
     "sourceUrl": "https://www.wikidata.org/wiki/Q1062150"
   },
@@ -226,7 +226,7 @@
   "nuwakot/nuwakot-durbar-saat-tale": {
     "latitude": 27.91376,
     "longitude": 85.16475,
-    "approved": false,
+    "approved": true,
     "matched": "Nuwakot Palace",
     "sourceUrl": "https://www.wikidata.org/wiki/Q24960303"
   },
@@ -275,14 +275,14 @@
   "kalinchowk/kalinchowk-bhagawati-temple": {
     "latitude": 27.75778,
     "longitude": 86.04139,
-    "approved": false,
+    "approved": true,
     "matched": "Kalinchowk Bhagwati Shrine",
     "sourceUrl": "https://www.wikidata.org/wiki/Q13357831"
   },
   "sindhuligadhi/sindhuli-gadhi-fort": {
     "latitude": 27.28076,
     "longitude": 85.95538,
-    "approved": false,
+    "approved": true,
     "matched": "Sindhuligadhi War Museum",
     "sourceUrl": "https://www.wikidata.org/wiki/Q107695172"
   },
@@ -625,7 +625,7 @@
   "surkhet/kakrebihar": {
     "latitude": 28.91667,
     "longitude": 82.06667,
-    "approved": false,
+    "approved": true,
     "matched": "Kankre Bihar",
     "sourceUrl": "https://www.wikidata.org/wiki/Q13179941"
   },
@@ -639,7 +639,7 @@
   "limi-valley/rinchenling-monastery": {
     "latitude": 30.22364,
     "longitude": 81.51361,
-    "approved": false,
+    "approved": true,
     "matched": "Rinchenling monastery",
     "sourceUrl": "https://www.wikidata.org/wiki/Q104850862"
   },
@@ -660,7 +660,7 @@
   "pathibhara": {
     "latitude": 27.42944,
     "longitude": 87.76772,
-    "approved": false,
+    "approved": true,
     "matched": "Pathibhara",
     "sourceUrl": "https://www.wikidata.org/wiki/Q7144777"
   },
@@ -744,7 +744,7 @@
   "pathibhara/pathibhara-devi-temple": {
     "latitude": 27.42944,
     "longitude": 87.76772,
-    "approved": false,
+    "approved": true,
     "matched": "Pathibhara",
     "sourceUrl": "https://www.wikidata.org/wiki/Q7144777"
   },
@@ -870,7 +870,7 @@
   "rani-mahal": {
     "latitude": 27.9264,
     "longitude": 83.5278,
-    "approved": false,
+    "approved": true,
     "matched": "Ranighat Palace",
     "sourceUrl": "https://www.wikidata.org/wiki/Q13185406"
   },
@@ -940,7 +940,7 @@
   "rani-mahal/rani-mahal": {
     "latitude": 27.9264,
     "longitude": 83.5278,
-    "approved": false,
+    "approved": true,
     "matched": "Ranighat Palace",
     "sourceUrl": "https://www.wikidata.org/wiki/Q13185406"
   },
@@ -975,21 +975,21 @@
   "janakpur": {
     "latitude": 26.71222,
     "longitude": 85.92167,
-    "approved": false,
+    "approved": true,
     "matched": "Janakpurdham",
     "sourceUrl": "https://www.wikidata.org/wiki/Q378649"
   },
   "dhanushadham": {
     "latitude": 26.84,
     "longitude": 86.07,
-    "approved": false,
+    "approved": true,
     "matched": "Dhanusadham",
     "sourceUrl": "https://www.wikidata.org/wiki/Q3414091"
   },
   "gadhimai": {
     "latitude": 26.9932,
     "longitude": 85.0466,
-    "approved": false,
+    "approved": true,
     "matched": "Gadhimai",
     "sourceUrl": "https://www.wikidata.org/wiki/Q5516371"
   },
@@ -1024,14 +1024,14 @@
   "dhanushadham/dhanushadham-temple": {
     "latitude": 26.84,
     "longitude": 86.07,
-    "approved": false,
+    "approved": true,
     "matched": "Dhanusadham",
     "sourceUrl": "https://www.wikidata.org/wiki/Q3414091"
   },
   "gadhimai/gadhimai-temple": {
     "latitude": 26.9932,
     "longitude": 85.0466,
-    "approved": false,
+    "approved": true,
     "matched": "Gadhimai",
     "sourceUrl": "https://www.wikidata.org/wiki/Q5516371"
   },
@@ -1146,5 +1146,321 @@
     "approved": true,
     "matched": "Ghodaghodi Tal",
     "sourceUrl": "https://www.wikidata.org/wiki/Q5556813"
+  },
+  "tilicho": {
+    "latitude": 28.68333,
+    "longitude": 83.85667,
+    "approved": true,
+    "matched": "Tilicho Lake",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q619766"
+  },
+  "sarangkot": {
+    "latitude": 28.24167,
+    "longitude": 83.96667,
+    "approved": true,
+    "matched": "Sarangkot",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q906285"
+  },
+  "manaslu/samagaon": {
+    "latitude": 28.64,
+    "longitude": 84.61,
+    "approved": true,
+    "matched": "Samagaun",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3415196"
+  },
+  "swargadwari": {
+    "latitude": 28.15,
+    "longitude": 82.64,
+    "approved": false,
+    "matched": "Swargadwarikhal",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3424826"
+  },
+  "daman": {
+    "latitude": 27.68942,
+    "longitude": 85.11176,
+    "matched": "Dum\u0101n, Thaha-12, Thaha, Makwanpur, Bagamati Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/3497165162",
+    "approved": false,
+    "from": "OpenStreetMap search"
+  },
+  "patan/kumbheshwar-temple": {
+    "latitude": 27.6767,
+    "longitude": 85.3258,
+    "matched": "Kumbheshwar Temple",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q18344056",
+    "approved": true,
+    "from": "Wikidata, as \"Kumbheshwar Temple\""
+  },
+  "godawari/godawari-botanical-garden": {
+    "latitude": 27.59,
+    "longitude": 85.39,
+    "matched": "Godawari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5576210",
+    "approved": false,
+    "from": "Wikidata, as \"Godawari\""
+  },
+  "langtang/kyanjin-gompa": {
+    "latitude": 28.21278,
+    "longitude": 85.6,
+    "matched": "Kyanjin Ri",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q131765257",
+    "approved": false,
+    "from": "Wikidata, as \"Kyanjin\""
+  },
+  "gosaikunda/laurebina-pass": {
+    "latitude": 28.07331,
+    "longitude": 85.42928,
+    "matched": "Laurebina Pass, Ducheshwar, Nuwakot, Bagamati Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/603105166",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "dhorpatan": {
+    "latitude": 28.48333,
+    "longitude": 83.06667,
+    "matched": "Dhorpatan Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5269781",
+    "approved": false,
+    "from": "Wikidata, as \"Dhorpatan\""
+  },
+  "sirubari": {
+    "latitude": 28.13153,
+    "longitude": 83.75952,
+    "matched": "Sirubari, Aandhikhola, Syangja, Gandaki Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/10559199810",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "annapurna-base-camp/machhapuchhre-base-camp": {
+    "latitude": 28.495,
+    "longitude": 83.94917,
+    "matched": "Machhapuchhre",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1051394",
+    "approved": false,
+    "from": "Wikidata, as \"Machhapuchhre\""
+  },
+  "manakamana/manakamana-cable-car": {
+    "latitude": 27.90389,
+    "longitude": 84.58417,
+    "matched": "Manakamana",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6746787",
+    "approved": false,
+    "from": "Wikidata, as \"Manakamana\""
+  },
+  "gorkha/gorkha-durbar": {
+    "latitude": 28.28333,
+    "longitude": 84.68333,
+    "matched": "Gorkha District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28476",
+    "approved": false,
+    "from": "Wikidata, as \"Gorkha\""
+  },
+  "tsum-valley/rachen-gompa": {
+    "latitude": 28.51044,
+    "longitude": 85.08186,
+    "matched": "Rachen gompa, Tsum Valley Path, Bursi, Chum Nubri-07, Chhok\u0101ng, Chum Nubri, Gorkha, Gandaki Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/3490311054",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "dhorpatan/dhorpatan-hunting-reserve": {
+    "latitude": 28.48333,
+    "longitude": 83.06667,
+    "matched": "Dhorpatan Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q5269781",
+    "approved": false,
+    "from": "Wikidata, as \"Dhorpatan\""
+  },
+  "rara-lake/murma-top": {
+    "latitude": 29.53622,
+    "longitude": 82.03966,
+    "matched": "Murma Top, Murma to Murma Top, Chhayanath Rara-09, Murma, Chhayanath Rara, Mugu, Karnali Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/8597712317",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "shey-phoksundo/phoksundo-waterfall": {
+    "latitude": 29.2,
+    "longitude": 82.89,
+    "matched": "Phoksundo",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3425765",
+    "approved": false,
+    "from": "Wikidata, as \"Phoksundo\""
+  },
+  "upper-dolpo/shey-gompa": {
+    "latitude": 29.35242,
+    "longitude": 82.96551,
+    "matched": "Shey Gompa, Shey to Saldang, Shey, Shey Phoksundo, Dolpa, Karnali Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/735281201",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "limi-valley/halji-village": {
+    "latitude": 30.22388,
+    "longitude": 81.51399,
+    "matched": "Halji, Namkha, Humla, Karnali Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/7025258801",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "barahachhetra": {
+    "latitude": 26.83,
+    "longitude": 87.18,
+    "matched": "Barahachhetra",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4858196",
+    "approved": true,
+    "from": "Wikidata, as \"Barahachhetra\""
+  },
+  "halesi-mahadev": {
+    "latitude": 27.19227,
+    "longitude": 86.62001,
+    "matched": "Halesi mahadev, Madhya Pahadi Lokmarg, Halesi Tuwachung-07, Halesi Tuwachung, Khotang, Koshi Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/5289071221",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "barahachhetra/barahachhetra-temple": {
+    "latitude": 26.83,
+    "longitude": 87.18,
+    "matched": "Barahachhetra",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4858196",
+    "approved": true,
+    "from": "Wikidata, as \"Barahachhetra\""
+  },
+  "dhankuta/hile": {
+    "latitude": 27.03268,
+    "longitude": 87.3142,
+    "matched": "Hile, Dhankuta, Koshi Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/2591119641",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "makalu-barun/makalu-base-camp": {
+    "latitude": 27.88917,
+    "longitude": 87.08861,
+    "matched": "Makalu",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q169986",
+    "approved": false,
+    "from": "Wikidata, as \"Makalu\""
+  },
+  "salpa-pokhari/salpa-bhanjyang": {
+    "latitude": 27.44073,
+    "longitude": 86.92463,
+    "matched": "Salpa Bhanjyang, Salpasilichho-05, Salpasilichho, Bhojpur, Koshi Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/1920650337",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "ridi": {
+    "latitude": 27.93693,
+    "longitude": 83.43662,
+    "matched": "Ridi B\u0101z\u0101r, Ruru, Gulmi, Lumbini Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/5674461654",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "nepalgunj/bageshwari-temple": {
+    "latitude": 28.14,
+    "longitude": 81.6,
+    "matched": "Bageswari",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4841552",
+    "approved": false,
+    "from": "Wikidata, as \"Bageshwari\""
+  },
+  "butwal/siddhababa-temple": {
+    "latitude": 28.39261,
+    "longitude": 82.00147,
+    "matched": "Siddhababa Temple, Chaura, Bangad Kupinde-12, Bangad Kupinde, Salyan, Karnali Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/11268469092",
+    "approved": false,
+    "from": "OpenStreetMap search"
+  },
+  "parsa-national-park": {
+    "latitude": 27.21667,
+    "longitude": 84.81667,
+    "matched": "Parsa District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28625",
+    "approved": false,
+    "from": "Wikidata, as \"Parsa\""
+  },
+  "janakpur/ganga-sagar": {
+    "latitude": 26.72834,
+    "longitude": 85.93022,
+    "matched": "Ganga Sagar, Janakpur-04, Janakpur, Dhanusha, Madhesh Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/89406697",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "parsa-national-park/parsa-national-park": {
+    "latitude": 27.21667,
+    "longitude": 84.81667,
+    "matched": "Parsa District",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28625",
+    "approved": false,
+    "from": "Wikidata, as \"Parsa\""
+  },
+  "birgunj/ghantaghar-birgunj": {
+    "latitude": 27.01482,
+    "longitude": 84.87879,
+    "matched": "Birgunj Clock Tower, Main Road, Birgunj-09, Birgunj, Parsa, Madhesh Province, 44300, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/7888845823",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "birgunj/gahawa-mai-temple": {
+    "latitude": 27.01234,
+    "longitude": 84.87837,
+    "matched": "Gahawa Mai Temple, Street No. 2, Birgunj-06, Birgunj, Parsa, Madhesh Province, 44300, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/node/2498216370",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "tikapur-park": {
+    "latitude": 28.53171,
+    "longitude": 81.12009,
+    "matched": "Tikapur City-Park, Tikapur-01, Tikapur, Kailali, Sudurpashchim Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/840476134",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "khaptad-national-park/khaptad-baba-ashram": {
+    "latitude": 29.38619,
+    "longitude": 81.13716,
+    "matched": "Khaptad Baba Ashram, Khaptda Trekking Trail, Doti, Sudurpashchim Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/480999246",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "api-nampa/api-himal": {
+    "latitude": 29.86022,
+    "longitude": 80.9067,
+    "matched": "Api Himal Rural Municipality",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q65410115",
+    "approved": false,
+    "from": "Wikidata, as \"Api Himal\""
+  },
+  "dadeldhura/amargadhi-fort": {
+    "latitude": 29.3,
+    "longitude": 80.57972,
+    "matched": "Amargadhi",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3428727",
+    "approved": false,
+    "from": "Wikidata, as \"Amargadhi\""
+  },
+  "dadeldhura/ugratara-temple": {
+    "latitude": 29.3319,
+    "longitude": 80.60451,
+    "matched": "Ugratara Temple area, Amargadhi-08, Pokhara, Amargadhi, Dadeldhura, Sudurpashchim Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/842712045",
+    "approved": true,
+    "from": "OpenStreetMap search"
+  },
+  "tikapur-park/tikapur-park": {
+    "latitude": 28.53171,
+    "longitude": 81.12009,
+    "matched": "Tikapur City-Park, Tikapur-01, Tikapur, Kailali, Sudurpashchim Province, Nepal",
+    "sourceUrl": "https://www.openstreetmap.org/way/840476134",
+    "approved": true,
+    "from": "OpenStreetMap search"
   }
 }

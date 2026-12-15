@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import useCurrentWeather from "../../hooks/useCurrentWeather";
 import useServerQuery from "../../hooks/useServerQuery";
-import { fetchMapPlaces } from "../../services/mapsApi";
+import { fetchMapAttractions, fetchMapPlaces } from "../../services/mapsApi";
 
 // The map library is large: it is only loaded once this section is near the screen.
 const NepalMap = lazy(() => import("./NepalMap"));
@@ -41,6 +41,8 @@ export default function ExploreMap() {
   }, []);
 
   const { data: places, error } = useServerQuery("home-map-places", fetchMapPlaces, { enabled: near });
+  // Attractions are a bonus layer: if they cannot load, the map still works without them.
+  const { data: attractions } = useServerQuery("home-map-attractions", fetchMapAttractions, { enabled: near });
 
   if (error || (places && places.length === 0)) return null;
 
@@ -53,7 +55,8 @@ export default function ExploreMap() {
             See where each place is
           </h2>
           <p className="section-header__subtitle">
-            Select a pin to see the place, the weather right now, and to start planning there.
+            Hover a pin for the place and the weather right now. Select it to start planning there, or select a
+            province to explore it.
           </p>
         </div>
 
@@ -61,8 +64,10 @@ export default function ExploreMap() {
           <Suspense fallback={<div className="trip-map trip-map--home trip-map--loading" role="status">Loading map...</div>}>
             <NepalMap
               places={places}
+              attractions={attractions ?? []}
               getWeather={getFor}
-              onPlan={(slug) => navigate(`/dashboard/create-trip?destination=${encodeURIComponent(slug)}`)}
+              onPlan={(slug) => navigate(`/plan?destination=${encodeURIComponent(slug)}`)}
+              onProvince={(name) => navigate(`/destinations?province=${encodeURIComponent(name)}`)}
             />
           </Suspense>
         ) : (

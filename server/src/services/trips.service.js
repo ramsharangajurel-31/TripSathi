@@ -306,6 +306,51 @@ export async function saveSimulation(user, tripId, input) {
   return created;
 }
 
+// ---------- Plan again (copy with new dates) ----------
+
+const copyTitle = (title) => `${title.replace(/\s*\(copy\)$/i, "").slice(0, 90).trimEnd()} (copy)`;
+
+/**
+ * "Plan again": a NEW trip with the same plan on new dates (the length stays
+ * the same). The original, and its checklist, spending and share link, are
+ * not copied or touched. Departure cannot be in the past.
+ */
+export async function duplicateTrip(user, tripId, { departureDate, title }) {
+  await assertRoomForTrip(user._id);
+
+  const original = await findOwnedTrip(user._id, tripId);
+  const plain = original.toObject();
+
+  if (departureDate < todayISO()) {
+    throw badRequest("Choose a departure date that is today or later.", [{ field: "departureDate", message: "The date is in the past." }], "DATE_IN_PAST");
+  }
+
+  let moved;
+  try {
+    moved = applyEdit(plain, { departureDate, title: title ?? copyTitle(plain.title) });
+  } catch (error) {
+    if (error instanceof EditError) throw badRequest(error.message, error.details, "INVALID_EDIT");
+    throw error;
+  }
+
+  const plan = {
+    ...plain,
+    ...moved,
+    warnings: [
+      ...(plain.warnings ?? []),
+      {
+        code: "COPIED_TRIP",
+        message: `Copied from "${plain.title}" with new dates. Weather, seasons and opening days may differ, so check them again.`,
+      },
+    ],
+  };
+
+  const created = await Trip.create(planToTripData(user._id, plan));
+  await recordVersionSafely(created, "created");
+  await notifyTripCreated(user._id, created);
+  return created;
+}
+
 // ---------- Alternatives ----------
 
 /**

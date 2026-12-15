@@ -131,6 +131,10 @@ async function findPhoto(fileName, name) {
 
 const locations = readLocations();
 const media = readMedia();
+// Only what this run adds is saved, merged into the file as it is on disk at that moment,
+// so a review made by hand while the script runs is never overwritten.
+const addedLocations = new Set();
+const addedMedia = new Set();
 const report = [];
 let looked = 0;
 
@@ -179,6 +183,7 @@ for (const fileName of provinceFiles()) {
       }
 
       if (needsPoint) {
+        addedLocations.add(key);
         locations[key] = {
           latitude: place.latitude,
           longitude: place.longitude,
@@ -194,6 +199,7 @@ for (const fileName of provinceFiles()) {
       if (needsPhoto && place.image && (place.exact || locations[key]?.approved)) {
         const photo = await findPhoto(place.image, item.name);
         if (photo) {
+          addedMedia.add(key);
           media[key] = { ...photo, approved: true };
           note(`PHOTO       ${key}  ${photo.credit}`);
         } else {
@@ -205,8 +211,14 @@ for (const fileName of provinceFiles()) {
     }
 
     // Save as we go, so an interruption loses nothing.
-    fs.writeFileSync(new URL("locations.json", DIR), `${JSON.stringify(locations, null, 2)}\n`);
-    if (withImages) fs.writeFileSync(new URL("media.json", DIR), `${JSON.stringify(media, null, 2)}\n`);
+    const latestLocations = readLocations();
+    addedLocations.forEach((name) => (latestLocations[name] = locations[name]));
+    fs.writeFileSync(new URL("locations.json", DIR), `${JSON.stringify(latestLocations, null, 2)}\n`);
+    if (withImages) {
+      const latestMedia = readMedia();
+      addedMedia.forEach((name) => (latestMedia[name] = media[name]));
+      fs.writeFileSync(new URL("media.json", DIR), `${JSON.stringify(latestMedia, null, 2)}\n`);
+    }
   }
 }
 

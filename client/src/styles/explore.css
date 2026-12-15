@@ -511,3 +511,570 @@
     height: 420px;
   }
 }
+
+/* ---------- Hero trip starter (tabs) and budget matches ---------- */
+.hero-planner__tabs {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-full);
+}
+
+.hero-planner__tab {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-planner__tab:hover {
+  color: #fff;
+}
+
+.hero-planner__tab.is-active {
+  background: #fff;
+  color: var(--color-navy);
+}
+
+.hero-planner__tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.hero-planner [role="tabpanel"][hidden] {
+  display: none;
+}
+
+.hero-planner .trip-search .form-row {
+  margin-bottom: var(--space-4);
+}
+
+.hero-planner .trip-search .form-group + .form-group,
+.hero-planner .trip-search > .form-group {
+  margin-bottom: var(--space-4);
+}
+
+.budget-matches {
+  background: var(--color-surface);
+}
+
+.budget-matches__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.budget-matches__head .section-header__title,
+.budget-matches__head .section-header__subtitle {
+  margin: 0;
+  text-align: left;
+}
+
+.budget-matches__head .section-header__title:focus {
+  outline: none;
+}
+
+.budget-matches__none {
+  padding: var(--space-6);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+}
+
+.budget-matches__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.match-card__total {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.match-card__total small {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+}
+
+.match-card__left {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.match-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .budget-matches__head {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Best places this month ---------- */
+.seasonal__controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  max-width: 560px;
+  margin: 0 auto var(--space-6);
+}
+
+.seasonal__controls .form-group {
+  min-width: 220px;
+}
+
+.seasonal__count {
+  padding-bottom: var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Browse by trip type ---------- */
+.trip-type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.trip-type-grid > li {
+  display: flex;
+}
+
+/* Icon on the left, then name, one short line and the count: compact and even */
+.trip-type {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-5);
+  color: inherit;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.trip-type:hover,
+.trip-type:focus-visible {
+  color: inherit;
+  transform: translateY(-3px);
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.trip-type__icon {
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-lg);
+}
+
+.trip-type__name {
+  grid-column: 2;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  color: var(--color-navy);
+}
+
+.trip-type__text {
+  grid-column: 2;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.trip-type__count {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+@media (max-width: 1024px) {
+  .trip-type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .trip-type-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-type {
+    transition: none;
+  }
+
+  .trip-type:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Ready-made trips ---------- */
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.sample-grid > li {
+  display: flex;
+}
+
+.sample-trip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+}
+
+.sample-trip__headline {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.sample-trip__title {
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.01em;
+}
+
+.sample-trip__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Cost: its own band, so the eye finds it first */
+.sample-trip__cost {
+  margin: var(--space-3) 0 var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.sample-trip__cost small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.sample-trip .badge {
+  align-self: flex-start;
+}
+
+/* One tidy row per day: a small label, then what happens */
+.sample-trip__days {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.sample-trip__days li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+/* Buttons line up along the bottom of equal-height cards */
+.sample-trip .btn {
+  margin-top: auto;
+}
+
+.sample-trip__day {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.sample-trip__what {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sample-trip__what-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-navy);
+}
+
+.sample-trip__what-extra {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .sample-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Travel guide ---------- */
+.essentials-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guide {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.guide__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.guide__nav .chip {
+  text-decoration: none;
+}
+
+.guide__sections {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 860px;
+}
+
+.guide__card {
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-4));
+}
+
+.guide__title {
+  font-size: var(--font-size-2xl);
+  letter-spacing: -0.02em;
+}
+
+.guide__summary {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.guide__points {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.guide__points li::marker {
+  color: var(--color-primary);
+}
+
+.guide__packing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.guide__group {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.guide__group legend {
+  padding-inline: var(--space-2);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.guide__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.guide__sources {
+  max-width: 860px;
+  padding: var(--space-6);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-xl);
+}
+
+.guide__sources ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+@media (max-width: 1024px) {
+  .essentials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .essentials-grid,
+  .guide__packing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .guide__nav,
+  .guide__sources .btn {
+    display: none;
+  }
+}
+
+/* ---------- Seasonal slider (one place at a time, right to left) ---------- */
+.seasonal__slider {
+  --per-view: 4;
+  --gap: var(--space-5);
+}
+
+/* "clip" (not "hidden") so keyboard focus can never scroll the row out of place */
+.seasonal__viewport {
+  overflow: clip;
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2) var(--space-2) var(--space-6);
+}
+
+.seasonal__track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+/* Drifts left for the width of every real place, then repeats from the start.
+   The repeated places at the end make the restart invisible. One place is its
+   own width plus one gap. */
+.seasonal__track--moving {
+  animation: seasonal-drift var(--duration) linear infinite;
+}
+
+@keyframes seasonal-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--count) * -1 * (100% + var(--gap)) / var(--per-view)));
+  }
+}
+
+.seasonal__item {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  min-width: 0;
+  display: flex;
+}
+
+.seasonal__item > * {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .seasonal__slider {
+    --per-view: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .seasonal__slider {
+    --per-view: 1;
+  }
+}
+
+
+/* ---------- Hero planner: three answers, then a button ---------- */
+.hero-planner .form-row--three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.quick-more {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.quick-more summary {
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.quick-more summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.quick-more[open] summary {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 420px) {
+  .hero-planner .form-row--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -90,8 +90,10 @@ function withLookups(record, key, locations, media) {
   const found = locations[key];
   if (found?.approved && Number.isFinite(found.latitude) && Number.isFinite(found.longitude)) {
     result.location = { type: "Point", coordinates: [found.longitude, found.latitude] };
+    // The point's real source: Wikidata, or OpenStreetMap contributors (from the second lookup pass).
+    const origin = /openstreetmap\.org/.test(found.sourceUrl ?? "") ? "OpenStreetMap contributors" : "Wikidata";
     result.dataSource = {
-      name: `Wikidata (location); ${SOURCE_NAME} (other details)`,
+      name: `${origin} (location); ${SOURCE_NAME} (other details)`,
       url: found.sourceUrl,
     };
   }
@@ -140,6 +142,8 @@ export function loadNationalCatalog() {
 
   for (const name of provinceFiles()) {
     const file = readProvinceFile(name);
+    // Only province files have a province and both lists: anything else in the folder is ignored.
+    if (!file.province || !Array.isArray(file.destinations) || !Array.isArray(file.attractions)) continue;
     file.destinations.forEach((item) => destinations.push(expandDestination(item, file.province, locations, media)));
     file.attractions.forEach((item) => attractions.push(expandAttraction(item, locations, media)));
   }

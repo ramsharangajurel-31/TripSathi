@@ -49,6 +49,15 @@ export function createAuthLimiters(overrides = {}) {
       ...overrides.tripCreate,
     }),
     
+    // Asking for emails (password reset, verification): every request counts,
+    // so nobody can use the app to flood an inbox.
+    mail: createRateLimiter({
+      windowMs: 60 * MINUTE,
+      limit: 8,
+      message: "Too many email requests. Please try again in an hour.",
+      ...overrides.mail,
+    }),
+
     refresh: createRateLimiter({
       windowMs: 15 * MINUTE,
       limit: 120,

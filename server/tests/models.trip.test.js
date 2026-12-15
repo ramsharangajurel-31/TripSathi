@@ -152,7 +152,7 @@ describe("Trip model: rules", () => {
     for (const interests of [[], ["skydiving"], ["nature", "nature"]]) {
       assert.ok(hasPath(await paths({ ...tripData(), interests }), "interests"), JSON.stringify(interests));
     }
-    assert.ok((await paths({ ...tripData(), startingLocation: "Biratnagar" })).includes("startingLocation"));
+    assert.ok((await paths({ ...tripData(), startingLocation: "<script>" })).includes("startingLocation"));
   });
 
   it("the owner cannot be changed after creation", () => {

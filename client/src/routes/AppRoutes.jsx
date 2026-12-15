@@ -12,6 +12,9 @@ import NotFound from "../pages/NotFound";
 // page stay in the main file because nearly every visit needs them.
 const Destinations = lazy(() => import("../pages/Destinations"));
 const DestinationDetails = lazy(() => import("../pages/DestinationDetails"));
+const TravelGuide = lazy(() => import("../pages/TravelGuide"));
+const PlanTrip = lazy(() => import("../pages/PlanTrip"));
+const SharedTrip = lazy(() => import("../pages/SharedTrip"));
 const Login = lazy(() => import("../pages/Login"));
 const Register = lazy(() => import("../pages/Register"));
 
@@ -21,6 +24,7 @@ const CreateTrip = lazy(() => import("../pages/CreateTrip"));
 const TripDetails = lazy(() => import("../pages/TripDetails"));
 const SavedTrips = lazy(() => import("../pages/SavedTrips"));
 const CompareTrips = lazy(() => import("../pages/CompareTrips"));
+const Favorites = lazy(() => import("../pages/Favorites"));
 const Notifications = lazy(() => import("../pages/Notifications"));
 const Profile = lazy(() => import("../pages/Profile"));
 
@@ -52,6 +56,9 @@ export default function AppRoutes() {
           <Route index element={<Home />} />
           <Route path="destinations" element={<Destinations />} />
           <Route path="destinations/:slug" element={<DestinationDetails />} />
+          <Route path="travel-guide" element={<TravelGuide />} />
+          <Route path="plan" element={<PlanTrip />} />
+          <Route path="shared/:token" element={<SharedTrip />} />
 
           {/* Only for signed-out visitors; signed-in users are redirected */}
           <Route element={<GuestRoute />}>
@@ -70,6 +77,7 @@ export default function AppRoutes() {
             <Route path="trips/:tripId" element={<TripDetails />} />
             <Route path="saved-trips" element={<SavedTrips />} />
             <Route path="compare" element={<CompareTrips />} />
+            <Route path="favorites" element={<Favorites />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="profile" element={<Profile />} />
             <Route path="*" element={<NotFound />} />

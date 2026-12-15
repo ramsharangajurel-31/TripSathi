@@ -39,6 +39,18 @@ export const START_LOCATIONS = deepFreeze([
   { value: "Lumbini", destinationId: "lumbini" },
 ]);
 
+// A trip can also start from the traveller's own position ("geo:27.7172,85.3240",
+// see route.js). The planner finds the nearest listed place, estimates the road
+// between the two from the straight-line distance, and adds that travel to the
+// cost. Roads wind, so the straight line is multiplied by roadFactor. Under
+// minKm the two are treated as the same place. bounds is the box around Nepal:
+// a position outside it is not accepted.
+export const ACCESS_RULES = deepFreeze({
+  roadFactor: 1.4,
+  minKm: 3,
+  bounds: { south: 26.3, north: 30.5, west: 80.0, east: 88.3 },
+});
+
 // costFactor scales the destination's nightly stay cost (1 = the normal stay
 // for the chosen budget level).
 export const ACCOMMODATION_OPTIONS = deepFreeze([

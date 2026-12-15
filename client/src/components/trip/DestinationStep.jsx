@@ -2,17 +2,15 @@ import { FiAlertCircle, FiCalendar, FiCheck, FiX } from "react-icons/fi";
 
 import Button from "../ui/Button";
 import Input from "../ui/Input";
-import Select from "../ui/Select";
+import StartLocationField from "./StartLocationField";
 import ErrorState from "../common/ErrorState";
 import WeatherNow from "../common/WeatherNow";
 import SkeletonLoader from "../common/SkeletonLoader";
 import useDestinations from "../../hooks/useDestinations";
-import { START_LOCATIONS, TRIP_LIMITS } from "../../data/tripOptions";
+import { TRIP_LIMITS } from "../../data/tripOptions";
 import { addDays, formatDate, todayISO } from "../../utils/formatDate";
 import { getMinimumTripDays, getSuggestedDays } from "../../utils/tripGenerator";
 import { getDurationDays } from "../../utils/tripUtils";
-
-const START_OPTIONS = START_LOCATIONS.map((item) => item.value);
 
 /**
  * Wizard step 1: starting location, destinations and travel dates.
@@ -76,16 +74,11 @@ export default function DestinationStep({ values, errors, onChange }) {
       </div>
 
       <div className="wizard__section">
-        <Select
-          label="Starting location"
-          name="startingLocation"
-          required
-          placeholder="Select a city"
-          options={START_OPTIONS}
-          hint="Where your trip begins and ends."
+        <StartLocationField
           value={values.startingLocation}
-          onChange={(event) => onChange({ startingLocation: event.target.value })}
+          onChange={(startingLocation) => onChange({ startingLocation })}
           error={errors.startingLocation}
+          destinations={destinations}
         />
       </div>
 

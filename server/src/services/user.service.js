@@ -1,6 +1,7 @@
 import { User } from "../models/index.js";
 import { badRequest, conflict, unauthorized } from "../utils/httpError.js";
 import { hashPassword, verifyPassword } from "../utils/password.js";
+import { sendVerification } from "./accountMail.service.js";
 import { revokeAllForUser, startSession } from "./session.service.js";
 
 // The ONLY fields a user may change on their own profile.
@@ -33,10 +34,12 @@ export async function updateProfile(userId, input) {
   const user = await User.findById(userId).select("+passwordHash");
   if (!user) throw NO_ACCOUNT();
 
+  let emailChanged = false;
   if (changes.email !== undefined) {
     if (changes.email === user.email) {
       delete changes.email; // same address (maybe in another letter case): nothing to change
     } else {
+      emailChanged = true;
       await requireCurrentPassword(user, currentPassword, "Enter your current password to change your email.");
     }
   }
@@ -47,6 +50,9 @@ export async function updateProfile(userId, input) {
     }
   }
 
+  // A new address has not been confirmed yet.
+  if (emailChanged) user.set("emailVerifiedAt", undefined);
+
   try {
     await user.save();
   } catch (error) {
@@ -55,6 +61,8 @@ export async function updateProfile(userId, input) {
     }
     throw error;
   }
+
+  if (emailChanged) await sendVerification(user._id); // never throws
 
   return user;
 }

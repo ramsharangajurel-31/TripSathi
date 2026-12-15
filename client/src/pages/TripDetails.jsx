@@ -5,6 +5,7 @@ import {
   FiBookmark,
   FiCheck,
   FiColumns,
+  FiCopy,
   FiEdit2,
   FiInfo,
   FiSliders,
@@ -20,9 +21,13 @@ import Card from "../components/ui/Card";
 import AlternativeSuggestions from "../components/trip/AlternativeSuggestions";
 import BudgetBreakdown from "../components/trip/BudgetBreakdown";
 import EditableItinerary from "../components/trip/EditableItinerary";
+import PlanAgainModal from "../components/trip/PlanAgainModal";
 import EditTripModal from "../components/trip/EditTripModal";
 import ExportItinerary, { PrintHeader } from "../components/trip/ExportItinerary";
 import RouteMap from "../components/trip/RouteMap";
+import SpendingTracker from "../components/trip/SpendingTracker";
+import ShareTrip from "../components/trip/ShareTrip";
+import TripChecklist from "../components/trip/TripChecklist";
 import TripSummary from "../components/trip/TripSummary";
 import VersionHistory from "../components/trip/VersionHistory";
 import WeatherSection from "../components/trip/WeatherSection";
@@ -56,6 +61,7 @@ function TripDetailsView({ tripId }) {
 
   const [editing, setEditing] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [againOpen, setAgainOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -173,6 +179,9 @@ function TripDetailsView({ tripId }) {
             >
               Compare
             </Button>
+            <Button variant="secondary" leftIcon={<FiCopy />} onClick={() => setAgainOpen(true)}>
+              Plan again
+            </Button>
             <ExportItinerary trip={trip} />
             <Button
               variant={trip.saved ? "secondary" : "primary"}
@@ -226,6 +235,16 @@ function TripDetailsView({ tripId }) {
 
         <WeatherSection trip={trip} />
 
+        <TripChecklist trip={trip} />
+
+        <div className="no-print">
+          <SpendingTracker trip={trip} />
+        </div>
+
+        <div className="no-print">
+          <ShareTrip trip={trip} />
+        </div>
+
         <div className="no-print">
           <AlternativeSuggestions trip={trip} />
         </div>
@@ -256,6 +275,8 @@ function TripDetailsView({ tripId }) {
           </Card>
         )}
       </div>
+
+      {againOpen && <PlanAgainModal trip={trip} onClose={() => setAgainOpen(false)} />}
 
       {detailsOpen && (
         <EditTripModal

@@ -3,6 +3,7 @@ import {
   FiBookmark,
   FiColumns,
   FiGrid,
+  FiHeart,
   FiPlusCircle,
   FiUser,
 } from "react-icons/fi";
@@ -17,6 +18,7 @@ const ICONS = {
   create: <FiPlusCircle />,
   saved: <FiBookmark />,
   compare: <FiColumns />,
+  favorites: <FiHeart />,
   notifications: <FiBell />,
   profile: <FiUser />,
 };

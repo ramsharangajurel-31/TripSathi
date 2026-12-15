@@ -9,10 +9,11 @@ import SkeletonLoader from "../components/common/SkeletonLoader";
 import WeatherNow from "../components/common/WeatherNow";
 import DataQualityBadge from "../components/explore/DataQualityBadge";
 import Badge from "../components/ui/Badge";
+import FavoriteButton from "../components/common/FavoriteButton";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { BUDGET_TIERS, INTERESTS, getDailyCost } from "../data/destinations";
-import usePageTitle from "../hooks/usePageTitle";
+import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
 import {
   fetchAttractionsOf,
@@ -129,7 +130,32 @@ export default function DestinationDetails() {
   const { data: destination, error, reload } = useServerQuery(`destination-${slug}`, (signal) =>
     fetchDestinationDetails(slug, signal)
   );
-  usePageTitle(destination && destination.id === slug ? destination.name : "Destination");
+  const loaded = destination && destination.id === slug ? destination : null;
+  useSeo({
+    title: loaded ? `${loaded.name}, ${loaded.province || "Nepal"}` : "Destination",
+    description: loaded
+      ? `${loaded.tagline}. ${loaded.description || ""} Best season: ${loaded.bestSeason}. Plan it with a day-by-day itinerary and cost estimate.`
+      : "",
+    image: loaded?.image,
+    jsonLd: loaded
+      ? {
+          "@context": "https://schema.org",
+          "@type": "TouristDestination",
+          name: loaded.name,
+          description: loaded.tagline,
+          ...(loaded.image ? { image: loaded.image } : {}),
+          address: {
+            "@type": "PostalAddress",
+            ...(loaded.district ? { addressLocality: loaded.district } : {}),
+            ...(loaded.province ? { addressRegion: loaded.province } : {}),
+            addressCountry: "NP",
+          },
+          ...(loaded.point
+            ? { geo: { "@type": "GeoCoordinates", latitude: loaded.point.latitude, longitude: loaded.point.longitude } }
+            : {}),
+        }
+      : null,
+  });
 
   if (error?.code === "DESTINATION_NOT_FOUND" || error?.status === 404) {
     return (
@@ -196,9 +222,10 @@ export default function DestinationDetails() {
           <p className="detail-hero__tagline">{destination.tagline}</p>
 
           <div className="detail-hero__actions">
-            <Button to={`/dashboard/create-trip?destination=${destination.id}`} variant="accent" size="lg">
+            <Button to={`/plan?destination=${destination.id}`} variant="accent" size="lg">
               Plan a trip here
             </Button>
+            <FavoriteButton slug={destination.id} name={destination.name} className="favorite-btn--inline" />
             <WeatherNow destinationId={destination.id} className="detail-hero__weather" />
           </div>
         </div>
@@ -261,7 +288,7 @@ export default function DestinationDetails() {
             <p className="detail-muted">
               Per person per day: stay, food and local transport together. Sample estimates, not quotes.
             </p>
-            <Button to={`/dashboard/create-trip?destination=${destination.id}`} block>
+            <Button to={`/plan?destination=${destination.id}`} block>
               Plan a trip here
             </Button>
           </Card>

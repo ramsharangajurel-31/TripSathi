@@ -17,6 +17,7 @@ export const AuthContext = createContext(null);
  *  register({ fullName, email, phone, password }) -> Promise<{ ok, error?, user? }>
  *  logout()
  *  updateProfile({ fullName, email, phone, location }) -> Promise<{ ok, error?, user? }>
+ *  savePreferences({ interests, budgetCategory, pace } | null) -> Promise<{ ok, error?, user? }>
  *  changePassword(currentPassword, newPassword)        -> Promise<{ ok, error? }>
  *
  * The actions are async on purpose: when the backend exists they become

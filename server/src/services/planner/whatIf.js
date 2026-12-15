@@ -182,7 +182,7 @@ function repriceAccommodation(catalog, trip, optionId) {
 // The travel legs that land on each day, as the generator places them: the
 // leg INTO a destination on its first day, and the return leg on the last day.
 function getLegsByDay(catalog, trip, transportId) {
-  const startId = getStartDestinationId(trip.startingLocation);
+  const startId = getStartDestinationId(trip.startingLocation, catalog);
   const result = {};
 
   trip.days.forEach((day, index) => {

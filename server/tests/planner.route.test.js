@@ -6,8 +6,14 @@ import {
   getRouteLeg,
   getStartDestinationId,
   getTripRoute,
+  isInNepal,
+  nearestPlace,
   orderDestinations,
+  parseGeoId,
+  toGeoId,
 } from "../src/services/planner/route.js";
+import { createCatalog } from "../src/services/planner/catalog.js";
+import { validateRequirements } from "../src/services/planner/generator.js";
 import { loadSeedCatalog } from "./support/seedCatalog.js";
 
 const catalog = loadSeedCatalog();
@@ -102,5 +108,67 @@ describe("route estimates", () => {
     );
 
     assert.deepEqual(getTripRoute(catalog, "kathmandu", [], "tourist-bus").legs, []);
+  });
+});
+
+// ---------- A trip that starts from a position ----------
+
+describe("a start that is a position", () => {
+  const cost = { budget: { stay: 1000, food: 500, localTransport: 100 } };
+  const catalog = createCatalog({
+    destinations: [
+      { slug: "kathmandu", name: "Kathmandu", point: { latitude: 27.7172, longitude: 85.324 }, costPerDay: cost, fromKathmandu: { distanceKm: 0, hours: 0, mode: "" } },
+      { slug: "pokhara", name: "Pokhara", point: { latitude: 28.2096, longitude: 83.9856 }, costPerDay: cost, fromKathmandu: { distanceKm: 200, hours: 7, mode: "Bus" } },
+      { slug: "gorkha", name: "Gorkha", point: { latitude: 28.0, longitude: 84.63 }, costPerDay: cost, fromKathmandu: { distanceKm: 140, hours: 5, mode: "Bus" } },
+    ],
+  });
+
+  it("reads and writes position ids", () => {
+    assert.deepEqual(parseGeoId("geo:27.7172,85.3240"), { latitude: 27.7172, longitude: 85.324 });
+    assert.equal(parseGeoId("Pokhara"), null);
+    assert.equal(parseGeoId("geo:99.5,85"), null);
+    assert.equal(toGeoId({ latitude: 27.71724, longitude: 85.324 }), "geo:27.7172,85.3240");
+    assert.equal(isInNepal({ latitude: 27.7, longitude: 85.3 }), true);
+    assert.equal(isInNepal({ latitude: 28.6, longitude: 77.2 }), false); // Delhi
+  });
+
+  it("finds the nearest listed place", () => {
+    const near = nearestPlace(catalog, { latitude: 27.99, longitude: 84.6 });
+    assert.equal(near.slug, "gorkha");
+  });
+
+  it("accepts a listed destination by name or slug as the start", () => {
+    assert.equal(getStartDestinationId("Gorkha", catalog), "gorkha");
+    assert.equal(getStartDestinationId("gorkha", catalog), "gorkha");
+    assert.equal(getStartDestinationId("geo:27.99,84.6", catalog), "geo:27.9900,84.6000");
+  });
+
+  it("adds the road from the position to the nearest place", () => {
+    const leg = getRouteLeg(catalog, "geo:27.9000,84.6000", "gorkha", "tourist-bus");
+    assert.equal(leg.segments.length, 1);
+    assert.ok(leg.distanceKm > 0 && leg.costPerPerson >= 100);
+    assert.match(leg.label, /Your location/);
+
+    const onward = getRouteLeg(catalog, "geo:27.9000,84.6000", "pokhara", "tourist-bus");
+    assert.ok(onward.segments.length >= 2);
+    assert.ok(onward.costPerPerson > leg.costPerPerson);
+
+    const back = getRouteLeg(catalog, "gorkha", "geo:27.9000,84.6000", "tourist-bus");
+    assert.equal(back.costPerPerson, leg.costPerPerson);
+  });
+
+  it("treats a position within a few km of a listed place as that place", () => {
+    const leg = getRouteLeg(catalog, "geo:28.0010,84.6310", "gorkha", "tourist-bus");
+    assert.equal(leg.segments.length, 0);
+  });
+
+  it("checks the start when validating requirements", () => {
+    const base = { destinationIds: ["pokhara"], departureDate: "2027-03-01", returnDate: "2027-03-03", adults: 2, children: 0, budgetTotal: 40000, interests: ["nature"] };
+    const run = (startingLocation) => validateRequirements(catalog, { ...base, startingLocation }, { today: "2027-01-01" });
+
+    assert.equal(run("geo:27.9000,84.6000").value.startingLocation, "geo:27.9000,84.6000");
+    assert.equal(run("gorkha").value.startingLocation, "Gorkha");
+    assert.ok(run("geo:28.6000,77.2000").errors.some((item) => item.field === "startingLocation")); // outside Nepal
+    assert.ok(run("Atlantis").errors.some((item) => item.field === "startingLocation"));
   });
 });

@@ -109,7 +109,7 @@ export function getTripMetrics(catalog, trip) {
 
   const route = getTripRoute(
     catalog,
-    getStartDestinationId(trip.startingLocation),
+    getStartDestinationId(trip.startingLocation, catalog),
     trip.destinationIds || [],
     transport
   );

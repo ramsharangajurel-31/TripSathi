@@ -1,3 +1,4 @@
+import * as favorites from "../services/favorites.service.js";
 import * as userService from "../services/user.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -21,4 +22,16 @@ export const changePassword = asyncHandler(async (req, res) => {
   );
   setAuthCookies(res, { accessToken, refreshToken });
   sendSuccess(res, { user });
+});
+
+export const listFavorites = asyncHandler(async (req, res) => {
+  sendSuccess(res, { slugs: await favorites.listFavorites(req.user._id) });
+});
+
+export const addFavorite = asyncHandler(async (req, res) => {
+  sendSuccess(res, { slugs: await favorites.addFavorite(req.user._id, req.valid.params.slug) });
+});
+
+export const removeFavorite = asyncHandler(async (req, res) => {
+  sendSuccess(res, { slugs: await favorites.removeFavorite(req.user._id, req.valid.params.slug) });
 });

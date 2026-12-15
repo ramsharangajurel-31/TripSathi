@@ -7,10 +7,13 @@ import { formatCurrency } from "../../utils/formatCurrency";
 import {
   MODE_LABELS,
   formatTravelTime,
+  canEstimateRoute,
   getPlaceName,
   getStartDestinationId,
   getTripRoute,
 } from "../../utils/routeUtils";
+import { isGeo } from "../../utils/startLocation";
+import useDestinations from "../../hooks/useDestinations";
 import classNames from "../../utils/classNames";
 
 const isRoad = (segment) => segment.mode !== "flight";
@@ -72,8 +75,11 @@ function LegDetails({ leg }) {
  */
 export default function RouteMap({ trip }) {
   const transport = trip.preferences?.transport || "tourist-bus";
+  useDestinations(); // loads every destination, so the route can be worked out for all of them
   const startId = getStartDestinationId(trip.startingLocation);
-  const route = getTripRoute(startId, trip.destinationIds || [], transport);
+  const route = canEstimateRoute(trip.startingLocation, trip.destinationIds || [])
+    ? getTripRoute(startId, trip.destinationIds || [], transport)
+    : { legs: [] };
 
   if (route.legs.length === 0) {
     return (
@@ -86,7 +92,7 @@ export default function RouteMap({ trip }) {
   const stops = [...route.legs.map((leg) => leg.fromId), route.legs[route.legs.length - 1].toId];
   const totalRoadKm = route.legs.reduce((sum, leg) => sum + describeLeg(leg).roadKm, 0);
   // Each place once, in travel order: the return to the start is not drawn twice.
-  const mapStops = [...new Set(stops)];
+  const mapStops = [...new Set(stops)].filter((id) => !isGeo(id)); // the map shows listed places only
 
   return (
     <Card title="Route overview" headingLevel="h2">

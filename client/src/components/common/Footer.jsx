@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import Logo from "./Logo";
 import { FOOTER_LINK_GROUPS } from "../../data/navigation";
+import { CONTACT, hasContact } from "../../data/siteConfig";
 
 /**
  * Public site footer: brand summary, link groups and a legal line.
@@ -37,6 +38,31 @@ export default function Footer() {
             </nav>
           ))}
         </div>
+
+        {hasContact() && (
+          <nav className="footer__contact" aria-label="Contact">
+            <h2 className="footer__heading">Contact</h2>
+            <ul className="footer__links footer__links--inline">
+              {CONTACT.email && (
+                <li>
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                </li>
+              )}
+              {CONTACT.phone && (
+                <li>
+                  <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}>{CONTACT.phone}</a>
+                </li>
+              )}
+              {CONTACT.whatsapp && (
+                <li>
+                  <a href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        )}
 
         <div className="footer__bottom">
           <p>© {currentYear} TripSathi. All rights reserved.</p>

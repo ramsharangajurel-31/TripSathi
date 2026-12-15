@@ -12,6 +12,7 @@
 // ==========================================================================
 
 import {
+  ACCESS_RULES,
   FLIGHT_ROUTES,
   MUST_FLY_DESTINATIONS,
   ROAD_ROUTE_OVERRIDES,
@@ -38,11 +39,63 @@ export function formatTravelTime(hours) {
   return `${hours} ${hours === 1 ? "hour" : "hours"}`;
 }
 
-/** Maps the "starting location" text to a destination slug (default: Kathmandu). */
-export function getStartDestinationId(startingLocation) {
-  const text = String(startingLocation ?? "").trim().toLowerCase();
+// ---------- A start that is a position, not a listed place ----------
+
+const GEO_ID = /^geo:(-?\d{1,2}(?:\.\d{1,6})?),(-?\d{1,3}(?:\.\d{1,6})?)$/;
+
+/** { latitude, longitude } for "geo:27.7172,85.3240", otherwise null. */
+export function parseGeoId(value) {
+  const match = GEO_ID.exec(String(value ?? "").trim().toLowerCase());
+  if (!match) return null;
+  const point = { latitude: Number(match[1]), longitude: Number(match[2]) };
+  return Math.abs(point.latitude) <= 90 && Math.abs(point.longitude) <= 180 ? point : null;
+}
+
+/** The text a trip stores for a position (4 decimals is about 11 m). */
+export const toGeoId = ({ latitude, longitude }) => `geo:${latitude.toFixed(4)},${longitude.toFixed(4)}`;
+
+/** Is the position inside the box around Nepal? */
+export function isInNepal({ latitude, longitude }) {
+  const box = ACCESS_RULES.bounds;
+  return latitude >= box.south && latitude <= box.north && longitude >= box.west && longitude <= box.east;
+}
+
+/** Great-circle distance in km between two { latitude, longitude } points. */
+export function straightLineKm(a, b) {
+  const rad = (degrees) => (degrees * Math.PI) / 180;
+  const h =
+    Math.sin(rad(b.latitude - a.latitude) / 2) ** 2 +
+    Math.cos(rad(a.latitude)) * Math.cos(rad(b.latitude)) * Math.sin(rad(b.longitude - a.longitude) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/** The listed place nearest to a position: { slug, km } (km in a straight line), or null. */
+export function nearestPlace(catalog, point) {
+  let best = null;
+  for (const destination of catalog.destinations ?? []) {
+    if (!destination.point) continue;
+    const km = straightLineKm(point, destination.point);
+    if (!best || km < best.km) best = { slug: destination.slug, km };
+  }
+  return best;
+}
+
+/**
+ * Maps the "starting location" text to a place id: a destination slug, or a
+ * "geo:" position. Names (and slugs) of listed destinations work when the
+ * catalog is given. Anything else is Kathmandu.
+ */
+export function getStartDestinationId(startingLocation, catalog = null) {
+  const raw = String(startingLocation ?? "").trim();
+  const geo = parseGeoId(raw);
+  if (geo) return toGeoId(geo);
+
+  const text = raw.toLowerCase();
   const found = START_LOCATIONS.find((item) => item.value.toLowerCase() === text);
-  return found ? found.destinationId : HUB_ID;
+  if (found) return found.destinationId;
+
+  const listed = catalog?.destinations?.find((item) => item.slug === text || item.name.toLowerCase() === text);
+  return listed ? listed.slug : HUB_ID;
 }
 
 // Road distance when known (an override, or a pair that includes Kathmandu).
@@ -97,20 +150,8 @@ const emptyLeg = (fromId, toId) => ({
   label: "",
 });
 
-/** Estimated travel between two places (destination slugs). */
-export function getRouteLeg(catalog, fromId, toId, transportId = "tourist-bus") {
-  if (fromId === toId) return emptyLeg(fromId, toId);
-
-  const direct = resolveDirectSegment(catalog, fromId, toId, transportId);
-  const segments = direct
-    ? [direct]
-    : [
-        resolveDirectSegment(catalog, fromId, HUB_ID, transportId),
-        resolveDirectSegment(catalog, HUB_ID, toId, transportId),
-      ];
-
-  if (segments.some((segment) => !segment)) return emptyLeg(fromId, toId);
-
+// One leg from its segments (distance, time and cost add up).
+function assembleLeg(catalog, fromId, toId, segments) {
   const distanceKm = segments.reduce((sum, item) => sum + item.distanceKm, 0);
   const hours = roundToTenth(segments.reduce((sum, item) => sum + item.hours, 0));
   const costPerPerson = segments.reduce((sum, item) => sum + item.costPerPerson, 0);
@@ -127,6 +168,66 @@ export function getRouteLeg(catalog, fromId, toId, transportId = "tourist-bus") 
     costPerPerson,
     label: `${modes.join(" + ")} ${path.join(" → ")} (about ${formatTravelTime(hours)})`,
   };
+}
+
+// The road between a position and the listed place nearest to it, estimated
+// from the straight line. Null when they are closer than ACCESS_RULES.minKm.
+function accessSegment(fromId, toId, km, transportId) {
+  if (km < ACCESS_RULES.minKm) return null;
+
+  const mode = transportId === "private-car" ? "private-car" : "tourist-bus"; // no flights for this stretch
+  const option = TRANSPORT_OPTIONS.find((item) => item.id === mode);
+  const distanceKm = Math.max(1, Math.round(km * ACCESS_RULES.roadFactor));
+
+  return {
+    from: fromId,
+    to: toId,
+    mode,
+    distanceKm,
+    hours: roundToHalf(distanceKm / option.speedKmh),
+    costPerPerson: Math.max(100, roundToFifty(distanceKm * option.costPerKm)),
+  };
+}
+
+// A leg that starts or ends at a position: the road to the nearest listed
+// place, joined to the normal leg from there.
+function getPositionLeg(catalog, fromId, toId, transportId) {
+  const fromPoint = parseGeoId(fromId);
+  const toPoint = parseGeoId(toId);
+  if (fromPoint && toPoint) return emptyLeg(fromId, toId);
+
+  const near = nearestPlace(catalog, fromPoint ?? toPoint);
+  if (!near) return emptyLeg(fromId, toId);
+
+  if (fromPoint) {
+    const access = accessSegment(fromId, near.slug, near.km, transportId);
+    const onward = getRouteLeg(catalog, near.slug, toId, transportId);
+    if (near.slug !== toId && onward.segments.length === 0) return emptyLeg(fromId, toId);
+    return assembleLeg(catalog, fromId, toId, [...(access ? [access] : []), ...onward.segments]);
+  }
+
+  const access = accessSegment(near.slug, toId, near.km, transportId);
+  const onward = getRouteLeg(catalog, fromId, near.slug, transportId);
+  if (near.slug !== fromId && onward.segments.length === 0) return emptyLeg(fromId, toId);
+  return assembleLeg(catalog, fromId, toId, [...onward.segments, ...(access ? [access] : [])]);
+}
+
+/** Estimated travel between two places (destination slugs, or a "geo:" position). */
+export function getRouteLeg(catalog, fromId, toId, transportId = "tourist-bus") {
+  if (fromId === toId) return emptyLeg(fromId, toId);
+  if (parseGeoId(fromId) || parseGeoId(toId)) return getPositionLeg(catalog, fromId, toId, transportId);
+
+  const direct = resolveDirectSegment(catalog, fromId, toId, transportId);
+  const segments = direct
+    ? [direct]
+    : [
+        resolveDirectSegment(catalog, fromId, HUB_ID, transportId),
+        resolveDirectSegment(catalog, HUB_ID, toId, transportId),
+      ];
+
+  if (segments.some((segment) => !segment)) return emptyLeg(fromId, toId);
+
+  return assembleLeg(catalog, fromId, toId, segments);
 }
 
 /**

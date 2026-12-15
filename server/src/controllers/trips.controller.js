@@ -1,3 +1,6 @@
+import * as expenses from "../services/expenses.service.js";
+import * as share from "../services/share.service.js";
+import * as checklist from "../services/checklist.service.js";
 import * as tripsService from "../services/trips.service.js";
 import { serializePlan, serializeTrip } from "../services/tripSerializer.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -76,4 +79,45 @@ export const restoreVersion = asyncHandler(async (req, res) => {
   const { id, version } = req.valid.params;
   const trip = await tripsService.restoreVersion(req.user._id, id, version, req.valid.body.baseVersion);
   sendSuccess(res, serializeTrip(trip));
+});
+
+export const getChecklist = asyncHandler(async (req, res) => {
+  sendSuccess(res, { items: await checklist.getChecklist(req.user._id, req.valid.params.id) });
+});
+
+export const saveChecklist = asyncHandler(async (req, res) => {
+  sendSuccess(res, { items: await checklist.saveChecklist(req.user._id, req.valid.params.id, req.valid.body.items) });
+});
+
+export const resetChecklist = asyncHandler(async (req, res) => {
+  sendSuccess(res, { items: await checklist.resetChecklist(req.user._id, req.valid.params.id) });
+});
+
+export const getShare = asyncHandler(async (req, res) => {
+  sendSuccess(res, await share.getShare(req.user._id, req.valid.params.id));
+});
+
+export const startShare = asyncHandler(async (req, res) => {
+  sendSuccess(res, await share.startShare(req.user._id, req.valid.params.id));
+});
+
+export const stopShare = asyncHandler(async (req, res) => {
+  sendSuccess(res, await share.stopShare(req.user._id, req.valid.params.id));
+});
+
+export const getSharedTrip = asyncHandler(async (req, res) => {
+  sendSuccess(res, await share.getSharedTrip(req.valid.params.token));
+});
+
+export const getExpenses = asyncHandler(async (req, res) => {
+  sendSuccess(res, await expenses.getExpenses(req.user._id, req.valid.params.id));
+});
+
+export const saveExpenses = asyncHandler(async (req, res) => {
+  sendSuccess(res, await expenses.saveExpenses(req.user._id, req.valid.params.id, req.valid.body.items));
+});
+
+export const duplicateTrip = asyncHandler(async (req, res) => {
+  const trip = await tripsService.duplicateTrip(req.user, req.valid.params.id, req.valid.body);
+  sendSuccess(res, serializeTrip(trip), { status: 201 });
 });

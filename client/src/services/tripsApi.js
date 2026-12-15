@@ -26,9 +26,12 @@ export const fetchTrip = async (id) => (await api.get(`/trips/${id}`)).data.data
 /** Builds and saves a new itinerary from the wizard answers. */
 export const createTripRequest = async (body) => (await api.post("/trips", body)).data.data;
 
-/** The same planning WITHOUT saving: the review step's estimate. */
+/**
+ * The same planning WITHOUT saving: the review step's estimate, and the
+ * itinerary a visitor sees before signing up. It needs no account.
+ */
 export const previewTripRequest = async (body, signal) =>
-  (await api.post("/trips/preview", body, { signal })).data.data;
+  (await api.post("/plan/preview", body, { signal })).data.data;
 
 /** `body` must include baseVersion (the version the edit was based on). */
 export const updateTripRequest = async (id, body) => (await api.patch(`/trips/${id}`, body)).data.data;
@@ -43,3 +46,5 @@ export const deleteTripRequest = async (id) => {
 /** Saves a what-if scenario as a NEW trip (the original is untouched). */
 export const saveSimulationRequest = async (id, scenario) =>
   (await api.post(`/trips/${id}/simulate/save`, scenario)).data.data;
+/** "Plan again": a copy of the trip on a new departure date. */
+export const duplicateTripRequest = async (id, body) => (await api.post(`/trips/${encodeURIComponent(id)}/duplicate`, body)).data.data;

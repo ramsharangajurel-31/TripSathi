@@ -1,21 +1,66 @@
 import { FiCompass } from "react-icons/fi";
 
-import SafeImage from "../common/SafeImage";
+import { useState } from "react";
 import Button from "../ui/Button";
-import SearchTrip from "./SearchTrip";
+import HeroPlanner from "./HeroPlanner";
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchDestinationFacets } from "../../services/catalogApi";
 
-// Optional background photo. Put a landscape image at
-// client/public/images/hero.jpg (about 1600 px wide, under 400 KB).
-// If the file is missing, the solid navy hero is shown instead.
-const HERO_IMAGE = "/images/hero.svg";
+// Background photo. The first picture that loads is used:
+//  1. client/public/images/hero.jpg: your own copy (about 1920 px wide, under
+//     400 KB). Save the photo there and the page uses it, and is faster.
+//  2. "Pokhara at dawn" (Himalayas reflected in Phewa Lake) from Wikimedia
+//     Commons, with its credit link.
+// If neither loads, the solid navy hero is shown. If you use a photo that is
+// not from Commons, add its credit in the "own" entry below.
+const HERO_SOURCES = [
+  { src: "/images/hero.jpg", credit: null },
+  {
+    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Pokhara_at_dawn.jpg?width=1920",
+    credit: {
+      label: "Photo: Pokhara at dawn, Wikimedia Commons",
+      url: "https://commons.wikimedia.org/wiki/File:Pokhara_at_dawn.jpg",
+    },
+  },
+];
+
+/** The hero photo: tries each source in turn, and shows nothing if all fail. */
+function HeroPhoto() {
+  const [index, setIndex] = useState(0);
+  const source = HERO_SOURCES[index];
+  if (!source) return null;
+
+  return (
+    <>
+      <div className="hero__media" aria-hidden="true">
+        <img
+          key={source.src}
+          className="hero__photo"
+          src={source.src}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          onError={() => setIndex((value) => value + 1)}
+        />
+      </div>
+      <div className="hero__overlay" aria-hidden="true" />
+      {source.credit && (
+        <a className="hero__credit" href={source.credit.url} target="_blank" rel="noopener noreferrer">
+          {source.credit.label}
+        </a>
+      )}
+    </>
+  );
+}
 
 /**
  * Landing page hero: headline, supporting text, primary actions, key facts
- * and the natural-language trip box.
+ * and the trip starter (budget planner or a written description).
+ *
+ * Props
+ *  onQuickSearch  function(values): the budget planner was submitted
  */
-export default function HeroSection() {
+export default function HeroSection({ onQuickSearch }) {
   // Counts come from the server, so they grow as destinations are added.
   const { data: facets } = useServerQuery("destination-facets", fetchDestinationFacets);
   const districts = facets ? new Set(facets.provinces.flatMap((item) => item.districts.map((d) => d.name))).size : 0;
@@ -28,10 +73,7 @@ export default function HeroSection() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__media" aria-hidden="true">
-        <SafeImage src={HERO_IMAGE} alt="" priority />
-      </div>
-      <div className="hero__overlay" aria-hidden="true" />
+      <HeroPhoto />
 
       <div className="container hero__inner">
         <div>
@@ -51,7 +93,7 @@ export default function HeroSection() {
           </p>
 
           <div className="hero__actions">
-            <Button to="/dashboard/create-trip" variant="accent" size="lg">
+            <Button to="/plan" variant="accent" size="lg">
               Plan your trip
             </Button>
             <Button to="/destinations" variant="outline-light" size="lg">
@@ -72,7 +114,7 @@ export default function HeroSection() {
           </dl>
         </div>
 
-        <SearchTrip />
+        <HeroPlanner onSearch={onQuickSearch} />
       </div>
     </section>
   );

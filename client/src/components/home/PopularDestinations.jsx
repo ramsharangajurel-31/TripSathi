@@ -20,7 +20,7 @@ const INTEREST_LABELS = Object.fromEntries(
   INTERESTS.map((interest) => [interest.id, interest.label])
 );
 
-const MAX_TAGS = 3;
+const MAX_TAGS = 2;
 
 function DestinationCard({ destination }) {
   const startingCost = getDailyCost(destination, "budget");
@@ -29,7 +29,7 @@ function DestinationCard({ destination }) {
   return (
     <Card
       as={Link}
-      to={`/dashboard/create-trip?destination=${destination.id}`}
+      to={`/plan?destination=${destination.id}`}
       hover
       padded={false}
       className="destination-card"
@@ -68,9 +68,8 @@ function DestinationCard({ destination }) {
 
         <div className="destination-card__footer">
           <span className="destination-card__price">
-            <small>From </small>
-            {formatCurrency(startingCost)}
-            <small> / person / day</small>
+            <span className="destination-card__price-main">From {formatCurrency(startingCost)}</span>
+            <small>per person, per day</small>
           </span>
           <span className="destination-card__days">
             <FiClock size={14} aria-hidden="true" />
@@ -131,7 +130,7 @@ export default function PopularDestinations() {
 
         <div className="section-footer">
           <Button
-            to="/dashboard/create-trip"
+            to="/plan"
             variant="secondary"
             rightIcon={<FiArrowRight />}
           >

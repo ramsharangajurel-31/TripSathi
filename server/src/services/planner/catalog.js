@@ -3,7 +3,8 @@
  *
  *   destinations  [{ slug, name, altitudeM, recommendedDays, interests,
  *                    costPerDay: { budget|standard|premium: { stay, food, localTransport } },
- *                    fromKathmandu: { distanceKm, hours, mode } }]
+ *                    fromKathmandu: { distanceKm, hours, mode },
+ *                    point: { latitude, longitude } or null (optional) }]
  *   activities    [{ id, destination (a destination slug), name, category,
  *                    durationHours, costPerPerson, intensity, bestTime,
  *                    seasonalAvailability }]
@@ -29,6 +30,6 @@ export function createCatalog({ destinations = [], activities = [] } = {}) {
     getActivity: (id) => activityById.get(id) ?? null,
     // A copy, so callers can sort or change the list without touching the catalog.
     getActivitiesByDestination: (slug) => [...(activitiesByDestination.get(slug) ?? [])],
-    getPlaceName: (slug) => destinationBySlug.get(slug)?.name ?? slug,
+    getPlaceName: (slug) => (/^geo:/.test(slug) ? "Your location" : destinationBySlug.get(slug)?.name ?? slug),
   };
 }

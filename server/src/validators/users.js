@@ -12,7 +12,7 @@ import {
 } from "../constants.js";
 import { IMAGE_URL } from "../models/shared.js";
 import { emailField, fullNameField, loginPasswordField, newPasswordField, phoneField } from "./auth.js";
-import { pagingShape, textParam } from "./common.js";
+import { pagingShape, slugOrIdParam, textParam } from "./common.js";
 
 const travelPreferences = z.strictObject({
   interests: z
@@ -73,4 +73,9 @@ export const adminUsersQuery = z.strictObject({
   status: z.enum(ACCOUNT_STATUSES).optional(),
   q: textParam.optional(),
   sort: z.enum(["name", "-name", "email", "-email", "createdAt", "-createdAt"]).optional(),
+});
+
+/** :slug in /users/favorites/:slug (letters, digits and hyphens, lower case). */
+export const favoriteParams = z.strictObject({
+  slug: slugOrIdParam.transform((value) => value.toLowerCase()),
 });

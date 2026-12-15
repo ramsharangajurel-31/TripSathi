@@ -4,9 +4,8 @@ import useAuth from "./useAuth";
 import useLocalStorage from "./useLocalStorage";
 import { refreshTrips } from "./useTrips";
 import { toApiError } from "../services/api";
-import { createTripRequest } from "../services/tripsApi";
+import { createTripRequest, previewTripRequest } from "../services/tripsApi";
 import { STORAGE_KEYS } from "../data/demoUsers";
-import { getDestinationById } from "../data/destinations";
 import { DEFAULT_PREFERENCES } from "../data/tripOptions";
 import { toTripBody } from "../utils/tripPayload";
 import { DESCRIPTION_MAX, STEP_VALIDATORS } from "../utils/tripValidation";
@@ -42,7 +41,7 @@ function sanitizeValues(raw) {
     ...base,
     ...raw,
     destinationIds: Array.isArray(raw.destinationIds)
-      ? raw.destinationIds.filter((id) => getDestinationById(id))
+      ? raw.destinationIds.filter((id) => typeof id === "string" && id.length > 0 && id.length <= 80)
       : [],
     interests: Array.isArray(raw.interests) ? raw.interests : [],
     preferences: {
@@ -61,9 +60,12 @@ function computeInitialState(draft, params) {
   if (params.q || params.destination) {
     const values = createDefaultValues();
 
-    if (params.destination && getDestinationById(params.destination)) {
-      values.destinationIds = [params.destination];
-    }
+    // One slug, or several separated by commas (from the favourites page).
+    const wanted = String(params.destination ?? "")
+      .split(",")
+      .filter((id, index, list) => /^[a-z0-9-]{1,80}$/.test(id) && list.indexOf(id) === index)
+      .slice(0, 6);
+    if (wanted.length > 0) values.destinationIds = wanted;
     if (params.q) {
       values.description = params.q.trim().slice(0, DESCRIPTION_MAX);
     }
@@ -122,12 +124,19 @@ function computeInitialState(draft, params) {
  * The draft (values + step) is saved to localStorage as the user types and
  * removed when the trip is created, so an unfinished plan survives a refresh.
  */
-export default function useTripForm(params = {}) {
+export default function useTripForm(params = {}, { guest = false } = {}) {
   const { user } = useAuth();
-  const [draft, setDraft, clearDraft] = useLocalStorage(
+  const [userDraft, setDraft, clearUserDraft] = useLocalStorage(
     `${STORAGE_KEYS.tripDraft}.${user ? user.id : "guest"}`,
     null
   );
+  // A plan made before signing up is picked up after signing in.
+  const [guestDraft, , clearGuestDraft] = useLocalStorage(`${STORAGE_KEYS.tripDraft}.guest`, null);
+  const draft = userDraft ?? (user ? guestDraft : null);
+  const clearDraft = useCallback(() => {
+    clearUserDraft();
+    clearGuestDraft();
+  }, [clearUserDraft, clearGuestDraft]);
 
   const [initial] = useState(() => computeInitialState(draft, params));
 
@@ -239,6 +248,20 @@ export default function useTripForm(params = {}) {
 
     setSubmitting(true);
 
+    // A visitor without an account gets the planned itinerary to look at. It is
+    // not saved, and the answers stay in the draft for after sign-up.
+    if (guest) {
+      try {
+        const plan = await previewTripRequest(toTripBody(values));
+        setSubmitting(false);
+        return { ok: true, plan };
+      } catch (error) {
+        setSubmitError(toApiError(error).message);
+        setSubmitting(false);
+        return { ok: false, reason: "error" };
+      }
+    }
+
     try {
       const trip = await createTripRequest(toTripBody(values));
 
@@ -253,7 +276,7 @@ export default function useTripForm(params = {}) {
       setSubmitting(false);
       return { ok: false, reason: "error" };
     }
-  }, [submitting, values, clearDraft]);
+  }, [submitting, values, clearDraft, guest]);
 
   return {
     values,

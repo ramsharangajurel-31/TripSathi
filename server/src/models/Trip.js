@@ -2,7 +2,9 @@ import mongoose from "mongoose";
 
 import { INTERESTS, TIME_SLOTS } from "../constants.js";
 import { getDurationDays, parseDate } from "../services/planner/dates.js";
-import { START_LOCATIONS, TRIP_LIMITS } from "../services/planner/options.js";
+import { EXPENSE_KEYS, MAX_EXPENSES, MAX_EXPENSE_AMOUNT } from "../services/expenseSummary.js";
+import { CHECKLIST_GROUPS, MAX_CHECKLIST_ITEMS } from "../services/checklistBuilder.js";
+import { TRIP_LIMITS } from "../services/planner/options.js";
 import { schemaOptions, uniqueValues, whole } from "./shared.js";
 import {
   SLUG,
@@ -17,6 +19,9 @@ import {
 } from "./tripParts.js";
 
 const { Schema } = mongoose;
+
+// A place name (letters, digits, spaces and . \' ( ) & -) or a "geo:lat,lng" position.
+const START_PATTERN = /^(geo:-?\d{1,2}(\.\d{1,6})?,-?\d{1,3}(\.\d{1,6})?|[\p{L}\p{N}][\p{L}\p{N} .'’()&-]{1,39})$/u;
 
 // The browser sees "userId" and "generationNotes" (the warning messages as
 // plain strings), the same names the frontend already uses.
@@ -55,9 +60,12 @@ const tripSchema = new Schema(
         uniqueValues,
       ],
     },
+    // A listed city or destination name, or a position ("geo:27.7172,85.3240").
+    // The planner checks the name against the catalog; this only keeps the text sane.
     startingLocation: {
       type: String,
-      enum: START_LOCATIONS.map((item) => item.value),
+      trim: true,
+      match: [START_PATTERN, "Choose where the trip starts."],
       required: [true, "Choose where the trip starts."],
     },
     departureDate: tripDate(),
@@ -85,6 +93,50 @@ const tripSchema = new Schema(
     origin: { type: String, enum: ["planner", "what-if"], default: "planner" },
 
     saved: { type: Boolean, default: false },
+    // Packing and to-do list. Not part of the plan: never in the trip object,
+    // read and changed only through /trips/:id/checklist. Undefined until first opened.
+    checklist: {
+      type: [
+        new Schema(
+          {
+            id: { type: String, required: true, trim: true, minlength: 1, maxlength: 40 },
+            group: { type: String, required: true, enum: CHECKLIST_GROUPS },
+            label: { type: String, required: true, trim: true, minlength: 1, maxlength: 80 },
+            done: { type: Boolean, default: false },
+            custom: { type: Boolean, default: false },
+          },
+          { _id: false }
+        ),
+      ],
+      default: undefined,
+      select: false,
+      validate: { validator: (list) => list.length <= MAX_CHECKLIST_ITEMS, message: "The checklist is too long." },
+    },
+    // What the traveller really spent. Not part of the plan: never in the trip
+    // object, read and changed only through /trips/:id/expenses.
+    expenses: {
+      type: [
+        new Schema(
+          {
+            id: { type: String, required: true, trim: true, minlength: 1, maxlength: 40 },
+            date: tripDate(),
+            category: { type: String, required: true, enum: EXPENSE_KEYS },
+            amount: { type: Number, required: true, min: 1, max: MAX_EXPENSE_AMOUNT, validate: whole },
+            note: { type: String, trim: true, maxlength: 80, default: "" },
+          },
+          { _id: false }
+        ),
+      ],
+      default: undefined,
+      select: false,
+      validate: { validator: (list) => list.length <= MAX_EXPENSES, message: "Too many expenses." },
+    },
+    // Reminders already sent for this trip (for example "depart-3"), so each is sent once.
+    remindersSent: { type: [{ type: String, trim: true, maxlength: 40 }], default: undefined, select: false },
+    // Read-only sharing. A random token in a link; removing it ends the sharing.
+    // Never in the trip object: read and changed only through /trips/:id/share.
+    shareToken: { type: String, select: false, match: /^[A-Za-z0-9_-]{32}$/ },
+    sharedAt: { type: Date, select: false },
     // Raised on every change to the plan. Updates can say which version they
     // were based on, so two tabs cannot silently overwrite each other.
     version: { type: Number, default: 1, min: 1, validate: whole },
@@ -145,5 +197,6 @@ tripSchema.pre("validate", function () {
 tripSchema.index({ user: 1, createdAt: -1 });
 tripSchema.index({ user: 1, saved: 1, createdAt: -1 });
 tripSchema.index({ user: 1, departureDate: 1 });
+tripSchema.index({ shareToken: 1 }, { unique: true, partialFilterExpression: { shareToken: { $type: "string" } } });
 
 export default mongoose.model("Trip", tripSchema);

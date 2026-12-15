@@ -8,7 +8,7 @@ process.env.LOG_LEVEL = "silent";
 const { env } = await import("../src/config/env.js");
 const { createApp } = await import("../src/app.js");
 const { disconnectDatabase } = await import("../src/config/db.js");
-const { Destination } = await import("../src/models/index.js");
+const { Attraction, Destination } = await import("../src/models/index.js");
 const { clearCollections, connectTestDatabase } = await import("./support/testDb.js");
 const { seedTestCatalog } = await import("./support/seedTestCatalog.js");
 const { TestClient, listen } = await import("./support/client.js");
@@ -27,7 +27,7 @@ describe("the public map places API", () => {
 
   after(async () => {
     server?.close();
-    await clearCollections(Destination);
+    await clearCollections(Attraction, Destination);
     await disconnectDatabase();
   });
 
@@ -53,5 +53,45 @@ describe("the public map places API", () => {
 
     first.status = "active";
     await first.save();
+  });
+
+  it("lists attractions that have a saved location, and never guesses the rest", async () => {
+    const destination = await Destination.findOne({ status: "active" });
+    await Attraction.deleteMany({ destination: destination._id });
+    await Attraction.create([
+      { destination: destination._id, name: "Map test view", type: "Viewpoint", location: { type: "Point", coordinates: [85.3, 27.7] } },
+      { destination: destination._id, name: "Map test no location", type: "Nature" },
+    ]);
+
+    const response = await client.get("/api/maps/attractions");
+    assert.equal(response.status, 200);
+
+    const found = response.json.data.filter((item) => item.destination === destination.slug);
+    assert.equal(found.length, 1);
+    assert.equal(found[0].name, "Map test view");
+    assert.equal(found[0].latitude, 27.7);
+    assert.equal(found[0].longitude, 85.3);
+    assert.deepEqual(Object.keys(found[0]).sort(), [
+      "destination",
+      "destinationName",
+      "id",
+      "latitude",
+      "longitude",
+      "name",
+      "province",
+      "type",
+    ]);
+  });
+
+  it("leaves out the attractions of hidden destinations", async () => {
+    const destination = await Destination.findOne({ status: "active" });
+    destination.status = "inactive";
+    await destination.save();
+
+    const response = await client.get("/api/maps/attractions");
+    assert.ok(!response.json.data.some((item) => item.destination === destination.slug));
+
+    destination.status = "active";
+    await destination.save();
   });
 });

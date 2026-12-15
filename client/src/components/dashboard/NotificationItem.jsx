@@ -4,6 +4,7 @@ import {
   FiArrowRight,
   FiBell,
   FiCheck,
+  FiClock,
   FiMap,
   FiTrash2,
   FiZap,
@@ -19,6 +20,7 @@ import { formatRelativeTime } from "../../utils/formatDate";
 const ICONS = {
   trip: <FiMap />,
   budget: <FiAlertTriangle />,
+  reminder: <FiClock />,
   tip: <FiZap />,
   system: <FiBell />,
 };

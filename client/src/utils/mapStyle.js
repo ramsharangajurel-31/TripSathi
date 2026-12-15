@@ -23,6 +23,12 @@ const PAN_LIMIT = [
   [31.0, 88.9],
 ];
 
+/** Keeps the map inside Nepal. */
+export function limitToNepal(map) {
+  map.options.maxBoundsViscosity = 0.9;
+  map.setMaxBounds(PAN_LIMIT);
+}
+
 /** Adds the basemap and keeps the map inside Nepal. */
 export function addNepalBasemap(map) {
   L.tileLayer(TILES, {
@@ -31,8 +37,7 @@ export function addNepalBasemap(map) {
     attribution: ATTRIBUTION,
   }).addTo(map);
 
-  map.options.maxBoundsViscosity = 0.9;
-  map.setMaxBounds(PAN_LIMIT);
+  limitToNepal(map);
 }
 
 /** Stops zooming out past the point where all of Nepal fits the map's size. */

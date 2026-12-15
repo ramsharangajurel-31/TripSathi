@@ -37,6 +37,15 @@ const travelPreferencesSchema = new Schema(
   { _id: false }
 );
 
+const oneTimeLinkSchema = new Schema(
+  {
+    tokenHash: { type: String, required: true },
+    expiresAt: { type: Date, required: true },
+    sentAt: { type: Date, required: true },
+  },
+  { _id: false }
+);
+
 const userSchema = new Schema(
   {
     fullName: {
@@ -78,6 +87,19 @@ const userSchema = new Schema(
       match: [IMAGE_URL, "The profile image must be a web address or a path."],
     },
     travelPreferences: { type: travelPreferencesSchema, default: undefined },
+    // Slugs of the destinations the user saved as favourites. Not part of the
+    // profile object: it is read and changed only through /users/favorites.
+    favoriteDestinations: {
+      type: [{ type: String, trim: true, lowercase: true, match: /^[a-z0-9-]{1,80}$/ }],
+      default: [],
+      select: false,
+      validate: uniqueValues,
+    },
+    // Email verification. A person is "verified" once emailVerifiedAt is set.
+    emailVerifiedAt: { type: Date },
+    // One-time links sent by email. Only the hash of the token is stored; never sent to clients.
+    emailVerification: { type: oneTimeLinkSchema, select: false },
+    passwordReset: { type: oneTimeLinkSchema, select: false },
     lastLoginAt: { type: Date },
      passwordChangedAt: { type: Date },
     // Raising this number ends every access token issued before it (used on
@@ -89,6 +111,8 @@ const userSchema = new Schema(
 
 userSchema.index({ email: 1 }, { unique: true });
 userSchema.index({ role: 1, status: 1 });
+userSchema.index({ "passwordReset.tokenHash": 1 }, { sparse: true });
+userSchema.index({ "emailVerification.tokenHash": 1 }, { sparse: true });
 userSchema.index({ createdAt: -1 });
 
 export default mongoose.model("User", userSchema);
