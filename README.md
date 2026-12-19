@@ -181,6 +181,18 @@ The traveler always reviews the form; invented places and impossible values are 
 
 ---
 
+## Documentation
+
+| File | What it covers |
+| --- | --- |
+| `docs/ARCHITECTURE.md` | Layers, request flow, planner, AI boundary |
+| `docs/DATABASE.md` | The 8 collections, relationships (diagram), indexes |
+| `docs/API_REFERENCE.md` | All 88 endpoints with access and limits |
+| `docs/ENVIRONMENT.md` | Every setting, limits, commands |
+| `docs/DATA_MODEL_ROUTES.md`, `docs/SCORING_INTERFACE.md` | Designs for later phases (not built) |
+| `docs/PROJECT_AUDIT.md` and the other audit files | State of the project at v0.17.0 |
+| `docs/BROWSER_CHECKLIST.md` | Manual check of the screens |
+
 ## 8. Not included (by design)
 
 Hotel, flight or tour booking, payments, and live prices. TripSathi gives

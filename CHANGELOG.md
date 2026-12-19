@@ -2,7 +2,20 @@
 
 All notable changes to TripSathi. Versions follow the roadmap in `docs/ENHANCEMENT_ROADMAP.md`.
 
-## v0.17.1 — Phase 0.5: housekeeping (unreleased until you tag it)
+## v0.17.2 — Phase 1: architecture and documentation (unreleased until you tag it)
+
+### Documentation
+- New: `docs/ARCHITECTURE.md`, `DATABASE.md` (with relationship diagram), `API_REFERENCE.md` (88 endpoints), `ENVIRONMENT.md`.
+- New designs, not built yet: `docs/DATA_MODEL_ROUTES.md` (route data, D6) and `docs/SCORING_INTERFACE.md` (scoring module, D7).
+- README lists the documents. `docs/TECHNICAL_DEBT.md` marks D6 and D7 as designed.
+
+### Repository
+- New `.gitattributes`: text files use LF, which ends the mixed line-ending noise between Windows and Linux.
+- `server/.gitignore` now ignores `body.json` (a local curl test file).
+
+No application code changed in this phase.
+
+## v0.17.1 — Phase 0.5: housekeeping
 
 ### Security and dependencies
 - Locked `mongoose` 9.13.6 and `mongodb` 7.9.1, which clears the server's 2 known vulnerabilities (`npm audit --omit=dev`: 0).

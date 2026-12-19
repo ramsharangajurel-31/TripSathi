@@ -18,8 +18,8 @@ Effort: S = under half a day, M = 1 to 2 days, L = several days. Priority: P1 do
 | --- | --- | --- | --- |
 | D4 | **Fixed in Phase 0.5** (lockfile updated; run `npm install` and `npm test`). Was: `mongoose` and `mongodb` known vulnerabilities (SECURITY_AUDIT.md, S1) | P1 | S |
 | D5 | **Partly fixed in Phase 0.5**: `nodemailer` is declared; a real SMTP account and `node scripts/testMail.js` are still needed | P1 | S |
-| D6 | Road and flight data: 5 road pairs and 5 flights only; other pairs priced through Kathmandu. Needs a pairwise route table or distance matrix for the 100 destinations | P1 for accuracy | L |
-| D7 | The planner has no scoring layer; selection is a sort and a trim | P2 (core of Phase 4) | L |
+| D6 | **Design done in Phase 1** (`DATA_MODEL_ROUTES.md`); data work in Phase 3. Road and flight data: 5 road pairs and 5 flights only; other pairs priced through Kathmandu. Needs a pairwise route table or distance matrix for the 100 destinations | P1 for accuracy | L |
+| D7 | **Design done in Phase 1** (`SCORING_INTERFACE.md`); built in Phase 4. The planner has no scoring layer; selection is a sort and a trim | P2 (core of Phase 4) | L |
 | D8 | `loadCatalog()` queries the database on every plan, chat and extraction request | P2 | S |
 | D9 | Reminders are generated only when a user opens notifications; no scheduler | P2 | M |
 | D10 | Rate-limit counters are in memory | P3 until more than one instance | M |
