@@ -71,3 +71,16 @@ export const requireRole =
     }
     return next();
   };
+
+/**
+ * Like requireAuth, but visitors are welcome. A valid session puts the user on
+ * req.user; no session, an expired or bad one, or an inactive account simply
+ * leaves req.user unset and the request goes on as a visitor. Use it where
+ * signed-in people get more than visitors (the AI assistant's limits).
+ */
+export const optionalAuth = (req, res, next) => {
+  if (typeof req.cookies?.[ACCESS_COOKIE] !== "string" || req.cookies[ACCESS_COOKIE].length === 0) {
+    return next();
+  }
+  return requireAuth(req, res, () => next());
+};

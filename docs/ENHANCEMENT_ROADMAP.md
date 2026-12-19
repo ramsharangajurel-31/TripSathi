@@ -17,7 +17,7 @@ The master prompt numbers phases 1 to 17. I suggest keeping the numbers and vers
 
 | Step | Phase | Why here |
 | --- | --- | --- |
-| 0.5 | Housekeeping (no new features) | Commit and tag the current state; update mongoose and mongodb; install and test real email; browser pass over the new screens; delete dead code. Removes debts D1, D4, D5, D12 to D15, D24 |
+| 0.5 | Housekeeping (no new features) | Commit and tag the current state; update mongoose and mongodb; install and test real email; browser pass over the new screens; delete dead code. Removes debts D1, D4, D5, D12 to D14, D24 |
 | 1 | Phase 1: Architecture and documentation | Write the architecture, ER diagram, API reference, environment reference. Decide the route-data model (D6) and the scoring module interface (D7) |
 | 2 | Phase 3: Tourism data intelligence | Everything later depends on trustworthy data: coordinates, route matrix, confidence, freshness, verification workflow, audit log (D11, D17 to D21) |
 | 3 | Phase 4: Advanced optimization | The main technical contribution. Needs the data from step 2 |
@@ -88,7 +88,7 @@ Nothing above will be bought or enabled without your approval.
 
 - Update `mongoose` and `mongodb`, run the full suite on your machine.
 - Install `nodemailer`, add the SMTP section to the environment reference, send a real test email.
-- Remove `ai/anthropic.js`, the stray `console.log`, and fix the formatting slips.
+- Remove `ai/anthropic.js` and fix the formatting slips (the `console.log` in `mailer.js` is intentional and stays).
 - A browser checklist for the screens added recently, at 1440, 1024, 768, 425 and 375 pixels.
 - You commit and tag `v0.17.0`.
 

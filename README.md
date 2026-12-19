@@ -73,7 +73,11 @@ There are **no built-in demo accounts**: passwords are stored hashed in the data
 | Feature | Setting | Without it |
 |---|---|---|
 | **AI assistant** (the **Ask** chat and "Describe your trip") | `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` | The AI buttons are hidden; everything else works |
-| **Emails** (forgot password, confirm email) | `SMTP_*` and `npm install nodemailer` | The email text with its link is printed in the server console |
+| **Emails** (forgot password, confirm email) | `SMTP_*` (nodemailer is already in `package.json`; run `npm install`) | The email text with its link is printed in the server console |
+
+**Checking email.** After filling in `SMTP_*`, run `node scripts/testMail.js you@example.com`
+in `server`. It prints the server it used (never the password) and whether the message
+was accepted. A Gmail address needs an "app password", not your normal password.
 
 **AI provider.** Any OpenAI-compatible service works. OpenAI's API has no free plan;
 Groq and Google Gemini have free plans with limits. Ready-made examples are in
@@ -159,7 +163,9 @@ The traveler always reviews the form; invented places and impossible values are 
 - Passwords are hashed (bcrypt). Sign-in uses short-lived JWT access tokens and
   refresh tokens in HTTP-only cookies. Admin routes check the role on the server.
 - Every request body is validated on the server (Zod) and unknown fields are refused.
-- Rate limits protect sign-in, sign-up, emails, planning and AI calls.
+- Rate limits protect sign-in, sign-up, emails, planning and AI calls. The AI chat and
+  "Describe your trip" allow fewer requests per hour to visitors (counted by IP address)
+  than to signed-in users (counted per account).
 - Secrets live only in `server/.env`. Do not commit it.
 
 ---
@@ -167,7 +173,7 @@ The traveler always reviews the form; invented places and impossible values are 
 ## 7. Before putting it online
 
 - Set `NODE_ENV=production`, a strong `JWT_ACCESS_SECRET`, and `CLIENT_ORIGIN` to your domain.
-- Set up real email (`SMTP_*`).
+- Set up real email (`SMTP_*`) and check it with `node scripts/testMail.js you@example.com`.
 - Put your own photo at `client/public/images/hero.jpg` and fill `client/src/data/siteConfig.js`.
 - Run `npm run sitemap -- https://your-domain`.
 - Use a paid map-tile provider if you expect many visitors.

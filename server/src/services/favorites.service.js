@@ -27,7 +27,7 @@ export async function addFavorite(userId, slug) {
   const user = await User.findByIdAndUpdate(
     userId,
     { $addToSet: { favoriteDestinations: slug } },
-    { new: true }
+    { returnDocument: "after" }
   )
     .select("favoriteDestinations")
     .lean();
@@ -37,7 +37,7 @@ export async function addFavorite(userId, slug) {
 
 /** Removes a destination. Removing one that is not there changes nothing. */
 export async function removeFavorite(userId, slug) {
-  const user = await User.findByIdAndUpdate(userId, { $pull: { favoriteDestinations: slug } }, { new: true })
+  const user = await User.findByIdAndUpdate(userId, { $pull: { favoriteDestinations: slug } }, { returnDocument: "after" })
     .select("favoriteDestinations")
     .lean();
 

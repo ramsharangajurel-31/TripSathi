@@ -10,7 +10,7 @@ Method: reading the source, reading the tests, `npm audit`, and checking configu
 | --- | --- | --- |
 | S1 | Server dependencies with known vulnerabilities (mongoose 9.12.1, mongodb 7.8.0) | Medium (High by advisory, low exposure here) |
 | S2 | Password-reset and verification emails cannot be sent in production | High for availability |
-| S3 | AI routes are open to visitors and limited only by IP address, in memory | Medium |
+| S3 | AI routes are open to visitors; limited by IP address, in memory. **Phase 0.5 lowers visitor limits and adds per-account limits for signed-in users** | Medium to Low |
 | S4 | No audit trail for administrator actions; deletes are permanent | Medium |
 | S5 | Prompt-injection protection is instructions only, with no automated tests | Low (no tools, text-only output) |
 | S6 | Rate limits are in server memory | Low |

@@ -8,7 +8,7 @@ Effort: S = under half a day, M = 1 to 2 days, L = several days. Priority: P1 do
 
 | ID | Debt | Priority | Effort |
 | --- | --- | --- | --- |
-| D1 | 120 files are uncommitted (72 modified, 48 new). The last five commits are all titled "Updated". There is no tag and no changelog. A mistake now cannot be rolled back cleanly | P1 | S |
+| D1 | **Fixed in v0.17.0** (commit, tag and backup bundle made). Was: 120 files uncommitted (72 modified, 48 new). The last five commits are all titled "Updated". There is no tag and no changelog. A mistake now cannot be rolled back cleanly | P1 | S |
 | D2 | No `docs/` content, no server README, no API reference, no environment-variable reference | P2 | M |
 | D3 | `package.json` versions are `1.0.0` (server) and `0.0.0` (client); they do not match the roadmap's v0.17.0 | P3 | S |
 
@@ -16,18 +16,18 @@ Effort: S = under half a day, M = 1 to 2 days, L = several days. Priority: P1 do
 
 | ID | Debt | Priority | Effort |
 | --- | --- | --- | --- |
-| D4 | `mongoose` and `mongodb` have known vulnerabilities (see SECURITY_AUDIT.md, S1) | P1 | S |
-| D5 | `nodemailer` is not installed or declared, so production email does not work | P1 | S |
+| D4 | **Fixed in Phase 0.5** (lockfile updated; run `npm install` and `npm test`). Was: `mongoose` and `mongodb` known vulnerabilities (SECURITY_AUDIT.md, S1) | P1 | S |
+| D5 | **Partly fixed in Phase 0.5**: `nodemailer` is declared; a real SMTP account and `node scripts/testMail.js` are still needed | P1 | S |
 | D6 | Road and flight data: 5 road pairs and 5 flights only; other pairs priced through Kathmandu. Needs a pairwise route table or distance matrix for the 100 destinations | P1 for accuracy | L |
 | D7 | The planner has no scoring layer; selection is a sort and a trim | P2 (core of Phase 4) | L |
 | D8 | `loadCatalog()` queries the database on every plan, chat and extraction request | P2 | S |
 | D9 | Reminders are generated only when a user opens notifications; no scheduler | P2 | M |
 | D10 | Rate-limit counters are in memory | P3 until more than one instance | M |
 | D11 | No audit log model or service | P2 | M |
-| D12 | `findOneAndUpdate({ new: true })` is deprecated in Mongoose (warnings appear in test output); use `returnDocument: "after"` | P3 | S |
-| D13 | Unused file `services/ai/anthropic.js` | P3 | S |
-| D14 | Formatting slips: a mis-indented `express.json` line in `app.js`; duplicated comments and uneven indentation in `authRateLimiters.js` | P3 | S |
-| D15 | One `console.log` left in `src` | P3 | S |
+| D12 | **Fixed in Phase 0.5.** Was: `new: true` is deprecated in Mongoose (warnings appear in test output); use `returnDocument: "after"`. Found in `services/favorites.service.js` (2 places) | P3 | S |
+| D13 | **Fixed in Phase 0.5** (file removed) | P3 | S |
+| D14 | **Fixed in Phase 0.5.** Was: formatting slips: a mis-indented `express.json` line in `app.js`; duplicated comments and uneven indentation in `authRateLimiters.js` | P3 | S |
+| D15 | Not a defect: the single `console.log` in `services/mailer.js` is intentional (it prints the development email). Keep it | n/a | n/a |
 | D16 | AI calls are not recorded (no tokens, latency, failures, estimated cost) | P2 | M |
 
 ## 3. Data
@@ -62,4 +62,4 @@ Effort: S = under half a day, M = 1 to 2 days, L = several days. Priority: P1 do
 
 ## 6. Quick wins (about one day in total)
 
-D4, D5, D12, D13, D14, D15, D8, D1.
+D4, D5, D12, D13, D14, D8, D1 (D1 is now done: see CHANGELOG once added).
