@@ -25,10 +25,9 @@ export function createResource(fetcher, emptyValue = []) {
     listeners.forEach((listener) => listener());
   };
 
-  const load = (force = false) => {
-    if (inflight) return inflight;
-    if (!force && snapshot.status === "ready") return Promise.resolve();
+  let queued = null;
 
+  const start = () => {
     const started = generation;
     publish({ status: snapshot.status === "ready" ? "ready" : "loading", error: null });
 
@@ -43,6 +42,25 @@ export function createResource(fetcher, emptyValue = []) {
         if (started === generation) inflight = null;
       });
     return inflight;
+  };
+
+  const load = (force = false) => {
+    if (inflight) {
+      if (!force) return inflight;
+      // A forced load asked for while another one is running: the running one
+      // may have left before the change, so fetch once more when it ends.
+      if (!queued) {
+        const asked = generation;
+        queued = inflight.then(() => {
+          queued = null;
+          return asked === generation ? start() : undefined;
+        });
+      }
+      return queued;
+    }
+    if (!force && snapshot.status === "ready") return Promise.resolve();
+
+    return start();
   };
 
   return {

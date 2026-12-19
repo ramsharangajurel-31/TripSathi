@@ -768,5 +768,181 @@
     "credit": "Farooq Mian, CC BY 3.0, via Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarangkot_(230032757).jpeg",
     "approved": true
+  },
+  "patan": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mipwa_Lakhey_performing%2C_Patan%2C_Lalitpur%2C_Nepal.jpg?width=1280",
+    "alt": "Patan, Nepal",
+    "credit": "Shadow Ayush, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mipwa_Lakhey_performing,_Patan,_Lalitpur,_Nepal.jpg",
+    "matched": "Mipwa Lakhey performing, Patan, Lalitpur, Nepal.jpg",
+    "approved": false
+  },
+  "godawari": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Black-throated_bushtit_at_Godawari.jpg?width=1280",
+    "alt": "Godawari, Nepal",
+    "credit": "Hari Paudyel, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black-throated_bushtit_at_Godawari.jpg",
+    "matched": "Black-throated bushtit at Godawari.jpg",
+    "approved": false
+  },
+  "nuwakot": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nuwakot_way.JPG?width=1280",
+    "alt": "Nuwakot, Nepal",
+    "credit": "Sandiahh, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuwakot_way.JPG",
+    "matched": "Nuwakot way.JPG",
+    "approved": true
+  },
+  "sindhuligadhi": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sindhuligadhi_War_Museum.jpg?width=1280",
+    "alt": "Sindhuligadhi, Nepal",
+    "credit": "Janak Bhatta, CC0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sindhuligadhi_War_Museum.jpg",
+    "matched": "Sindhuligadhi War Museum.jpg",
+    "approved": true
+  },
+  "gorkha": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kings_Palace_Gorkha_Nepal.jpg?width=1280",
+    "alt": "Gorkha, Nepal",
+    "credit": "Adrian Sulc, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kings_Palace_Gorkha_Nepal.jpg",
+    "matched": "Kings Palace Gorkha Nepal.jpg",
+    "approved": true
+  },
+  "dhorpatan": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Transhumance_practice_in_Dhorpatan_hunting_reserve.jpg?width=1280",
+    "alt": "Dhorpatan Hunting Reserve, Nepal",
+    "credit": "Nirojsedhai, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Transhumance_practice_in_Dhorpatan_hunting_reserve.jpg",
+    "matched": "Transhumance practice in Dhorpatan hunting reserve.jpg",
+    "approved": false
+  },
+  "upper-dolpo": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Upper_Dolpo_2017_Oct.jpg?width=1280",
+    "alt": "Upper Dolpo, Nepal",
+    "credit": "Outlaw Django, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Upper_Dolpo_2017_Oct.jpg",
+    "matched": "Upper Dolpo 2017 Oct.jpg",
+    "approved": true
+  },
+  "jumla": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jumla-DSC01541.jpg?width=1280",
+    "alt": "Jumla, Nepal",
+    "credit": "Prashant Shahi, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jumla-DSC01541.jpg",
+    "matched": "Jumla-DSC01541.jpg",
+    "approved": true
+  },
+  "limi-valley": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ISS064-E-12594_-_View_of_Earth_-_Limi_Valley_-_mountains_in_Nalakankar_Himal_-_Gurla_Mandhata_-_Kandumbu_-_Ganglung_Kangri_-_Angsi_(Ngangser)_glacier_and_more_glaciers_-_Dozam_Khola_-_Humla-Karnali_Valley_(Nepal)_(cropped).jpg?width=1280",
+    "alt": "Limi Valley, Nepal",
+    "credit": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center, Public domain, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS064-E-12594_-_View_of_Earth_-_Limi_Valley_-_mountains_in_Nalakankar_Himal_-_Gurla_Mandhata_-_Kandumbu_-_Ganglung_Kangri_-_Angsi_(Ngangser)_glacier_and_more_glaciers_-_Dozam_Khola_-_Humla-Karnali_Valley_(Nepal)_(cropped).jpg",
+    "matched": "ISS064-E-12594 - View of Earth - Limi Valley - mountains in Nalakankar Himal - Gurla Mandhata - Kandumbu - Ganglung Kangri - Angsi (Ngangser) glacier and more glaciers - Dozam Khola - Humla-Karnali Valley (Nepal) (cropped).jpg",
+    "approved": false
+  },
+  "barahachhetra": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Barahachhetra_sapta_koshi.JPG?width=1280",
+    "alt": "Barahachhetra, Nepal",
+    "credit": "Manoj.ktr, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barahachhetra_sapta_koshi.JPG",
+    "matched": "Barahachhetra sapta koshi.JPG",
+    "approved": true
+  },
+  "dhankuta": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dhankuta_Bazaar_from_South.jpg?width=1280",
+    "alt": "Dhankuta, Nepal",
+    "credit": "awasman, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhankuta_Bazaar_from_South.jpg",
+    "matched": "Dhankuta Bazaar from South.jpg",
+    "approved": true
+  },
+  "halesi-mahadev": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Halesi_Mahadev_Temple.jpg?width=1280",
+    "alt": "Halesi Mahadev, Nepal",
+    "credit": "Roshan Raj Adhikari, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halesi_Mahadev_Temple.jpg",
+    "matched": "Halesi Mahadev Temple.jpg",
+    "approved": true
+  },
+  "bhojpur": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nepal_-_Chirkhuwaa_Khola_at_Baaluwani_(Bhojpur)_(3684383766).jpg?width=1280",
+    "alt": "Bhojpur, Nepal",
+    "credit": "Dhilung Kirat from Santa Barbara, CA, CC BY 2.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nepal_-_Chirkhuwaa_Khola_at_Baaluwani_(Bhojpur)_(3684383766).jpg",
+    "matched": "Nepal - Chirkhuwaa Khola at Baaluwani (Bhojpur) (3684383766).jpg",
+    "approved": false
+  },
+  "gotihawa": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nigli_Sagar_Historical_Pond_Gotihawa_Kapilbastu_Buddha_Nepal_Rajesh_Dhungana.jpg?width=1280",
+    "alt": "Gotihawa, Nepal",
+    "credit": "Rajesh Dhungana, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nigli_Sagar_Historical_Pond_Gotihawa_Kapilbastu_Buddha_Nepal_Rajesh_Dhungana.jpg",
+    "matched": "Nigli Sagar Historical Pond Gotihawa Kapilbastu Buddha Nepal Rajesh Dhungana.jpg",
+    "approved": false
+  },
+  "rani-mahal": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rani_Mahal%2C_Palpa%2C_Nepal.jpg?width=1280",
+    "alt": "Rani Mahal, Nepal",
+    "credit": "Mithunkunwar9, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rani_Mahal,_Palpa,_Nepal.jpg",
+    "matched": "Rani Mahal, Palpa, Nepal.jpg",
+    "approved": true
+  },
+  "banke-national-park": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Banke_National_Park.jpg?width=1280",
+    "alt": "Banke National Park, Nepal",
+    "credit": "Hopingyousuf, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banke_National_Park.jpg",
+    "matched": "Banke National Park.jpg",
+    "approved": true
+  },
+  "dhanushadham": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dhanushadham_Govindapur_Janakpur_Dhanusha_Nepal_Rajesh_Dhungana_(5).jpg?width=1280",
+    "alt": "Dhanushadham, Nepal",
+    "credit": "Rajesh Dhungana, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhanushadham_Govindapur_Janakpur_Dhanusha_Nepal_Rajesh_Dhungana_(5).jpg",
+    "matched": "Dhanushadham Govindapur Janakpur Dhanusha Nepal Rajesh Dhungana (5).jpg",
+    "approved": true
+  },
+  "gadhimai": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadhimai_Temple_(2).JPG?width=1280",
+    "alt": "Gadhimai Temple, Nepal",
+    "credit": "बिप्लब आनन्द, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gadhimai_Temple_(2).JPG",
+    "matched": "Gadhimai Temple (2).JPG",
+    "approved": true
+  },
+  "parsa-national-park": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_pitta_at_Parsa_National_Park.jpg?width=1280",
+    "alt": "Parsa National Park, Nepal",
+    "credit": "Mildeep, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_pitta_at_Parsa_National_Park.jpg",
+    "matched": "Indian pitta at Parsa National Park.jpg",
+    "approved": false
+  },
+  "api-nampa": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mt._Nampa_Surrounded_by_Clouds_in_Api_Nampa_Conservation_Area.jpg?width=1280",
+    "alt": "Api Nampa Conservation Area, Nepal",
+    "credit": "Sunuwargr, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Nampa_Surrounded_by_Clouds_in_Api_Nampa_Conservation_Area.jpg",
+    "matched": "Mt. Nampa Surrounded by Clouds in Api Nampa Conservation Area.jpg",
+    "approved": true
+  },
+  "ramaroshan": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ramaroshan%2C_Achham_%2C_Nepal.jpg?width=1280",
+    "alt": "Ramaroshan, Nepal",
+    "credit": "Aditya Pal, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramaroshan,_Achham_,_Nepal.jpg",
+    "matched": "Ramaroshan, Achham , Nepal.jpg",
+    "approved": true
+  },
+  "dadeldhura": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dadeldhura%2C_Nepal_-_panoramio.jpg?width=1280",
+    "alt": "Dadeldhura, Nepal",
+    "credit": "Harish Awasthi, CC BY 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dadeldhura,_Nepal_-_panoramio.jpg",
+    "matched": "Dadeldhura, Nepal - panoramio.jpg",
+    "approved": true
   }
 }

@@ -1,0 +1,241 @@
+/* ==========================================================================
+   AI assistant: floating chat and "describe your trip" box
+   ========================================================================== */
+.chat {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-overlay);
+}
+.chat__launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px 18px;
+  color: var(--color-text-inverse);
+  font: inherit;
+  font-weight: 600;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+.chat__launcher:hover {
+  background: var(--color-primary-hover);
+}
+.chat__launcher svg {
+  font-size: 1.25rem;
+}
+.chat__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 2rem));
+  height: min(560px, calc(100vh - 6rem));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.chat__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-inverse);
+  background: var(--color-navy);
+}
+.chat__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: inherit;
+  font-size: 1.2rem;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.chat__close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.chat__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+.chat__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.chat__row--user {
+  align-items: flex-end;
+}
+.chat__bubble {
+  max-width: 88%;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-lg);
+}
+.chat__bubble--bot {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  border-bottom-left-radius: 4px;
+}
+.chat__bubble--me {
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border-bottom-right-radius: 4px;
+}
+.chat__typing {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+.chat__starters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.chat__chip {
+  padding: 8px 12px;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+.chat__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chat__place {
+  display: inline-flex;
+  gap: var(--space-2);
+  padding: 4px 10px;
+  font-size: var(--font-size-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+.chat__place a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.chat__place a + a {
+  color: var(--color-accent-hover);
+}
+.chat__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+.chat__form {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.chat__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  color: var(--color-text);
+  font: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+.chat__input:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.chat__send {
+  display: grid;
+  place-items: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.chat__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.chat__note {
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 768px) {
+  /* Above the phone tab bar. */
+  .chat {
+    right: var(--space-3);
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .chat__panel {
+    height: min(520px, calc(100vh - 9rem));
+  }
+}
+
+/* Describe your trip */
+.ai-describe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-lg);
+}
+.ai-describe__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+}
+.ai-describe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ai-describe__note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+.ai-describe__result {
+  font-size: var(--font-size-sm);
+}
+.ai-describe__result ul {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.1rem;
+}
+.ai-describe__questions p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  font-weight: 600;
+}

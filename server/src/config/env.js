@@ -39,6 +39,16 @@ const schema = z.object({
   SMTP_USER: blankIsUnset(z.string().trim().optional()),
   SMTP_PASS: blankIsUnset(z.string().optional()),
   MAIL_FROM: z.string().trim().default("TripSathi <no-reply@tripsathi.local>"),
+
+  // AI assistant (chatbot and "describe your trip"). Leave AI_API_KEY empty to switch the
+  // AI features off; the rest of the site works as before. AI_PROVIDER "openai" works with
+  // ANY OpenAI-compatible service (OpenAI, Groq, Google Gemini, OpenRouter ...).
+  AI_PROVIDER: z.enum(["openai", "anthropic"]).default("openai"),
+  AI_API_KEY: blankIsUnset(z.string().trim().optional()),
+  ANTHROPIC_API_KEY: blankIsUnset(z.string().trim().optional()), // older name, used when AI_PROVIDER=anthropic
+  AI_BASE_URL: z.string().trim().url("must be a web address").default("https://api.openai.com/v1"),
+  AI_MODEL: blankIsUnset(z.string().trim().optional()),
+  AI_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -112,6 +122,14 @@ export const env = Object.freeze({
     user: data.SMTP_USER ?? null,
     pass: data.SMTP_PASS ?? null,
     from: data.MAIL_FROM,
+  }),
+  ai: Object.freeze({
+    provider: data.AI_PROVIDER,
+    apiKey: data.AI_API_KEY ?? (data.AI_PROVIDER === "anthropic" ? data.ANTHROPIC_API_KEY : undefined) ?? null,
+    enabled: Boolean(data.AI_API_KEY ?? (data.AI_PROVIDER === "anthropic" ? data.ANTHROPIC_API_KEY : undefined)),
+    baseUrl: data.AI_BASE_URL,
+    model: data.AI_MODEL ?? (data.AI_PROVIDER === "anthropic" ? "claude-haiku-5-5" : "gpt-4o-mini"),
+    timeoutMs: data.AI_TIMEOUT_SECONDS * 1000,
   }),
   auth: Object.freeze({
     accessSecret: data.JWT_ACCESS_SECRET ?? TEST_ONLY_SECRET,

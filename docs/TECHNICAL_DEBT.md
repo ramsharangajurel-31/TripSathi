@@ -1,0 +1,65 @@
+# TripSathi — Technical Debt (Phase 0)
+
+Audit version: v0.17.0 · Date: 2026-12-19
+
+Effort: S = under half a day, M = 1 to 2 days, L = several days. Priority: P1 do before public use, P2 do during the roadmap, P3 when convenient.
+
+## 1. Delivery and repository
+
+| ID | Debt | Priority | Effort |
+| --- | --- | --- | --- |
+| D1 | 120 files are uncommitted (72 modified, 48 new). The last five commits are all titled "Updated". There is no tag and no changelog. A mistake now cannot be rolled back cleanly | P1 | S |
+| D2 | No `docs/` content, no server README, no API reference, no environment-variable reference | P2 | M |
+| D3 | `package.json` versions are `1.0.0` (server) and `0.0.0` (client); they do not match the roadmap's v0.17.0 | P3 | S |
+
+## 2. Backend
+
+| ID | Debt | Priority | Effort |
+| --- | --- | --- | --- |
+| D4 | `mongoose` and `mongodb` have known vulnerabilities (see SECURITY_AUDIT.md, S1) | P1 | S |
+| D5 | `nodemailer` is not installed or declared, so production email does not work | P1 | S |
+| D6 | Road and flight data: 5 road pairs and 5 flights only; other pairs priced through Kathmandu. Needs a pairwise route table or distance matrix for the 100 destinations | P1 for accuracy | L |
+| D7 | The planner has no scoring layer; selection is a sort and a trim | P2 (core of Phase 4) | L |
+| D8 | `loadCatalog()` queries the database on every plan, chat and extraction request | P2 | S |
+| D9 | Reminders are generated only when a user opens notifications; no scheduler | P2 | M |
+| D10 | Rate-limit counters are in memory | P3 until more than one instance | M |
+| D11 | No audit log model or service | P2 | M |
+| D12 | `findOneAndUpdate({ new: true })` is deprecated in Mongoose (warnings appear in test output); use `returnDocument: "after"` | P3 | S |
+| D13 | Unused file `services/ai/anthropic.js` | P3 | S |
+| D14 | Formatting slips: a mis-indented `express.json` line in `app.js`; duplicated comments and uneven indentation in `authRateLimiters.js` | P3 | S |
+| D15 | One `console.log` left in `src` | P3 | S |
+| D16 | AI calls are not recorded (no tokens, latency, failures, estimated cost) | P2 | M |
+
+## 3. Data
+
+| ID | Debt | Priority | Effort |
+| --- | --- | --- | --- |
+| D17 | 0 of 100 destinations, 302 attractions and all activities are verified; all are "TripSathi editorial estimate" | P1 for honesty, P2 to fix | L (ongoing) |
+| D18 | 30 destinations and 198 attractions have no coordinates; the Wikidata lookup found 1 of 58 | P2 | M |
+| D19 | 5 destination photos await approval (Patan, Limi Valley, Bhojpur, Gotihawa, Dhorpatan) | P3 | S |
+| D20 | No records for accommodation, restaurants, transport providers, permits, advisories; festivals exist only as front-end data | P2 (Phase 3) | L |
+| D21 | Only 10 destinations have hand-written activities (40 in the seed). The other 90 rely on derived "Visit ..." activities, which are generic. Activity quality, costs and seasons need review | P2 | L |
+
+## 4. Frontend
+
+| ID | Debt | Priority | Effort |
+| --- | --- | --- | --- |
+| D22 | No component, end-to-end or accessibility tests. 264 files, about 38,900 lines | P2 | L |
+| D23 | Two overlapping data hooks: `useResource` (6 files) and `useServerQuery` (20 files) | P3 | M |
+| D24 | The new screens added recently (dark mode, tab bar, festival calendar, optimizer card, chat, admin import and bulk actions) have been linted and built but not tested in a browser at all widths | P1 | S |
+| D25 | Festival months are approximate (`data/festivals.js`) and are not source-cited | P2 | S |
+| D26 | No service worker, manifest, or offline fallback | P3 (Phase 13) | M |
+| D27 | No translation layer; strings are inline | P3 (Phase 14) | L |
+| D28 | Hero image is an SVG placeholder; `hero.jpg` is missing | P2 | S |
+
+## 5. Operations
+
+| ID | Debt | Priority | Effort |
+| --- | --- | --- | --- |
+| D29 | No deployment configuration, no CI, no monitoring, no documented backup or restore | P1 before launch | M |
+| D30 | Sitemap is produced only by a manual script run | P3 | S |
+| D31 | Tests that need the live database cannot run in CI without an Atlas test database or an in-memory MongoDB | P2 | M |
+
+## 6. Quick wins (about one day in total)
+
+D4, D5, D12, D13, D14, D15, D8, D1.

@@ -11,6 +11,10 @@ export const simulateRequest = async (tripId, scenario, signal) =>
 export const fetchAlternatives = async (tripId, signal) =>
   (await api.get(`/trips/${tripId}/alternatives`, { signal })).data.data;
 
+/** The best stay, transport and pace for the trip's budget (rule-based, saves nothing). */
+export const fetchOptimization = async (tripId, signal) =>
+  (await api.get(`/trips/${tripId}/optimize`, { signal })).data.data;
+
 /** Compares two of the user's trips. */
 export const compareRequest = async (idA, idB, signal) =>
   (await api.post("/trips/compare", { a: idA, b: idB }, { signal })).data.data;

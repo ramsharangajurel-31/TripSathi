@@ -7,16 +7,25 @@ import SkeletonLoader from "../components/common/SkeletonLoader";
 import Button from "../components/ui/Button";
 import DashboardStats from "../components/dashboard/DashboardStats";
 import FavoritesPreview from "../components/dashboard/FavoritesPreview";
+import GetReadyCard from "../components/dashboard/GetReadyCard";
+import JourneyMap from "../components/dashboard/JourneyMap";
+import SeasonNow from "../components/dashboard/SeasonNow";
+import FestivalCalendar from "../components/common/FestivalCalendar";
+import TravelBadges from "../components/dashboard/TravelBadges";
 import NextTripCard from "../components/dashboard/NextTripCard";
 import TravelPreferences from "../components/dashboard/TravelPreferences";
 import TripListCard from "../components/dashboard/TripListCard";
 import RecommendedDestinations from "../components/dashboard/RecommendedDestinations";
 import useAuth from "../hooks/useAuth";
 import useDestinations from "../hooks/useDestinations";
+import useFavorites from "../hooks/useFavorites";
 import usePageTitle from "../hooks/usePageTitle";
 import useTrips from "../hooks/useTrips";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
-import { getProvincesPlanned } from "../utils/dashboardStats";
+import VerifyEmailBanner from "../components/dashboard/VerifyEmailBanner";
+import { getBadges } from "../utils/badges";
+import { countPlacesPlanned, getProvinceCounts, pickNextTrip } from "../utils/dashboardStats";
+import { diffInDays, todayISO } from "../utils/formatDate";
 import { getRecommendedDestinations } from "../utils/recommendations";
 import { TRIP_STATUS, getTripStatus } from "../utils/tripUtils";
 
@@ -49,6 +58,7 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { trips, savedTrips, loading, error, reload } = useTrips();
   const { destinations } = useDestinations();
+  const { slugs: favoriteSlugs } = useFavorites();
   const [dismissed, setDismissed] = useState(() => wasDismissed(user.id));
 
   const firstName = user.fullName.trim().split(/\s+/)[0];
@@ -85,7 +95,21 @@ export default function Dashboard() {
     [trips, destinations, user.travelPreferences]
   );
 
-  const provincesPlanned = useMemo(() => getProvincesPlanned(trips, destinations).size, [trips, destinations]);
+  const provinceCounts = useMemo(() => getProvinceCounts(trips, destinations), [trips, destinations]);
+  const provincesPlanned = useMemo(() => [...provinceCounts.values()].filter((count) => count > 0).length, [provinceCounts]);
+  const next = useMemo(() => pickNextTrip(trips, todayISO(), diffInDays), [trips]);
+
+  const badges = useMemo(
+    () =>
+      getBadges({
+        trips: trips.length,
+        placesPlanned: countPlacesPlanned(trips),
+        provincesPlanned,
+        favoriteCount: favoriteSlugs.length,
+        completedTrips: trips.filter((trip) => getTripStatus(trip) === TRIP_STATUS.completed).length,
+      }),
+    [trips, provincesPlanned, favoriteSlugs]
+  );
 
   return (
     <>
@@ -98,6 +122,8 @@ export default function Dashboard() {
           </Button>
         }
       />
+
+      <VerifyEmailBanner />
 
       {needsWelcome && (
         <div className="dashboard-section">
@@ -115,12 +141,31 @@ export default function Dashboard() {
             <NextTripCard trips={trips} />
           </div>
 
+          {next && (
+            <div className="dashboard-section">
+              <GetReadyCard key={next.trip.id} trip={next.trip} state={next.state} />
+            </div>
+          )}
+
           <DashboardStats
             totalTrips={trips.length}
             savedTrips={savedTrips.length}
             upcomingTrips={upcomingTrips.length}
             provincesPlanned={provincesPlanned}
           />
+
+          <div className="dashboard-section">
+            <SeasonNow destinations={destinations} />
+          </div>
+
+          <div className="dashboard-section">
+            <FestivalCalendar planPath={DASHBOARD_PATHS.createTrip} compact />
+          </div>
+
+          <div className="dash-duo">
+            <JourneyMap counts={provinceCounts} />
+            <TravelBadges badges={badges} />
+          </div>
 
           <div className="dashboard-grid">
             <div className="dashboard-grid__main">

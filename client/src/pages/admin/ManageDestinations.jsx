@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import { FiEdit2, FiEye, FiMapPin, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiEye, FiMapPin, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2, FiUpload } from "react-icons/fi";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -8,11 +9,14 @@ import ErrorState from "../../components/common/ErrorState";
 import SafeImage from "../../components/common/SafeImage";
 import SkeletonLoader from "../../components/common/SkeletonLoader";
 import DataTable from "../../components/admin/DataTable";
+import ImportLocationsModal from "../../components/admin/ImportLocationsModal";
 import DestinationDetailsModal from "../../components/admin/DestinationDetailsModal";
 import DestinationFormModal from "../../components/admin/DestinationFormModal";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { useAdminDestinations } from "../../hooks/useAdminCatalog";
+import { describeError, setDestinationLocationRequest, setDestinationStatusRequest } from "../../services/adminApi";
+import { runBatch } from "../../utils/runBatch";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
 import { INTERESTS } from "../../data/destinations";
@@ -27,11 +31,14 @@ export default function ManageDestinations() {
   usePageTitle("Manage destinations");
 
   const { items: destinations, loading, error, reload, create, update, setStatus, remove } = useAdminDestinations();
+  const [searchParams] = useSearchParams();
+  const check = searchParams.get("check");
 
   const [editor, setEditor] = useState(null); // { mode, destination?, key }
   const [viewingId, setViewingId] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [importing, setImporting] = useState(false);
 
   const countsOf = (row) => row.counts || { attractions: 0, activities: 0 };
   const viewing = destinations.find((item) => item.id === viewingId);
@@ -254,6 +261,49 @@ export default function ManageDestinations() {
       ],
       match: (row, value) => (value === "none" ? !row.popular && !row.featured : Boolean(row[value])),
     },
+    {
+      id: "quality",
+      label: "Data check",
+      options: [
+        { value: "photo", label: "No photo" },
+        { value: "location", label: "No map location" },
+        { value: "estimate", label: "Not verified" },
+      ],
+      match: (row, value) =>
+        value === "photo" ? !row.image : value === "location" ? !row.location : row.verificationStatus !== "verified",
+    },
+  ];
+
+
+  // Hide or show many rows at once (a few requests at a time, then one reload).
+  const runStatus = async (rows, status) => {
+    const { done, failed } = await runBatch(rows, (row) => setDestinationStatusRequest(row.id, status));
+    reload();
+    if (done > 0) toast.success(`${done} ${status === "inactive" ? "hidden from travelers" : "visible to travelers again"}.`);
+    if (failed.length > 0) toast.error(`${failed.length} could not be changed: ${describeError(failed[0].error)}`);
+  };
+
+  const bulkActions = [
+    { id: "hide", label: "Hide", onRun: (rows) => runStatus(rows, "inactive") },
+    { id: "show", label: "Show", onRun: (rows) => runStatus(rows, "active") },
+  ];
+
+  const exportColumns = [
+    { label: "Slug", value: (row) => row.id },
+    { label: "Name", value: (row) => row.name },
+    { label: "Province", value: (row) => row.province },
+    { label: "District", value: (row) => row.district },
+    { label: "Category", value: (row) => row.category },
+    { label: "Best season", value: (row) => row.bestSeason },
+    { label: "Recommended days", value: (row) => row.recommendedDays },
+    { label: "Cost per day (NPR)", value: (row) => row.costPerDay },
+    { label: "Has photo", value: (row) => (row.image ? "yes" : "no") },
+    { label: "Latitude", value: (row) => row.location?.coordinates?.[1] },
+    { label: "Longitude", value: (row) => row.location?.coordinates?.[0] },
+    { label: "Verification", value: (row) => row.verificationStatus },
+    { label: "Visible", value: (row) => (row.status === "active" ? "yes" : "no") },
+    { label: "Attractions", value: (row) => row.counts?.attractions },
+    { label: "Activities", value: (row) => row.counts?.activities },
   ];
 
   const showLoading = loading && destinations.length === 0;
@@ -266,9 +316,14 @@ export default function ManageDestinations() {
         subtitle="Places travelers can plan trips to. Hidden destinations disappear from the traveler pages and from planning."
         breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Destinations" }]}
         actions={
-          <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={showLoading || showError}>
-            Add destination
-          </Button>
+          <>
+            <Button variant="secondary" leftIcon={<FiUpload />} onClick={() => setImporting(true)} disabled={showLoading || showError}>
+              Import locations
+            </Button>
+            <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={showLoading || showError}>
+              Add destination
+            </Button>
+          </>
         }
       />
 
@@ -285,6 +340,10 @@ export default function ManageDestinations() {
           searchLabel="Search destinations"
           searchPlaceholder="Search by name, province or tagline"
           filters={filters}
+          initialFilters={check ? { quality: check } : {}}
+          bulkActions={bulkActions}
+          exportFile="destinations"
+          exportColumns={exportColumns}
           initialSort={{ key: "name", direction: "asc" }}
           pageSize={8}
           itemLabel="destinations"
@@ -295,6 +354,16 @@ export default function ManageDestinations() {
             actionLabel: "Add destination",
             onAction: () => openEditor({ mode: "add" }),
           }}
+        />
+      )}
+
+      {importing && (
+        <ImportLocationsModal
+          kind="destinations"
+          rows={destinations}
+          save={(row, location) => setDestinationLocationRequest(row.id, location)}
+          onDone={reload}
+          onClose={() => setImporting(false)}
         />
       )}
 

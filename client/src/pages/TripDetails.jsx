@@ -19,6 +19,7 @@ import ConfirmDialog from "../components/common/ConfirmDialog";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import AlternativeSuggestions from "../components/trip/AlternativeSuggestions";
+import BudgetOptimizer from "../components/trip/BudgetOptimizer";
 import BudgetBreakdown from "../components/trip/BudgetBreakdown";
 import EditableItinerary from "../components/trip/EditableItinerary";
 import PlanAgainModal from "../components/trip/PlanAgainModal";
@@ -28,6 +29,7 @@ import RouteMap from "../components/trip/RouteMap";
 import SpendingTracker from "../components/trip/SpendingTracker";
 import ShareTrip from "../components/trip/ShareTrip";
 import TripChecklist from "../components/trip/TripChecklist";
+import TripHero from "../components/trip/TripHero";
 import TripSummary from "../components/trip/TripSummary";
 import VersionHistory from "../components/trip/VersionHistory";
 import WeatherSection from "../components/trip/WeatherSection";
@@ -204,6 +206,8 @@ function TripDetailsView({ tripId }) {
       <div className="results">
         <PrintHeader trip={trip} />
 
+        <TripHero trip={trip} />
+
         <TripSummary trip={trip} />
 
         {notes.length > 0 && (
@@ -243,6 +247,10 @@ function TripDetailsView({ tripId }) {
 
         <div className="no-print">
           <ShareTrip trip={trip} />
+        </div>
+
+        <div className="no-print">
+          <BudgetOptimizer trip={trip} />
         </div>
 
         <div className="no-print">

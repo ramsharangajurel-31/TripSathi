@@ -58,6 +58,14 @@ export function createAuthLimiters(overrides = {}) {
       ...overrides.mail,
     }),
 
+    // Calls to the AI model cost money, so they are limited per connection.
+    ai: createRateLimiter({
+      windowMs: 60 * MINUTE,
+      limit: 40,
+      message: "You have asked the assistant a lot of questions. Please try again in a little while.",
+      ...overrides.ai,
+    }),
+
     refresh: createRateLimiter({
       windowMs: 15 * MINUTE,
       limit: 120,

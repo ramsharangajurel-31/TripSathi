@@ -88,6 +88,7 @@ export function toAdminDestination(record) {
     costPerDay: record.costPerDay,
     fromKathmandu: record.fromKathmandu,
     location: record.location || null,
+    verificationStatus: record.verificationStatus || "estimated",
     status: record.status,
     counts: record.counts || { attractions: 0, activities: 0 },
   };
@@ -119,6 +120,13 @@ export const updateDestinationRequest = async (id, data, existing) =>
 export const setDestinationStatusRequest = async (id, status) =>
   toAdminDestination((await api.patch(`/admin/destinations/${id}`, { status })).data.data);
 
+/** Sets only the map location (used by the CSV import). location: { type: "Point", coordinates: [lng, lat] } */
+export const setDestinationLocationRequest = async (id, location) =>
+  toAdminDestination((await api.patch(`/admin/destinations/${id}`, { location })).data.data);
+
+export const setAttractionLocationRequest = async (id, location) =>
+  toAdminAttraction((await api.patch(`/admin/attractions/${id}`, { location })).data.data);
+
 /** Deletes the destination with its attractions and activities. */
 export const deleteDestinationRequest = async (id) => (await api.delete(`/admin/destinations/${id}`)).data.data;
 
@@ -134,6 +142,7 @@ export function toAdminAttraction(record) {
     description: record.description || "",
     entryFee: record.entryFee ?? null,
     location: record.location || null,
+    verificationStatus: record.verificationStatus || "estimated",
     status: record.status,
   };
 }

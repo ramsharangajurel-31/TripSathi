@@ -584,6 +584,22 @@
       "type": "Cultural",
       "description": "The bazaar, known for khukuri-making workshops.",
       "entryFee": null
+    },
+    {
+      "destination": "dharan",
+      "name": "Vijayapur Hill",
+      "type": "Viewpoint",
+      "description": "A forested hill above Dharan with a temple and views over the plains.",
+      "entryFee": null,
+      "lookup": "Vijayapur Hill"
+    },
+    {
+      "destination": "dharan",
+      "name": "Budha Subba Temple, Dharan",
+      "type": "Religious site",
+      "description": "A well-known temple on the hill above Dharan.",
+      "entryFee": null,
+      "lookup": "Budha Subba Temple, Dharan"
     }
   ]
 }

@@ -229,3 +229,8 @@
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
 }
+.auth__forgot {
+  margin: 0;
+  text-align: right;
+  font-size: 0.875rem;
+}

@@ -347,6 +347,22 @@
       "description": "The park and the river bank.",
       "entryFee": null,
       "lookup": "Tikapur Park"
+    },
+    {
+      "destination": "khaptad-national-park",
+      "name": "Sahasralinga",
+      "type": "Religious site",
+      "description": "A group of many small linga stones in Khaptad National Park.",
+      "entryFee": null,
+      "lookup": "Sahasralinga"
+    },
+    {
+      "destination": "khaptad-national-park",
+      "name": "Triveni Dham, Khaptad",
+      "type": "Religious site",
+      "description": "A holy meeting of three streams inside Khaptad National Park.",
+      "entryFee": null,
+      "lookup": "Triveni Dham, Khaptad"
     }
   ]
 }

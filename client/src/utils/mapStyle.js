@@ -1,15 +1,15 @@
 import L from "leaflet";
 
 /**
- * One look for every map in TripSathi: a clean, light basemap (CARTO "Positron",
- * built on OpenStreetMap data) with English place names, limited to Nepal.
+ * One look for every map in TripSathi: the OpenStreetMap basemap, limited to Nepal.
  *
- * The tiles come from CARTO's public server, which is free for light use and
- * must show the attribution below. For a busy site use a tile provider with a plan.
+ * CARTO's free tiles now need an API key (the map showed "API KEY REQUIRED"),
+ * so the maps use the OpenStreetMap standard tiles. They are free for light
+ * use under the OSM tile usage policy and must show the attribution below.
+ * For a busy site, use a tile provider with a plan and change TILES here.
  */
-const TILES = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /** South-west and north-east corners of Nepal (with a small margin). */
 export const NEPAL_BOUNDS = [
@@ -32,7 +32,6 @@ export function limitToNepal(map) {
 /** Adds the basemap and keeps the map inside Nepal. */
 export function addNepalBasemap(map) {
   L.tileLayer(TILES, {
-    subdomains: "abcd",
     maxZoom: 19,
     attribution: ATTRIBUTION,
   }).addTo(map);

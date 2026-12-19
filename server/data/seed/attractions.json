@@ -278,5 +278,292 @@
     "type": "Nature",
     "description": "",
     "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Garden of Dreams",
+    "type": "Cultural",
+    "description": "A restored neo-classical garden near Thamel with lawns, pavilions and a quiet cafe.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Narayanhiti Palace Museum",
+    "type": "Museum",
+    "description": "The former royal palace, now a museum of the Nepali monarchy.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Kopan Monastery",
+    "type": "Religious site",
+    "description": "A Tibetan Buddhist monastery on a hill north of the city, known for its courses and views.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Chandragiri Hills",
+    "type": "Viewpoint",
+    "description": "A hill on the western rim of the valley with a cable car and wide Himalayan views.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Thamel",
+    "type": "Cultural",
+    "description": "The busiest tourist quarter, with shops, restaurants and trekking agencies.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "National Museum of Nepal",
+    "type": "Museum",
+    "description": "Nepal's main museum of art, history and natural history, near Swayambhunath.",
+    "entryFee": null
+  },
+  {
+    "destination": "kathmandu",
+    "name": "Asan Bazaar",
+    "type": "Cultural",
+    "description": "A crowded old market square where people buy spices, vegetables and household goods.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Davis Falls",
+    "type": "Nature",
+    "description": "A waterfall that disappears into a deep narrow tunnel in the rock.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Gupteshwor Mahadev Cave",
+    "type": "Religious site",
+    "description": "A long cave with a Shiva shrine, near Davis Falls.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "International Mountain Museum",
+    "type": "Museum",
+    "description": "A museum about the Himalaya, its climbers and mountain peoples.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Bindhyabasini Temple",
+    "type": "Religious site",
+    "description": "A hilltop temple in the old bazaar, dedicated to the goddess Bhagwati.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Tal Barahi Temple",
+    "type": "Religious site",
+    "description": "A two-storey temple on a small island in Phewa Lake, reached by boat.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Seti River Gorge",
+    "type": "Nature",
+    "description": "A narrow gorge cut deep into the rock by the Seti River as it flows through the city.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Mahendra Cave",
+    "type": "Nature",
+    "description": "A limestone cave north of the city that visitors walk through with a torch.",
+    "entryFee": null
+  },
+  {
+    "destination": "pokhara",
+    "name": "Pumdikot Shiva Statue",
+    "type": "Religious site",
+    "description": "A tall hilltop statue of Shiva above Pokhara, with views of the lake.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Bird-watching in Chitwan National Park",
+    "type": "Wildlife",
+    "description": "Guided walks and boat trips to see many kinds of birds in the park and along its rivers.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Tharu Cultural Museum",
+    "type": "Museum",
+    "description": "A small museum about the life and crafts of the Tharu people, in Sauraha.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Bishazari Tal",
+    "type": "Nature",
+    "description": "A set of lakes and wetlands in the forest buffer zone, good for birds and wildlife.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Sauraha Village",
+    "type": "Cultural",
+    "description": "The village at the park's edge where most visitors stay.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Devghat",
+    "type": "Religious site",
+    "description": "A holy place where two rivers meet, with temples and ashrams.",
+    "entryFee": null
+  },
+  {
+    "destination": "chitwan",
+    "name": "Gharial Breeding Centre, Kasara",
+    "type": "Wildlife",
+    "description": "A centre that raises gharial crocodiles for release into Nepal's rivers.",
+    "entryFee": null
+  },
+  {
+    "destination": "lumbini",
+    "name": "Sacred Garden",
+    "type": "Historical site",
+    "description": "The protected area around the Maya Devi Temple, with ruins and the sacred pond.",
+    "entryFee": null
+  },
+  {
+    "destination": "lumbini",
+    "name": "Puskarini Sacred Pond",
+    "type": "Religious site",
+    "description": "The pond where Queen Maya Devi is said to have bathed before the Buddha's birth.",
+    "entryFee": null
+  },
+  {
+    "destination": "lumbini",
+    "name": "Lumbini Crane Sanctuary",
+    "type": "Wildlife",
+    "description": "A protected area for Sarus cranes and other birds near Lumbini.",
+    "entryFee": null
+  },
+  {
+    "destination": "lumbini",
+    "name": "World Peace Pagoda, Lumbini",
+    "type": "Religious site",
+    "description": "A large white stupa built in the Lumbini development area.",
+    "entryFee": null
+  },
+  {
+    "destination": "lumbini",
+    "name": "Eternal Peace Flame",
+    "type": "Other",
+    "description": "A flame kept burning in the Lumbini gardens as a symbol of peace.",
+    "entryFee": null
+  },
+  {
+    "destination": "bandipur",
+    "name": "Tindhara",
+    "type": "Cultural",
+    "description": "Stone water spouts in the old bazaar where residents still collect water.",
+    "entryFee": null
+  },
+  {
+    "destination": "bandipur",
+    "name": "Raniban Forest",
+    "type": "Nature",
+    "description": "A forest on the hill above Bandipur with walking paths.",
+    "entryFee": null
+  },
+  {
+    "destination": "bandipur",
+    "name": "Gurungche Hill",
+    "type": "Viewpoint",
+    "description": "A hill near Bandipur with views of the valley and the mountains.",
+    "entryFee": null
+  },
+  {
+    "destination": "mustang",
+    "name": "Lo Manthang",
+    "type": "Cultural",
+    "description": "The walled capital of the old kingdom of Lo, in Upper Mustang.",
+    "entryFee": null
+  },
+  {
+    "destination": "mustang",
+    "name": "Chhoser Caves",
+    "type": "Nature",
+    "description": "Cliff caves and cave dwellings in the dry valley near Chhoser village.",
+    "entryFee": null
+  },
+  {
+    "destination": "mustang",
+    "name": "Ghar Gompa",
+    "type": "Religious site",
+    "description": "A monastery in Upper Mustang that is said to be one of the oldest in the region.",
+    "entryFee": null
+  },
+  {
+    "destination": "mustang",
+    "name": "Tsarang Monastery",
+    "type": "Religious site",
+    "description": "A large monastery and old fort on the trail to Lo Manthang.",
+    "entryFee": null
+  },
+  {
+    "destination": "mustang",
+    "name": "Mustang Eco Museum, Jomsom",
+    "type": "Museum",
+    "description": "A small museum about the culture and nature of Mustang.",
+    "entryFee": null
+  },
+  {
+    "destination": "ghandruk",
+    "name": "Tadapani Viewpoint",
+    "type": "Viewpoint",
+    "description": "A forest ridge on the Poon Hill trail with views of Annapurna South and Machhapuchhre.",
+    "entryFee": null
+  },
+  {
+    "destination": "ghandruk",
+    "name": "Chhomrong Village",
+    "type": "Cultural",
+    "description": "A Gurung village on the way to Annapurna Base Camp, built on steep terraces.",
+    "entryFee": null
+  },
+  {
+    "destination": "ghandruk",
+    "name": "Landruk Village",
+    "type": "Cultural",
+    "description": "A village on the trail between Ghandruk and Dhampus, with terraced fields.",
+    "entryFee": null
+  },
+  {
+    "destination": "everest-region",
+    "name": "Kala Patthar",
+    "type": "Viewpoint",
+    "description": "A viewpoint above Gorak Shep with close views of Everest.",
+    "entryFee": null
+  },
+  {
+    "destination": "everest-region",
+    "name": "Khumjung Village",
+    "type": "Cultural",
+    "description": "A Sherpa village below Syangboche with a monastery and a school.",
+    "entryFee": null
+  },
+  {
+    "destination": "everest-region",
+    "name": "Lukla (Tenzing–Hillary Airport)",
+    "type": "Other",
+    "description": "The mountain airstrip where most Everest treks begin.",
+    "entryFee": null
+  },
+  {
+    "destination": "everest-region",
+    "name": "Thame Monastery",
+    "type": "Religious site",
+    "description": "A Sherpa monastery in the Thame valley, west of Namche Bazaar.",
+    "entryFee": null
   }
 ]

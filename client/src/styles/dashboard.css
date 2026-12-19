@@ -235,7 +235,7 @@
   justify-content: center;
   width: var(--control-height);
   height: var(--control-height);
-  color: var(--color-navy);
+  color: var(--color-heading);
   border-radius: var(--radius-md);
 }
 .dashboard-topbar__menu-btn:hover {
@@ -383,7 +383,7 @@
   height: 100%;
   padding: var(--space-5);
   color: inherit;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -414,7 +414,7 @@ a.stat-card:hover {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
   line-height: 1.1;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .stat-card__label {
   display: block;
@@ -442,7 +442,7 @@ a.stat-card:hover {
   height: 100%;
   padding: var(--space-5);
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   transition: border-color var(--transition-base),
@@ -471,7 +471,7 @@ a.stat-card:hover {
   display: block;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .quick-action__text {
   display: block;
@@ -594,7 +594,7 @@ a.stat-card:hover {
 .trip-row__total {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .trip-row__budget {
   font-size: var(--font-size-xs);
@@ -616,7 +616,7 @@ a.stat-card:hover {
 .profile-summary__name {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
   overflow-wrap: anywhere;
 }
 
@@ -681,7 +681,7 @@ a.stat-card:hover {
 .reco-item__name {
   display: block;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .reco-item__text {
   display: block;
@@ -748,7 +748,7 @@ a.stat-card:hover {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   transition: background-color var(--transition-fast),
@@ -780,7 +780,7 @@ a.stat-card:hover {
 }
 .filter-tab.is-active .filter-tab__count {
   color: var(--color-primary-active);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 }
 
 .notification-list {
@@ -798,7 +798,7 @@ a.stat-card:hover {
   align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-5) var(--space-6);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 }
 
 .notification.is-unread {
@@ -823,7 +823,7 @@ a.stat-card:hover {
   height: 40px;
   font-size: 18px;
   color: var(--color-primary);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
 }
@@ -1080,7 +1080,7 @@ a.stat-card:hover {
 .prefs__option {
   position: relative;
   cursor: pointer;
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   transition: border-color var(--transition-base), background var(--transition-base);
 }
@@ -1209,8 +1209,8 @@ a.stat-card:hover {
 }
 
 .next-trip--empty {
-  color: var(--color-navy);
-  background: var(--color-white);
+  color: var(--color-heading);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
 }
@@ -1285,4 +1285,206 @@ a.stat-card:hover {
 .favorites-preview__empty {
   margin: 0;
   color: var(--color-text-secondary);
+}
+
+.verify-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  background: #fffbeb;
+}
+.verify-banner p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Get ready, season, journey map, badges ---------- */
+.dash-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+@media (max-width: 900px) {
+  .dash-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.badges__count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #64748b);
+}
+
+.get-ready__bar {
+  height: 8px;
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+.get-ready__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+.get-ready {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.get-ready__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid #eef2f6;
+  color: inherit;
+  text-decoration: none;
+}
+.get-ready li:last-child .get-ready__row {
+  border-bottom: 0;
+}
+.get-ready__label {
+  flex: 1;
+  font-weight: 600;
+}
+.get-ready__detail {
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #64748b);
+}
+.get-ready__tick {
+  color: var(--color-primary);
+}
+
+.season-now {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1100px) {
+  .season-now {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.season-now__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.season-now__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 12px);
+  background: #e2e8f0;
+}
+.season-now__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.season-now__season {
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #64748b);
+}
+.season-now__plan,
+.season-now__all {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.journey-map {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 4.2rem;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.journey-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.journey-tile strong {
+  font-size: 0.78rem;
+}
+.journey-tile--lit {
+  background: var(--color-primary);
+  color: #fff;
+}
+.journey-map__note {
+  margin: var(--space-3) 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #64748b);
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.badge-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  opacity: 0.7;
+}
+.badge-tile--earned {
+  border: 1px solid var(--color-primary);
+  background: #ecfdf5;
+  opacity: 1;
+}
+.badge-tile__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+}
+.badge-tile--earned .badge-tile__icon {
+  background: var(--color-primary);
+  color: #fff;
+}
+.badge-tile__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--color-text-muted, #64748b);
+}
+.badge-tile__text strong {
+  font-size: 0.85rem;
+  color: inherit;
 }

@@ -55,3 +55,13 @@ export async function getSharedTrip(token) {
 
   return serializeSharedTrip(trip.toJSON());
 }
+
+/** The full stored trip behind a share link, for copying. Same "no" for every failure. */
+export async function findSharedTripPlain(token) {
+  const missing = () => notFound("This link does not work. The trip may no longer be shared.", "SHARE_NOT_FOUND");
+  if (typeof token !== "string" || !SHARE_TOKEN.test(token)) throw missing();
+
+  const trip = await Trip.findOne({ shareToken: token });
+  if (!trip) throw missing();
+  return trip.toObject();
+}

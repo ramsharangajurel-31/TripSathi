@@ -4,6 +4,7 @@ import { FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import useLogout from "../../hooks/useLogout";
 
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import UserMenu from "./UserMenu";
 import { getAccountLinks } from "../../utils/accountLinks";
 import Button from "../ui/Button";
@@ -102,6 +103,7 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <ThemeToggle />
           {isAuthenticated ? (
             <>
               <Button to={homePath} variant="secondary" size="sm">
@@ -143,6 +145,8 @@ export default function Navbar() {
           aria-label="Mobile navigation"
         >
           {PUBLIC_NAV_LINKS.map(renderLink)}
+
+          <ThemeToggle className="theme-toggle--row" />
 
           {isAuthenticated ? (
             <div className="navbar__mobile-actions">

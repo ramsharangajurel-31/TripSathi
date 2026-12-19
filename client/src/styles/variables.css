@@ -13,7 +13,8 @@
   --color-primary-light: #ccfbf1;
   --color-primary-soft: #f0fdfa;
 
-  --color-navy: #0b2538;
+  --color-heading: #0b2538; /* headings and strong text: navy here, near-white in dark mode */
+  --color-navy: #0b2538; /* dark panels (hero, footer, sidebar) in both modes */
   --color-navy-light: #143550;
 
   --color-accent: #f59e0b;

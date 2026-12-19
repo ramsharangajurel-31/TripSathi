@@ -247,7 +247,7 @@
 }
 
 .form-control:focus {
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 }
 
 .form-actions .btn {
@@ -421,5 +421,13 @@ a.stat-card:hover {
   .trip-type:hover,
   .trip-type:focus-visible {
     transform: none;
+  }
+}
+
+/* Reveal (Framer Motion) sets inline styles; printing must always show everything. */
+@media print {
+  .reveal-motion {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

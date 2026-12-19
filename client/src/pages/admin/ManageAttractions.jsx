@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { FiEdit2, FiFlag, FiInfo, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2 } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { FiEdit2, FiFlag, FiInfo, FiPlus, FiToggleLeft, FiToggleRight, FiTrash2, FiUpload } from "react-icons/fi";
+import { Link, useSearchParams } from "react-router-dom";
 
 import PageHeader from "../../components/common/PageHeader";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -9,9 +9,12 @@ import ErrorState from "../../components/common/ErrorState";
 import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AttractionFormModal from "../../components/admin/AttractionFormModal";
 import DataTable from "../../components/admin/DataTable";
+import ImportLocationsModal from "../../components/admin/ImportLocationsModal";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { useAdminAttractions, useAdminDestinations } from "../../hooks/useAdminCatalog";
+import { describeError, setAttractionLocationRequest, setAttractionStatusRequest } from "../../services/adminApi";
+import { runBatch } from "../../utils/runBatch";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ATTRACTION_TYPES } from "../../data/adminData";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
@@ -26,6 +29,9 @@ export default function ManageAttractions() {
 
   const { items: attractions, loading, error, reload, create, update, setStatus, remove } = useAdminAttractions();
   const { items: destinations, loading: loadingDestinations } = useAdminDestinations();
+  const [importing, setImporting] = useState(false);
+  const [searchParams] = useSearchParams();
+  const check = searchParams.get("check");
 
   const [editor, setEditor] = useState(null); // { mode, attraction?, key }
   const [pendingDelete, setPendingDelete] = useState(null);
@@ -200,6 +206,40 @@ export default function ManageAttractions() {
         return row.entryFee > 0;
       },
     },
+    {
+      id: "quality",
+      label: "Data check",
+      options: [
+        { value: "location", label: "No map location" },
+        { value: "estimate", label: "Not verified" },
+      ],
+      match: (row, value) => (value === "location" ? !row.location : row.verificationStatus !== "verified"),
+    },
+  ];
+
+
+  // Hide or show many rows at once (a few requests at a time, then one reload).
+  const runStatus = async (rows, status) => {
+    const { done, failed } = await runBatch(rows, (row) => setAttractionStatusRequest(row.id, status));
+    reload();
+    if (done > 0) toast.success(`${done} ${status === "inactive" ? "hidden from travelers" : "visible to travelers again"}.`);
+    if (failed.length > 0) toast.error(`${failed.length} could not be changed: ${describeError(failed[0].error)}`);
+  };
+
+  const bulkActions = [
+    { id: "hide", label: "Hide", onRun: (rows) => runStatus(rows, "inactive") },
+    { id: "show", label: "Show", onRun: (rows) => runStatus(rows, "active") },
+  ];
+
+  const exportColumns = [
+    { label: "Name", value: (row) => row.name },
+    { label: "Destination", value: (row) => row.destinationName },
+    { label: "Type", value: (row) => row.type },
+    { label: "Entry fee (NPR)", value: (row) => row.entryFee },
+    { label: "Latitude", value: (row) => row.location?.coordinates?.[1] },
+    { label: "Longitude", value: (row) => row.location?.coordinates?.[0] },
+    { label: "Verification", value: (row) => row.verificationStatus },
+    { label: "Visible", value: (row) => (row.status === "active" ? "yes" : "no") },
   ];
 
   const showLoading = (loading && attractions.length === 0) || (loadingDestinations && destinations.length === 0);
@@ -212,9 +252,14 @@ export default function ManageAttractions() {
         subtitle="Places and sights within each destination. Hidden attractions disappear from the traveler pages."
         breadcrumbs={[{ label: "Admin", to: ADMIN_PATHS.home }, { label: "Attractions" }]}
         actions={
-          <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={!canAdd}>
-            Add attraction
-          </Button>
+          <>
+            <Button variant="secondary" leftIcon={<FiUpload />} onClick={() => setImporting(true)} disabled={showLoading || showError}>
+              Import locations
+            </Button>
+            <Button leftIcon={<FiPlus />} onClick={() => openEditor({ mode: "add" })} disabled={!canAdd}>
+              Add attraction
+            </Button>
+          </>
         }
       />
 
@@ -240,6 +285,10 @@ export default function ManageAttractions() {
           searchLabel="Search attractions"
           searchPlaceholder="Search by name, destination or type"
           filters={filters}
+          initialFilters={check ? { quality: check } : {}}
+          bulkActions={bulkActions}
+          exportFile="attractions"
+          exportColumns={exportColumns}
           initialSort={{ key: "name", direction: "asc" }}
           pageSize={10}
           itemLabel="attractions"
@@ -252,6 +301,16 @@ export default function ManageAttractions() {
             actionLabel: canAdd ? "Add attraction" : undefined,
             onAction: canAdd ? () => openEditor({ mode: "add" }) : undefined,
           }}
+        />
+      )}
+
+      {importing && (
+        <ImportLocationsModal
+          kind="attractions"
+          rows={attractions}
+          save={(row, location) => setAttractionLocationRequest(row.id, location)}
+          onDone={reload}
+          onClose={() => setImporting(false)}
         />
       )}
 

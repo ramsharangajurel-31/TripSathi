@@ -5,6 +5,9 @@ import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import Loading from "../components/common/Loading";
 import ScrollManager from "../components/common/ScrollManager";
+import MobileTabBar from "../components/common/MobileTabBar";
+import ChatAssistant from "../components/common/ChatAssistant";
+import useTabBarSpace from "../hooks/useTabBarSpace";
 
 /**
  * Layout for public pages (home, login, register, 404).
@@ -18,6 +21,7 @@ import ScrollManager from "../components/common/ScrollManager";
  */
 export default function MainLayout() {
   const mainRef = useRef(null);
+  useTabBarSpace();
   const { pathname } = useLocation();
   const previousPathname = useRef(pathname);
 
@@ -60,6 +64,8 @@ export default function MainLayout() {
       </main>
 
       <Footer />
+      <MobileTabBar />
+      <ChatAssistant planPath="/plan" />
     </>
   );
 }

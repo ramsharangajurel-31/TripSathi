@@ -439,6 +439,22 @@
       "description": "A temple on a hill above the city, beside the highway.",
       "entryFee": null,
       "lookup": "Siddhababa"
+    },
+    {
+      "destination": "tansen",
+      "name": "Shital Pati",
+      "type": "Historical site",
+      "description": "An old open-sided pavilion in the centre of Tansen.",
+      "entryFee": null,
+      "lookup": "Shital Pati"
+    },
+    {
+      "destination": "tansen",
+      "name": "Bhairabsthan Temple, Tansen",
+      "type": "Religious site",
+      "description": "A temple in Tansen with a large trident offered to the god Bhairab.",
+      "entryFee": null,
+      "lookup": "Bhairabsthan Temple, Tansen"
     }
   ]
 }

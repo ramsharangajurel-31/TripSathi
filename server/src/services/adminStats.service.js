@@ -38,6 +38,12 @@ export async function getOverview(now = new Date()) {
     activityTypeRows,
     recentUsers,
     recentTrips,
+    usersThisMonth,
+    destinationsNoPhoto,
+    destinationsNoLocation,
+    attractionsNoLocation,
+    destinationsUnverified,
+    attractionsUnverified,
   ] = await Promise.all([
     User.aggregate(countBy("role")),
     User.aggregate(countBy("status")),
@@ -60,6 +66,13 @@ export async function getOverview(now = new Date()) {
     Activity.aggregate(countBy("category")),
     User.find({}).sort({ createdAt: -1 }).limit(RECENT),
     Trip.find({}).sort({ createdAt: -1 }).limit(FEED).select("user destinationIds createdAt").lean(),
+    User.countDocuments({ createdAt: { $gte: new Date(`${months.at(-1)}-01T00:00:00.000Z`) } }),
+    // Data quality: only records travelers can see (active) are counted.
+    Destination.countDocuments({ status: "active", $or: [{ images: { $exists: false } }, { images: { $size: 0 } }] }),
+    Destination.countDocuments({ status: "active", location: { $exists: false } }),
+    Attraction.countDocuments({ status: "active", location: { $exists: false } }),
+    Destination.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
+    Attraction.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
   ]);
 
   const roles = toMap(roleRows);
@@ -115,6 +128,14 @@ export async function getOverview(now = new Date()) {
       activities: catalog(activityRows),
       trips: tripTotal,
       savedTrips,
+    },
+    thisMonth: { users: usersThisMonth, trips: perMonth.get(months.at(-1)) ?? 0 },
+    health: {
+      destinationsNoPhoto,
+      destinationsNoLocation,
+      attractionsNoLocation,
+      destinationsUnverified,
+      attractionsUnverified,
     },
     tripsPerMonth: months.map((month) => ({ month, value: perMonth.get(month) ?? 0 })),
     budgetLevels: ["budget", "standard", "premium"].map((level) => ({ level, value: budgets.get(level) ?? 0 })),

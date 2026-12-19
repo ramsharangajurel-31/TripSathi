@@ -433,6 +433,13 @@ describe("the admin API against a real database", () => {
     assert.equal(data.counts.destinations.total, await Destination.countDocuments({}));
     assert.equal(data.counts.activities.total, await Activity.countDocuments({}));
 
+    assert.equal(data.thisMonth.trips, 3);
+    assert.equal(data.thisMonth.users, 2);
+    for (const key of ["destinationsNoPhoto", "destinationsNoLocation", "attractionsNoLocation", "destinationsUnverified", "attractionsUnverified"]) {
+      assert.ok(Number.isInteger(data.health[key]) && data.health[key] >= 0, key);
+    }
+    assert.equal(data.health.destinationsUnverified, await Destination.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }));
+
     assert.equal(data.tripsPerMonth.length, 6);
     assert.deepEqual(data.tripsPerMonth.map((item) => item.month), lastMonths());
     assert.equal(data.tripsPerMonth.at(-1).value, 3);

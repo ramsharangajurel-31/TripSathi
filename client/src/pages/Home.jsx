@@ -1,11 +1,13 @@
 import { useState } from "react";
 
 import AccountBenefits from "../components/common/AccountBenefits";
+import FestivalCalendar from "../components/common/FestivalCalendar";
 import Reveal from "../components/common/Reveal";
 import BudgetMatches from "../components/home/BudgetMatches";
 import HeroSection from "../components/home/HeroSection";
 import TravelEssentials from "../components/home/TravelEssentials";
 import SampleItineraries from "../components/home/SampleItineraries";
+import TripTemplates from "../components/common/TripTemplates";
 import TripTypes from "../components/home/TripTypes";
 import SeasonalPicks from "../components/home/SeasonalPicks";
 import PopularDestinations from "../components/home/PopularDestinations";
@@ -66,6 +68,14 @@ export default function Home() {
         <SeasonalPicks />
       </Reveal>
       <Reveal>
+        <section className="section">
+          <div className="container">
+            <FestivalCalendar planPath="/plan" />
+          </div>
+        </section>
+      </Reveal>
+      <Reveal>
+        <TripTemplates target="/plan" />
         <TripTypes />
       </Reveal>
       <Reveal>

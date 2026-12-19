@@ -16,6 +16,9 @@ const TravelGuide = lazy(() => import("../pages/TravelGuide"));
 const PlanTrip = lazy(() => import("../pages/PlanTrip"));
 const SharedTrip = lazy(() => import("../pages/SharedTrip"));
 const Login = lazy(() => import("../pages/Login"));
+const ForgotPassword = lazy(() => import("../pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("../pages/ResetPassword"));
+const VerifyEmail = lazy(() => import("../pages/VerifyEmail"));
 const Register = lazy(() => import("../pages/Register"));
 
 const DashboardLayout = lazy(() => import("../layouts/DashboardLayout"));
@@ -59,11 +62,14 @@ export default function AppRoutes() {
           <Route path="travel-guide" element={<TravelGuide />} />
           <Route path="plan" element={<PlanTrip />} />
           <Route path="shared/:token" element={<SharedTrip />} />
+          <Route path="reset-password" element={<ResetPassword />} />
+          <Route path="verify-email" element={<VerifyEmail />} />
 
           {/* Only for signed-out visitors; signed-in users are redirected */}
           <Route element={<GuestRoute />}>
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
+            <Route path="forgot-password" element={<ForgotPassword />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

@@ -7,6 +7,7 @@ import { toApiError } from "../services/api";
 import { createTripRequest, previewTripRequest } from "../services/tripsApi";
 import { STORAGE_KEYS } from "../data/demoUsers";
 import { DEFAULT_PREFERENCES } from "../data/tripOptions";
+import { getTemplate, templateValues } from "../data/tripTemplates";
 import { toTripBody } from "../utils/tripPayload";
 import { DESCRIPTION_MAX, STEP_VALIDATORS } from "../utils/tripValidation";
 
@@ -57,6 +58,18 @@ function sanitizeValues(raw) {
 //  2. otherwise a saved draft is restored
 //  3. otherwise an empty form
 function computeInitialState(draft, params) {
+  // A ready-made trip: its answers fill the form, an old draft is ignored.
+  const template = params.template ? getTemplate(params.template) : null;
+  if (template) {
+    return {
+      values: { ...createDefaultValues(), ...templateValues(template), preferences: { ...DEFAULT_PREFERENCES, ...template.preferences } },
+      step: 0,
+      restored: false,
+      prefilledFromSearch: false,
+      templateTitle: template.title,
+    };
+  }
+
   if (params.q || params.destination) {
     const values = createDefaultValues();
 
@@ -101,11 +114,12 @@ function computeInitialState(draft, params) {
 /**
  * State and actions of the trip wizard.
  *
- * params  { q, destination }: values read from the URL by the page
+ * params  { q, destination, template }: values read from the URL by the page
  *
  * Returns
  *  values, errors, stepIndex, isLastStep
  *  restored             true while the "draft restored" notice should show
+ *  templateTitle        the ready-made trip the form started from ("" if none), until the first change
  *  prefilledFromSearch  true while the description came from the home search
  *  returnToReview       true after "Edit" on the review screen: Next then
  *                       goes straight back to the review
@@ -116,6 +130,7 @@ function computeInitialState(draft, params) {
  *  next()               validates the current step, then moves on
  *  back()
  *  goToStep(index, { fromReview })
+ *  applyAi(form)        fills the form from what the assistant understood
  *  startOver()          discards the draft and resets the form
  *  submit()             validates every step, then the SERVER builds and
  *                       saves the trip. Returns a promise of { ok, trip }
@@ -147,6 +162,7 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
   const [prefilledFromSearch, setPrefilledFromSearch] = useState(
     initial.prefilledFromSearch
   );
+  const [templateTitle, setTemplateTitle] = useState(initial.templateTitle || "");
   const [returnToReview, setReturnToReview] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
@@ -164,6 +180,7 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
   const onChange = useCallback((changes) => {
     dirtyRef.current = true;
     setRestored(false);
+    setTemplateTitle("");
     setValues((previous) => ({ ...previous, ...changes }));
 
     setErrors((previous) => {
@@ -216,6 +233,24 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
     setReturnToReview(fromReview);
     setStepIndex(index);
   }, []);
+
+  // The assistant read the traveler's own words: put its answers in the form, then show the first step to review.
+  const applyAi = useCallback(
+    (form) => {
+      const changes = {};
+      for (const key of ["startingLocation", "destinationIds", "departureDate", "returnDate", "budgetCategory", "interests"]) {
+        if (form[key] !== undefined) changes[key] = form[key];
+      }
+      if (form.adults !== undefined) changes.adults = form.adults;
+      if (form.children !== undefined) changes.children = form.children;
+      if (form.budgetTotal !== undefined) changes.budgetTotal = String(form.budgetTotal);
+      if (form.preferences) changes.preferences = { ...values.preferences, ...form.preferences };
+      onChange(changes);
+      setReturnToReview(false);
+      setStepIndex(0);
+    },
+    [onChange, values.preferences]
+  );
 
   const startOver = useCallback(() => {
     clearDraft();
@@ -284,6 +319,7 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
     stepIndex,
     isLastStep: stepIndex === LAST_STEP,
     restored,
+    templateTitle,
     prefilledFromSearch,
     returnToReview,
     attempt,
@@ -293,6 +329,7 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
     next,
     back,
     goToStep,
+    applyAi,
     startOver,
     submit,
   };

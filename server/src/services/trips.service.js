@@ -10,10 +10,12 @@ import { INTENSITY_RULE_TEXT, compareTrips as comparePlans } from "./planner/com
 import { getTripCosts } from "./planner/costs.js";
 import { todayISO } from "./planner/dates.js";
 import { PLANNER_VERSION, PlanningError, generateTrip } from "./planner/generator.js";
+import { optimizeTrip } from "./planner/optimizer.js";
 import { ESTIMATE_DISCLAIMER } from "./planner/options.js";
 import { WHAT_IF_DISCLAIMER, getScenarioDefaults, simulateTrip as runSimulation } from "./planner/whatIf.js";
 import { notifyBudgetStatus, notifyTripCreated, notifyWhatIfCopy } from "./notifications.service.js";
 import { EditError, applyEdit, pickEditable } from "./tripEdit.js";
+import { findSharedTripPlain } from "./share.service.js";
 import { planToTripData } from "./tripMapper.js";
 import { COST_SORTS, TRIP_SORTS, buildTripFilter } from "./tripQuery.js";
 import { serializeTripSummary } from "./tripSerializer.js";
@@ -319,8 +321,21 @@ export async function duplicateTrip(user, tripId, { departureDate, title }) {
   await assertRoomForTrip(user._id);
 
   const original = await findOwnedTrip(user._id, tripId);
-  const plain = original.toObject();
+  return createCopy(user, original.toObject(), { departureDate, title }, { shared: false });
+}
 
+/**
+ * "Copy this trip" from a share link: the visitor (signed in) gets their own
+ * copy on new dates. The owner's private notes and description are not copied.
+ */
+export async function copySharedTrip(user, token, { departureDate, title }) {
+  await assertRoomForTrip(user._id);
+
+  const plain = await findSharedTripPlain(token);
+  return createCopy(user, plain, { departureDate, title }, { shared: true });
+}
+
+async function createCopy(user, plain, { departureDate, title }, { shared }) {
   if (departureDate < todayISO()) {
     throw badRequest("Choose a departure date that is today or later.", [{ field: "departureDate", message: "The date is in the past." }], "DATE_IN_PAST");
   }
@@ -336,11 +351,12 @@ export async function duplicateTrip(user, tripId, { departureDate, title }) {
   const plan = {
     ...plain,
     ...moved,
+    ...(shared ? { notes: "", description: "" } : {}),
     warnings: [
       ...(plain.warnings ?? []),
       {
         code: "COPIED_TRIP",
-        message: `Copied from "${plain.title}" with new dates. Weather, seasons and opening days may differ, so check them again.`,
+        message: `Copied from ${shared ? "a shared trip, " : ""}"${plain.title}" with new dates. Weather, seasons and opening days may differ, so check them again.`,
       },
     ],
   };
@@ -357,6 +373,12 @@ export async function duplicateTrip(user, tripId, { departureDate, title }) {
  * Suggestions for a trip, plus the active attractions of its destinations
  * (plain listings from the database).
  */
+/** The best stay, transport and pace for the trip's budget. Reads only; nothing is saved. */
+export async function getTripOptimization(userId, tripId) {
+  const trip = await findOwnedTrip(userId, tripId);
+  return optimizeTrip(await loadCatalog(), trip.toObject());
+}
+
 export async function getTripAlternatives(userId, tripId) {
   const trip = await findOwnedTrip(userId, tripId);
   const plain = trip.toObject();

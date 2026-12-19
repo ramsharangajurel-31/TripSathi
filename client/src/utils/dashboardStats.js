@@ -38,3 +38,17 @@ export function pickNextTrip(trips = [], today, diffInDays) {
     ? { trip, state: "ongoing", days: diffInDays(trip.departureDate, today) + 1 }
     : { trip, state: "upcoming", days: diffInDays(today, trip.departureDate) };
 }
+
+/** How many different places the trips visit in each province: Map of province key to number. */
+export function getProvinceCounts(trips = [], destinations = []) {
+  const byId = new Map(destinations.map((destination) => [destination.id, destination]));
+  const seen = new Map(PROVINCES.map((key) => [key, new Set()]));
+
+  for (const trip of trips) {
+    for (const id of trip.destinationIds || []) {
+      const key = provinceKey(byId.get(id)?.province);
+      if (key) seen.get(key).add(id);
+    }
+  }
+  return new Map([...seen].map(([key, ids]) => [key, ids.size]));
+}

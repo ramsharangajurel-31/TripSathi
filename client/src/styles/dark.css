@@ -1,0 +1,163 @@
+/* ==========================================================================
+   TripSathi – Dark mode
+   Switched by <html data-theme="dark"> (see utils/theme.js). Most of the site
+   uses the colour tokens, so overriding them here is enough; the rules at the
+   end fix the few places that use fixed light colours.
+   ========================================================================== */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  color: var(--color-text-secondary);
+  font-size: 1.15rem;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.theme-toggle:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+.theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.theme-toggle--row {
+  width: auto;
+  margin: var(--space-2) 0;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #0d9488;
+  --color-primary-hover: #0f766e;
+  --color-primary-active: #115e59;
+  --color-primary-light: #134e4a;
+  --color-primary-soft: #0f2f31;
+
+  --color-heading: #f1f5f9;
+  --color-accent-soft: #3a2c0c;
+
+  --color-bg: #0b141c;
+  --color-surface: #121e29;
+  --color-surface-muted: #182735;
+  --color-border: #263a4b;
+  --color-border-strong: #35506a;
+
+  --color-text: #e6edf3;
+  --color-text-secondary: #a3b6c6;
+  --color-text-muted: #7f94a6;
+
+  --color-success: #4ade80;
+  --color-success-soft: #0f3320;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #3a2c0c;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-soft: #3b1519;
+  --color-info: #38bdf8;
+  --color-info-soft: #0c2f45;
+
+  --chart-3: #94a3b8;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.4);
+}
+
+/* ---------- Fixed light colours that the tokens do not reach ---------- */
+html[data-theme="dark"] .badge--neutral {
+  color: #cbd5e1;
+  background-color: #1f3144;
+}
+html[data-theme="dark"] .alert--info {
+  color: #7dd3fc;
+  border-color: #155e75;
+}
+html[data-theme="dark"] .alert--success {
+  color: #86efac;
+  border-color: #166534;
+}
+html[data-theme="dark"] .alert--warning {
+  color: #fcd34d;
+  border-color: #92400e;
+}
+html[data-theme="dark"] .alert--danger {
+  color: #fca5a5;
+  border-color: #991b1b;
+}
+html[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #172635 25%, #1f3347 37%, #172635 63%);
+  background-size: 400% 100%;
+}
+html[data-theme="dark"] .datatable .table tbody tr:hover {
+  background: var(--color-surface-muted);
+}
+html[data-theme="dark"] .stat-card__icon--teal { color: #5eead4; background: #134e4a; }
+html[data-theme="dark"] .stat-card__icon--blue { color: #93c5fd; background: #1e3a5f; }
+html[data-theme="dark"] .stat-card__icon--amber { color: #fcd34d; background: #3a2c0c; }
+html[data-theme="dark"] .stat-card__icon--violet { color: #c4b5fd; background: #2e2257; }
+html[data-theme="dark"] .stat-card__icon--rose { color: #fda4af; background: #4c1d2a; }
+html[data-theme="dark"] .verify-banner {
+  background: #3a2c0c;
+}
+html[data-theme="dark"] .get-ready__bar,
+html[data-theme="dark"] .season-now__media,
+html[data-theme="dark"] .template-card__media,
+html[data-theme="dark"] .badge-tile__icon {
+  background: #1f3144;
+}
+html[data-theme="dark"] .get-ready__row {
+  border-bottom-color: var(--color-border);
+}
+html[data-theme="dark"] .journey-tile {
+  color: #7f94a6;
+  background: #182735;
+}
+html[data-theme="dark"] .badge-tile {
+  border-color: var(--color-border-strong);
+}
+html[data-theme="dark"] .badge-tile--earned {
+  background: #0f3320;
+}
+html[data-theme="dark"] .spending__totals > div {
+  background: var(--color-surface-muted);
+}
+
+/* Maps and photos: keep the map tiles from glaring against a dark page. */
+html[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.05);
+}
+html[data-theme="dark"] img {
+  opacity: 0.94;
+}
+
+/* Printing is always light. */
+@media print {
+  html[data-theme="dark"] {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-border: #e2e8f0;
+    --color-text: #000000;
+    --color-text-secondary: #334155;
+    --color-heading: #0b2538;
+  }
+}
+
+/* Translucent white bars become translucent dark. */
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .dashboard-topbar {
+  background-color: rgba(18, 30, 41, 0.94);
+}
+html[data-theme="dark"] .favorite-btn {
+  background: rgba(18, 30, 41, 0.92);
+}

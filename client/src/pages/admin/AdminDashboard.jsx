@@ -5,9 +5,12 @@ import PageHeader from "../../components/common/PageHeader";
 import ErrorState from "../../components/common/ErrorState";
 import SkeletonLoader from "../../components/common/SkeletonLoader";
 import AdminChart from "../../components/admin/AdminChart";
+import AdminHero from "../../components/admin/AdminHero";
+import CatalogHealth from "../../components/admin/CatalogHealth";
 import AdminStats from "../../components/admin/AdminStats";
 import RecentActivity from "../../components/admin/RecentActivity";
 import RecentUsers from "../../components/admin/RecentUsers";
+import useAuth from "../../hooks/useAuth";
 import useServerQuery from "../../hooks/useServerQuery";
 import usePageTitle from "../../hooks/usePageTitle";
 import { fetchOverview } from "../../services/adminApi";
@@ -29,6 +32,7 @@ const hiddenHint = (group) => (group.inactive > 0 ? `${group.inactive} hidden` :
 export default function AdminDashboard() {
   usePageTitle("Admin overview");
 
+  const { user } = useAuth();
   const { data, loading, error, reload } = useServerQuery("admin-overview", (signal) => fetchOverview(signal));
 
   const charts = useMemo(() => {
@@ -61,6 +65,8 @@ export default function AdminDashboard() {
           "administrator",
           "administrators"
         )}`,
+        trend: data.thisMonth?.users > 0 ? `+${data.thisMonth.users} this month` : undefined,
+        tone: "blue",
         icon: <FiUsers />,
         to: ADMIN_PATHS.users,
       },
@@ -69,6 +75,7 @@ export default function AdminDashboard() {
         label: "Destinations",
         value: counts.destinations.total,
         hint: hiddenHint(counts.destinations),
+        tone: "teal",
         icon: <FiMapPin />,
         to: ADMIN_PATHS.destinations,
       },
@@ -77,6 +84,7 @@ export default function AdminDashboard() {
         label: "Attractions",
         value: counts.attractions.total,
         hint: hiddenHint(counts.attractions),
+        tone: "amber",
         icon: <FiFlag />,
         to: ADMIN_PATHS.attractions,
       },
@@ -85,6 +93,7 @@ export default function AdminDashboard() {
         label: "Activities",
         value: counts.activities.total,
         hint: hiddenHint(counts.activities),
+        tone: "violet",
         icon: <FiActivity />,
         to: ADMIN_PATHS.activities,
       },
@@ -92,7 +101,9 @@ export default function AdminDashboard() {
         id: "itineraries",
         label: "Itineraries created",
         value: counts.trips,
+        trend: data.thisMonth?.trips > 0 ? `+${data.thisMonth.trips} this month` : undefined,
         hint: `${counts.savedTrips} saved`,
+        tone: "rose",
         icon: <FiMap />,
       },
     ];
@@ -102,6 +113,17 @@ export default function AdminDashboard() {
     <>
       <PageHeader title="Administration overview" subtitle="System statistics, charts and recent activity." />
 
+      {data && (
+        <AdminHero
+          name={user.fullName.trim().split(/\s+/)[0]}
+          summary={`${plural(data.counts.users, "user", "users")}, ${plural(data.counts.trips, "itinerary", "itineraries")} and ${plural(
+            data.counts.destinations.total,
+            "destination",
+            "destinations"
+          )} in the catalog.`}
+        />
+      )}
+
       {showLoading ? (
         <SkeletonLoader variant="list" rows={5} />
       ) : showError ? (
@@ -109,6 +131,12 @@ export default function AdminDashboard() {
       ) : (
         <>
           <AdminStats stats={stats} />
+
+          {data.health && (
+            <div className="admin-section">
+              <CatalogHealth health={data.health} />
+            </div>
+          )}
 
           <div className="admin-grid">
             <AdminChart

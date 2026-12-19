@@ -881,6 +881,94 @@
       "description": "The reclining Vishnu in a pool of water.",
       "entryFee": null,
       "lookup": "Budhanilkantha Temple"
+    },
+    {
+      "destination": "changu-narayan",
+      "name": "Changu Village",
+      "type": "Cultural",
+      "description": "A hilltop Newar village around the temple, with old brick houses and narrow lanes.",
+      "entryFee": null,
+      "lookup": "Changu Village"
+    },
+    {
+      "destination": "namobuddha",
+      "name": "Namobuddha Hiking Trail",
+      "type": "Trail / trek",
+      "description": "A walking route between Namobuddha and nearby villages and viewpoints.",
+      "entryFee": null,
+      "lookup": "Namobuddha Hiking Trail"
+    },
+    {
+      "destination": "dhulikhel",
+      "name": "Dhulikhel to Namobuddha Hike",
+      "type": "Trail / trek",
+      "description": "A popular day hike from Dhulikhel to the Namobuddha stupa through villages and forest.",
+      "entryFee": null,
+      "lookup": "Dhulikhel to Namobuddha Hike"
+    },
+    {
+      "destination": "nuwakot",
+      "name": "Devighat",
+      "type": "Religious site",
+      "description": "A holy meeting of two rivers with temples and a hydropower dam nearby.",
+      "entryFee": null,
+      "lookup": "Devighat"
+    },
+    {
+      "destination": "gosaikunda",
+      "name": "Saraswati and Bhairav Kunda",
+      "type": "Nature",
+      "description": "Two smaller lakes on the trail close to Gosaikunda.",
+      "entryFee": null,
+      "lookup": "Saraswati and Bhairav Kunda"
+    },
+    {
+      "destination": "rolwaling",
+      "name": "Tashi Laptsa Pass",
+      "type": "Trail / trek",
+      "description": "A high pass that links the Rolwaling valley with the Khumbu region; it needs experience and a guide.",
+      "entryFee": null,
+      "lookup": "Tashi Laptsa Pass"
+    },
+    {
+      "destination": "kalinchowk",
+      "name": "Kalinchowk Cable Car",
+      "type": "Other",
+      "description": "A cable car that carries visitors from Kuri village up to the Kalinchowk Bhagawati temple area.",
+      "entryFee": null,
+      "lookup": "Kalinchowk Cable Car"
+    },
+    {
+      "destination": "langtang",
+      "name": "Langtang Village",
+      "type": "Cultural",
+      "description": "The main village of the Langtang valley, rebuilt after the 2015 earthquake.",
+      "entryFee": null,
+      "lookup": "Langtang Village"
+    },
+    {
+      "destination": "helambu",
+      "name": "Melamchi Bazaar",
+      "type": "Cultural",
+      "description": "The market town at the foot of the Helambu region.",
+      "entryFee": null,
+      "lookup": "Melamchi Bazaar"
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Taumadhi Square",
+      "type": "Historical site",
+      "description": "A square in Bhaktapur dominated by the tall Nyatapola temple.",
+      "entryFee": null,
+      "lookup": "Taumadhi Square"
+    },
+    {
+      "destination": "bhaktapur",
+      "name": "Peacock Window, Pujari Math",
+      "type": "Historical site",
+      "description": "A famous carved wooden window in an old monastery building in Bhaktapur.",
+      "entryFee": null,
+      "lookup": "Peacock Window, Pujari Math"
     }
   ]
 }

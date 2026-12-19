@@ -1178,7 +1178,7 @@
   "daman": {
     "latitude": 27.68942,
     "longitude": 85.11176,
-    "matched": "Dum\u0101n, Thaha-12, Thaha, Makwanpur, Bagamati Province, Nepal",
+    "matched": "Dumān, Thaha-12, Thaha, Makwanpur, Bagamati Province, Nepal",
     "sourceUrl": "https://www.openstreetmap.org/node/3497165162",
     "approved": false,
     "from": "OpenStreetMap search"
@@ -1258,7 +1258,7 @@
   "tsum-valley/rachen-gompa": {
     "latitude": 28.51044,
     "longitude": 85.08186,
-    "matched": "Rachen gompa, Tsum Valley Path, Bursi, Chum Nubri-07, Chhok\u0101ng, Chum Nubri, Gorkha, Gandaki Province, Nepal",
+    "matched": "Rachen gompa, Tsum Valley Path, Bursi, Chum Nubri-07, Chhokāng, Chum Nubri, Gorkha, Gandaki Province, Nepal",
     "sourceUrl": "https://www.openstreetmap.org/node/3490311054",
     "approved": true,
     "from": "OpenStreetMap search"
@@ -1354,7 +1354,7 @@
   "ridi": {
     "latitude": 27.93693,
     "longitude": 83.43662,
-    "matched": "Ridi B\u0101z\u0101r, Ruru, Gulmi, Lumbini Province, Nepal",
+    "matched": "Ridi Bāzār, Ruru, Gulmi, Lumbini Province, Nepal",
     "sourceUrl": "https://www.openstreetmap.org/node/5674461654",
     "approved": true,
     "from": "OpenStreetMap search"
@@ -1462,5 +1462,12 @@
     "sourceUrl": "https://www.openstreetmap.org/way/840476134",
     "approved": true,
     "from": "OpenStreetMap search"
+  },
+  "nuwakot/devighat": {
+    "latitude": 27.85941,
+    "longitude": 85.10768,
+    "approved": true,
+    "matched": "Devighat",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q85756623"
   }
 }

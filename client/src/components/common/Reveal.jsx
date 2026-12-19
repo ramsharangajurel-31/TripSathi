@@ -1,40 +1,32 @@
-import { useEffect, useRef, useState } from "react";
-
-import classNames from "../../utils/classNames";
+import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Fades its content in the first time it scrolls into view.
- * Content is never hidden for people who prefer reduced motion, for printing,
- * or in browsers without IntersectionObserver (see .reveal in polish.css).
+ * Fades its content in and lifts it a little the first time it scrolls into
+ * view (Framer Motion). People who prefer reduced motion get the content
+ * straight away, and printing always shows everything (see polish.css).
  *
  * Props
- *  as         wrapper element (default "div")
+ *  as         wrapper tag (default "div")
  *  className  extra class
  */
-export default function Reveal({ as: Component = "div", className, children }) {
-  const ref = useRef(null);
-  const supported = typeof IntersectionObserver !== "undefined";
-  const [visible, setVisible] = useState(!supported);
+export default function Reveal({ as = "div", className, children }) {
+  const reduceMotion = useReducedMotion();
+  const Tag = motion[as] ?? motion.div;
 
-  useEffect(() => {
-    if (!supported || !ref.current) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [supported]);
+  if (reduceMotion) {
+    const Plain = as;
+    return <Plain className={className}>{children}</Plain>;
+  }
 
   return (
-    <Component ref={ref} className={classNames("reveal", visible && "is-visible", className)}>
+    <Tag
+      className={`reveal-motion${className ? ` ${className}` : ""}`}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
       {children}
-    </Component>
+    </Tag>
   );
 }

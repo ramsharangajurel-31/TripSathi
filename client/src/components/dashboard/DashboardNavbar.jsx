@@ -3,6 +3,7 @@ import { FiBell, FiMenu } from "react-icons/fi";
 
 import Logo from "../common/Logo";
 import UserMenu from "../common/UserMenu";
+import ThemeToggle from "../common/ThemeToggle";
 import useAuth from "../../hooks/useAuth";
 import useLogout from "../../hooks/useLogout";
 import useNotifications from "../../hooks/useNotifications";
@@ -43,6 +44,7 @@ export default function DashboardNavbar({ menuOpen, onMenuClick, menuButtonRef }
       </div>
 
       <div className="dashboard-topbar__right">
+        <ThemeToggle />
         <Link
           to={DASHBOARD_PATHS.notifications}
           className="dashboard-topbar__icon-btn"

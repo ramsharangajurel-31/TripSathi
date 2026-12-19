@@ -207,6 +207,15 @@ export default function AuthProvider({ children }) {
     [user]
   );
 
+  // Re-reads the signed-in user (after the email is verified, say).
+  const refreshUser = useCallback(async () => {
+    try {
+      setUser(await fetchCurrentUser());
+    } catch {
+      /* keep the current user */
+    }
+  }, []);
+
   const value = useMemo(
     () => ({
       user: effectiveUser,
@@ -219,8 +228,9 @@ export default function AuthProvider({ children }) {
       updateProfile,
       savePreferences,
       changePassword,
+      refreshUser,
     }),
-    [effectiveUser, loading, login, register, logout, updateProfile, savePreferences, changePassword]
+    [effectiveUser, loading, login, register, logout, updateProfile, savePreferences, changePassword, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

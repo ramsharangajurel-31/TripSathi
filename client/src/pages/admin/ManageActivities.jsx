@@ -24,6 +24,8 @@ import DataTable from "../../components/admin/DataTable";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { useAdminActivities, useAdminDestinations } from "../../hooks/useAdminCatalog";
+import { describeError, setActivityStatusRequest } from "../../services/adminApi";
+import { runBatch } from "../../utils/runBatch";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ACTIVITY_INTENSITIES, ACTIVITY_SLOTS } from "../../data/activities";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
@@ -294,6 +296,31 @@ export default function ManageActivities() {
     },
   ];
 
+
+  // Hide or show many rows at once (a few requests at a time, then one reload).
+  const runStatus = async (rows, status) => {
+    const { done, failed } = await runBatch(rows, (row) => setActivityStatusRequest(row.id, status));
+    reload();
+    if (done > 0) toast.success(`${done} ${status === "inactive" ? "hidden from travelers" : "visible to travelers again"}.`);
+    if (failed.length > 0) toast.error(`${failed.length} could not be changed: ${describeError(failed[0].error)}`);
+  };
+
+  const bulkActions = [
+    { id: "hide", label: "Hide", onRun: (rows) => runStatus(rows, "inactive") },
+    { id: "show", label: "Show", onRun: (rows) => runStatus(rows, "active") },
+  ];
+
+  const exportColumns = [
+    { label: "Name", value: (row) => row.name },
+    { label: "Destination", value: (row) => row.destinationName },
+    { label: "Type", value: (row) => row.category },
+    { label: "Difficulty", value: (row) => row.intensity },
+    { label: "Duration (hours)", value: (row) => row.durationHours },
+    { label: "Cost per person (NPR)", value: (row) => row.costPerPerson },
+    { label: "Best time", value: (row) => row.bestTime },
+    { label: "Visible", value: (row) => (row.status === "active" ? "yes" : "no") },
+  ];
+
   const showLoading = (loading && activities.length === 0) || (loadingDestinations && destinations.length === 0);
   const showError = Boolean(error) && activities.length === 0;
 
@@ -337,6 +364,9 @@ export default function ManageActivities() {
             searchLabel="Search activities"
             searchPlaceholder="Search by name, destination or type"
             filters={filters}
+            bulkActions={bulkActions}
+            exportFile="activities"
+            exportColumns={exportColumns}
             initialSort={{ key: "name", direction: "asc" }}
             pageSize={10}
             itemLabel="activities"

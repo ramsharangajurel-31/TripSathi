@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { FiArrowLeft, FiBookmark, FiInfo, FiLogIn, FiUserPlus } from "react-icons/fi";
 
+import TripTemplates from "../components/common/TripTemplates";
 import AccountBenefits from "../components/common/AccountBenefits";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -46,6 +47,7 @@ export default function PlanTrip() {
   const [initialParams] = useState(() => ({
     q: searchParams.get("q") || "",
     destination: searchParams.get("destination") || "",
+    template: searchParams.get("template") || "",
   }));
   const [result, setResult] = useState(null); // { plan, values }
   const [saving, setSaving] = useState(false);
@@ -55,7 +57,7 @@ export default function PlanTrip() {
   const finishStarted = useRef(false);
 
   useEffect(() => {
-    if (searchParams.has("q") || searchParams.has("destination") || searchParams.has("finish")) {
+    if (searchParams.has("q") || searchParams.has("destination") || searchParams.has("template") || searchParams.has("finish")) {
       setSearchParams({}, { replace: true });
     }
   }, [searchParams, setSearchParams]);
@@ -191,6 +193,8 @@ export default function PlanTrip() {
           )}
         </p>
       </header>
+
+      <TripTemplates target="/plan" compact />
 
       <TripForm initialParams={initialParams} guest onGuestPlan={(plan, values) => setResult({ plan, values })} />
     </div>

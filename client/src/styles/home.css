@@ -126,7 +126,7 @@
 .trip-search {
   padding: var(--space-6);
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
@@ -239,8 +239,8 @@
   padding: 2px var(--space-3);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
-  background-color: var(--color-white);
+  color: var(--color-heading);
+  background-color: var(--color-surface);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-sm);
 }
@@ -414,7 +414,7 @@
   position: relative;
   padding: var(--space-6);
   text-align: left;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
@@ -465,7 +465,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-6);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   transition: border-color var(--transition-base),
@@ -671,7 +671,7 @@
 .faq__question {
   padding: var(--space-4) var(--space-5);
   font-weight: var(--font-weight-semibold, 600);
-  color: var(--color-navy);
+  color: var(--color-heading);
   cursor: pointer;
 }
 
@@ -743,7 +743,7 @@
 
 /* ---------- Account benefits ---------- */
 .benefits {
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .benefits__grid {

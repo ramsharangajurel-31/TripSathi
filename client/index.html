@@ -8,6 +8,17 @@
       content="TripSathi – Your Intelligent Travel Companion. Plan personalized, budget-optimized travel itineraries across Nepal."
     />
     <meta name="theme-color" content="#0F766E" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the theme before the page paints so it never flashes the wrong colours.
+      (function () {
+        try {
+          var saved = localStorage.getItem("tripsathi-theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TripSathi" />
     <meta property="og:title" content="TripSathi – Your Intelligent Travel Companion" />

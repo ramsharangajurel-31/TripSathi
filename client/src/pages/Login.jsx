@@ -152,6 +152,10 @@ export default function Login() {
           error={errors.password}
         />
 
+        <p className="auth__forgot">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+
         <Button type="submit" size="lg" block loading={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>

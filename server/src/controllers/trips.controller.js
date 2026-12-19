@@ -56,6 +56,10 @@ export const saveSimulation = asyncHandler(async (req, res) => {
   sendSuccess(res, serializeTrip(trip), { status: 201 });
 });
 
+export const getOptimization = asyncHandler(async (req, res) => {
+  sendSuccess(res, await tripsService.getTripOptimization(req.user._id, req.valid.params.id));
+});
+
 export const getAlternatives = asyncHandler(async (req, res) => {
   sendSuccess(res, await tripsService.getTripAlternatives(req.user._id, req.valid.params.id));
 });
@@ -107,6 +111,11 @@ export const stopShare = asyncHandler(async (req, res) => {
 
 export const getSharedTrip = asyncHandler(async (req, res) => {
   sendSuccess(res, await share.getSharedTrip(req.valid.params.token));
+});
+
+export const copySharedTrip = asyncHandler(async (req, res) => {
+  const trip = await tripsService.copySharedTrip(req.user, req.valid.params.token, req.valid.body);
+  sendSuccess(res, serializeTrip(trip), { status: 201 });
 });
 
 export const getExpenses = asyncHandler(async (req, res) => {

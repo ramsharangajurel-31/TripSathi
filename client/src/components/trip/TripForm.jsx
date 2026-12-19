@@ -17,6 +17,8 @@ import PreferencesStep from "./PreferencesStep";
 import ReviewStep from "./ReviewStep";
 import TripProgress from "./TripProgress";
 import useTripForm from "../../hooks/useTripForm";
+import useAiEnabled from "../../hooks/useAiEnabled";
+import AiDescribeTrip from "./AiDescribeTrip";
 import { tripPath } from "../../data/dashboardData";
 
 // Order matches STEP_VALIDATORS in utils/tripValidation.js and the step
@@ -44,6 +46,7 @@ const STEPS = [
 export default function TripForm({ initialParams, guest = false, onGuestPlan }) {
   const navigate = useNavigate();
   const form = useTripForm(initialParams, { guest });
+  const aiEnabled = useAiEnabled();
   const panelRef = useRef(null);
   const previousStep = useRef(form.stepIndex);
 
@@ -114,6 +117,17 @@ export default function TripForm({ initialParams, guest = false, onGuestPlan }) 
         currentStep={form.stepIndex}
         onStepClick={(index) => form.goToStep(index)}
       />
+
+      {aiEnabled && form.stepIndex === 0 && <AiDescribeTrip onApply={form.applyAi} />}
+
+      {form.templateTitle && (
+        <div className="alert alert--info wizard__notice" role="status">
+          <FiInfo className="alert__icon" size={18} aria-hidden="true" />
+          <span>
+            Started from the “{form.templateTitle}” idea. Change the places, dates, group or budget however you like.
+          </span>
+        </div>
+      )}
 
       {form.restored && (
         <div className="alert alert--info wizard__notice" role="status">

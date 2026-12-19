@@ -375,6 +375,14 @@
       "type": "Religious site",
       "description": "A complex of five small temples.",
       "entryFee": null
+    },
+    {
+      "destination": "rara-lake",
+      "name": "Chuchemara Hill",
+      "type": "Viewpoint",
+      "description": "A hill above Rara Lake that gives a wide view of the lake and the forest.",
+      "entryFee": null,
+      "lookup": "Chuchemara Hill"
     }
   ]
 }

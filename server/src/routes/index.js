@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { createAuthLimiters } from "../middleware/authRateLimiters.js";
 import activityRoutes from "./activities.routes.js";
+import { createAiRouter } from "./ai.routes.js";
 import adminRoutes from "./admin.routes.js";
 import attractionRoutes from "./attractions.routes.js";
 import { createAuthRouter } from "./auth.routes.js";
@@ -27,6 +28,7 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/auth", createAuthRouter(limiters));
   router.use("/users", createUsersRouter(limiters));
   router.use("/trips", createTripsRouter(limiters));
+  router.use("/ai", createAiRouter(limiters));
   router.use("/plan", createPlanRouter(limiters));
   router.use("/shared", createSharedRouter(limiters));
   router.use("/notifications", notificationRoutes);

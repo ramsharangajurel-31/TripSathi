@@ -14,10 +14,10 @@
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.01em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .logo:hover {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .logo__mark {
@@ -110,7 +110,7 @@
   justify-content: center;
   width: var(--control-height);
   height: var(--control-height);
-  color: var(--color-navy);
+  color: var(--color-heading);
   border-radius: var(--radius-md);
   transition: background-color var(--transition-fast);
 }
@@ -148,7 +148,7 @@
     max-height: calc(100vh - var(--navbar-height));
     padding: var(--space-4) var(--container-padding) var(--space-6);
     overflow-y: auto;
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     animation: fadeIn var(--transition-base);
@@ -279,7 +279,7 @@
   color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   transition: border-color var(--transition-fast),
     background-color var(--transition-fast);
 }
@@ -319,7 +319,7 @@
   z-index: var(--z-dropdown);
   width: 260px;
   padding: var(--space-2);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -334,7 +334,7 @@
 .user-menu__header-name {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
   overflow-wrap: anywhere;
 }
 .user-menu__header-email {

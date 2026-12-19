@@ -20,3 +20,15 @@ export const updateProfileRequest = async (changes) =>
 
 export const changePasswordRequest = async (currentPassword, newPassword) =>
   (await api.patch("/users/password", { currentPassword, newPassword })).data.data.user;
+
+export const forgotPasswordRequest = async (email) =>
+  (await api.post("/auth/forgot-password", { email })).data.data;
+
+export const resetPasswordRequest = async (token, password) =>
+  (await api.post("/auth/reset-password", { token, password })).data.data;
+
+export const verifyEmailRequest = async (token) =>
+  (await api.post("/auth/verify-email", { token })).data.data;
+
+export const resendVerificationRequest = async () =>
+  (await api.post("/auth/resend-verification")).data.data;

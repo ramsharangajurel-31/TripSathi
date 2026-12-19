@@ -6,6 +6,7 @@ import {
   deleteTrip,
   duplicateTrip,
   getAlternatives,
+  getOptimization,
   getChecklist,
   getExpenses,
   getShare,
@@ -65,6 +66,7 @@ export function createTripsRouter(limiters) {
   router.delete("/:id", validate({ params: tripIdParams }), deleteTrip);
 
   router.get("/:id/alternatives", limiters.planning, validate({ params: tripIdParams }), getAlternatives);
+  router.get("/:id/optimize", limiters.planning, validate({ params: tripIdParams }), getOptimization);
   router.post("/:id/simulate", limiters.planning, validate({ params: tripIdParams, body: scenarioBody }), simulate);
   router.post(
     "/:id/simulate/save",

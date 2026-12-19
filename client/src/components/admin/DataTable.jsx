@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiArrowDown, FiArrowUp, FiSearch } from "react-icons/fi";
+import { FiArrowDown, FiArrowUp, FiDownload, FiSearch } from "react-icons/fi";
 
 import EmptyState from "../common/EmptyState";
 import Button from "../ui/Button";
@@ -7,6 +7,7 @@ import Input from "../ui/Input";
 import Pagination from "../ui/Pagination";
 import Select from "../ui/Select";
 import classNames from "../../utils/classNames";
+import { downloadCsv } from "../../utils/csv";
 
 function compareValues(a, b) {
   const isEmpty = (value) => value === null || value === undefined || value === "";
@@ -38,6 +39,12 @@ function compareValues(a, b) {
  *  searchLabel, searchPlaceholder
  *  filters           [{ id, label, options: [{ value, label }], match(row, value) }]
  *  initialSort       { key, direction: "asc" | "desc" }
+ *  initialFilters    { [filterId]: value } to start with (for example from the address)
+ *  bulkActions       [{ id, label, onRun(rows) }]: adds a checkbox to every row. onRun gets the
+ *                    selected rows and may return a promise; the selection clears afterwards
+ *  exportFile        file name (no extension): adds an "Export CSV" button
+ *  exportColumns     [{ label, value(row) }] the CSV columns; the file holds every
+ *                    row that matches the search and filters, not only this page
  *  pageSize          rows per page (default 8)
  *  itemLabel         plural noun for the pagination summary
  *  emptyState        EmptyState props shown when `rows` is empty
@@ -56,14 +63,20 @@ export default function DataTable({
   searchPlaceholder = "Search",
   filters = [],
   initialSort = null,
+  initialFilters = {},
+  exportFile,
+  exportColumns,
+  bulkActions,
   pageSize = 8,
   itemLabel = "items",
   emptyState = { title: "Nothing here yet" },
 }) {
   const [query, setQuery] = useState("");
-  const [filterValues, setFilterValues] = useState({});
+  const [filterValues, setFilterValues] = useState(initialFilters);
   const [sort, setSort] = useState(initialSort);
   const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   if (rows.length === 0) return <EmptyState {...emptyState} />;
 
@@ -91,6 +104,35 @@ export default function DataTable({
   const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const visible = sorted.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+  const selectedRows = bulkActions ? rows.filter((row) => selected.has(getRowId(row))) : [];
+  const allShownSelected = sorted.length > 0 && sorted.every((row) => selected.has(getRowId(row)));
+
+  const toggleRow = (row) =>
+    setSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(getRowId(row))) next.delete(getRowId(row));
+      else next.add(getRowId(row));
+      return next;
+    });
+
+  // "Select all" picks every row that matches the search and filters, on every page.
+  const toggleAll = () =>
+    setSelected((previous) => {
+      const next = new Set(previous);
+      sorted.forEach((row) => (allShownSelected ? next.delete(getRowId(row)) : next.add(getRowId(row))));
+      return next;
+    });
+
+  const runBulk = async (action) => {
+    setBulkBusy(true);
+    try {
+      await action.onRun(selectedRows);
+      setSelected(new Set());
+    } finally {
+      setBulkBusy(false);
+    }
+  };
 
   const hasActiveFilters = Boolean(text) || Object.values(filterValues).some(Boolean);
 
@@ -179,11 +221,36 @@ export default function DataTable({
             Clear
           </Button>
         )}
+
+        {exportFile && exportColumns && (
+          <Button
+            variant="secondary"
+            leftIcon={<FiDownload />}
+            onClick={() => downloadCsv(exportFile, sorted, exportColumns)}
+            disabled={sorted.length === 0}
+          >
+            Export CSV
+          </Button>
+        )}
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">
         {sorted.length} {itemLabel} shown
       </p>
+
+      {bulkActions && selectedRows.length > 0 && (
+        <div className="datatable__bulk" role="region" aria-label="Actions for the selected rows">
+          <strong>{selectedRows.length} selected</strong>
+          {bulkActions.map((action) => (
+            <Button key={action.id} size="sm" variant="secondary" disabled={bulkBusy} loading={bulkBusy} onClick={() => runBulk(action)}>
+              {action.label}
+            </Button>
+          ))}
+          <Button size="sm" variant="ghost" disabled={bulkBusy} onClick={() => setSelected(new Set())}>
+            Clear selection
+          </Button>
+        </div>
+      )}
 
       {sorted.length === 0 ? (
         <EmptyState
@@ -200,6 +267,16 @@ export default function DataTable({
               <caption className="sr-only">{caption}</caption>
               <thead>
                 <tr>
+                  {bulkActions && (
+                    <th scope="col" className="datatable__check">
+                      <input
+                        type="checkbox"
+                        checked={allShownSelected}
+                        onChange={toggleAll}
+                        aria-label={`Select all ${sorted.length} ${itemLabel} that match`}
+                      />
+                    </th>
+                  )}
                   {columns.map((column) => {
                     const isSorted = sort && sort.key === column.key;
 
@@ -234,6 +311,16 @@ export default function DataTable({
               <tbody>
                 {visible.map((row) => (
                   <tr key={getRowId(row)}>
+                    {bulkActions && (
+                      <td className="datatable__check" data-label="">
+                        <input
+                          type="checkbox"
+                          checked={selected.has(getRowId(row))}
+                          onChange={() => toggleRow(row)}
+                          aria-label={`Select ${getSearchText ? getSearchText(row).split(" ")[0] : "row"}`}
+                        />
+                      </td>
+                    )}
                     {columns.map((column) => {
                       const content = column.render ? column.render(row) : row[column.key];
                       const label = column.hideLabel ? "" : column.label;

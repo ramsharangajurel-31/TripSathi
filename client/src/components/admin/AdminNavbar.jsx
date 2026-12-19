@@ -2,6 +2,7 @@ import { FiMenu } from "react-icons/fi";
 
 import Logo from "../common/Logo";
 import UserMenu from "../common/UserMenu";
+import ThemeToggle from "../common/ThemeToggle";
 import useAuth from "../../hooks/useAuth";
 import useLogout from "../../hooks/useLogout";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
@@ -38,6 +39,7 @@ export default function AdminNavbar({ menuOpen, onMenuClick, menuButtonRef }) {
       </div>
 
       <div className="dashboard-topbar__right">
+        <ThemeToggle />
         <UserMenu user={user} onLogout={logout} />
       </div>
     </header>

@@ -734,6 +734,78 @@
       "type": "Cultural",
       "description": "A Gurung village with stone houses and home stays.",
       "entryFee": null
+    },
+    {
+      "destination": "annapurna-circuit",
+      "name": "Marsyangdi River Trail",
+      "type": "Trail / trek",
+      "description": "The first part of the circuit, following the Marsyangdi river through villages and forest.",
+      "entryFee": null,
+      "lookup": "Marsyangdi River Trail"
+    },
+    {
+      "destination": "tsum-valley",
+      "name": "Milarepa Cave (Piren Phu)",
+      "type": "Religious site",
+      "description": "A cave linked with the Tibetan saint Milarepa, in the upper Tsum valley.",
+      "entryFee": null,
+      "lookup": "Milarepa Cave (Piren Phu)"
+    },
+    {
+      "destination": "begnas-rupa",
+      "name": "Boating on Begnas Lake",
+      "type": "Adventure",
+      "description": "Rowing boats can be hired on Begnas Lake for a quiet paddle.",
+      "entryFee": null,
+      "lookup": "Boating on Begnas Lake"
+    },
+    {
+      "destination": "kushma",
+      "name": "Kushma Bungee Jump",
+      "type": "Adventure",
+      "description": "A bungee jump from a high platform over the Kali Gandaki gorge, near the suspension bridge.",
+      "entryFee": null,
+      "lookup": "Kushma Bungee Jump"
+    },
+    {
+      "destination": "muktinath",
+      "name": "Muktidhara (108 Water Spouts)",
+      "type": "Religious site",
+      "description": "A line of 108 water spouts beside the Muktinath temple where pilgrims bathe.",
+      "entryFee": null,
+      "lookup": "Muktidhara (108 Water Spouts)"
+    },
+    {
+      "destination": "kagbeni",
+      "name": "Kag Chode Monastery, Kagbeni",
+      "type": "Religious site",
+      "description": "The monastery at the edge of the old village of Kagbeni.",
+      "entryFee": null,
+      "lookup": "Kag Chode Monastery, Kagbeni"
+    },
+    {
+      "destination": "sarangkot",
+      "name": "Sarangkot Zip-line",
+      "type": "Adventure",
+      "description": "A long zip-line ride on the hill above Pokhara.",
+      "entryFee": null,
+      "lookup": "Sarangkot Zip-line"
+    },
+    {
+      "destination": "gorkha",
+      "name": "Upallokot Fort",
+      "type": "Historical site",
+      "description": "A hill fort near Gorkha Durbar, linked with the early Shah kings.",
+      "entryFee": null,
+      "lookup": "Upallokot Fort"
+    },
+    {
+      "destination": "manaslu",
+      "name": "Pungyen Gompa",
+      "type": "Religious site",
+      "description": "A monastery in the Manaslu region, reached by a side trip from Samagaon.",
+      "entryFee": null,
+      "lookup": "Pungyen Gompa"
     }
   ]
 }

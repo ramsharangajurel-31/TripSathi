@@ -3,6 +3,9 @@ import { Outlet, useLocation } from "react-router-dom";
 
 import Loading from "../components/common/Loading";
 import ScrollManager from "../components/common/ScrollManager";
+import MobileTabBar from "../components/common/MobileTabBar";
+import ChatAssistant from "../components/common/ChatAssistant";
+import useTabBarSpace from "../hooks/useTabBarSpace";
 import classNames from "../utils/classNames";
 
 /**
@@ -24,6 +27,8 @@ import classNames from "../utils/classNames";
 export default function PanelLayout({ Sidebar, Topbar, variant = "dashboard" }) {
   const { pathname } = useLocation();
   const mainRef = useRef(null);
+  const showTabBar = variant !== "admin"; // the admin panel keeps its own drawer
+  useTabBarSpace(showTabBar);
   const menuButtonRef = useRef(null);
   const previousPathname = useRef(pathname);
 
@@ -128,6 +133,9 @@ export default function PanelLayout({ Sidebar, Topbar, variant = "dashboard" }) 
           </Suspense>
         </main>
       </div>
+
+      {showTabBar && <MobileTabBar />}
+      {showTabBar && <ChatAssistant planPath="/dashboard/create-trip" />}
     </div>
   );
 }

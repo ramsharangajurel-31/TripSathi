@@ -1,16 +1,19 @@
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { FiCompass } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { FiCompass, FiCopy } from "react-icons/fi";
 
 import AccountBenefits from "../components/common/AccountBenefits";
 import ErrorState from "../components/common/ErrorState";
 import SkeletonLoader from "../components/common/SkeletonLoader";
 import BudgetBreakdown from "../components/trip/BudgetBreakdown";
 import ExportItinerary, { PrintHeader } from "../components/trip/ExportItinerary";
+import CopySharedTripModal from "../components/trip/CopySharedTripModal";
 import ItineraryTimeline from "../components/trip/ItineraryTimeline";
 import RouteMap from "../components/trip/RouteMap";
+import TripHero from "../components/trip/TripHero";
 import TripSummary from "../components/trip/TripSummary";
 import Button from "../components/ui/Button";
+import useAuth from "../hooks/useAuth";
 import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
 import { fetchSharedTrip } from "../services/shareApi";
@@ -21,6 +24,9 @@ import { fetchSharedTrip } from "../services/shareApi";
  */
 export default function SharedTrip() {
   const { token } = useParams();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
+  const [copyOpen, setCopyOpen] = useState(false);
   const { data: trip, loading, error, reload } = useServerQuery(token, (signal) => fetchSharedTrip(token, signal));
 
   useSeo({ title: trip ? trip.title : "Shared trip", description: "A trip plan shared with you on TripSathi." });
@@ -63,11 +69,23 @@ export default function SharedTrip() {
     <div className="container plan-page">
       <div className="plan-page__bar no-print">
         <h1 className="plan-page__title">{trip.title}</h1>
-        <ExportItinerary trip={trip} />
+        <div className="plan-page__actions">
+          {isAuthenticated ? (
+            <Button leftIcon={<FiCopy />} onClick={() => setCopyOpen(true)}>
+              Copy this trip
+            </Button>
+          ) : (
+            <Button to="/register" state={{ from: location }} leftIcon={<FiCopy />}>
+              Sign up to copy this trip
+            </Button>
+          )}
+          <ExportItinerary trip={trip} />
+        </div>
       </div>
 
       <div className="results">
         <PrintHeader trip={trip} />
+        <TripHero trip={trip} />
         <TripSummary trip={trip} />
         <BudgetBreakdown trip={trip} />
         <ItineraryTimeline trip={trip} />
@@ -84,9 +102,17 @@ export default function SharedTrip() {
         </div>
       </div>
 
+      {!isAuthenticated && (
+        <p className="shared-login no-print">
+          Already have an account? <Link to="/login" state={{ from: location }}>Log in to copy this trip</Link>.
+        </p>
+      )}
+
       <div className="no-print">
         <AccountBenefits from="/plan" />
       </div>
+
+      {copyOpen && <CopySharedTripModal token={token} trip={trip} onClose={() => setCopyOpen(false)} />}
     </div>
   );
 }

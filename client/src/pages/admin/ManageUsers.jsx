@@ -233,6 +233,17 @@ export default function ManageUsers() {
     },
   ];
 
+  const exportColumns = [
+    { label: "Name", value: (row) => row.fullName },
+    { label: "Email", value: (row) => row.email },
+    { label: "Phone", value: (row) => row.phone },
+    { label: "Location", value: (row) => row.location },
+    { label: "Role", value: (row) => row.role },
+    { label: "Status", value: (row) => row.status },
+    { label: "Email confirmed", value: (row) => (row.emailVerifiedAt ? "yes" : "no") },
+    { label: "Joined", value: (row) => joinedText(row) },
+  ];
+
   // ---------- Confirmation text ----------
   const isDelete = pending?.type === "delete";
   const showLoading = loading && users.length === 0;
@@ -262,6 +273,8 @@ export default function ManageUsers() {
             searchLabel="Search users"
             searchPlaceholder="Search by name, email or phone"
             filters={filters}
+            exportFile="users"
+            exportColumns={exportColumns}
             initialSort={{ key: "name", direction: "asc" }}
             pageSize={10}
             itemLabel="users"

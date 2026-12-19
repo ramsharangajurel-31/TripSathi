@@ -68,7 +68,7 @@ button.progress__step:focus-visible {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-secondary);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-full);
   transition: background-color var(--transition-base),
@@ -76,7 +76,7 @@ button.progress__step:focus-visible {
 }
 
 .progress__item.is-current .progress__step {
-  color: var(--color-navy);
+  color: var(--color-heading);
   font-weight: var(--font-weight-semibold);
 }
 .progress__item.is-current .progress__marker {
@@ -124,7 +124,7 @@ button.progress__step:focus-visible {
   }
   .progress__summary strong {
     font-size: var(--font-size-base);
-    color: var(--color-navy);
+    color: var(--color-heading);
   }
 
   .progress__bar {
@@ -174,7 +174,7 @@ button.progress__step:focus-visible {
    ========================================================================== */
 .wizard__panel {
   padding: var(--space-8);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -263,7 +263,7 @@ button.progress__step:focus-visible {
   gap: var(--space-1);
   height: 100%;
   padding: var(--space-4);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   transition: border-color var(--transition-fast),
@@ -292,7 +292,7 @@ button.progress__step:focus-visible {
 .option-card__title {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 .option-card__text {
   font-size: var(--font-size-xs);
@@ -465,7 +465,7 @@ button.progress__step:focus-visible {
   display: block;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  color: var(--color-navy);
+  color: var(--color-heading);
   overflow-wrap: anywhere;
 }
 
@@ -580,7 +580,7 @@ button.progress__step:focus-visible {
   padding: 0;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .fieldset__error {
@@ -631,7 +631,7 @@ button.progress__step:focus-visible {
 .plan-page__title {
   font-size: var(--font-size-3xl);
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .plan-page__bar {

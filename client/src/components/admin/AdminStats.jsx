@@ -5,7 +5,8 @@ import { Link } from "react-router-dom";
  * matching management page.
  *
  * Props
- *  stats   [{ id, label, value, hint?, icon, to? }]
+ *  stats   [{ id, label, value, hint?, trend?, tone?, icon, to? }]
+ *          trend: small green text such as "+3 this month"; tone: "teal" | "blue" | "amber" | "violet" | "rose"
  */
 export default function AdminStats({ stats }) {
   return (
@@ -13,12 +14,13 @@ export default function AdminStats({ stats }) {
       {stats.map((stat) => {
         const content = (
           <>
-            <span className="stat-card__icon" aria-hidden="true">
+            <span className={`stat-card__icon stat-card__icon--${stat.tone || "teal"}`} aria-hidden="true">
               {stat.icon}
             </span>
             <span>
               <span className="stat-card__value">{stat.value}</span>
               <span className="stat-card__label">{stat.label}</span>
+              {stat.trend && <span className="stat-card__trend">{stat.trend}</span>}
               {stat.hint && <span className="stat-card__hint">{stat.hint}</span>}
             </span>
           </>
