@@ -79,3 +79,8 @@ export const adminUsersQuery = z.strictObject({
 export const favoriteParams = z.strictObject({
   slug: slugOrIdParam.transform((value) => value.toLowerCase()),
 });
+
+// The password is asked for again: a stolen session alone must not be able to erase an account.
+export const deleteAccountBody = z.strictObject({
+  password: loginPasswordField,
+});

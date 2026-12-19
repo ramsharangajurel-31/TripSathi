@@ -1,6 +1,7 @@
 import { FiAlertTriangle, FiRefreshCw } from "react-icons/fi";
 import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Message shown when something fails: a page cannot load, saved data is
@@ -39,6 +40,7 @@ export default function ErrorState({
   secondaryTo,
   className,
 }) {
+  const { t } = useT();
   const hasSecondary = secondaryLabel && secondaryTo;
 
   return (
@@ -47,8 +49,8 @@ export default function ErrorState({
         {icon}
       </span>
 
-      <h3 className="state__title">{title}</h3>
-      {message && <p className="state__text">{message}</p>}
+      <h3 className="state__title">{t(title)}</h3>
+      {message && <p className="state__text">{t(message)}</p>}
 
       {(onRetry || hasSecondary) && (
         <div className="state__actions">

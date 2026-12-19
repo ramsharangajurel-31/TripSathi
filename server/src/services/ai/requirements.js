@@ -97,7 +97,7 @@ export function sanitizeRequirements(raw, knownSlugs, today = todayISO()) {
 }
 
 /** "Describe your trip in your own words" -> a planner form the traveler can review. */
-export async function extractRequirements(text) {
+export async function extractRequirements(text, { meta } = {}) {
   const message = String(text ?? "").trim();
   if (message.length < 5) throw badRequest("Please describe your trip in a sentence or two.");
 
@@ -130,6 +130,7 @@ export async function extractRequirements(text) {
     messages: [{ role: "user", content: message.slice(0, 1500) }],
     maxTokens: 700,
     json: true,
+    meta,
   });
 
   return sanitizeRequirements(parseJsonReply(reply), catalog.destinations.map((item) => item.slug), today);

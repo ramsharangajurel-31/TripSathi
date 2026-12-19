@@ -150,11 +150,19 @@ export const PACE_OPTIONS = [
   },
 ];
 
+// Whose entry fee applies in national parks and conservation areas.
+export const NATIONALITY_OPTIONS = [
+  { id: "nepali", label: "Nepali citizen", description: "Nepali citizens' entry fee." },
+  { id: "saarc", label: "SAARC national", description: "Citizens of SAARC countries other than Nepal." },
+  { id: "foreigner", label: "Other foreign national", description: "Citizens of all other countries." },
+];
+
 export const DEFAULT_PREFERENCES = {
   accommodation: "hotel",
   transport: "tourist-bus",
   intensity: "moderate",
   pace: "balanced",
+  nationality: "nepali",
   special: "",
 };
 

@@ -7,10 +7,12 @@ import useAuth from "../hooks/useAuth";
 import usePageTitle from "../hooks/usePageTitle";
 import { toApiError } from "../services/api";
 import { verifyEmailRequest } from "../services/authApi";
+import useT from "../hooks/useT";
 
 /** Opened from the emailed link: /verify-email?token=... */
 export default function VerifyEmail() {
-  usePageTitle("Confirm email");
+  const { t } = useT();
+  usePageTitle(t("Confirm email"));
 
   const [params] = useSearchParams();
   const token = params.get("token") || "";
@@ -39,15 +41,15 @@ export default function VerifyEmail() {
 
   return (
     <AuthShell
-      title="Confirm your email"
-      subtitle="One moment while we check your link."
-      footer={<Link to={isAuthenticated ? "/dashboard" : "/login"}>{isAuthenticated ? "Go to dashboard" : "Log in"}</Link>}
+      title={t("Confirm your email")}
+      subtitle={t("One moment while we check your link.")}
+      footer={<Link to={isAuthenticated ? "/dashboard" : "/login"}>{isAuthenticated ? t("Go to dashboard") : t("Log in")}</Link>}
     >
-      {state.status === "working" && <p role="status">Checking...</p>}
+      {state.status === "working" && <p role="status">{t("Checking...")}</p>}
       {state.status === "done" && (
         <div className="alert alert--success auth__alert" role="status">
           <FiCheckCircle className="alert__icon" size={18} aria-hidden="true" />
-          <span>Your email is confirmed. Thank you!</span>
+          <span>{t("Your email is confirmed. Thank you!")}</span>
         </div>
       )}
       {state.status === "error" && (
@@ -55,7 +57,7 @@ export default function VerifyEmail() {
           <FiAlertCircle className="alert__icon" size={18} aria-hidden="true" />
           <span>
             {state.message}{" "}
-            {isAuthenticated ? "You can ask for a new link from your dashboard." : "Log in to ask for a new link."}
+            {isAuthenticated ? t("You can ask for a new link from your dashboard.") : t("Log in to ask for a new link.")}
           </span>
         </div>
       )}

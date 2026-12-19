@@ -11,6 +11,7 @@ import { TRIP_LIMITS } from "../../data/tripOptions";
 import { addDays, formatDate, todayISO } from "../../utils/formatDate";
 import { getMinimumTripDays, getSuggestedDays } from "../../utils/tripGenerator";
 import { getDurationDays } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 /**
  * Wizard step 1: starting location, destinations and travel dates.
@@ -21,6 +22,7 @@ import { getDurationDays } from "../../utils/tripUtils";
  *  onChange  function(changes): merges an object into the form values
  */
 export default function DestinationStep({ values, errors, onChange }) {
+  const { t } = useT();
   const { destinations, loading, error, reload, getById: getDestinationById } = useDestinations();
   const selected = values.destinationIds;
   const atLimit = selected.length >= TRIP_LIMITS.maxDestinations;
@@ -64,13 +66,8 @@ export default function DestinationStep({ values, errors, onChange }) {
   return (
     <section aria-labelledby="wizard-step-title">
       <div className="wizard__header">
-        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>
-          Where and when?
-        </h2>
-        <p className="wizard__text">
-          Choose your starting point, the places you want to visit and your
-          travel dates.
-        </p>
+        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>{t("Where and when?")}</h2>
+        <p className="wizard__text">{t("Choose your starting point, the places you want to visit and your travel dates.")}</p>
       </div>
 
       <div className="wizard__section">
@@ -88,9 +85,7 @@ export default function DestinationStep({ values, errors, onChange }) {
           aria-describedby="destination-count"
           aria-invalid={errors.destinationIds ? true : undefined}
         >
-          <legend className="fieldset__legend">
-            Destinations
-            <span className="form-label__required" aria-hidden="true">
+          <legend className="fieldset__legend">{t("Destinations")}{" "}<span className="form-label__required" aria-hidden="true">
               *
             </span>
           </legend>
@@ -100,7 +95,7 @@ export default function DestinationStep({ values, errors, onChange }) {
           </p>
 
           {selected.length > 0 && (
-            <ul className="selected-list" aria-label="Selected destinations">
+            <ul className="selected-list" aria-label={t("Selected destinations")}>
               {selected.map((id) => {
                 const destination = getDestinationById(id);
                 if (!destination) return null;
@@ -112,7 +107,7 @@ export default function DestinationStep({ values, errors, onChange }) {
                       type="button"
                       className="selected-chip__remove"
                       onClick={() => toggleDestination(id)}
-                      aria-label={`Remove ${destination.name}`}
+                      aria-label={t("Remove {name}", { name: destination.name })}
                     >
                       <FiX size={14} aria-hidden="true" />
                     </button>
@@ -126,7 +121,7 @@ export default function DestinationStep({ values, errors, onChange }) {
 
           {error && (
             <ErrorState
-              title="Could not load destinations"
+              title={t("Could not load destinations")}
               message={error.message}
               onRetry={reload}
             />
@@ -183,11 +178,11 @@ export default function DestinationStep({ values, errors, onChange }) {
       </div>
 
       <div className="wizard__section">
-        <h3 className="wizard__section-title">Travel dates</h3>
+        <h3 className="wizard__section-title">{t("Travel dates")}</h3>
 
         <div className="form-row">
           <Input
-            label="Departure date"
+            label={t("Departure date")}
             name="departureDate"
             type="date"
             required
@@ -197,7 +192,7 @@ export default function DestinationStep({ values, errors, onChange }) {
             error={errors.departureDate}
           />
           <Input
-            label="Return date"
+            label={t("Return date")}
             name="returnDate"
             type="date"
             required
@@ -210,19 +205,18 @@ export default function DestinationStep({ values, errors, onChange }) {
 
         <p className="wizard__note" aria-live="polite">
           {duration
-            ? `Trip duration: ${duration} ${duration === 1 ? "day" : "days"}${
+            ? `${t("Trip duration: {n} {unit}", { n: duration, unit: duration === 1 ? t("day") : t("days") })}${
                 selected.length > 0
-                  ? ` (at least ${getMinimumTripDays(selected.length)} needed for your destinations)`
+                  ? ` (${t("at least {n} needed for your destinations", { n: getMinimumTripDays(selected.length) })})`
                   : ""
               }.`
-            : "Choose both dates to see the trip duration."}
+            : t("Choose both dates to see the trip duration.")}
         </p>
 
         {showSuggestion && (
           <div className="wizard__suggestion">
             <span>
-              <FiCalendar size={16} aria-hidden="true" /> Your chosen places
-              usually take about <strong>{suggestedDays} days</strong>.
+              <FiCalendar size={16} aria-hidden="true" />{t("Your chosen places usually take about")}{" "}<strong>{suggestedDays} days</strong>.
               {suggestedReturn &&
                 ` That would mean returning on ${formatDate(suggestedReturn)}.`}
             </span>
@@ -232,7 +226,7 @@ export default function DestinationStep({ values, errors, onChange }) {
                 size="sm"
                 onClick={() => onChange({ returnDate: suggestedReturn })}
               >
-                Use suggested return date
+                {t("Use suggested return date")}
               </Button>
             )}
           </div>

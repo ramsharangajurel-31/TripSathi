@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiChevronRight } from "react-icons/fi";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Title row shown at the top of dashboard and admin pages.
@@ -21,7 +22,7 @@ import classNames from "../../utils/classNames";
  *      { label: "Dashboard", to: "/dashboard" },
  *      { label: "Saved trips" },
  *    ]}
- *    actions={<Button to="/dashboard/create-trip" leftIcon={<FiPlus />}>New trip</Button>}
+ *    actions={<Button to="/dashboard/create-trip" leftIcon={<FiPlus />}>{t("New trip")}</Button>}
  *  />
  */
 export default function PageHeader({
@@ -31,11 +32,12 @@ export default function PageHeader({
   actions,
   className,
 }) {
+  const { t } = useT();
   return (
     <header className={classNames("page-header", className)}>
       <div>
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb">
+          <nav aria-label={t("Breadcrumb")}>
             <ol className="breadcrumbs">
               {breadcrumbs.map((crumb, index) => {
                 const isLast = index === breadcrumbs.length - 1;
@@ -46,10 +48,10 @@ export default function PageHeader({
                     className="flex items-center gap-2"
                   >
                     {crumb.to && !isLast ? (
-                      <Link to={crumb.to}>{crumb.label}</Link>
+                      <Link to={crumb.to}>{t(crumb.label)}</Link>
                     ) : (
                       <span aria-current={isLast ? "page" : undefined}>
-                        {crumb.label}
+                        {t(crumb.label)}
                       </span>
                     )}
                     {!isLast && (

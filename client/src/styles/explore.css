@@ -610,7 +610,7 @@
 .match-card__total small {
   display: block;
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-regular);
   color: var(--color-text-secondary);
 }
 
@@ -809,7 +809,7 @@
   display: block;
   margin-top: 2px;
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0;
   color: var(--color-text-secondary);
 }
@@ -1195,7 +1195,7 @@
 }
 .templates__filters .chip--active {
   color: #fff;
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   border-color: var(--color-primary);
 }
 
@@ -1222,7 +1222,7 @@
 }
 .festival__month.is-active {
   color: var(--color-text-inverse);
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   border-color: var(--color-primary);
 }
 .festival__list {

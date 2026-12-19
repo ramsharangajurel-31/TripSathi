@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiChevronDown, FiLogOut } from "react-icons/fi";
 
+import useT from "../../hooks/useT";
 import { getAccountLinks } from "../../utils/accountLinks";
 import getInitials from "../../utils/getInitials";
 import classNames from "../../utils/classNames";
@@ -19,6 +20,7 @@ import classNames from "../../utils/classNames";
  */
 export default function UserMenu({ user, onLogout }) {
   const [open, setOpen] = useState(false);
+  const { t } = useT();
   const wrapperRef = useRef(null);
   const buttonRef = useRef(null);
   const panelId = useId();
@@ -75,7 +77,7 @@ export default function UserMenu({ user, onLogout }) {
         onClick={() => setOpen((previous) => !previous)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`Account menu for ${user.fullName}`}
+        aria-label={t("Account menu for {name}", { name: user.fullName })}
       >
         <span className="avatar" aria-hidden="true">
           {getInitials(user.fullName)}
@@ -104,7 +106,7 @@ export default function UserMenu({ user, onLogout }) {
                   onClick={() => setOpen(false)}
                 >
                   <span aria-hidden="true">{link.icon}</span>
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             ))}
@@ -117,7 +119,7 @@ export default function UserMenu({ user, onLogout }) {
                 <span aria-hidden="true">
                   <FiLogOut />
                 </span>
-                Log out
+                {t("Log out")}
               </button>
             </li>
           </ul>

@@ -1,8 +1,9 @@
 import * as favorites from "../services/favorites.service.js";
+import * as accountData from "../services/accountData.service.js";
 import * as userService from "../services/user.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import { setAuthCookies } from "../utils/cookies.js";
+import { clearAuthCookies, setAuthCookies } from "../utils/cookies.js";
 
 export const getProfile = (req, res) => {
   sendSuccess(res, { user: req.user });
@@ -34,4 +35,16 @@ export const addFavorite = asyncHandler(async (req, res) => {
 
 export const removeFavorite = asyncHandler(async (req, res) => {
   sendSuccess(res, { slugs: await favorites.removeFavorite(req.user._id, req.valid.params.slug) });
+});
+
+export const exportAccount = asyncHandler(async (req, res) => {
+  const data = await accountData.exportAccount(req.user._id);
+  res.set("Content-Disposition", 'attachment; filename="tripsathi-my-data.json"');
+  sendSuccess(res, data);
+});
+
+export const deleteAccount = asyncHandler(async (req, res) => {
+  const result = await accountData.deleteOwnAccount(req.user._id, req.valid.body.password);
+  clearAuthCookies(res);
+  sendSuccess(res, result);
 });

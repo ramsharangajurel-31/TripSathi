@@ -4,6 +4,7 @@ import { FiChevronsLeft, FiChevronsRight, FiHome, FiX } from "react-icons/fi";
 
 import Logo from "./Logo";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Sidebar used by both the traveler dashboard and the admin panel.
@@ -35,6 +36,7 @@ export default function SidebarShell({
   onClose,
   onToggleCollapse,
 }) {
+  const { t } = useT();
   const closeButtonRef = useRef(null);
 
   // When the drawer opens, move focus inside it.
@@ -72,7 +74,7 @@ export default function SidebarShell({
               key={item.to}
               to={item.to}
               end={item.end}
-              title={collapsed ? item.label : undefined}
+              title={collapsed ? t(item.label) : undefined}
               className={({ isActive }) =>
                 classNames("sidebar-nav__link", isActive && "is-active")
               }
@@ -81,7 +83,7 @@ export default function SidebarShell({
               <span className="sidebar-nav__icon" aria-hidden="true">
                 {icons[item.icon]}
               </span>
-              <span className="sidebar-nav__label">{item.label}</span>
+              <span className="sidebar-nav__label">{t(item.label)}</span>
               {badge && (
                 <span className="sidebar-nav__badge">
                   {badge}

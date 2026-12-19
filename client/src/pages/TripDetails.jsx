@@ -20,6 +20,7 @@ import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import AlternativeSuggestions from "../components/trip/AlternativeSuggestions";
 import BudgetOptimizer from "../components/trip/BudgetOptimizer";
+import TripRisks from "../components/trip/TripRisks";
 import BudgetBreakdown from "../components/trip/BudgetBreakdown";
 import EditableItinerary from "../components/trip/EditableItinerary";
 import PlanAgainModal from "../components/trip/PlanAgainModal";
@@ -29,16 +30,22 @@ import RouteMap from "../components/trip/RouteMap";
 import SpendingTracker from "../components/trip/SpendingTracker";
 import ShareTrip from "../components/trip/ShareTrip";
 import TripChecklist from "../components/trip/TripChecklist";
+import TripReadiness from "../components/trip/TripReadiness";
+import TripSectionNav from "../components/trip/TripSectionNav";
 import TripHero from "../components/trip/TripHero";
 import TripSummary from "../components/trip/TripSummary";
 import VersionHistory from "../components/trip/VersionHistory";
+import WeatherCheck from "../components/trip/WeatherCheck";
 import WeatherSection from "../components/trip/WeatherSection";
+import BudgetSensitivity from "../components/trip/BudgetSensitivity";
+import ScenarioBoard from "../components/trip/ScenarioBoard";
 import WhatIfSimulator from "../components/trip/WhatIfSimulator";
 import usePageTitle from "../hooks/usePageTitle";
 import useTrip from "../hooks/useTrip";
 import { toApiError } from "../services/api";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
 import { updateTripInfo } from "../utils/tripEditUtils";
+import useT from "../hooks/useT";
 
 /**
  * Itinerary results page at /dashboard/trips/:tripId.
@@ -58,6 +65,7 @@ export default function TripDetails() {
 }
 
 function TripDetailsView({ tripId }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const { trip, status, error, reload, applyChange, toggleSaved, remove } = useTrip(tripId);
 
@@ -82,14 +90,14 @@ function TripDetailsView({ tripId }) {
 
     return notFound ? (
       <ErrorState
-        title="Trip not found"
-        message="This itinerary may have been deleted, or it belongs to a different account."
+        title={t("Trip not found")}
+        message={t("This itinerary may have been deleted, or it belongs to a different account.")}
         secondaryLabel="Back to dashboard"
         secondaryTo={DASHBOARD_PATHS.home}
       />
     ) : (
       <ErrorState
-        title="Could not load this trip"
+        title={t("Could not load this trip")}
         message={error.message}
         onRetry={reload}
         secondaryLabel="Back to dashboard"
@@ -115,7 +123,7 @@ function TripDetailsView({ tripId }) {
     if (result.ok) {
       if (successMessage) toast.success(successMessage);
     } else if (result.conflict) {
-      toast.warning("This trip was changed somewhere else. The latest version is shown. Please repeat your change.");
+      toast.warning(t("This trip was changed somewhere else. The latest version is shown. Please repeat your change."));
     } else {
       toast.error(result.error);
     }
@@ -137,7 +145,7 @@ function TripDetailsView({ tripId }) {
     try {
       await remove();
       navigate(DASHBOARD_PATHS.home);
-      toast.info("Trip deleted.");
+      toast.info(t("Trip deleted."));
     } catch (failure) {
       setDeleting(false);
       toast.error(toApiError(failure).message);
@@ -152,7 +160,7 @@ function TripDetailsView({ tripId }) {
       <PageHeader
         className="no-print"
         title={trip.title}
-        subtitle="Your day-by-day plan with estimated costs."
+        subtitle={t("Your day-by-day plan with estimated costs.")}
         breadcrumbs={[
           { label: "Dashboard", to: DASHBOARD_PATHS.home },
           { label: trip.title },
@@ -163,9 +171,7 @@ function TripDetailsView({ tripId }) {
               variant="secondary"
               leftIcon={<FiSliders />}
               onClick={() => setDetailsOpen(true)}
-            >
-              Edit details
-            </Button>
+            >{t("Edit details")}</Button>
             <Button
               variant={editing ? "accent" : "secondary"}
               leftIcon={editing ? <FiCheck /> : <FiEdit2 />}
@@ -178,12 +184,8 @@ function TripDetailsView({ tripId }) {
               to={`${DASHBOARD_PATHS.compare}?a=${trip.id}`}
               variant="secondary"
               leftIcon={<FiColumns />}
-            >
-              Compare
-            </Button>
-            <Button variant="secondary" leftIcon={<FiCopy />} onClick={() => setAgainOpen(true)}>
-              Plan again
-            </Button>
+            >{t("Compare")}</Button>
+            <Button variant="secondary" leftIcon={<FiCopy />} onClick={() => setAgainOpen(true)}>{t("Plan again")}</Button>
             <ExportItinerary trip={trip} />
             <Button
               variant={trip.saved ? "secondary" : "primary"}
@@ -196,9 +198,7 @@ function TripDetailsView({ tripId }) {
               variant="outline-danger"
               leftIcon={<FiTrash2 />}
               onClick={() => setConfirmOpen(true)}
-            >
-              Delete
-            </Button>
+            >{t("Delete")}</Button>
           </>
         }
       />
@@ -210,46 +210,64 @@ function TripDetailsView({ tripId }) {
 
         <TripSummary trip={trip} />
 
+        <TripSectionNav />
+
         {notes.length > 0 && (
           <div className="alert alert--info" role="note">
             <FiInfo className="alert__icon" size={18} aria-hidden="true" />
             <div>
-              <p className="font-semibold">Things to know about this plan</p>
+              <p className="font-semibold">{t("Things to know about this plan")}</p>
               <ul>
                 {notes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
               </ul>
               {trip.editedAt && (
-                <p className="text-sm" style={{ marginTop: "0.5rem" }}>
-                  These notes were written when the plan was first created. You have
-                  edited it since, so the costs and budget figures on this page are
-                  the current ones.
-                </p>
+                <p className="text-sm" style={{ marginTop: "0.5rem" }}>{t("These notes were written when the plan was first created. You have edited it since, so the costs and budget figures on this page are the current ones.")}</p>
               )}
             </div>
           </div>
         )}
 
-        <BudgetBreakdown trip={trip} />
+        <div id="trip-budget" className="results__section">
+          <BudgetBreakdown trip={trip} />
+        </div>
 
-        <EditableItinerary trip={trip} editing={editing} onChange={handleItineraryChange} />
+        <div id="trip-risks" className="results__section">
+          <TripRisks trip={trip} />
+        </div>
 
-        <RouteMap trip={trip} />
+        <div id="trip-itinerary" className="results__section">
+          <EditableItinerary trip={trip} editing={editing} onChange={handleItineraryChange} />
+        </div>
 
-        <WeatherSection trip={trip} />
+        <div id="trip-map" className="results__section">
+          <RouteMap trip={trip} />
+        </div>
 
-        <TripChecklist trip={trip} />
+        <div id="trip-weather" className="results__section results__section--stack">
+          <WeatherCheck trip={trip} onApplied={reload} />
 
-        <div className="no-print">
+          <WeatherSection trip={trip} />
+        </div>
+
+        <div id="trip-readiness" className="no-print results__section">
+          <TripReadiness trip={trip} />
+        </div>
+
+        <div id="trip-packing" className="results__section">
+          <TripChecklist trip={trip} />
+        </div>
+
+        <div id="trip-spending" className="no-print results__section">
           <SpendingTracker trip={trip} />
         </div>
 
-        <div className="no-print">
+        <div id="trip-share" className="no-print results__section">
           <ShareTrip trip={trip} />
         </div>
 
-        <div className="no-print">
+        <div id="trip-improve" className="no-print results__section">
           <BudgetOptimizer trip={trip} />
         </div>
 
@@ -257,26 +275,34 @@ function TripDetailsView({ tripId }) {
           <AlternativeSuggestions trip={trip} />
         </div>
 
-        <div className="no-print">
+        <div id="trip-what-if" className="no-print results__section">
           {/* The key changes with every edit, so the simulator never works from outdated figures. */}
           <WhatIfSimulator key={trip.version} trip={trip} />
         </div>
 
         <div className="no-print">
+          <BudgetSensitivity trip={trip} />
+        </div>
+
+        <div className="no-print">
+          <ScenarioBoard key={trip.version} trip={trip} />
+        </div>
+
+        <div id="trip-history" className="no-print results__section">
           <VersionHistory trip={trip} onRestored={reload} />
         </div>
 
         {hasPersonalText && (
-          <Card title="Your notes" headingLevel="h2">
+          <Card title={t("Your notes")} headingLevel="h2">
             {trip.description?.trim() && (
               <p>
-                <strong>Your description: </strong>
+                <strong>{t("Your description:")}</strong>
                 {trip.description}
               </p>
             )}
             {trip.notes?.trim() && (
               <p style={trip.description?.trim() ? { marginTop: "0.75rem" } : undefined}>
-                <strong>Notes: </strong>
+                <strong>{t("Notes:")}</strong>
                 {trip.notes}
               </p>
             )}
@@ -296,9 +322,9 @@ function TripDetailsView({ tripId }) {
 
       <ConfirmDialog
         isOpen={confirmOpen}
-        title="Delete this trip?"
-        message="This itinerary will be permanently removed from your account. This cannot be undone."
-        confirmLabel="Delete trip"
+        title={t("Delete this trip?")}
+        message={t("This itinerary will be permanently removed from your account. This cannot be undone.")}
+        confirmLabel={t("Delete trip")}
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}
       />

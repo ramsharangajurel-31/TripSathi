@@ -14,6 +14,8 @@ import { parseDate } from "../services/planner/dates.js";
 import { CHECKLIST_GROUPS, MAX_CHECKLIST_ITEMS } from "../services/checklistBuilder.js";
 import { formatCurrency } from "../services/planner/format.js";
 import { TRIP_LIMITS } from "../services/planner/options.js";
+import { CONFIRMATION_KEYS } from "../services/readiness.js";
+import { TRAVELLER_PRIORITIES } from "../services/planner/scoring/constants.js";
 import { flagParam, intParam, pagingShape, textParam } from "./common.js";
 
 // strictObject everywhere: a request cannot carry a field that is not listed
@@ -41,6 +43,7 @@ export const createTripBody = z.strictObject({
       transport: shortText(20).optional(),
       intensity: shortText(20).optional(),
       pace: shortText(20).optional(),
+      nationality: shortText(20).optional(),
       special: shortText(300).optional(),
     })
     .optional(),
@@ -121,9 +124,13 @@ export const tripListQuery = z.strictObject({
 // Previewing takes exactly the same requirements as creating a trip.
 export const previewTripBody = createTripBody;
 
+// What the plan is judged on: used by the optimizer, alternatives, what-if and compare.
+const priority = z.enum(TRAVELLER_PRIORITIES, { message: `Priority must be one of: ${TRAVELLER_PRIORITIES.join(", ")}.` });
+export const priorityQuery = z.strictObject({ priority: priority.optional() });
+
 // What-if: send only what should change; everything else stays as the trip
 // has it. Number ranges are checked by the planner, which reports them all.
-export const scenarioBody = z.strictObject({
+const scenarioFields = {
   budgetTotal: z.number().int().optional(),
   days: z.number().int().optional(),
   adults: z.number().int().optional(),
@@ -133,6 +140,16 @@ export const scenarioBody = z.strictObject({
   intensity: z.enum(INTENSITIES).optional(),
   pace: z.enum(PACES).optional(),
   excluded: z.array(z.string().regex(CATALOG_ID, "Invalid activity id.")).max(200, "Too many activities.").optional(),
+  departureDate: z.string().regex(DATE, "Use the format YYYY-MM-DD.").optional(),
+  destinationIds: z.array(z.string().regex(CATALOG_ID, "Invalid place.")).min(1).max(4, "Choose at most 4 places.").optional(),
+};
+
+export const scenarioBody = z.strictObject({ ...scenarioFields, priority: priority.optional() });
+
+// Up to 4 scenarios side by side. Each may carry a short name.
+export const boardBody = z.strictObject({
+  scenarios: z.array(z.strictObject({ name: z.string().max(40).optional(), ...scenarioFields })).min(1).max(4, "Compare at most 4 scenarios."),
+  priority: priority.optional(),
 });
 
 // Trip ids are checked by the service, which answers 404 for anything that is
@@ -140,11 +157,13 @@ export const scenarioBody = z.strictObject({
 export const compareBody = z.strictObject({
   a: z.string().min(1).max(100),
   b: z.string().min(1).max(100),
+  priority: priority.optional(),
 });
 
 const baseVersion = z.number().int("baseVersion must be a whole number.").min(1, "baseVersion must be at least 1.");
 
 export const regenerateBody = z.strictObject({ baseVersion, fitBudget: z.boolean().optional() });
+export const weatherApplyBody = z.strictObject({ baseVersion, proposalId: z.string().min(3).max(200) });
 export const restoreBody = z.strictObject({ baseVersion });
 
 export const versionParams = z.strictObject({
@@ -192,4 +211,8 @@ export const expensesBody = z.strictObject({
 export const duplicateBody = z.strictObject({
   departureDate: z.string().regex(DATE, "Use the format YYYY-MM-DD.").refine((value) => parseDate(value) !== null, "Enter a real date."),
   title: z.string().trim().min(3, "Title must be at least 3 characters.").max(100, "Title must be 100 characters or fewer.").optional(),
+});
+
+export const readinessBody = z.strictObject({
+  confirmed: z.array(z.enum(CONFIRMATION_KEYS)).max(CONFIRMATION_KEYS.length),
 });

@@ -6,12 +6,15 @@
 //   best-value   the most comfortable combination that fits the budget
 //   cheapest     the lowest total cost
 //   closest      the fewest changes to the traveler's choices that still fit
+//   best-fit     the plan with the best shared score for the traveller's
+//                priority (see scoring/), among plans that are not infeasible
 // Nothing is saved. It is a fixed-rule search over sample estimates, not AI.
 // ==========================================================================
 
 import { getScenarioDefaults, simulateTrip } from "./whatIf.js";
 import { ACCOMMODATION_OPTIONS, PACE_OPTIONS, TRANSPORT_OPTIONS } from "./options.js";
 import { formatCurrency } from "./format.js";
+import { scoreTrip, summarizeScore } from "./scoring/index.js";
 
 export const OPTIMIZER_DISCLAIMER =
   "Calculated from sample estimates with fixed rules. Comfort is a simple score (better stay, easier transport, more activities). Nothing is saved or booked.";
@@ -47,7 +50,7 @@ function describe(candidate, current) {
  * @param trip     a plain trip object
  * @returns { budget, current, fits, options: [{ id, title, reason, scenario, total, remaining, overBy, savesVsCurrent, changes }] }
  */
-export function optimizeTrip(catalog, trip) {
+export function optimizeTrip(catalog, trip, request = {}) {
   const base = getScenarioDefaults(trip);
   const budget = base.budgetTotal;
 
@@ -58,7 +61,12 @@ export function optimizeTrip(catalog, trip) {
         const scenario = { ...base, accommodation: stay.id, transport: transport.id, pace: pace.id };
         const result = simulateTrip(catalog, trip, scenario);
         if (Object.keys(result.errors).length > 0) continue;
-        candidates.push({ scenario, total: result.after.total, activities: result.counts?.activitiesAfter ?? 0 });
+        candidates.push({
+          scenario,
+          total: result.after.total,
+          activities: result.counts?.activitiesAfter ?? 0,
+          simulated: result.simulated,
+        });
       }
     }
   }
@@ -67,7 +75,12 @@ export function optimizeTrip(catalog, trip) {
     scenario: base,
     total: simulateTrip(catalog, trip, base).after.total,
     activities: 0,
+    simulated: trip,
   };
+
+  const scored = (item) => (item.simulated ? summarizeScore(scoreTrip(catalog, item.simulated, request)) : null);
+  for (const item of candidates) item.fit = scored(item);
+  current.fit = current.fit ?? scored(current);
 
   const fitting = candidates.filter((item) => item.total <= budget);
   const options = [];
@@ -87,6 +100,7 @@ export function optimizeTrip(catalog, trip) {
       overBy: Math.max(0, item.total - budget),
       savesVsCurrent: current.total - item.total,
       changes: describe(item, current),
+      ...(item.fit ?? {}),
     });
   };
 
@@ -119,11 +133,23 @@ export function optimizeTrip(catalog, trip) {
     cheapest
   );
 
+  // The plan that suits the traveller's priority best. Plans that cannot work
+  // (over budget, no time for activities) are never offered here.
+  const bestFit = [...candidates]
+    .filter((item) => item.fit && item.fit.classification !== "infeasible")
+    .sort(
+      (a, b) =>
+        (a.fit.classification === "feasible" ? 0 : 1) - (b.fit.classification === "feasible" ? 0 : 1) ||
+        b.fit.score - a.fit.score ||
+        a.total - b.total
+    )[0];
+  add("best-fit", "Best match for your priority", `Scores highest for "${bestFit?.fit?.priorityLabel ?? "Balanced"}" among the plans that work.`, bestFit);
+
   return {
     budget,
-    current: { scenario: Object.fromEntries(FIELDS.map((field) => [field.key, current.scenario[field.key]])), total: current.total, overBy: Math.max(0, current.total - budget) },
+    current: { scenario: Object.fromEntries(FIELDS.map((field) => [field.key, current.scenario[field.key]])), total: current.total, overBy: Math.max(0, current.total - budget), ...(current.fit ?? {}) },
     fits: current.total <= budget,
-    options: options.slice(0, 3),
+    options: options.slice(0, 4),
     disclaimer: OPTIMIZER_DISCLAIMER,
   };
 }

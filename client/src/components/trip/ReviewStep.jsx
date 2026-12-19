@@ -7,6 +7,7 @@ import { ESTIMATE_DISCLAIMER, INTERESTS, getDestinationById } from "../../data/d
 import {
   ACCOMMODATION_OPTIONS,
   INTENSITY_OPTIONS,
+  NATIONALITY_OPTIONS,
   PACE_OPTIONS,
   TRANSPORT_OPTIONS,
   getOptionLabel,
@@ -14,10 +15,12 @@ import {
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDateRange } from "../../utils/formatDate";
 import usePlanPreview from "../../hooks/usePlanPreview";
+import RiskPanel from "./RiskPanel";
 import { DESCRIPTION_MAX } from "../../utils/tripValidation";
 import { getDurationDays } from "../../utils/tripUtils";
 import { describeStart } from "../../utils/startLocation";
 import useDestinations from "../../hooks/useDestinations";
+import useT from "../../hooks/useT";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
 const INTEREST_LABELS = Object.fromEntries(
@@ -28,19 +31,18 @@ const INTEREST_LABELS = Object.fromEntries(
 const STEP = { destination: 0, budget: 1, interests: 2, preferences: 3 };
 
 function ReviewSection({ title, onEdit, children }) {
+  const { t } = useT();
   return (
     <section className="review-section" aria-label={title}>
       <div className="review-section__header">
-        <h3 className="review-section__title">{title}</h3>
+        <h3 className="review-section__title">{t(title)}</h3>
         <Button
           variant="ghost"
           size="sm"
           leftIcon={<FiEdit2 />}
           onClick={onEdit}
-          aria-label={`Edit ${title.toLowerCase()}`}
-        >
-          Edit
-        </Button>
+          aria-label={t("Edit {name}", { name: t(title).toLowerCase() })}
+        >{t("Edit")}</Button>
       </div>
       {children}
     </section>
@@ -78,6 +80,7 @@ export default function ReviewStep({
   onEditStep,
   prefilledFromSearch = false,
 }) {
+  const { t } = useT();
   const { destinations } = useDestinations(); // names and costs are then known for every destination
   const preferences = values.preferences;
 
@@ -101,23 +104,18 @@ export default function ReviewStep({
   return (
     <section aria-labelledby="wizard-step-title">
       <div className="wizard__header">
-        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>
-          Review your trip
-        </h2>
-        <p className="wizard__text">
-          Check the details below. Use Edit to change anything before creating
-          your itinerary.
-        </p>
+        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>{t("Review your trip")}</h2>
+        <p className="wizard__text">{t("Check the details below. Use Edit to change anything before creating your itinerary.")}</p>
       </div>
 
       <div className="wizard__section">
         <Input
           as="textarea"
           rows={4}
-          label="Describe your ideal trip in your own words (optional)"
+          label={t("Describe your ideal trip in your own words (optional)")}
           name="description"
           maxLength={DESCRIPTION_MAX}
-          placeholder="e.g. I want to travel to Pokhara for 4 days with my friends. Our total budget is NPR 40,000. We enjoy nature, adventure and photography."
+          placeholder={t("e.g. I want to travel to Pokhara for 4 days with my friends. Our total budget is NPR 40,000. We enjoy nature, adventure and photography.")}
           hint={`${(values.description || "").length}/${DESCRIPTION_MAX} characters.`}
           value={values.description || ""}
           onChange={(event) => onChange({ description: event.target.value })}
@@ -125,51 +123,50 @@ export default function ReviewStep({
         />
         <p className="wizard__note">
           {prefilledFromSearch && "This was filled in from your home-page search. "}
-          Your description is saved with the trip. It is not interpreted
-          automatically yet; the itinerary is built from the choices above.
+          {t("Your description is saved with the trip. It is not interpreted automatically yet; the itinerary is built from the choices above.")}
         </p>
       </div>
 
       <div className="wizard__section">
         <ReviewSection
-          title="Destination and dates"
+          title={t("Destination and dates")}
           onEdit={() => onEditStep(STEP.destination)}
         >
           <dl className="review-list">
-            <Row label="Starting from">{describeStart(values.startingLocation, destinations) || "—"}</Row>
-            <Row label="Destinations (in visiting order)">
+            <Row label={t("Starting from")}>{describeStart(values.startingLocation, destinations) || "—"}</Row>
+            <Row label={t("Destinations (in visiting order)")}>
               {destinationNames.length > 0 ? destinationNames.join(" → ") : "—"}
             </Row>
-            <Row label="Dates">
+            <Row label={t("Dates")}>
               {formatDateRange(values.departureDate, values.returnDate)}
             </Row>
-            <Row label="Duration">
+            <Row label={t("Duration")}>
               {days} {days === 1 ? "day" : "days"}
             </Row>
           </dl>
         </ReviewSection>
 
         <ReviewSection
-          title="Budget and travelers"
+          title={t("Budget and travelers")}
           onEdit={() => onEditStep(STEP.budget)}
         >
           <dl className="review-list">
-            <Row label="Total budget">{formatCurrency(budget)}</Row>
-            <Row label="Travelers">
+            <Row label={t("Total budget")}>{formatCurrency(budget)}</Row>
+            <Row label={t("Travelers")}>
               {adults} {adults === 1 ? "adult" : "adults"}
               {children > 0 &&
                 `, ${children} ${children === 1 ? "child" : "children"}`}
             </Row>
-            <Row label="Budget per person">
+            <Row label={t("Budget per person")}>
               {headcount > 0 ? formatCurrency(Math.round(budget / headcount)) : "—"}
             </Row>
-            <Row label="Budget level">
+            <Row label={t("Budget level")}>
               {TIER_LABELS[values.budgetCategory] || "—"}
             </Row>
           </dl>
         </ReviewSection>
 
-        <ReviewSection title="Interests" onEdit={() => onEditStep(STEP.interests)}>
+        <ReviewSection title={t("Interests")} onEdit={() => onEditStep(STEP.interests)}>
           <div className="review-tags">
             {values.interests.map((id) => (
               <Badge key={id} variant="primary">
@@ -180,37 +177,38 @@ export default function ReviewStep({
         </ReviewSection>
 
         <ReviewSection
-          title="Travel preferences"
+          title={t("Travel preferences")}
           onEdit={() => onEditStep(STEP.preferences)}
         >
           <dl className="review-list">
-            <Row label="Accommodation">
+            <Row label={t("Accommodation")}>
               {getOptionLabel(ACCOMMODATION_OPTIONS, preferences.accommodation)}
             </Row>
-            <Row label="Transport">
+            <Row label={t("Transport")}>
               {getOptionLabel(TRANSPORT_OPTIONS, preferences.transport)}
             </Row>
-            <Row label="Activity intensity">
+            <Row label={t("Activity intensity")}>
               {getOptionLabel(INTENSITY_OPTIONS, preferences.intensity)}
             </Row>
-            <Row label="Travel pace">
+            <Row label={t("Travel pace")}>
               {getOptionLabel(PACE_OPTIONS, preferences.pace)}
             </Row>
-            <Row label="Special requirements">
+            <Row label={t("Park fees apply as")}>
+              {getOptionLabel(NATIONALITY_OPTIONS, preferences.nationality || "nepali")}
+            </Row>
+            <Row label={t("Special requirements")}>
               {preferences.special?.trim() || "None"}
             </Row>
-            <Row label="Additional notes">{values.notes?.trim() || "None"}</Row>
+            <Row label={t("Additional notes")}>{values.notes?.trim() || "None"}</Row>
           </dl>
         </ReviewSection>
       </div>
 
       <div className="wizard__section">
-        <h3 className="wizard__section-title">Estimated cost</h3>
+        <h3 className="wizard__section-title">{t("Estimated cost")}</h3>
 
         {loading ? (
-          <p className="wizard__note" role="status">
-            Calculating your estimate...
-          </p>
+          <p className="wizard__note" role="status">{t("Calculating your estimate...")}</p>
         ) : preview.error ? (
           <div className="alert alert--danger" role="alert">
             <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
@@ -223,11 +221,11 @@ export default function ReviewStep({
           <>
             <div className="budget-summary" aria-live="polite">
               <div className="budget-summary__item budget-summary__item--highlight">
-                <span className="budget-summary__label">Estimated total</span>
+                <span className="budget-summary__label">{t("Estimated total")}</span>
                 <span className="budget-summary__value">{formatCurrency(costs.total)}</span>
               </div>
               <div className="budget-summary__item">
-                <span className="budget-summary__label">Your budget</span>
+                <span className="budget-summary__label">{t("Your budget")}</span>
                 <span className="budget-summary__value">{formatCurrency(budget)}</span>
               </div>
               <div className="budget-summary__item">
@@ -247,11 +245,13 @@ export default function ReviewStep({
             {costs.isOverBudget && (
               <div className="alert alert--warning" role="status" style={{ marginTop: "1rem" }}>
                 <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
-                <span>
-                  This plan is estimated to cost more than your budget. You can
-                  still create it and adjust it afterwards, or use Edit to change
-                  your budget, dates or preferences.
-                </span>
+                <span>{t("This plan is estimated to cost more than your budget. You can still create it and adjust it afterwards, or use Edit to change your budget, dates or preferences.")}</span>
+              </div>
+            )}
+
+            {preview.trip.feasibility && (
+              <div style={{ marginTop: "1rem" }}>
+                <RiskPanel report={preview.trip.feasibility} />
               </div>
             )}
 
@@ -259,7 +259,7 @@ export default function ReviewStep({
               <div className="alert alert--info" role="status" style={{ marginTop: "1rem" }}>
                 <FiInfo className="alert__icon" size={18} aria-hidden="true" />
                 <div>
-                  <p className="font-semibold">Things to know</p>
+                  <p className="font-semibold">{t("Things to know")}</p>
                   <ul>
                     {preview.trip.generationNotes.map((note) => (
                       <li key={note}>{note}</li>

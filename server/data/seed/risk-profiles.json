@@ -1,0 +1,1085 @@
+{
+  "note": "Draft risk profiles. Every record is stored as \"estimated\" until a person verifies it with a named source. Review before relying on it.",
+  "profiles": [
+    {
+      "destination": "annapurna-base-camp",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "annapurna-circuit",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "api-nampa",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "badimalika",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "dhorpatan",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "everest-region",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "gokyo",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "gosaikunda",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "helambu",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "jumla",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "kagbeni",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "kalinchowk",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "kanchenjunga-region",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "khaptad-national-park",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "langtang",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "limi-valley",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "makalu-barun",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "manang",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "manaslu",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "muktinath",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "mustang",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "pathibhara",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "poon-hill",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "rara-lake",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "rolwaling",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "salpa-pokhari",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "shey-phoksundo",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "simikot",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "tilicho",
+      "remote": false,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Trekking permit or entry card",
+          "restricted": false,
+          "note": "Most trekking regions need an entry permit or card (for example a TIMS card or a conservation-area permit). Check the current requirement before you go. Park entry fees, where known, are already in the cost."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "tsum-valley",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "upper-dolpo",
+      "remote": true,
+      "flightDependent": true,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        },
+        {
+          "type": "flight-weather",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "severity": "moderate",
+          "note": "Mountain flights are often delayed or cancelled by cloud and rain. Keep a spare day."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    },
+    {
+      "destination": "upper-mustang",
+      "remote": true,
+      "flightDependent": false,
+      "closedMonths": [],
+      "closedNote": "",
+      "hazards": [
+        {
+          "type": "snow-cold",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "severity": "high",
+          "note": "Heavy snow and severe cold can close high trails and passes. Winter treks need experience, proper gear and a flexible schedule."
+        },
+        {
+          "type": "monsoon-road",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "severity": "moderate",
+          "note": "Monsoon rain brings landslides and road or trail disruption in the hills. Allow spare days."
+        }
+      ],
+      "permits": [
+        {
+          "name": "Restricted-area trekking permit",
+          "restricted": true,
+          "note": "A special permit arranged through a licensed trekking agency is usually required, often with a guide and a minimum group size. Fees are not included in this estimate; confirm the current rules with the Department of Immigration or a licensed agency."
+        }
+      ],
+      "note": "Draft profile written from general planning knowledge. Not verified: needs review against local sources."
+    }
+  ]
+}

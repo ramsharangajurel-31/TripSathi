@@ -1,5 +1,7 @@
 import { FiCheckCircle } from "react-icons/fi";
 
+import useT from "../../hooks/useT";
+
 const POINTS = [
   "Budget breakdown in NPR for every trip",
   "Day-by-day itineraries you can edit",
@@ -18,21 +20,21 @@ const POINTS = [
  *  children   the form
  */
 export default function AuthShell({ title, subtitle, footer, children }) {
+  const { t } = useT();
   return (
     <div className="auth">
       <aside className="auth__aside">
         <h2 className="auth__aside-title">
-          Plan smarter trips across <span>Nepal</span>
+          {t("Plan smarter trips across")} <span>{t("Nepal")}</span>
         </h2>
         <p className="auth__aside-text">
-          TripSathi turns your budget, dates and interests into a clear
-          itinerary, so you can decide with confidence.
+          {t("TripSathi turns your budget, dates and interests into a clear itinerary, so you can decide with confidence.")}
         </p>
         <ul className="auth__points">
           {POINTS.map((point) => (
             <li key={point}>
               <FiCheckCircle size={18} aria-hidden="true" />
-              {point}
+              {t(point)}
             </li>
           ))}
         </ul>

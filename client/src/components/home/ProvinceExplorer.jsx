@@ -3,6 +3,7 @@ import { FiArrowRight } from "react-icons/fi";
 
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchDestinationFacets } from "../../services/catalogApi";
+import useT from "../../hooks/useT";
 
 /**
  * "Explore by province": one card for each of Nepal's seven provinces, with
@@ -10,6 +11,7 @@ import { fetchDestinationFacets } from "../../services/catalogApi";
  * cannot be loaded.
  */
 export default function ProvinceExplorer() {
+  const { t } = useT();
   const { data, error } = useServerQuery("destination-facets", fetchDestinationFacets);
 
   if (error || !data) return null;
@@ -18,13 +20,9 @@ export default function ProvinceExplorer() {
     <section id="provinces" className="section" aria-labelledby="provinces-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">All seven provinces</span>
-          <h2 id="provinces-title" className="section-header__title">
-            Explore Nepal province by province
-          </h2>
-          <p className="section-header__subtitle">
-            From the Terai plains to the high Himalaya. Choose a province to see its places, then plan from there.
-          </p>
+          <span className="section-header__eyebrow">{t("All seven provinces")}</span>
+          <h2 id="provinces-title" className="section-header__title">{t("Explore Nepal province by province")}</h2>
+          <p className="section-header__subtitle">{t("From the Terai plains to the high Himalaya. Choose a province to see its places, then plan from there.")}</p>
         </div>
 
         <ul className="province-grid">
@@ -47,8 +45,7 @@ export default function ProvinceExplorer() {
         </ul>
 
         <div className="section-footer">
-          <Link to="/destinations" className="link-arrow">
-            Browse all destinations <FiArrowRight aria-hidden="true" />
+          <Link to="/destinations" className="link-arrow">{t("Browse all destinations")}<FiArrowRight aria-hidden="true" />
           </Link>
         </div>
       </div>

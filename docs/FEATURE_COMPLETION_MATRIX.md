@@ -59,19 +59,19 @@ Classes used:
 | --- | --- | --- | --- |
 | 0 Audit | v0.17.0 | This document set | Done once approved |
 | 1 Architecture | v0.18.0 | Clean modular backend; central validation and error handling; AI provider abstraction | Mostly present. Missing: architecture docs and diagrams, API docs |
-| 2 Premium UI/UX | v0.19.0 | Design tokens, dark mode, many pages, animations | Partial. No design-system document; accessibility not audited |
+| 2 Premium UI/UX | v0.19.0 | Design tokens, dark mode, many pages, animations | Improved at v0.17.10: AA contrast fixed for 23 token pairs (computed), trip page section bar, design-system document. Not browser-tested; no screen-reader audit |
 | 3 Tourism data intelligence | v0.20.0 | `verificationStatus`, `dataSource`, `lastVerifiedAt` on every record; rules that block "verified" without source and date | Partial. Missing: confidence level, validity period, stale and duplicate detection, review workflow, audit trail, freshness indicator; no data for accommodation, restaurants, transport, festivals (festival list is front-end only), permits |
 | 4 Advanced optimization | v0.21.0 | Rule-based planner, budget optimizer, nearest-neighbour ordering | Partial. Missing: objective function and weights, hard/soft constraint engine, infeasible-plan classification, TSP/VRP, daily scheduling with opening hours and meals, six alternative plan types, explanations |
 | 5 Feasibility and risk | v0.22.0 | Warnings for altitude, permits, season | Partial. No risk classes, no advisories, no road-condition data |
-| 6 Weather-aware replanning | v0.23.0 | Weather display | None for replanning |
-| 7 Advanced AI companion | v0.24.0 | Chat and extraction | Partial. Missing: trip context, tool calls, usage and cost tracking, conversation history controls, prompt-injection tests |
+| 6 Weather-aware replanning | v0.23.0 | Weather display; day ratings, suggested moves and swaps, in-app alert (v0.17.6) | Forecast only 16 days ahead; no hourly data, no live advisories; destinations without a location get no weather; no scheduler for alerts |
+| 7 Advanced AI companion | v0.24.0 | Chat and extraction; trip-aware chat with six read-only tools, usage log, clear-conversation, prompt-injection tests (v0.17.7) | No server-stored history (by choice); tool use with your real model is untested; no AI-applied edits (by choice) |
 | 8 Personalization | v0.25.0 | Travel preferences, favorites | Partial. No profiles, feedback or recommendation logic |
 | 9 Group collaboration | v0.26.0 | Owner-only trips, share link (read-only) | None |
 | 10 Local experiences | v0.27.0 | Festival list (front-end data) | None as a module |
 | 11 Sustainable tourism | v0.28.0 | Nothing | None |
-| 12 Advanced what-if | v0.29.0 | What-if with budget, group, stay, transport, days, intensity, activities | Partial. Missing: dates, destinations, comfort, feasibility, environmental metrics |
-| 13 Trip readiness | v0.30.0 | Checklist, spending, print/save as PDF via the browser | Partial. No readiness score, calendar export, offline mode |
+| 12 Advanced what-if | v0.29.0 | What-if with budget, group, stay, transport, days, intensity, activities, dates and places; risk and indicative emissions in results; 4-scenario board; budget sensitivity (v0.17.8) | Emission factors are UK figures used as a stand-in; no weather in what-if; no AI-chosen scenarios |
+| 13 Trip readiness | v0.30.0 | Checklist, spending, print/save as PDF via the browser | Done at v0.17.9: readiness check (status and reasons, no score), .ics calendar export, readiness reminder, read-only offline copy. Not browser-tested here; no offline editing |
 | 14 Nepali and i18n | v0.31.0 | Nothing | None |
-| 15 Advanced admin | v0.32.0 | Overview totals, management pages, CSV export | Partial. No AI or API usage, error rates, audit log, duplicate detection, data-quality reports |
-| 16 Security and QA | v0.33.0 | Strong backend security tests | Partial. No frontend, end-to-end or AI-evaluation tests; 2 dependency vulnerabilities |
+| 15 Advanced admin | v0.32.0 | Overview totals, management pages, CSV export | Done at v0.17.11: AI usage page, change-history export and manual prune, system card (in-memory counts), near-duplicate list. Not browser-tested. No persistent error history |
+| 16 Security and QA | v0.33.0 | Strong backend security tests | Route-sweep security tests, hostile-AI tests, secret scan, account export and deletion, client logic tests (v0.17.12). No component or end-to-end tests; live AI check and Atlas tests are run by you |
 | 17 Production release | v1.0.0 | Health and readiness endpoints, graceful shutdown | Partial. No deployment config, monitoring, backups documented, API docs |

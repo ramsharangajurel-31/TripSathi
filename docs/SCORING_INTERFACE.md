@@ -1,6 +1,20 @@
-# TripSathi — Scoring module interface (design, nothing built yet)
+# TripSathi — Scoring module interface
 
-Decision record for technical debt **D7**. Status: **design only**. It is built in Phase 4 (optimization) and extended by Phase 5 (feasibility and risk).
+Decision record for technical debt **D7**. Status: **built in Phase 4 (v0.17.4)**, in `server/src/services/planner/scoring/`. Phase 5 adds the season and risk components.
+
+## 0. What was built, and where it differs from the design below
+
+- Files: `constants.js` (all thresholds and presets), `normalize.js`, `metrics.js`, `components.js`, `constraints.js`, `index.js`. The design listed `weights.js`; the weights live in `constants.js` with the other numbers.
+- Components computed today: `budgetFit`, `timeEfficiency`, `interestMatch`, `comfortFit`, `dataQuality`. `seasonFit` and `riskPenalty` return "not applicable" and are left out of the sum.
+- Hard rules: `OVER_BUDGET`, `NO_TIME_FOR_ACTIVITIES` (travel is 80 % or more of the usable hours). Soft rules: `TOO_MUCH_TRAVEL` (over 40 %), `INTENSITY_ABOVE_SETTING`, `LOW_INTEREST_MATCH` (under half the chosen interests), `LONG_LEG_FOR_RELAXED_PACE` (over 8 hours). "All activities out of season" waits for Phase 5.
+- Usable hours are 12 per day. Travel scores 1 at no travel and 0 at 60 % of usable time. Budget scores 1 up to 90 % of the budget and 0 at 100 %.
+- Presets: `balanced`, `budget`, `comfort`, `interests` (the traveller can choose these) and `time` (internal). **The weights are starting points chosen by hand, not tuned on real traveller data.** The 10-trip fixture in `tests/planner.scoring.test.js` records the class each sample trip must get.
+- Decision (owner): travellers see the **class and the reasons, not the 0 to 100 number**. The number is used for ranking only.
+- Wiring: the optimizer adds a `best-fit` option and scores every option; alternatives (swaps and stays) report `scoreChange`; what-if returns `scores { before, after, scoreChange }`; compare returns `fit` per trip and `betterFit`. All of these accept an optional `priority`. The existing fields and options are unchanged.
+- **Phase 5 (v0.17.5):** `seasonFit` and `riskPenalty` are now computed from `planner/risk/`. New rules: `OUT_OF_SEASON`, `ACCLIMATISATION`, high-severity profile hazards (soft); `CLOSED_IN_SEASON` and `EXTREME_ASCENT` (hard). The presets gained season and risk weights (hand-picked, not tuned).
+- Known limits: the generator still chooses activities by sorting and trimming; the shared score is not used inside it yet. Destination and "explore" suggestions are not scored because they are not whole plans.
+
+## Original design (kept for the record)
 
 ## 1. The problem today
 

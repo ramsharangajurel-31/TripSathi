@@ -58,8 +58,19 @@ export function getScenarioDefaults(trip) {
     intensity: preferences.intensity,
     pace: preferences.pace,
     excluded: [],
+    departureDate: trip.departureDate,
+    destinationIds: [...(trip.destinationIds || [])],
   };
 }
+
+const sameDestinations = (a = [], b = []) => a.length === b.length && [...a].sort().join("|") === [...b].sort().join("|");
+
+const isRealDate = (value) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value ?? ""));
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.getUTCFullYear() === Number(match[1]) && date.getUTCMonth() === Number(match[2]) - 1 && date.getUTCDate() === Number(match[3]);
+};
 
 const normalize = (scenario) => ({
   ...scenario,
@@ -76,6 +87,8 @@ export function hasChanges(trip, scenario) {
   const next = normalize(scenario);
 
   return (
+    next.departureDate !== base.departureDate ||
+    !sameDestinations(next.destinationIds, base.destinationIds) ||
     next.budgetTotal !== base.budgetTotal ||
     next.days !== base.days ||
     next.adults !== base.adults ||
@@ -94,6 +107,7 @@ export function needsReplan(trip, scenario) {
   const next = normalize(scenario);
 
   return (
+    !sameDestinations(next.destinationIds, base.destinationIds) ||
     next.days !== base.days ||
     next.intensity !== base.intensity ||
     next.pace !== base.pace
@@ -115,7 +129,14 @@ export function validateScenario(trip, scenario) {
     errors.budgetTotal = `Budget must be ${formatCurrency(TRIP_LIMITS.maxBudget)} or less.`;
   }
 
-  const minDays = getMinimumTripDays((trip.destinationIds || []).length);
+  if (!isRealDate(next.departureDate)) errors.departureDate = "Enter a real date.";
+
+  const places = next.destinationIds || [];
+  if (places.length < 1 || places.length > TRIP_LIMITS.maxDestinations) {
+    errors.destinationIds = `Choose 1 to ${TRIP_LIMITS.maxDestinations} places.`;
+  }
+
+  const minDays = getMinimumTripDays(places.length || (trip.destinationIds || []).length);
   if (!Number.isInteger(next.days)) {
     errors.days = "Enter a whole number of days.";
   } else if (next.days < minDays) {
@@ -307,6 +328,7 @@ const COST_KEYS = [
   "accommodation",
   "food",
   "activities",
+  "parkFees",
   "misc",
   "total",
   "perPerson",

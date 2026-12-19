@@ -30,10 +30,12 @@ import { BUDGET_TIERS, INTERESTS, TIME_SLOTS } from "../../constants.js";
 import { getTripCosts } from "./costs.js";
 import { addDays, getDurationDays, parseDate, todayISO } from "./dates.js";
 import { formatCurrency } from "./format.js";
+import { getParkFeeLines, snapshotParkFees } from "./parkFees.js";
 import {
   ACCOMMODATION_OPTIONS,
   DEFAULT_PREFERENCES,
   INTENSITY_OPTIONS,
+  NATIONALITY_OPTIONS,
   PACE_OPTIONS,
   START_LOCATIONS,
   TRANSPORT_OPTIONS,
@@ -41,7 +43,7 @@ import {
 } from "./options.js";
 import { getRouteLeg, getStartDestinationId, isInNepal, orderDestinations, parseGeoId, toGeoId } from "./route.js";
 
-export const PLANNER_VERSION = 1;
+export const PLANNER_VERSION = 2;
 
 const MAX_HOURS_PER_DAY = 9;
 const REMOTE_DESTINATIONS = ["mustang", "ghandruk", "everest-region"];
@@ -86,6 +88,7 @@ const PREFERENCE_OPTIONS = {
   transport: TRANSPORT_OPTIONS,
   intensity: INTENSITY_OPTIONS,
   pace: PACE_OPTIONS,
+  nationality: NATIONALITY_OPTIONS,
 };
 
 /**
@@ -511,6 +514,7 @@ export function generateTrip(catalog, input, options = {}) {
     description: value.description,
     notes: value.notes,
     days,
+    parkFees: snapshotParkFees(catalog, orderedIds),
   };
 
   // ----- Fit the budget by removing the costliest paid activities -----
@@ -561,6 +565,15 @@ export function generateTrip(catalog, input, options = {}) {
     }
   }
 
+  const feeLines = getParkFeeLines(trip);
+  if (feeLines.length > 0) {
+    const total = feeLines.reduce((sum, line) => sum + line.total, 0);
+    warn(
+      "PARK_FEES",
+      `Entry fees for ${joinNames(feeLines.map((line) => line.name))} are included (${formatCurrency(total)} for your group). They are awaiting verification, exclude VAT and treat children as under 10 (free).`,
+      { total, areas: feeLines.map((line) => line.slug) }
+    );
+  }
   if (orderedIds.some((id) => REMOTE_DESTINATIONS.includes(id))) {
     warn(
       "REMOTE_PERMITS",

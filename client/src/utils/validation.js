@@ -1,3 +1,5 @@
+import { t } from "../i18n/lang";
+
 // ==========================================================================
 // TripSathi – Form validation helpers
 //
@@ -16,27 +18,27 @@
 export function validateRequired(value, label = "This field") {
   const text = typeof value === "string" ? value.trim() : value;
   if (text === "" || text === null || text === undefined) {
-    return `${label} is required.`;
+    return t("{label} is required.", { label });
   }
   return "";
 }
 
 export function validateFullName(value) {
   const name = (value || "").trim();
-  if (!name) return "Full name is required.";
-  if (name.length < 2) return "Enter your full name.";
-  if (name.length > 80) return "Name must be 80 characters or fewer.";
+  if (!name) return t("Full name is required.");
+  if (name.length < 2) return t("Enter your full name.");
+  if (name.length > 80) return t("Name must be 80 characters or fewer.");
   // Letters (any language, including Devanagari), spaces, dots, apostrophes, hyphens
   if (!/^[\p{L}\p{M}][\p{L}\p{M}\s.'-]*$/u.test(name)) {
-    return "Name can contain only letters, spaces, dots, apostrophes and hyphens.";
+    return t("Name can contain only letters, spaces, dots, apostrophes and hyphens.");
   }
   return "";
 }
 
 export function validateEmail(value) {
   const email = (value || "").trim();
-  if (!email) return "Email is required.";
-  if (email.length > 254) return "Email address is too long.";
+  if (!email) return t("Email is required.");
+  if (email.length > 254) return t("Email address is too long.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return "Enter a valid email address, for example name@example.com.";
   }
@@ -56,12 +58,12 @@ export function normalizePhone(value) {
 
 export function validatePhone(value, { required = true } = {}) {
   const raw = (value || "").trim();
-  if (!raw) return required ? "Phone number is required." : "";
+  if (!raw) return required ? t("Phone number is required.") : "";
   if (!/^\+?[\d\s-]+$/.test(raw)) {
-    return "Phone number can contain only digits, spaces and dashes.";
+    return t("Phone number can contain only digits, spaces and dashes.");
   }
   if (!/^9\d{9}$/.test(normalizePhone(raw))) {
-    return "Enter a valid 10-digit mobile number, for example 98XXXXXXXX.";
+    return t("Enter a valid 10-digit mobile number, for example 98XXXXXXXX.");
   }
   return "";
 }
@@ -71,17 +73,17 @@ export const PASSWORD_MAX_BYTES = 72;
 
 export function validatePassword(value) {
   const password = value || "";
-  if (!password) return "Password is required.";
+  if (!password) return t("Password is required.");
   if (password.length < PASSWORD_MIN_LENGTH) {
-    return `Password must be at least ${PASSWORD_MIN_LENGTH} characters.`;
+    return t("Password must be at least {min} characters.", { min: PASSWORD_MIN_LENGTH });
   }
   // The server hashes at most 72 BYTES (bcrypt), so the limit is in bytes:
   // letters count 1, some symbols and accented letters count more.
   if (new TextEncoder().encode(password).length > PASSWORD_MAX_BYTES) {
-    return `Password must be at most ${PASSWORD_MAX_BYTES} bytes (about ${PASSWORD_MAX_BYTES} characters).`;
+    return t("Password must be at most {max} bytes (about {max} characters).", { max: PASSWORD_MAX_BYTES });
   }
   if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
-    return "Password must include at least one letter and one number.";
+    return t("Password must include at least one letter and one number.");
   }
   return "";
 }
@@ -89,12 +91,12 @@ export function validatePassword(value) {
 // For the login form only: checks presence, not strength, so existing
 // accounts with older passwords can still sign in.
 export function validateLoginPassword(value) {
-  return value ? "" : "Password is required.";
+  return value ? "" : t("Password is required.");
 }
 
 export function validateConfirmPassword(password, confirmation) {
-  if (!confirmation) return "Please confirm your password.";
-  if (password !== confirmation) return "Passwords do not match.";
+  if (!confirmation) return t("Please confirm your password.");
+  if (password !== confirmation) return t("Passwords do not match.");
   return "";
 }
 
@@ -111,11 +113,11 @@ export function getPasswordStrength(value) {
   if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) score += 1;
 
   const levels = [
-    { label: "Too short", level: "weak" },
-    { label: "Weak", level: "weak" },
-    { label: "Fair", level: "fair" },
-    { label: "Good", level: "good" },
-    { label: "Strong", level: "strong" },
+    { label: t("Too short"), level: "weak" },
+    { label: t("Weak"), level: "weak" },
+    { label: t("Fair"), level: "fair" },
+    { label: t("Good"), level: "good" },
+    { label: t("Strong"), level: "strong" },
   ];
 
   // Anything under the minimum length is always "Too short"
@@ -130,8 +132,8 @@ export function getPasswordStrength(value) {
 export function validateDateRange(departure, returnDate) {
   const errors = { departure: "", returnDate: "" };
 
-  if (!departure) errors.departure = "Departure date is required.";
-  if (!returnDate) errors.returnDate = "Return date is required.";
+  if (!departure) errors.departure = t("Departure date is required.");
+  if (!returnDate) errors.returnDate = t("Return date is required.");
   if (errors.departure || errors.returnDate) return errors;
 
   const start = new Date(`${departure}T00:00:00`);
@@ -139,19 +141,19 @@ export function validateDateRange(departure, returnDate) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  if (Number.isNaN(start.getTime())) errors.departure = "Enter a valid departure date.";
-  if (Number.isNaN(end.getTime())) errors.returnDate = "Enter a valid return date.";
+  if (Number.isNaN(start.getTime())) errors.departure = t("Enter a valid departure date.");
+  if (Number.isNaN(end.getTime())) errors.returnDate = t("Enter a valid return date.");
   if (errors.departure || errors.returnDate) return errors;
 
-  if (start < today) errors.departure = "Departure date cannot be in the past.";
-  if (end < start) errors.returnDate = "Return date must be on or after the departure date.";
+  if (start < today) errors.departure = t("Departure date cannot be in the past.");
+  if (end < start) errors.returnDate = t("Return date must be on or after the departure date.");
 
   return errors;
 }
 
 export function validateNumberRange(value, { label = "Value", min, max, integer = false } = {}) {
   if (value === "" || value === null || value === undefined) {
-    return `${label} is required.`;
+    return t("{label} is required.", { label });
   }
   const number = Number(value);
   if (!Number.isFinite(number)) return `${label} must be a number.`;

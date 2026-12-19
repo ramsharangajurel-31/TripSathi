@@ -2,6 +2,7 @@ import { useLocation } from "react-router-dom";
 
 import AppRoutes from "./routes/AppRoutes";
 import ErrorBoundary from "./components/common/ErrorBoundary";
+import OfflineBanner from "./components/common/OfflineBanner";
 
 /**
  * Application root. Wraps all routes in an error boundary that resets when
@@ -12,8 +13,11 @@ export default function App() {
   const { pathname } = useLocation();
 
   return (
-    <ErrorBoundary resetKey={pathname}>
-      <AppRoutes />
-    </ErrorBoundary>
+    <>
+      <OfflineBanner />
+      <ErrorBoundary resetKey={pathname}>
+        <AppRoutes />
+      </ErrorBoundary>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { FiActivity, FiFlag, FiMap, FiMapPin, FiUsers } from "react-icons/fi";
 
+import SystemStatusCard from "../../components/admin/SystemStatusCard";
 import PageHeader from "../../components/common/PageHeader";
 import ErrorState from "../../components/common/ErrorState";
 import SkeletonLoader from "../../components/common/SkeletonLoader";
@@ -137,6 +138,10 @@ export default function AdminDashboard() {
               <CatalogHealth health={data.health} />
             </div>
           )}
+
+          <div className="admin-section">
+            <SystemStatusCard />
+          </div>
 
           <div className="admin-grid">
             <AdminChart

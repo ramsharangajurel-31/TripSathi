@@ -28,6 +28,39 @@
   outline: none;
   box-shadow: var(--shadow-focus);
 }
+.lang-switch {
+  flex-shrink: 0;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.lang-switch:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+.lang-switch:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.lang-switch--row {
+  margin: var(--space-2) 0;
+}
+
+/* Nepali: Inter has no Devanagari letters, so use a font that does. */
+html[lang="ne"] {
+  --font-family: "Noto Sans Devanagari", "Inter", system-ui, "Segoe UI", sans-serif;
+}
+html[lang="ne"] body {
+  line-height: 1.7; /* Devanagari marks above and below the line need room */
+}
+
 .theme-toggle--row {
   width: auto;
   margin: var(--space-2) 0;
@@ -39,6 +72,9 @@ html[data-theme="dark"] {
   --color-primary: #0d9488;
   --color-primary-hover: #0f766e;
   --color-primary-active: #115e59;
+  --color-primary-solid: #0f766e;
+  --color-primary-solid-hover: #115e59;
+  --color-primary-solid-active: #134e4a;
   --color-primary-light: #134e4a;
   --color-primary-soft: #0f2f31;
 
@@ -59,8 +95,10 @@ html[data-theme="dark"] {
   --color-success-soft: #0f3320;
   --color-warning: #fbbf24;
   --color-warning-soft: #3a2c0c;
-  --color-danger: #ef4444;
+  --color-danger: #f87171;
   --color-danger-hover: #dc2626;
+  --color-danger-solid: #dc2626;
+  --color-danger-solid-hover: #b91c1c;
   --color-danger-soft: #3b1519;
   --color-info: #38bdf8;
   --color-info-soft: #0c2f45;

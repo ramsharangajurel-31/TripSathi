@@ -59,7 +59,7 @@ export async function fetchDaily({ kind, latitude, longitude, elevation, from, t
   const url = new URL(kind === "forecast" ? FORECAST_URL : ARCHIVE_URL);
   const daily =
     kind === "forecast"
-      ? "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code"
+      ? "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code,wind_gusts_10m_max,snowfall_sum"
       : "temperature_2m_max,temperature_2m_min,precipitation_sum";
 
   url.searchParams.set("latitude", String(latitude));
@@ -96,6 +96,8 @@ export async function fetchDaily({ kind, latitude, longitude, elevation, from, t
       rainMm: number(body.daily.precipitation_sum?.[index]) ?? 0,
       rainChance: number(body.daily.precipitation_probability_max?.[index]),
       code: number(body.daily.weather_code?.[index]),
+      windGustKph: number(body.daily.wind_gusts_10m_max?.[index]),
+      snowCm: number(body.daily.snowfall_sum?.[index]),
     });
   });
 

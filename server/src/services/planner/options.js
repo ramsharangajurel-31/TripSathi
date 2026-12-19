@@ -106,11 +106,19 @@ export const PACE_OPTIONS = deepFreeze([
   { id: "packed", label: "Packed", activitiesPerDay: 3 },
 ]);
 
+// Whose entry fee applies in national parks and conservation areas.
+export const NATIONALITY_OPTIONS = deepFreeze([
+  { id: "nepali", label: "Nepali citizen" },
+  { id: "saarc", label: "SAARC national (not Nepali)" },
+  { id: "foreigner", label: "Other foreign national" },
+]);
+
 export const DEFAULT_PREFERENCES = deepFreeze({
   accommodation: "hotel",
   transport: "tourist-bus",
   intensity: "moderate",
   pace: "balanced",
+  nationality: "nepali",
   special: "",
 });
 

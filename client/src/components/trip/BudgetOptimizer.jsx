@@ -4,9 +4,11 @@ import { toast } from "react-toastify";
 import { FiCheckCircle, FiTrendingDown } from "react-icons/fi";
 
 import ErrorState from "../common/ErrorState";
+import FitSummary from "./FitSummary";
 import SkeletonLoader from "../common/SkeletonLoader";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
+import Select from "../ui/Select";
 import useServerQuery from "../../hooks/useServerQuery";
 import { refreshTrips } from "../../hooks/useTrips";
 import { tripPath } from "../../data/dashboardData";
@@ -14,6 +16,7 @@ import { fetchOptimization } from "../../services/planningApi";
 import { toApiError } from "../../services/api";
 import { saveSimulationRequest } from "../../services/tripsApi";
 import formatCurrency from "../../utils/formatCurrency";
+import { PRIORITY_OPTIONS } from "../../utils/fitLabels";
 
 /**
  * "Best plan for my budget": the server tries every combination of stay,
@@ -23,7 +26,10 @@ import formatCurrency from "../../utils/formatCurrency";
 export default function BudgetOptimizer({ trip }) {
   const navigate = useNavigate();
   const [creating, setCreating] = useState("");
-  const { data, loading, error, reload } = useServerQuery(`${trip.id}:${trip.version}`, (signal) => fetchOptimization(trip.id, signal));
+  const [priority, setPriority] = useState("balanced");
+  const { data, loading, error, reload } = useServerQuery(`${trip.id}:${trip.version}:${priority}`, (signal) =>
+    fetchOptimization(trip.id, priority, signal)
+  );
 
   const use = async (option) => {
     setCreating(option.id);
@@ -61,6 +67,15 @@ export default function BudgetOptimizer({ trip }) {
         )}
       </p>
 
+      <Select
+        label="What matters most to you?"
+        name="priority"
+        options={PRIORITY_OPTIONS}
+        value={priority}
+        onChange={(event) => setPriority(event.target.value)}
+        hint="Changes which plan is picked as the best match. It never changes your costs."
+      />
+
       <ul className="optimizer">
         {data.options.map((option) => (
           <li key={option.id} className="optimizer__item">
@@ -74,6 +89,7 @@ export default function BudgetOptimizer({ trip }) {
               )}
             </p>
             <p className="optimizer__reason">{option.reason}</p>
+            <FitSummary fit={option} />
             {option.changes.length > 0 ? (
               <ul className="optimizer__changes">
                 {option.changes.map((change) => (
@@ -93,7 +109,7 @@ export default function BudgetOptimizer({ trip }) {
         ))}
       </ul>
 
-      <p className="optimizer__note">{data.disclaimer}</p>
+      <p className="optimizer__note">{data.disclaimer} {data.scoreDisclaimer}</p>
     </Card>
   );
 }

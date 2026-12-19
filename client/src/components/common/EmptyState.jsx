@@ -2,6 +2,7 @@
 import { FiInbox } from "react-icons/fi";
 import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Friendly message shown when a list or section has no data
@@ -10,6 +11,7 @@ import classNames from "../../utils/classNames";
  * Props
  *  icon         React node (default: inbox icon)
  *  title        short heading (default "Nothing here yet")
+ *  headingLevel "h1" to "h6" (default "h3"; use "h1" when this is the whole page)
  *  message      one or two sentences explaining what to do next
  *  actionLabel  label of the primary button (omit for no button)
  *  actionTo     internal route for the primary button
@@ -43,8 +45,11 @@ export default function EmptyState({
   secondaryLabel,
   secondaryTo,
   onSecondary,
+  headingLevel = "h3",
   className,
 }) {
+  const { t } = useT();
+  const Heading = headingLevel;
   const hasPrimary = actionLabel && (actionTo || onAction);
   const hasSecondary = secondaryLabel && (secondaryTo || onSecondary);
 
@@ -54,14 +59,14 @@ export default function EmptyState({
         {icon}
       </span>
 
-      <h3 className="state__title">{title}</h3>
-      {message && <p className="state__text">{message}</p>}
+      <Heading className="state__title">{t(title)}</Heading>
+      {message && <p className="state__text">{t(message)}</p>}
 
       {(hasPrimary || hasSecondary) && (
         <div className="state__actions">
           {hasPrimary && (
             <Button to={actionTo} onClick={onAction}>
-              {actionLabel}
+              {t(actionLabel)}
             </Button>
           )}
           {hasSecondary && (
@@ -70,7 +75,7 @@ export default function EmptyState({
               to={secondaryTo}
               onClick={onSecondary}
             >
-              {secondaryLabel}
+              {t(secondaryLabel)}
             </Button>
           )}
         </div>

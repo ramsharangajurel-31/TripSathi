@@ -1,12 +1,14 @@
 {
   "name": "client",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "audit:deps": "npm audit --omit=dev",
+    "test": "node --import ./tests/register.mjs --test \"tests/**/*.test.js\"",
     "preview": "vite preview"
   },
   "dependencies": {

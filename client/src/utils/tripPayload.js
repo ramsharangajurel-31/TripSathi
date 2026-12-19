@@ -103,5 +103,7 @@ export function toScenarioBody(scenario) {
     intensity: scenario.intensity,
     pace: scenario.pace,
     excluded: scenario.excluded || [],
+    departureDate: scenario.departureDate,
+    destinationIds: scenario.destinationIds,
   };
 }

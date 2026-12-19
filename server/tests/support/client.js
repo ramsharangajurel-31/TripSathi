@@ -56,7 +56,7 @@ export class TestClient {
             } catch {
               // not JSON
             }
-            resolve({ status: res.statusCode, headers: res.headers, json, setCookies: this.lastSetCookies });
+            resolve({ status: res.statusCode, headers: res.headers, json, text: raw, setCookies: this.lastSetCookies });
           });
         }
       );

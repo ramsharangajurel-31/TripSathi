@@ -4,13 +4,21 @@ import {
   activityHandlers,
   attractionHandlers,
   createDestination,
+  aiUsage,
+  exportAuditLog,
+  systemStatus,
+  dataQuality,
   deleteDestination,
   deleteUser,
   getDestination,
   getUser,
+  listAuditLog,
   listDestinations,
   listUsers,
   overview,
+  protectedAreaHandlers,
+  riskProfileHandlers,
+  routeLegHandlers,
   setUserStatus,
   updateDestination,
 } from "../controllers/admin.controller.js";
@@ -20,13 +28,23 @@ import { validate } from "../middleware/validate.js";
 import {
   adminActivitiesQuery,
   adminAttractionsQuery,
+  adminAuditQuery,
+  adminAuditExportQuery,
+  aiUsageQuery,
   adminDestinationsQuery,
+  adminProtectedAreasQuery,
+  adminRiskProfilesQuery,
+  adminRouteLegsQuery,
   createActivityBody,
   createAttractionBody,
   createDestinationBody,
+  createRouteLegBody,
   updateActivityBody,
   updateAttractionBody,
   updateDestinationBody,
+  updateProtectedAreaBody,
+  updateRiskProfileBody,
+  updateRouteLegBody,
   userStatusBody,
 } from "../validators/admin.js";
 import { objectIdParams, slugOrIdParams } from "../validators/catalog.js";
@@ -36,9 +54,16 @@ import { adminUsersQuery } from "../validators/users.js";
 // read from the database on every request, not from the token.
 const router = Router();
 
-router.use(requireAuth, requireRole("admin"), noStore);
+router.use(noStore, requireAuth, requireRole("admin")); // noStore first: a 401 or 403 must not be cached either
 
 router.get("/overview", overview);
+router.get("/data-quality", dataQuality);
+router.get("/ai-usage", validate({ query: aiUsageQuery }), aiUsage);
+
+// Change history (read only: nothing here can edit or delete a line)
+router.get("/system", systemStatus);
+router.get("/audit-log/export.csv", validate({ query: adminAuditExportQuery }), exportAuditLog);
+router.get("/audit-log", validate({ query: adminAuditQuery }), listAuditLog);
 
 // Users
 router.get("/users", validate({ query: adminUsersQuery }), listUsers);
@@ -78,5 +103,26 @@ router.patch(
   activityHandlers.update
 );
 router.delete("/activities/:id", validate({ params: objectIdParams }), activityHandlers.remove);
+
+// Park entry fees (loaded from the CSV with npm run seed:parks; corrected and verified here)
+router.get("/protected-areas", validate({ query: adminProtectedAreasQuery }), protectedAreaHandlers.list);
+router.get("/protected-areas/:id", validate({ params: objectIdParams }), protectedAreaHandlers.get);
+router.patch(
+  "/protected-areas/:id",
+  validate({ params: objectIdParams, body: updateProtectedAreaBody }),
+  protectedAreaHandlers.update
+);
+
+// Risk profiles (hazards, closures, permits per destination; loaded by npm run seed:risk)
+router.get("/risk-profiles", validate({ query: adminRiskProfilesQuery }), riskProfileHandlers.list);
+router.get("/risk-profiles/:id", validate({ params: objectIdParams }), riskProfileHandlers.get);
+router.patch("/risk-profiles/:id", validate({ params: objectIdParams, body: updateRiskProfileBody }), riskProfileHandlers.update);
+
+// Route legs (travel between two destinations)
+router.get("/route-legs", validate({ query: adminRouteLegsQuery }), routeLegHandlers.list);
+router.post("/route-legs", validate({ body: createRouteLegBody }), routeLegHandlers.create);
+router.get("/route-legs/:id", validate({ params: objectIdParams }), routeLegHandlers.get);
+router.patch("/route-legs/:id", validate({ params: objectIdParams, body: updateRouteLegBody }), routeLegHandlers.update);
+router.delete("/route-legs/:id", validate({ params: objectIdParams }), routeLegHandlers.remove);
 
 export default router;

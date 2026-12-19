@@ -5,6 +5,7 @@ import useDestinations from "../../hooks/useDestinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDateRange } from "../../utils/formatDate";
 import { getDurationDays, getHeadcount, getTripCosts } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 /**
  * A photo banner at the top of a trip: the first destination's picture with
@@ -12,6 +13,7 @@ import { getDurationDays, getHeadcount, getTripCosts } from "../../utils/tripUti
  * (the trip title) stays the <h1>, so this adds no heading. Hidden when printing.
  */
 export default function TripHero({ trip }) {
+  const { t } = useT();
   const { getById } = useDestinations();
   const places = (trip.destinationIds || []).map((id) => getById(id)).filter(Boolean);
   const first = places[0];
@@ -20,7 +22,7 @@ export default function TripHero({ trip }) {
   const cost = trip.costs?.total ?? getTripCosts(trip).total;
 
   return (
-    <section className="trip-hero no-print" aria-label="Trip overview">
+    <section className="trip-hero no-print" aria-label={t("Trip overview")}>
       <SafeImage src={first?.image} alt="" fallbackLabel={first?.name} priority className="trip-hero__media" />
       <div className="trip-hero__shade" aria-hidden="true" />
       <div className="trip-hero__body">
@@ -37,7 +39,7 @@ export default function TripHero({ trip }) {
           <li>
             <FiUsers aria-hidden="true" /> {people} {people === 1 ? "traveller" : "travellers"}
           </li>
-          <li>Estimated total</li>
+          <li>{t("Estimated total")}</li>
         </ul>
       </div>
     </section>

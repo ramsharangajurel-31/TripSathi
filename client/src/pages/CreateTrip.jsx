@@ -6,6 +6,7 @@ import TripTemplates from "../components/common/TripTemplates";
 import TripForm from "../components/trip/TripForm";
 import usePageTitle from "../hooks/usePageTitle";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
+import useT from "../hooks/useT";
 
 /**
  * Trip creation page. Reads two optional URL parameters once:
@@ -15,7 +16,8 @@ import { DASHBOARD_PATHS } from "../data/dashboardData";
  * instead of starting over from the original link.
  */
 export default function CreateTrip() {
-  usePageTitle("Create trip");
+  const { t } = useT();
+  usePageTitle(t("Create trip"));
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -34,8 +36,8 @@ export default function CreateTrip() {
   return (
     <>
       <PageHeader
-        title="Create a trip"
-        subtitle="Answer a few questions and get a day-by-day itinerary with a cost estimate."
+        title={t("Create a trip")}
+        subtitle={t("Answer a few questions and get a day-by-day itinerary with a cost estimate.")}
         breadcrumbs={[
           { label: "Dashboard", to: DASHBOARD_PATHS.home },
           { label: "Create trip" },

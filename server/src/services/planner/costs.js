@@ -8,8 +8,10 @@
 // COST MODEL (sample estimates)
 //  - Costs are stored PER PERSON PER DAY.
 //  - Adults count as 1 paying traveller, children as CHILD_FACTOR (0.5).
-//  - Miscellaneous is a MISC_PERCENT (5%) buffer on all other costs. It
-//    serves as the contingency allowance.
+//  - Miscellaneous is a MISC_PERCENT (5%) buffer on transport, stay, food and
+//    activities. It serves as the contingency allowance.
+//  - Park and conservation-area entry fees (parkFees.js) are added on top,
+//    without the buffer.
 //  - Each category is rounded to whole rupees on its own, then added up.
 //  - Percentages use whole-number arithmetic, so a value that is exactly
 //    80.5 rounds to 81 and never to 80 because of floating-point noise.
@@ -25,6 +27,7 @@
 
 import { TIME_SLOTS } from "../../constants.js";
 import { todayISO } from "./dates.js";
+import { getParkFeesTotal } from "./parkFees.js";
 import { COST_RULES } from "./options.js";
 
 export const CHILD_FACTOR = COST_RULES.childFactor;
@@ -74,7 +77,7 @@ export function getDayCosts(trip, day) {
 
 /**
  * Every figure the UI needs, in whole rupees:
- * { transport, accommodation, food, activities, misc, total, perPerson,
+ * { transport, accommodation, food, activities, parkFees, misc, total, perPerson,
  *   remaining, overBy, isOverBudget, usedPercent, headcount, payingUnits }
  */
 export function getTripCosts(trip) {
@@ -92,7 +95,9 @@ export function getTripCosts(trip) {
 
   const subtotal = transport + accommodation + food + activities;
   const misc = Math.round((subtotal * MISC_PERCENT) / 100);
-  const total = subtotal + misc;
+  // Park and conservation-area fees are fixed charges: no miscellaneous buffer on them.
+  const parkFees = getParkFeesTotal(trip);
+  const total = subtotal + misc + parkFees;
 
   const budget = Number(trip?.budget?.total) || 0;
   const remaining = budget - total;
@@ -102,6 +107,7 @@ export function getTripCosts(trip) {
     accommodation,
     food,
     activities,
+    parkFees,
     misc,
     total,
     perPerson: headcount > 0 ? Math.round(total / headcount) : 0,

@@ -9,6 +9,9 @@ export const ADMIN_PATHS = {
   attractions: `${ADMIN_HOME}/attractions`,
   activities: `${ADMIN_HOME}/activities`,
   users: `${ADMIN_HOME}/users`,
+  dataSources: `${ADMIN_HOME}/data-sources`,
+  auditLog: `${ADMIN_HOME}/audit-log`,
+  aiUsage: `${ADMIN_HOME}/ai-usage`,
 };
 
 export const ADMIN_NAV = [
@@ -17,4 +20,7 @@ export const ADMIN_NAV = [
   { label: "Attractions", to: ADMIN_PATHS.attractions, icon: "attractions" },
   { label: "Activities", to: ADMIN_PATHS.activities, icon: "activities" },
   { label: "Users", to: ADMIN_PATHS.users, icon: "users" },
+  { label: "Data sources", to: ADMIN_PATHS.dataSources, icon: "dataSources" },
+  { label: "AI usage", to: ADMIN_PATHS.aiUsage, icon: "aiUsage" },
+  { label: "Change history", to: ADMIN_PATHS.auditLog, icon: "auditLog" },
 ];

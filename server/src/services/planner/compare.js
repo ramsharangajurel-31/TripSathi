@@ -25,6 +25,8 @@ import {
 import { getDurationDays } from "./dates.js";
 import { formatCurrency } from "./format.js";
 import { DEFAULT_PREFERENCES, INTENSITY_OPTIONS } from "./options.js";
+import { scoreTrip, summarizeScore } from "./scoring/index.js";
+import { PACE_BALANCED_MAX, PACE_RELAXED_MAX } from "./scoring/constants.js";
 
 import {
   formatTravelTime,
@@ -36,8 +38,8 @@ import {
 // CONSTANTS
 // ==========================================================================
 
-export const PACE_RELAXED_MAX = 1.25;
-export const PACE_BALANCED_MAX = 2.25;
+// The pace thresholds live in scoring/constants.js, so every tool uses the same ones.
+export { PACE_BALANCED_MAX, PACE_RELAXED_MAX };
 
 export const INTENSITY_RULE_TEXT =
   `Travel intensity is worked out from activities per day: up to ${PACE_RELAXED_MAX} is Relaxed, up to ${PACE_BALANCED_MAX} is Balanced, above that is Packed. Hardest activity is the highest difficulty among catalog activities in the plan.`;
@@ -194,7 +196,7 @@ function pick(valueA, valueB, lowerIsBetter) {
  * }
  */
 
-export function compareTrips(catalog, tripA, tripB) {
+export function compareTrips(catalog, tripA, tripB, request = {}) {
   const a = getTripMetrics(catalog, tripA);
 
   const b = getTripMetrics(catalog, tripB);
@@ -243,10 +245,15 @@ export function compareTrips(catalog, tripA, tripB) {
     ),
   };
 
+  const scoreA = summarizeScore(scoreTrip(catalog, tripA, request));
+  const scoreB = summarizeScore(scoreTrip(catalog, tripB, request));
+
   return {
-    a,
-    b,
+    a: { ...a, fit: scoreA },
+    b: { ...b, fit: scoreB },
     better,
+    // Which trip fits the traveller's priority better (shared score; see scoring/).
+    betterFit: pick(scoreA.score, scoreB.score, false),
     insights: getInsights(a, b, better),
   };
 }

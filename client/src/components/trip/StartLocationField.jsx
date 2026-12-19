@@ -5,6 +5,7 @@ import Button from "../ui/Button";
 import Select from "../ui/Select";
 import { START_LOCATIONS } from "../../data/tripOptions";
 import { describeStart, isGeo, isInNepal, nearestDestination, parseGeo, toGeo } from "../../utils/startLocation";
+import useT from "../../hooks/useT";
 
 const MAIN_CITIES = START_LOCATIONS.map((item) => item.value);
 
@@ -17,6 +18,7 @@ const MAIN_CITIES = START_LOCATIONS.map((item) => item.value);
  * Props: value, onChange(value), error, destinations (the catalog list)
  */
 export default function StartLocationField({ value, onChange, error, destinations }) {
+  const { t } = useT();
   const [status, setStatus] = useState({ busy: false, message: "" });
   const geo = parseGeo(value);
 
@@ -68,12 +70,12 @@ export default function StartLocationField({ value, onChange, error, destination
   return (
     <div className="start-field">
       <Select
-        label="Starting location"
+        label={t("Starting location")}
         name="startingLocation"
         required
-        placeholder="Select where you start"
+        placeholder={t("Select where you start")}
         options={options}
-        hint="Where your trip begins and ends. Any place in the list, or your current location."
+        hint={t("Where your trip begins and ends. Any place in the list, or your current location.")}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         error={error}

@@ -8,15 +8,15 @@ Method: reading the source, reading the tests, `npm audit`, and checking configu
 
 | ID | Finding | Rating |
 | --- | --- | --- |
-| S1 | Server dependencies with known vulnerabilities (mongoose 9.12.1, mongodb 7.8.0) | Medium (High by advisory, low exposure here) |
+| S1 | Server dependencies with known vulnerabilities (mongoose 9.12.1, mongodb 7.8.0) — **fixed**: installed mongoose 9.13.6, `npm audit` shows 0 | Closed |
 | S2 | Password-reset and verification emails cannot be sent in production | High for availability |
 | S3 | AI routes are open to visitors; limited by IP address, in memory. **Phase 0.5 lowers visitor limits and adds per-account limits for signed-in users** | Medium to Low |
 | S4 | No audit trail for administrator actions; deletes are permanent | Medium |
-| S5 | Prompt-injection protection is instructions only, with no automated tests | Low (no tools, text-only output) |
+| S5 | Prompt-injection protection — **now tested** (`ai.hostile.test.js`, `npm run ai:eval`); the model has read-only tools since Phase 7 | Low |
 | S6 | Rate limits are in server memory | Low |
 | S7 | Third-party services used outside their free-use terms when public | Medium (compliance) |
 | S8 | No Content-Security-Policy for the web app itself | Low |
-| S9 | No frontend, end-to-end or security regression tests | Medium |
+| S9 | No component or end-to-end tests — **partly closed**: route-sweep security tests and 13 client logic tests exist; no browser automation | Low to Medium |
 | S10 | Access tokens live 15 minutes; one signing secret | Info |
 
 ## 2. Findings
@@ -55,6 +55,10 @@ Administrator actions (hide, edit, delete a destination, deactivate or delete a 
 
 ### S5. Prompt injection
 
+**Update (Phase 16):** 13 offline tests feed hostile text through the real prompt builders and tool runner (see CHANGELOG v0.17.12), and `npm run ai:eval` runs live checks. Passing these does not prove a model can never be tricked. The backend stays authoritative: tools are read-only and arguments are validated.
+
+Original finding:
+
 Controls in place: the model's output is validated before use (`extractRequirements` drops invented places and impossible numbers); chat output is plain text and rendered as text by React (no HTML injection); the model has no tools and no database access; the system prompt says to treat the traveler's text as questions. What is missing: automated tests with hostile inputs, and a documented threat model. Risk is low today because the model cannot act, but it rises sharply when Phase 7 adds tools.
 
 ### S6. In-memory rate limits
@@ -77,6 +81,8 @@ None of these should be assumed free or unlimited at launch.
 `helmet` sets a strict Content-Security-Policy on API responses only. The React app is served separately (Vite in development), so its pages have no CSP header. Add one at the hosting layer after deployment.
 
 ### S9. No automated tests above the API
+
+**Update (Phase 16):** added a sweep of all 110 routes (401 without sign-in, no-store, CORS, headers, body limits), and client logic tests. Still missing: component, end-to-end and accessibility tests (deliberately, to avoid heavy new tools); the browser checklist is the substitute.
 
 The 476 server tests are strong. There are no component, end-to-end, accessibility or AI-evaluation tests.
 
@@ -107,4 +113,4 @@ Access tokens are signed with one HS256 secret (minimum 32 characters, enforced)
 1. S1 (update dependencies) and S2 (email) before any public use.
 2. S3 decision, S7 provider choices and S8 at deployment time.
 3. S4 with the Phase 3 admin audit log.
-4. S5 and S9 with Phases 7 and 16.
+4. S5 and S9: done in Phases 7 and 16 (see updates above). Remaining before public use: S2 real email test, S7 providers, S8 headers from `docs/DEPLOYMENT_SECURITY.md`, and a new password if the one found in tests was real.

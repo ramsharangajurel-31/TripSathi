@@ -142,7 +142,9 @@ describe("the weather API against a real database", () => {
     assert.equal(data.source, "Open-Meteo");
     assert.equal(data.destination.slug, "pokhara");
     assert.equal(data.days.length, 3);
-    assert.deepEqual(data.days[0], { date: from, minC: 12, maxC: 25, rainMm: 2, rainChance: 60, summary: "Rain" });
+    const { date, minC, maxC, rainMm, rainChance, summary } = data.days[0];
+    assert.deepEqual({ date, minC, maxC, rainMm, rainChance, summary }, { date: from, minC: 12, maxC: 25, rainMm: 2, rainChance: 60, summary: "Rain" });
+    assert.ok("windGustKph" in data.days[0] && "snowCm" in data.days[0], "wind and snow are included");
     assert.equal(data.summary.rainyDays, 3);
     assert.equal(data.summary.rain, "Moderate");
 

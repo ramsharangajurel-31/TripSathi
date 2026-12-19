@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { FOOTER_LINK_GROUPS } from "../../data/navigation";
 import { CONTACT, hasContact } from "../../data/siteConfig";
+import useT from "../../hooks/useT";
 
 /**
  * Public site footer: brand summary, link groups and a legal line.
@@ -10,6 +11,7 @@ import { CONTACT, hasContact } from "../../data/siteConfig";
  * Styles: .footer, .footer__* in layout.css.
  */
 export default function Footer() {
+  const { t } = useT();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -19,19 +21,19 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo light />
             <p>
-              Your Intelligent Travel Companion. TripSathi helps travelers plan
-              personalized, budget-aware itineraries across Nepal. It is a
-              planning and decision-support tool, not a booking platform.
+              {t(
+                "Your Intelligent Travel Companion. TripSathi helps travelers plan personalized, budget-aware itineraries across Nepal. It is a planning and decision-support tool, not a booking platform."
+              )}
             </p>
           </div>
 
           {FOOTER_LINK_GROUPS.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h2 className="footer__heading">{group.title}</h2>
+            <nav key={group.title} aria-label={t(group.title)}>
+              <h2 className="footer__heading">{t(group.title)}</h2>
               <ul className="footer__links">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.to}>{link.label}</Link>
+                    <Link to={link.to}>{t(link.label)}</Link>
                   </li>
                 ))}
               </ul>
@@ -40,8 +42,8 @@ export default function Footer() {
         </div>
 
         {hasContact() && (
-          <nav className="footer__contact" aria-label="Contact">
-            <h2 className="footer__heading">Contact</h2>
+          <nav className="footer__contact" aria-label={t("Contact")}>
+            <h2 className="footer__heading">{t("Contact")}</h2>
             <ul className="footer__links footer__links--inline">
               {CONTACT.email && (
                 <li>
@@ -65,8 +67,8 @@ export default function Footer() {
         )}
 
         <div className="footer__bottom">
-          <p>© {currentYear} TripSathi. All rights reserved.</p>
-          <p>Made for travelers exploring Nepal.</p>
+          <p>{t("© {year} TripSathi. All rights reserved.", { year: currentYear })}</p>
+          <p>{t("Made for travelers exploring Nepal.")}</p>
         </div>
       </div>
     </footer>

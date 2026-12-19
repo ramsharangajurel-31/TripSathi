@@ -23,7 +23,7 @@ const CLEARABLE = ["location", "rating", "lastVerifiedAt", "entryFee", "visitDur
 const validationDetails = (error) =>
   Object.entries(error.errors ?? {}).map(([field, item]) => ({ field, message: item.message }));
 
-async function persist(doc, duplicateMessage) {
+export async function persist(doc, duplicateMessage) {
   try {
     await doc.save();
   } catch (error) {
@@ -36,7 +36,7 @@ async function persist(doc, duplicateMessage) {
   return doc;
 }
 
-function applyChanges(doc, changes) {
+export function applyChanges(doc, changes) {
   for (const [key, value] of Object.entries(changes)) {
     const clear = value === null && CLEARABLE.includes(key);
     // entryFee null is a real value ("unknown"), so it is kept as null.
@@ -45,7 +45,7 @@ function applyChanges(doc, changes) {
   }
 }
 
-const regexFor = (q) => new RegExp(escapeRegex(q), "i");
+export const regexFor = (q) => new RegExp(escapeRegex(q), "i");
 
 /** A destination by slug or id, whatever its status. */
 export async function findDestination(idOrSlug) {

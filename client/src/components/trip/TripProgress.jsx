@@ -1,6 +1,7 @@
 import { FiCheck } from "react-icons/fi";
 
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Step indicator for the trip wizard.
@@ -19,16 +20,17 @@ import classNames from "../../utils/classNames";
  * aria-current="step"; completed steps carry a hidden "completed" label.
  */
 export default function TripProgress({ steps, currentStep, onStepClick }) {
+  const { t } = useT();
   const total = steps.length;
   const percent = Math.round(((currentStep + 1) / total) * 100);
 
   return (
-    <nav className="progress" aria-label="Trip planning progress">
+    <nav className="progress" aria-label={t("Trip planning progress")}>
       <p className="progress__summary" aria-hidden="true">
         <span>
-          Step {currentStep + 1} of {total}
+          {t("Step {current} of {total}", { current: currentStep + 1, total })}
         </span>
-        <strong>{steps[currentStep].label}</strong>
+        <strong>{t(steps[currentStep].label)}</strong>
       </p>
 
       <div className="progress__bar" aria-hidden="true">
@@ -47,7 +49,7 @@ export default function TripProgress({ steps, currentStep, onStepClick }) {
                 {isComplete ? <FiCheck size={16} /> : index + 1}
               </span>
               <span className="progress__label">
-                {step.label}
+                {t(step.label)}
                 {isComplete && <span className="sr-only"> (completed)</span>}
               </span>
             </>

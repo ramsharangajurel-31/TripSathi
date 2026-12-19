@@ -15,6 +15,7 @@ import {
 import WeatherNow from "../common/WeatherNow";
 import useDestinations from "../../hooks/useDestinations";
 import { formatCurrency } from "../../utils/formatCurrency";
+import useT from "../../hooks/useT";
 
 const INTEREST_LABELS = Object.fromEntries(
   INTERESTS.map((interest) => [interest.id, interest.label])
@@ -23,6 +24,7 @@ const INTEREST_LABELS = Object.fromEntries(
 const MAX_TAGS = 2;
 
 function DestinationCard({ destination }) {
+  const { t } = useT();
   const startingCost = getDailyCost(destination, "budget");
   const tags = destination.interests.slice(0, MAX_TAGS);
 
@@ -43,7 +45,7 @@ function DestinationCard({ destination }) {
           />
           <span className="destination-card__rating">
             <FiStar size={12} aria-hidden="true" />
-            <span className="sr-only">Rated </span>
+            <span className="sr-only">{t("Rated")}</span>
             {destination.rating.toFixed(1)}
           </span>
         </>
@@ -69,7 +71,7 @@ function DestinationCard({ destination }) {
         <div className="destination-card__footer">
           <span className="destination-card__price">
             <span className="destination-card__price-main">From {formatCurrency(startingCost)}</span>
-            <small>per person, per day</small>
+            <small>{t("per person, per day")}</small>
           </span>
           <span className="destination-card__days">
             <FiClock size={14} aria-hidden="true" />
@@ -87,6 +89,7 @@ function DestinationCard({ destination }) {
  * The section id lets the navbar link "/#destinations" scroll here.
  */
 export default function PopularDestinations() {
+  const { t } = useT();
   const { destinations, loading, error, reload } = useDestinations();
   const popular = destinations.filter((destination) => destination.popular);
 
@@ -96,21 +99,16 @@ export default function PopularDestinations() {
     <section id="destinations" className="section" aria-labelledby="popular-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Popular destinations</span>
-          <h2 id="popular-title" className="section-header__title">
-            Where travelers start in Nepal
-          </h2>
-          <p className="section-header__subtitle">
-            Well-loved places with good facilities, ideal for a first itinerary.
-            Select one to begin planning.
-          </p>
+          <span className="section-header__eyebrow">{t("Popular destinations")}</span>
+          <h2 id="popular-title" className="section-header__title">{t("Where travelers start in Nepal")}</h2>
+          <p className="section-header__subtitle">{t("Well-loved places with good facilities, ideal for a first itinerary. Select one to begin planning.")}</p>
         </div>
 
         {loading && <SkeletonLoader variant="card" count={3} />}
 
         {error && (
           <ErrorState
-            title="Could not load destinations"
+            title={t("Could not load destinations")}
             message={error.message}
             onRetry={reload}
           />
@@ -133,9 +131,7 @@ export default function PopularDestinations() {
             to="/plan"
             variant="secondary"
             rightIcon={<FiArrowRight />}
-          >
-            Plan a custom trip
-          </Button>
+          >{t("Plan a custom trip")}</Button>
         </div>
       </div>
     </section>

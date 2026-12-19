@@ -10,6 +10,11 @@ import { Trip } from "../models/index.js";
 import { logger } from "../utils/logger.js";
 import { addDays, todayISO } from "./planner/dates.js";
 import { createNotification } from "./notifications.service.js";
+import { loadCatalog } from "./planner/catalogLoader.js";
+import { getTripCosts } from "./planner/costs.js";
+import { diffInDays } from "./planner/dates.js";
+import { getFeasibility } from "./planner/feasibility.js";
+import { buildReadiness } from "./readiness.js";
 import { dueReminders } from "./reminders.js";
 
 const MIN_GAP_MS = 5 * 60 * 1000;
@@ -26,13 +31,31 @@ export async function sendDueReminders(userId, { now = Date.now(), force = false
   try {
     const today = todayISO(now);
     const trips = await Trip.find({ user: userId, returnDate: { $gte: addDays(today, -30) } })
-      .select("+checklist +expenses +remindersSent title departureDate returnDate budget")
+      .select("+checklist +expenses +remindersSent +readinessConfirmed title departureDate returnDate budget days travelers interests startingLocation destinationIds preferences")
       .lean();
 
     let created = 0;
 
     for (const trip of trips) {
       const already = new Set(trip.remindersSent ?? []);
+
+      // Only worked out close to leaving, and only if it has not been sent: it needs the catalog.
+      const daysAway = diffInDays(today, trip.departureDate);
+      if (daysAway >= 0 && daysAway <= 3 && !already.has("readiness-3")) {
+        try {
+          trip.readinessStatus = buildReadiness({
+            trip,
+            today,
+            costs: getTripCosts(trip),
+            feasibility: getFeasibility(await loadCatalog(), trip),
+            checklist: trip.checklist,
+            expenses: trip.expenses,
+            confirmed: trip.readinessConfirmed ?? [],
+          }).status;
+        } catch (error) {
+          logger.warn({ err: error }, "Could not work out readiness for a reminder");
+        }
+      }
 
       for (const reminder of dueReminders(trip, today)) {
         if (already.has(reminder.key)) continue;

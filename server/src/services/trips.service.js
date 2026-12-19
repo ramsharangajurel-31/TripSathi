@@ -10,9 +10,14 @@ import { INTENSITY_RULE_TEXT, compareTrips as comparePlans } from "./planner/com
 import { getTripCosts } from "./planner/costs.js";
 import { todayISO } from "./planner/dates.js";
 import { PLANNER_VERSION, PlanningError, generateTrip } from "./planner/generator.js";
+import { getFeasibility } from "./planner/feasibility.js";
+import { buildWeatherPlan, proposalToEdit } from "./planner/weather/replan.js";
+import { gatherForecasts } from "./weather/tripForecasts.js";
 import { optimizeTrip } from "./planner/optimizer.js";
 import { ESTIMATE_DISCLAIMER } from "./planner/options.js";
+import { SCORE_DISCLAIMER } from "./planner/scoring/index.js";
 import { WHAT_IF_DISCLAIMER, getScenarioDefaults, simulateTrip as runSimulation } from "./planner/whatIf.js";
+import { describeSimulation, getSensitivity, runScenarioBoard } from "./planner/whatIfExtras.js";
 import { notifyBudgetStatus, notifyTripCreated, notifyWhatIfCopy } from "./notifications.service.js";
 import { EditError, applyEdit, pickEditable } from "./tripEdit.js";
 import { findSharedTripPlain } from "./share.service.js";
@@ -140,6 +145,56 @@ export async function previewTrip(requirements) {
   }
 }
 
+/** The plan plus its feasibility and risk report, from one catalog read. Saves nothing. */
+export async function previewTripWithFeasibility(requirements) {
+  const catalog = await loadCatalog();
+
+  let plan;
+  try {
+    plan = generateTrip(catalog, requirements);
+  } catch (error) {
+    throw planningFailure(error);
+  }
+  return { plan, feasibility: getFeasibility(catalog, plan) };
+}
+
+/** Risks, permits and fit for a saved trip. Reads only. */
+export async function getTripFeasibility(userId, tripId, request = {}) {
+  const trip = await findOwnedTrip(userId, tripId);
+  return getFeasibility(await loadCatalog(), trip.toObject(), request);
+}
+
+// ---------- Weather check ----------
+
+/** Day ratings and replanning proposals from the forecast. Reads only. */
+export async function getTripWeatherPlan(userId, tripId, { now = Date.now(), fetcher } = {}) {
+  const trip = (await findOwnedTrip(userId, tripId)).toObject();
+  const forecasts = await gatherForecasts(trip, { now, fetcher });
+  return { ...buildWeatherPlan(await loadCatalog(), trip, forecasts), tripVersion: trip.version };
+}
+
+/**
+ * Applies one weather proposal as a normal edit, so it becomes a new version
+ * the traveller can restore. The proposal is rebuilt from the latest forecast:
+ * one that no longer applies is refused, never guessed at.
+ */
+export async function applyWeatherProposal(userId, tripId, { baseVersion, proposalId }, { now = Date.now(), fetcher } = {}) {
+  const trip = (await findOwnedTrip(userId, tripId)).toObject();
+  if (trip.version !== baseVersion) throw versionConflict(trip.version);
+
+  const catalog = await loadCatalog();
+  const plan = buildWeatherPlan(catalog, trip, await gatherForecasts(trip, { now, fetcher }));
+  const proposal = plan.proposals.find((item) => item.id === proposalId);
+  if (!proposal) {
+    throw conflict("This suggestion no longer applies. The forecast or the plan has changed.", "PROPOSAL_STALE");
+  }
+
+  const days = proposalToEdit(catalog, trip, proposal);
+  if (!days) throw conflict("This suggestion no longer applies. The plan has changed.", "PROPOSAL_STALE");
+
+  return updateTrip(userId, tripId, { baseVersion, days });
+}
+
 // ---------- Read ----------
 
 export async function listTrips(userId, query, today = todayISO()) {
@@ -254,7 +309,7 @@ export async function regenerateTrip(userId, tripId, { baseVersion, fitBudget = 
     userId,
     trip,
     baseVersion,
-    { set: { days: plan.days, warnings: plan.warnings, generationMetadata: plan.generationMetadata }, unset: ["editedAt"] },
+    { set: { days: plan.days, parkFees: plan.parkFees ?? [], warnings: plan.warnings, generationMetadata: plan.generationMetadata }, unset: ["editedAt"] },
     "regenerated"
   );
 }
@@ -263,7 +318,8 @@ export async function regenerateTrip(userId, tripId, { baseVersion, fitBudget = 
 
 // Loads an owned trip and runs a scenario on it. Values the request leaves out
 // keep the trip's own. Invalid values give a 400 with every problem.
-async function runScenario(userId, tripId, input) {
+async function runScenario(userId, tripId, rawInput) {
+  const { priority, ...input } = rawInput;
   const trip = await findOwnedTrip(userId, tripId);
   const plain = trip.toObject();
   const catalog = await loadCatalog();
@@ -272,7 +328,19 @@ async function runScenario(userId, tripId, input) {
   if (Object.keys(result.errors).length > 0) {
     throw badRequest("The scenario is not valid.", toDetails(result.errors), "VALIDATION_ERROR");
   }
-  return { plain, result };
+  return { plain, result: { ...result, ...describeSimulation(catalog, plain, result, { priority }) } };
+}
+
+/** Up to 4 scenarios side by side. Nothing is saved. */
+export async function simulateBoard(userId, tripId, { scenarios, priority }) {
+  const plain = (await findOwnedTrip(userId, tripId)).toObject();
+  return { ...runScenarioBoard(await loadCatalog(), plain, scenarios, { priority }), disclaimer: WHAT_IF_DISCLAIMER };
+}
+
+/** The saved plan at other budgets. Reads only. */
+export async function getTripSensitivity(userId, tripId, request = {}) {
+  const plain = (await findOwnedTrip(userId, tripId)).toObject();
+  return getSensitivity(await loadCatalog(), plain, request);
 }
 
 export async function simulate(userId, tripId, input) {
@@ -374,17 +442,17 @@ async function createCopy(user, plain, { departureDate, title }, { shared }) {
  * (plain listings from the database).
  */
 /** The best stay, transport and pace for the trip's budget. Reads only; nothing is saved. */
-export async function getTripOptimization(userId, tripId) {
+export async function getTripOptimization(userId, tripId, request = {}) {
   const trip = await findOwnedTrip(userId, tripId);
-  return optimizeTrip(await loadCatalog(), trip.toObject());
+  return { ...optimizeTrip(await loadCatalog(), trip.toObject(), request), scoreDisclaimer: SCORE_DISCLAIMER };
 }
 
-export async function getTripAlternatives(userId, tripId) {
+export async function getTripAlternatives(userId, tripId, request = {}) {
   const trip = await findOwnedTrip(userId, tripId);
   const plain = trip.toObject();
   const catalog = await loadCatalog();
 
-  const alternatives = getAlternatives(catalog, plain);
+  const alternatives = getAlternatives(catalog, plain, request);
 
   const destinations = await Destination.find({ slug: { $in: plain.destinationIds }, status: "active" })
     .select("slug name")
@@ -418,7 +486,7 @@ export async function getTripAlternatives(userId, tripId) {
 
 // ---------- Compare ----------
 
-export async function compareOwnedTrips(userId, idA, idB) {
+export async function compareOwnedTrips(userId, idA, idB, request = {}) {
   const [a, b] = await Promise.all([findOwnedTrip(userId, idA), findOwnedTrip(userId, idB)]);
 
   if (String(a._id) === String(b._id)) {
@@ -430,7 +498,7 @@ export async function compareOwnedTrips(userId, idA, idB) {
   }
 
   const catalog = await loadCatalog();
-  const result = comparePlans(catalog, a.toObject(), b.toObject());
+  const result = comparePlans(catalog, a.toObject(), b.toObject(), request);
 
   return {
     ...result,

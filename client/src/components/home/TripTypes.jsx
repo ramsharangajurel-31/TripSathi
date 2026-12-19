@@ -3,6 +3,7 @@ import { FiBookOpen, FiDroplet, FiEye, FiFeather, FiHome, FiStar, FiTriangle, Fi
 
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchDestinationFacets } from "../../services/catalogApi";
+import useT from "../../hooks/useT";
 
 // What each kind of trip is, in plain words. The names are the catalog's own categories.
 const TYPES = {
@@ -22,6 +23,7 @@ const TYPES = {
  * Left out if they cannot be loaded.
  */
 export default function TripTypes() {
+  const { t } = useT();
   const { data, error } = useServerQuery("destination-facets", fetchDestinationFacets);
 
   if (error || !data) return null;
@@ -33,11 +35,9 @@ export default function TripTypes() {
     <section className="section section--muted" aria-labelledby="trip-types-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Trip ideas</span>
-          <h2 id="trip-types-title" className="section-header__title">
-            What kind of trip do you want?
-          </h2>
-          <p className="section-header__subtitle">Start from the kind of experience, then pick a place.</p>
+          <span className="section-header__eyebrow">{t("Trip ideas")}</span>
+          <h2 id="trip-types-title" className="section-header__title">{t("What kind of trip do you want?")}</h2>
+          <p className="section-header__subtitle">{t("Start from the kind of experience, then pick a place.")}</p>
         </div>
 
         <ul className="trip-type-grid">

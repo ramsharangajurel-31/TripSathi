@@ -5,6 +5,7 @@ import { getDurationDays, parseDate } from "../services/planner/dates.js";
 import { EXPENSE_KEYS, MAX_EXPENSES, MAX_EXPENSE_AMOUNT } from "../services/expenseSummary.js";
 import { CHECKLIST_GROUPS, MAX_CHECKLIST_ITEMS } from "../services/checklistBuilder.js";
 import { TRIP_LIMITS } from "../services/planner/options.js";
+import { CONFIRMATION_KEYS } from "../services/readiness.js";
 import { schemaOptions, uniqueValues, whole } from "./shared.js";
 import {
   SLUG,
@@ -12,6 +13,7 @@ import {
   daySchema,
   maxDays,
   metadataSchema,
+  parkFeeSchema,
   preferencesSchema,
   travelersSchema,
   tripDate,
@@ -87,6 +89,7 @@ const tripSchema = new Schema(
 
     // The current plan. Older states are kept as TripVersion snapshots.
     days: { type: [daySchema], default: [], validate: maxDays },
+    parkFees: { type: [parkFeeSchema], default: [] },
 
     warnings: { type: [warningSchema], default: [] },
     generationMetadata: { type: metadataSchema, default: undefined },
@@ -130,6 +133,13 @@ const tripSchema = new Schema(
       default: undefined,
       select: false,
       validate: { validator: (list) => list.length <= MAX_EXPENSES, message: "Too many expenses." },
+    },
+    // What the traveller says is done (see services/readiness.js). Not checked by us.
+    // Not part of the plan: read and changed only through /trips/:id/readiness.
+    readinessConfirmed: {
+      type: [{ type: String, enum: CONFIRMATION_KEYS }],
+      default: undefined,
+      select: false,
     },
     // Reminders already sent for this trip (for example "depart-3"), so each is sent once.
     remindersSent: { type: [{ type: String, trim: true, maxlength: 40 }], default: undefined, select: false },

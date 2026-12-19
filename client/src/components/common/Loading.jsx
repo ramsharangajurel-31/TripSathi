@@ -1,4 +1,5 @@
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Loading indicator with three display modes.
@@ -11,8 +12,7 @@ import classNames from "../../utils/classNames";
  *  className   extra class
  *
  * Examples
- *  <Loading />                                  // inside a page while data loads
- *  <Loading variant="fullscreen" message="Checking your session..." />
+ *  <Loading />// inside a page while data loads *<Loading variant="fullscreen" message="Checking your session..." />
  *  <Loading variant="inline" message="Saving..." />
  *
  * The wrapper uses role="status" so screen readers announce the message.
@@ -22,6 +22,7 @@ export default function Loading({
   message = "Loading...",
   className,
 }) {
+  const { t } = useT();
   if (variant === "inline") {
     return (
       <span
@@ -30,7 +31,7 @@ export default function Loading({
         aria-live="polite"
       >
         <span className="spinner spinner--sm" aria-hidden="true" />
-        {message}
+        {t(message)}
       </span>
     );
   }
@@ -46,7 +47,7 @@ export default function Loading({
       aria-live="polite"
     >
       <span className="spinner" aria-hidden="true" />
-      <span>{message}</span>
+      <span>{t(message)}</span>
     </div>
   );
 }

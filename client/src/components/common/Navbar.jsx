@@ -4,6 +4,7 @@ import { FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import useLogout from "../../hooks/useLogout";
 
 import Logo from "./Logo";
+import LanguageSwitch from "./LanguageSwitch";
 import ThemeToggle from "./ThemeToggle";
 import UserMenu from "./UserMenu";
 import { getAccountLinks } from "../../utils/accountLinks";
@@ -11,6 +12,7 @@ import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
 import getInitials from "../../utils/getInitials";
 import useAuth from "../../hooks/useAuth";
+import useT from "../../hooks/useT";
 import { PUBLIC_NAV_LINKS } from "../../data/navigation";
 import { getHomePath } from "../../utils/authRedirect";
 import { ROLES } from "../../data/demoUsers";
@@ -27,6 +29,7 @@ import { ROLES } from "../../data/demoUsers";
  * - The menu closes on link click, Escape, and when the screen grows wider
  */
 export default function Navbar() {
+  const { t } = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
  
@@ -69,7 +72,7 @@ export default function Navbar() {
     if (to.includes("#")) {
       return (
         <Link key={label} to={to} className="navbar__link" onClick={closeMenu}>
-          {label}
+          {t(label)}
         </Link>
       );
     }
@@ -84,25 +87,26 @@ export default function Navbar() {
         }
         onClick={closeMenu}
       >
-        {label}
+        {t(label)}
       </NavLink>
     );
   };
 
   const homePath = isAuthenticated ? getHomePath(user) : "/";
   const homeLabel =
-    isAuthenticated && user.role === ROLES.admin ? "Admin panel" : "Dashboard";
+    isAuthenticated && user.role === ROLES.admin ? t("Admin panel") : t("Dashboard");
 
   return (
     <header className="navbar">
       <div className="container navbar__inner">
         <Logo onClick={closeMenu} />
 
-        <nav className="navbar__links" aria-label="Main navigation">
+        <nav className="navbar__links" aria-label={t("Main navigation")}>
           {PUBLIC_NAV_LINKS.map(renderLink)}
         </nav>
 
         <div className="navbar__actions">
+          <LanguageSwitch />
           <ThemeToggle />
           {isAuthenticated ? (
             <>
@@ -114,9 +118,9 @@ export default function Navbar() {
           ) : (
             <>
               <Button to="/login" variant="ghost">
-                Log in
+                {t("Log in")}
               </Button>
-              <Button to="/register">Get started</Button>
+              <Button to="/register">{t("Get started")}</Button>
             </>
           )}
         </div>
@@ -126,7 +130,7 @@ export default function Navbar() {
           type="button"
           className="navbar__toggle"
           onClick={() => setMenuOpen((open) => !open)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? t("Close menu") : t("Open menu")}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
         >
@@ -142,10 +146,11 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           className="navbar__mobile"
-          aria-label="Mobile navigation"
+          aria-label={t("Mobile navigation")}
         >
           {PUBLIC_NAV_LINKS.map(renderLink)}
 
+          <LanguageSwitch className="lang-switch--row" />
           <ThemeToggle className="theme-toggle--row" />
 
           {isAuthenticated ? (
@@ -167,7 +172,7 @@ export default function Navbar() {
                   className="navbar__link"
                   onClick={closeMenu}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               ))}
 
@@ -177,16 +182,16 @@ export default function Navbar() {
                 leftIcon={<FiLogOut />}
                 onClick={handleLogout}
               >
-                Log out
+                {t("Log out")}
               </Button>
             </div>
           ) : (
             <div className="navbar__mobile-actions">
               <Button to="/login" variant="secondary" block onClick={closeMenu}>
-                Log in
+                {t("Log in")}
               </Button>
               <Button to="/register" block onClick={closeMenu}>
-                Get started
+                {t("Get started")}
               </Button>
             </div>
           )}

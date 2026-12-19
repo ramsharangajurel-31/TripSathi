@@ -203,3 +203,52 @@ export const setActivityStatusRequest = async (id, status) =>
   toAdminActivity((await api.patch(`/admin/activities/${id}`, { status })).data.data);
 
 export const deleteActivityRequest = async (id) => (await api.delete(`/admin/activities/${id}`)).data.data;
+
+// ---------- Data quality, park fees, route legs and change history ----------
+
+/** Counts of verified and estimated records, and what is missing. */
+export const fetchDataQuality = async (signal) => (await api.get("/admin/data-quality", { signal })).data.data;
+
+export const fetchProtectedAreas = (signal) => fetchAll("/admin/protected-areas", {}, signal);
+
+/** changes: any of fees { nepali, saarc, foreigner }, dataSource, verificationStatus, checkedOn, ... */
+export const updateProtectedAreaRequest = async (id, changes) =>
+  (await api.patch(`/admin/protected-areas/${id}`, changes)).data.data;
+
+export const fetchRouteLegs = (signal) => fetchAll("/admin/route-legs", {}, signal);
+
+export const createRouteLegRequest = async (body) => (await api.post("/admin/route-legs", body)).data.data;
+
+export const updateRouteLegRequest = async (id, changes) =>
+  (await api.patch(`/admin/route-legs/${id}`, changes)).data.data;
+
+export const deleteRouteLegRequest = async (id) => (await api.delete(`/admin/route-legs/${id}`)).data.data;
+
+/** One page of the change history, newest first. params: { page, limit, entity, action, q } */
+export const fetchAuditLog = async (params, signal) => {
+  const response = await api.get("/admin/audit-log", { params, signal });
+  return { items: response.data.data, meta: response.data.meta };
+};
+
+// ---------- Risk profiles ----------
+
+export const fetchRiskProfiles = (signal) => fetchAll("/admin/risk-profiles", {}, signal);
+
+/** changes: remote, flightDependent, closedMonths[], closedNote, hazards[], permits[], note, dataSource, verificationStatus */
+export const updateRiskProfileRequest = async (id, changes) =>
+  (await api.patch(`/admin/risk-profiles/${id}`, changes)).data.data;
+
+// ---------- Phase 15: AI usage, system card, change history export ----------
+
+/** { days, items: [{ feature, status, calls, inputTokens, outputTokens, avgLatencyMs, fallbacks }], totals, note } */
+export const fetchAiUsage = async (days, signal) => (await api.get("/admin/ai-usage", { params: { days }, signal })).data.data;
+
+/** Database state, configuration flags and in-memory counters. */
+export const fetchSystemStatus = async (signal) => (await api.get("/admin/system", { signal })).data.data;
+
+/** The change history as a CSV file with the same filters as the list: { blob, fileName, truncated }. */
+export async function downloadAuditCsv(params) {
+  const response = await api.get("/admin/audit-log/export.csv", { params, responseType: "blob" });
+  const match = /filename="([^"]+)"/.exec(response.headers["content-disposition"] || "");
+  return { blob: response.data, fileName: match ? match[1] : "tripsathi-change-history.csv", truncated: response.headers["x-export-truncated"] === "true" };
+}

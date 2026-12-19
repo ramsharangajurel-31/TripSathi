@@ -7,6 +7,7 @@ import {
   FLIGHT_ROUTES,
   INTENSITY_OPTIONS,
   MUST_FLY_DESTINATIONS,
+  NATIONALITY_OPTIONS,
   PACE_OPTIONS,
   TRANSPORT_OPTIONS,
 } from "../../data/tripOptions";
@@ -21,6 +22,7 @@ import {
 } from "../../utils/routeUtils";
 import { NOTES_MAX, SPECIAL_REQUIREMENTS_MAX } from "../../utils/tripValidation";
 import useDestinations from "../../hooks/useDestinations";
+import useT from "../../hooks/useT";
 
 // ---------- Helper texts, built from the data so nothing is hard-coded ----------
 
@@ -60,6 +62,7 @@ function describePace(option) {
  *        value, onSelect(id), error
  */
 function RadioGroup({ legend, hint, name, options, value, onSelect, error }) {
+  const { t } = useT();
   return (
     <fieldset className="fieldset">
       <legend className="fieldset__legend">
@@ -85,8 +88,8 @@ function RadioGroup({ legend, hint, name, options, value, onSelect, error }) {
               <span className="option-card__check" aria-hidden="true">
                 <FiCheck size={12} />
               </span>
-              <span className="option-card__title">{option.label}</span>
-              <span className="option-card__text">{option.description}</span>
+              <span className="option-card__title">{t(option.label)}</span>
+              <span className="option-card__text">{t(option.description)}</span>
               <span className="option-card__meta">{option.meta}</span>
             </span>
           </label>
@@ -113,6 +116,7 @@ function RadioGroup({ legend, hint, name, options, value, onSelect, error }) {
  *  onChange  function(changes): merges an object into the form values
  */
 export default function PreferencesStep({ values, errors, onChange }) {
+  const { t } = useT();
   useDestinations(); // loads every destination, so names and costs are known for all of them
   const preferences = values.preferences;
 
@@ -144,18 +148,14 @@ export default function PreferencesStep({ values, errors, onChange }) {
   return (
     <section aria-labelledby="wizard-step-title">
       <div className="wizard__header">
-        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>
-          Your travel preferences
-        </h2>
-        <p className="wizard__text">
-          These choices shape the cost estimate and how busy each day is.
-        </p>
+        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>{t("Your travel preferences")}</h2>
+        <p className="wizard__text">{t("These choices shape the cost estimate and how busy each day is.")}</p>
       </div>
 
       <div className="wizard__section">
         <RadioGroup
           legend="Accommodation"
-          hint="Changes the nightly stay cost in your estimate."
+          hint={t("Changes the nightly stay cost in your estimate.")}
           name="accommodation"
           options={ACCOMMODATION_OPTIONS.map((option) => ({
             ...option,
@@ -170,7 +170,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
       <div className="wizard__section">
         <RadioGroup
           legend="Transport between cities"
-          hint="Local taxis and rickshaws are always included separately."
+          hint={t("Local taxis and rickshaws are always included separately.")}
           name="transport"
           options={TRANSPORT_OPTIONS.map((option) => ({
             ...option,
@@ -192,10 +192,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
         {flightRequestedButUnavailable && (
           <div className="alert alert--info" role="status" style={{ marginTop: "1rem" }}>
             <FiInfo className="alert__icon" size={18} aria-hidden="true" />
-            <span>
-              There are no domestic flights on your route in our sample data, so a
-              tourist bus will be used for these legs.
-            </span>
+            <span>{t("There are no domestic flights on your route in our sample data, so a tourist bus will be used for these legs.")}</span>
           </div>
         )}
 
@@ -214,7 +211,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
       <div className="wizard__section">
         <RadioGroup
           legend="Activity intensity"
-          hint="Activities harder than this level are left out."
+          hint={t("Activities harder than this level are left out.")}
           name="intensity"
           options={INTENSITY_OPTIONS.map((option) => ({
             ...option,
@@ -229,7 +226,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
       <div className="wizard__section">
         <RadioGroup
           legend="Travel pace"
-          hint="How many activities to plan on a normal day."
+          hint={t("How many activities to plan on a normal day.")}
           name="pace"
           options={PACE_OPTIONS.map((option) => ({
             ...option,
@@ -239,22 +236,33 @@ export default function PreferencesStep({ values, errors, onChange }) {
           onSelect={setPreference("pace")}
           error={errors.pace}
         />
-        <p className="wizard__note">
-          Days spent travelling between cities always have fewer activities.
-        </p>
+        <p className="wizard__note">{t("Days spent travelling between cities always have fewer activities.")}</p>
       </div>
 
       <div className="wizard__section">
-        <h3 className="wizard__section-title">Anything else?</h3>
+        <RadioGroup
+          legend="Who is travelling?"
+          hint={t("Entry fees for national parks and conservation areas depend on nationality. This only changes those fees.")}
+          name="nationality"
+          options={NATIONALITY_OPTIONS.map((option) => ({ ...option, meta: "" }))}
+          value={preferences.nationality || "nepali"}
+          onSelect={setPreference("nationality")}
+          error={errors.nationality}
+        />
+        <p className="wizard__note">{t("Fees are estimates awaiting verification. Children under 10 are counted as free.")}</p>
+      </div>
+
+      <div className="wizard__section">
+        <h3 className="wizard__section-title">{t("Anything else?")}</h3>
 
         <div className="flex flex-col gap-4">
           <Input
             as="textarea"
             rows={3}
-            label="Special requirements"
+            label={t("Special requirements")}
             name="special"
             maxLength={SPECIAL_REQUIREMENTS_MAX}
-            placeholder="e.g. travelling with young children, wheelchair access, vegetarian food"
+            placeholder={t("e.g. travelling with young children, wheelchair access, vegetarian food")}
             hint={`${(preferences.special || "").length}/${SPECIAL_REQUIREMENTS_MAX} characters. Optional.`}
             value={preferences.special || ""}
             onChange={(event) =>
@@ -266,10 +274,10 @@ export default function PreferencesStep({ values, errors, onChange }) {
           <Input
             as="textarea"
             rows={3}
-            label="Additional notes"
+            label={t("Additional notes")}
             name="notes"
             maxLength={NOTES_MAX}
-            placeholder="Anything you want to remember about this trip"
+            placeholder={t("Anything you want to remember about this trip")}
             hint={`${(values.notes || "").length}/${NOTES_MAX} characters. Optional.`}
             value={values.notes || ""}
             onChange={(event) => onChange({ notes: event.target.value })}
@@ -277,10 +285,7 @@ export default function PreferencesStep({ values, errors, onChange }) {
           />
         </div>
 
-        <p className="wizard__note">
-          These are saved with your trip. They are not interpreted automatically
-          yet, so check that your itinerary suits them.
-        </p>
+        <p className="wizard__note">{t("These are saved with your trip. They are not interpreted automatically yet, so check that your itinerary suits them.")}</p>
       </div>
     </section>
   );

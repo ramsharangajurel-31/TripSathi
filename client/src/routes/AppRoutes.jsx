@@ -37,6 +37,9 @@ const ManageDestinations = lazy(() => import("../pages/admin/ManageDestinations"
 const ManageAttractions = lazy(() => import("../pages/admin/ManageAttractions"));
 const ManageActivities = lazy(() => import("../pages/admin/ManageActivities"));
 const ManageUsers = lazy(() => import("../pages/admin/ManageUsers"));
+const ManageDataSources = lazy(() => import("../pages/admin/ManageDataSources"));
+const AuditLog = lazy(() => import("../pages/admin/AuditLog"));
+const AiUsage = lazy(() => import("../pages/admin/AiUsage"));
 
 /**
  * Central route table.
@@ -99,6 +102,9 @@ export default function AppRoutes() {
             <Route path="attractions" element={<ManageAttractions />} />
             <Route path="activities" element={<ManageActivities />} />
             <Route path="users" element={<ManageUsers />} />
+            <Route path="data-sources" element={<ManageDataSources />} />
+            <Route path="audit-log" element={<AuditLog />} />
+            <Route path="ai-usage" element={<AiUsage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Route>

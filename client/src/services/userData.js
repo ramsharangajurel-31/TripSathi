@@ -3,6 +3,8 @@
 // ended session, so it can never show up for the next person on the same
 // browser.
 
+import { clearOfflineData } from "../utils/offline";
+
 const resources = new Set();
 
 export function registerUserResource(resource) {
@@ -12,4 +14,5 @@ export function registerUserResource(resource) {
 
 export function resetUserData() {
   resources.forEach((resource) => resource.reset());
+  clearOfflineData(); // saved offline trip copies belong to the person who is leaving
 }

@@ -1,7 +1,7 @@
 # TripSathi – Your Intelligent Travel Companion
 
 **AI-Powered Tourism Itinerary and Budget Optimization System in Nepal**
-Final-year BIM project.
+Final-year BIM project. Current version: **1.0.0-rc.1** (release candidate; see `docs/RELEASE_NOTES.md` and `docs/RELEASE_CHECKLIST.md`).
 
 TripSathi helps a traveler plan a trip in Nepal: choose places, dates, group and
 budget, and get a day-by-day itinerary with a cost estimate, a route, weather and
@@ -97,6 +97,10 @@ Groq and Google Gemini have free plans with limits. Ready-made examples are in
 | `npm run admin:create` | Create an administrator |
 | `npm run data:photos` | Search for place photos and list them for approval in `data/seed/national/media.json` |
 | `npm run sitemap -- https://your-domain` | Write the sitemap for search engines |
+| `npm run scan:secrets` | Look for passwords and keys in project files (prints file and line only) |
+| `npm run audit:deps` | List known vulnerabilities in the packages used in production |
+| `npm run ai:eval` | Run 12 live checks of the AI assistant with your own key (reads the answers to you) |
+| `npm run audit:prune -- --days 365` | Dry run for removing old change-history lines (add `--yes` to delete) |
 
 **Client** (`cd client`)
 
@@ -105,6 +109,8 @@ Groq and Google Gemini have free plans with limits. Ready-made examples are in
 | `npm run dev` | Development server |
 | `npm run build` | Production build in `dist/` |
 | `npm run lint` | Check the code with ESLint |
+| `npm test` | Tests of the pure logic (CSV, currency, dates, seasons, save payloads) |
+| `npm run audit:deps` | List known vulnerabilities in the packages used in production |
 
 ---
 
@@ -117,6 +123,7 @@ Groq and Google Gemini have free plans with limits. Ready-made examples are in
 - Destination pages, travel guide, shared trip links
 - Login, register, forgot password, email confirmation
 - Light and dark mode, phone tab bar, English text
+- Installable, with a read-only offline copy of a trip you opened before
 
 **Traveler account**
 - Dashboard: statistics, next trip, "get ready" progress, places in season,
@@ -129,12 +136,19 @@ Groq and Google Gemini have free plans with limits. Ready-made examples are in
 - **What-if simulator** and **compare** two trips
 - Packing checklist, spending tracker, share link (WhatsApp, picture card),
   copy a shared trip, plan again, print or save as PDF
+- Weather check for a trip, with suggested day moves and swaps
+- Feasibility and risk notes in plain words (no secret score), and a best-plan search
+- Advanced what-if scenarios and side-by-side scenario boards
+- Trip readiness list (what you say is done), calendar file (.ics) and reminders
 - Favourite places, travel preferences, profile, change password
+- **Your data:** download a copy of everything stored, or delete your account
 
 **Administrator**
 - Overview with statistics, charts and a "needs attention" data check
-- Manage destinations, attractions, activities and users: search, filters,
-  sorting, export to CSV, bulk hide/show, import map locations from CSV
+- Manage destinations, attractions, activities, parks, risk notes, route legs and users:
+  search, filters, sorting, export to CSV, bulk hide/show, import map locations from CSV
+- AI usage page, system status card, near-duplicate name report, and a change history
+  with CSV export (see `docs/ADMIN_GUIDE.md`)
 
 **AI assistant** (when a key is set): a travel chat grounded in the TripSathi
 catalog, and a box that reads a trip described in words and fills the form.
@@ -166,7 +180,8 @@ The traveler always reviews the form; invented places and impossible values are 
 - Rate limits protect sign-in, sign-up, emails, planning and AI calls. The AI chat and
   "Describe your trip" allow fewer requests per hour to visitors (counted by IP address)
   than to signed-in users (counted per account).
-- Secrets live only in `server/.env`. Do not commit it.
+- Secrets live only in `server/.env`. Do not commit it. `npm run scan:secrets` checks the project.
+- Details and what is and is not tested: `docs/SECURITY_AUDIT.md`, `docs/DEPLOYMENT_SECURITY.md`.
 
 ---
 
@@ -178,6 +193,7 @@ The traveler always reviews the form; invented places and impossible values are 
 - Run `npm run sitemap -- https://your-domain`.
 - Use a paid map-tile provider if you expect many visitors.
 - Review the photos and map locations in the admin panel's **Needs attention** list.
+- Work through `docs/DEPLOYMENT_SECURITY.md` and `docs/RELEASE_CHECKLIST.md`.
 
 ---
 
@@ -187,13 +203,20 @@ The traveler always reviews the form; invented places and impossible values are 
 | --- | --- |
 | `docs/ARCHITECTURE.md` | Layers, request flow, planner, AI boundary |
 | `docs/DATABASE.md` | The 8 collections, relationships (diagram), indexes |
-| `docs/API_REFERENCE.md` | All 88 endpoints with access and limits |
+| `docs/API_REFERENCE.md` | All 114 endpoints with access and limits |
 | `docs/ENVIRONMENT.md` | Every setting, limits, commands |
-| `docs/DATA_MODEL_ROUTES.md`, `docs/SCORING_INTERFACE.md` | Designs for later phases (not built) |
-| `docs/PROJECT_AUDIT.md` and the other audit files | State of the project at v0.17.0 |
+| `docs/DATA_MODEL_ROUTES.md`, `docs/SCORING_INTERFACE.md` | Designs, now built in Phases 3 and 4 (the documents record the decisions) |
+| `docs/PROJECT_AUDIT.md`, `docs/ARCHITECTURE_REVIEW.md` | State of the project at v0.17.0 (before Phase 0.5) |
+| `docs/SECURITY_AUDIT.md`, `docs/DEPLOYMENT_SECURITY.md` | Findings with their current status; hosting checklist |
+| `docs/FEATURE_COMPLETION_MATRIX.md`, `docs/TECHNICAL_DEBT.md`, `docs/ENHANCEMENT_ROADMAP.md` | What is done, what is left, and why |
+| `docs/EVALUATION.md` | How the numbers are produced and how to check them |
+| `docs/ADMIN_GUIDE.md`, `docs/DESIGN_SYSTEM.md` | Administrator handbook; colours, contrast and layout rules |
+| `docs/RELEASE_NOTES.md`, `docs/RELEASE_CHECKLIST.md`, `docs/COMMIT_PLAN.md` | The release: what changed, what you must check, how to commit it |
 | `docs/BROWSER_CHECKLIST.md` | Manual check of the screens |
 
 ## 8. Not included (by design)
 
 Hotel, flight or tour booking, payments, and live prices. TripSathi gives
 estimates and plans; it does not sell anything.
+
+Not built yet (planned): Nepali language (Phase 14) and the optional modules 8 to 11.

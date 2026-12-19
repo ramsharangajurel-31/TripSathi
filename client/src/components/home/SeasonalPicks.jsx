@@ -12,6 +12,7 @@ import Card from "../ui/Card";
 import Select from "../ui/Select";
 import useDestinations from "../../hooks/useDestinations";
 import { MONTH_NAMES, currentMonthInNepal, inSeason } from "../../utils/season";
+import useT from "../../hooks/useT";
 
 const COPIES = 4; // the first places are repeated at the end so the loop never shows a gap
 const SECONDS_PER_PLACE = 6; // the row moves one place every six seconds, without stopping
@@ -27,6 +28,7 @@ const MONTH_OPTIONS = MONTH_NAMES.map((name, index) => ({ value: String(index), 
  * A place whose season text cannot be read is left out, never guessed.
  */
 export default function SeasonalPicks() {
+  const { t } = useT();
   const { destinations, loading, error, reload } = useDestinations();
   const thisMonth = currentMonthInNepal();
   const [month, setMonth] = useState(thisMonth);
@@ -49,18 +51,16 @@ export default function SeasonalPicks() {
     <section id="when-to-go" className="section" aria-labelledby="seasonal-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">When to go</span>
+          <span className="section-header__eyebrow">{t("When to go")}</span>
           <h2 id="seasonal-title" className="section-header__title">
             {isNow ? `Best places to visit this ${MONTH_NAMES[month]}` : `Best places to visit in ${MONTH_NAMES[month]}`}
           </h2>
-          <p className="section-header__subtitle">
-            Based on each place&apos;s best season. Pick another month if you are planning ahead.
-          </p>
+          <p className="section-header__subtitle">{t("Based on each place's best season. Pick another month if you are planning ahead.")}</p>
         </div>
 
         <div className="seasonal__controls">
           <Select
-            label="I am travelling in"
+            label={t("I am travelling in")}
             name="month"
             options={MONTH_OPTIONS}
             value={String(month)}
@@ -75,7 +75,7 @@ export default function SeasonalPicks() {
         </div>
 
         {error && destinations.length === 0 && (
-          <ErrorState title="Could not load destinations" message={error.message} onRetry={reload} />
+          <ErrorState title={t("Could not load destinations")} message={error.message} onRetry={reload} />
         )}
         {loading && destinations.length === 0 && <SkeletonLoader variant="card" count={3} />}
 
@@ -137,9 +137,7 @@ export default function SeasonalPicks() {
         )}
 
         <div className="section-footer">
-          <Button to="/destinations" variant="ghost" rightIcon={<FiArrowRight />}>
-            Browse all destinations
-          </Button>
+          <Button to="/destinations" variant="ghost" rightIcon={<FiArrowRight />}>{t("Browse all destinations")}</Button>
         </div>
       </div>
     </section>

@@ -9,10 +9,12 @@ import usePageTitle from "../hooks/usePageTitle";
 import { toApiError } from "../services/api";
 import { forgotPasswordRequest } from "../services/authApi";
 import { validateEmail } from "../utils/validation";
+import useT from "../hooks/useT";
 
 /** Asks for the account email and sends a reset link (always the same answer). */
 export default function ForgotPassword() {
-  usePageTitle("Forgot password");
+  const { t } = useT();
+  usePageTitle(t("Forgot password"));
 
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -40,11 +42,11 @@ export default function ForgotPassword() {
 
   return (
     <AuthShell
-      title="Forgot your password?"
-      subtitle="Enter your email and we will send you a link to choose a new one."
+      title={t("Forgot your password?")}
+      subtitle={t("Enter your email and we will send you a link to choose a new one.")}
       footer={
         <>
-          Remembered it? <Link to="/login">Log in</Link>
+          {t("Remembered it?")} <Link to="/login">{t("Log in")}</Link>
         </>
       }
     >
@@ -52,8 +54,7 @@ export default function ForgotPassword() {
         <div className="alert alert--success auth__alert" role="status">
           <FiCheckCircle className="alert__icon" size={18} aria-hidden="true" />
           <span>
-            If there is an account with that email, a reset link is on its way. The link works for 30 minutes.
-            Check your spam folder too.
+            {t("If there is an account with that email, a reset link is on its way. The link works for 30 minutes. Check your spam folder too.")}
           </span>
         </div>
       ) : (
@@ -65,7 +66,7 @@ export default function ForgotPassword() {
             </div>
           )}
           <Input
-            label="Email"
+            label={t("Email")}
             name="email"
             type="email"
             required

@@ -2,6 +2,7 @@ import { FiAlertTriangle, FiTrash2 } from "react-icons/fi";
 import Modal from "./Modal";
 import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Confirmation dialog for destructive or irreversible actions
@@ -46,6 +47,7 @@ export default function ConfirmDialog({
   loading = false,
   icon,
 }) {
+  const { t } = useT();
   const isDanger = variant === "danger";
   const resolvedIcon = icon || (isDanger ? <FiTrash2 /> : <FiAlertTriangle />);
 
@@ -58,7 +60,7 @@ export default function ConfirmDialog({
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      ariaLabel={title}
+      ariaLabel={t(title)}
       size="sm"
       hideCloseButton
       closeOnOverlayClick={!loading}
@@ -74,8 +76,8 @@ export default function ConfirmDialog({
           {resolvedIcon}
         </span>
 
-        <h2 className="confirm__title">{title}</h2>
-        {message && <p className="confirm__message">{message}</p>}
+        <h2 className="confirm__title">{t(title)}</h2>
+        {message && <p className="confirm__message">{t(message)}</p>}
 
         <div className="modal__footer">
           <Button
@@ -84,14 +86,14 @@ export default function ConfirmDialog({
             disabled={loading}
             data-autofocus
           >
-            {cancelLabel}
+            {t(cancelLabel)}
           </Button>
           <Button
             variant={isDanger ? "danger" : "primary"}
             onClick={onConfirm}
             loading={loading}
           >
-            {confirmLabel}
+            {t(confirmLabel)}
           </Button>
         </div>
       </div>

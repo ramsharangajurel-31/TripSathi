@@ -8,6 +8,7 @@ import {
   TRANSPORT_OPTIONS,
   getOptionLabel,
 } from "../data/tripOptions";
+import { fitLabel } from "./fitLabels";
 import { formatCurrency } from "./formatCurrency";
 import { formatDateRange } from "./formatDate";
 import { formatTravelTime } from "./routeUtils";
@@ -87,6 +88,7 @@ export function buildComparisonGroups(comparison, tripA, tripB) {
         money("accommodation", "Accommodation", (m) => m.costs.accommodation),
         money("food", "Food", (m) => m.costs.food),
         money("activities", "Activities", (m) => m.costs.activities),
+        money("parkFees", "Park entry fees", (m) => m.costs.parkFees || 0, false),
         money("misc", "Miscellaneous", (m) => m.costs.misc, false),
         money("budget", "Your budget", budgetOf, false),
         row(
@@ -99,6 +101,29 @@ export function buildComparisonGroups(comparison, tripA, tripB) {
         ),
       ],
     },
+    ...(a.fit && b.fit
+      ? [
+          {
+            title: "Fit for your needs",
+            rows: [
+              row(
+                "fit",
+                "How well it fits",
+                fitLabel(a.fit.classification).text,
+                fitLabel(b.fit.classification).text,
+                comparison.betterFit ?? null,
+                "Better fit"
+              ),
+              row(
+                "fitProblems",
+                "Problems found",
+                a.fit.violations.length === 0 ? "None" : a.fit.violations.map((item) => item.message).join(" "),
+                b.fit.violations.length === 0 ? "None" : b.fit.violations.map((item) => item.message).join(" ")
+              ),
+            ],
+          },
+        ]
+      : []),
     {
       title: "Plan",
       rows: [

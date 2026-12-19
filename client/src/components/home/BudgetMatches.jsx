@@ -11,6 +11,7 @@ import { INTERESTS } from "../../data/destinations";
 import useDestinations from "../../hooks/useDestinations";
 import { BUDGET_LEVELS, matchDestinations } from "../../utils/budgetMatch";
 import { formatCurrency } from "../../utils/formatCurrency";
+import useT from "../../hooks/useT";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
@@ -35,6 +36,7 @@ function tripText(destination, query) {
  * and screen reader users land on the answer.
  */
 export default function BudgetMatches({ query, onClose }) {
+  const { t } = useT();
   const { destinations, loading, error, reload } = useDestinations();
   const headingRef = useRef(null);
 
@@ -64,13 +66,11 @@ export default function BudgetMatches({ query, onClose }) {
               {result.total > 6 ? ` · showing the best 6 of ${result.total}` : ""}
             </p>
           </div>
-          <Button variant="ghost" size="sm" leftIcon={<FiX />} onClick={onClose}>
-            Hide results
-          </Button>
+          <Button variant="ghost" size="sm" leftIcon={<FiX />} onClick={onClose}>{t("Hide results")}</Button>
         </div>
 
         {error && destinations.length === 0 && (
-          <ErrorState title="Could not load destinations" message={error.message} onRetry={reload} />
+          <ErrorState title={t("Could not load destinations")} message={error.message} onRetry={reload} />
         )}
 
         {loading && destinations.length === 0 && <SkeletonLoader variant="card" count={3} />}
@@ -97,7 +97,7 @@ export default function BudgetMatches({ query, onClose }) {
                 >
                   <div className="destination-card__body">
                     <div className="budget-matches__badges">
-                      {interestMatch && <Badge variant="success">Matches your interest</Badge>}
+                      {interestMatch && <Badge variant="success">{t("Matches your interest")}</Badge>}
                       <Badge variant={tight ? "warning" : "primary"}>{tight ? "Fits, but tight" : "Fits comfortably"}</Badge>
                     </div>
                     <h3 className="destination-card__name">{destination.name}</h3>
@@ -109,7 +109,7 @@ export default function BudgetMatches({ query, onClose }) {
 
                     <p className="match-card__total">
                       About {formatCurrency(cost)}
-                      <small> for stay, food and local transport</small>
+                      <small>{t("for stay, food and local transport")}</small>
                     </p>
                     <p className="match-card__left">
                       {formatCurrency(headroom)} left for getting there and activities
@@ -128,12 +128,8 @@ export default function BudgetMatches({ query, onClose }) {
                         variant="primary"
                         size="sm"
                         rightIcon={<FiArrowRight />}
-                      >
-                        Plan this trip
-                      </Button>
-                      <Button to={`/destinations/${destination.id}`} variant="ghost" size="sm">
-                        Details
-                      </Button>
+                      >{t("Plan this trip")}</Button>
+                      <Button to={`/destinations/${destination.id}`} variant="ghost" size="sm">{t("Details")}</Button>
                     </div>
                   </div>
                 </Card>
@@ -142,10 +138,7 @@ export default function BudgetMatches({ query, onClose }) {
           </ul>
         )}
 
-        <p className="estimate-note">
-          These are estimates, not quotes. Plan the trip to see the full itinerary with the cost of getting there and
-          of activities.
-        </p>
+        <p className="estimate-note">{t("These are estimates, not quotes. Plan the trip to see the full itinerary with the cost of getting there and of activities.")}</p>
       </div>
     </section>
   );

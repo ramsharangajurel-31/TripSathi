@@ -15,7 +15,7 @@
   color: var(--color-text-inverse);
   font: inherit;
   font-weight: 600;
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   border: 0;
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-lg);
@@ -94,7 +94,7 @@
 }
 .chat__bubble--me {
   color: var(--color-text-inverse);
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   border-bottom-right-radius: 4px;
 }
 .chat__typing {
@@ -171,7 +171,7 @@
   width: var(--control-height-sm);
   height: var(--control-height-sm);
   color: var(--color-text-inverse);
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   border: 0;
   border-radius: var(--radius-full);
   cursor: pointer;

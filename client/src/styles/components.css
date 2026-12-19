@@ -50,15 +50,15 @@
 
 /* Variants */
 .btn--primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   color: var(--color-text-inverse);
 }
 .btn--primary:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-solid-hover);
   color: var(--color-text-inverse);
 }
 .btn--primary:active:not(:disabled) {
-  background-color: var(--color-primary-active);
+  background-color: var(--color-primary-solid-active);
 }
 
 .btn--accent {
@@ -90,11 +90,11 @@
 }
 
 .btn--danger {
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-solid);
   color: var(--color-text-inverse);
 }
 .btn--danger:hover {
-  background-color: var(--color-danger-hover);
+  background-color: var(--color-danger-solid-hover);
   color: var(--color-text-inverse);
 }
 
@@ -623,7 +623,7 @@ select.form-control {
   box-shadow: var(--shadow-focus);
 }
 .pagination__btn.is-active {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   border-color: var(--color-primary);
   color: var(--color-text-inverse);
 }

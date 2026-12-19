@@ -7,6 +7,7 @@ import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { createRateLimiter } from "./middleware/rateLimiter.js";
 import { requestLogger } from "./middleware/requestLogger.js";
+import { requestStats } from "./middleware/requestStats.js";
 import healthRoutes from "./routes/health.routes.js";
 import { createApiRouter } from "./routes/index.js";
 import { HttpError } from "./utils/httpError.js";
@@ -38,6 +39,7 @@ export function createApp({ rateLimit, authLimits } = {}) {
   if (env.trustProxyHops > 0) app.set("trust proxy", env.trustProxyHops);
 
   app.use(requestLogger);
+  app.use(requestStats);
   app.use(helmet());
   app.use(cors({ origin: corsOrigin, credentials: true, maxAge: 600 }));
 

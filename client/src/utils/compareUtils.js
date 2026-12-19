@@ -179,6 +179,7 @@ export function compareTrips(tripA, tripB) {
         money("accommodation", "Accommodation", (m) => m.costs.accommodation),
         money("food", "Food", (m) => m.costs.food),
         money("activities", "Activities", (m) => m.costs.activities),
+        money("parkFees", "Park entry fees", (m) => m.costs.parkFees || 0, false),
         money("misc", "Miscellaneous", (m) => m.costs.misc, false),
         money("budget", "Your budget", (m) => m.trip.budget?.total || 0, false),
         row(

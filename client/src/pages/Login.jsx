@@ -14,6 +14,7 @@ import {
   validateForm,
   validateLoginPassword,
 } from "../utils/validation";
+import useT from "../hooks/useT";
 
 const RULES = {
   email: (values) => validateEmail(values.email),
@@ -31,7 +32,8 @@ const INITIAL_VALUES = { email: "", password: "" };
  * not navigate by itself.
  */
 export default function Login() {
-  usePageTitle("Log in");
+  const { t } = useT();
+  usePageTitle(t("Log in"));
 
   const location = useLocation();
   const { login } = useAuth();
@@ -89,29 +91,29 @@ export default function Login() {
       }
 
       const firstName = result.user.fullName.trim().split(/\s+/)[0];
-      toast.success(`Welcome back, ${firstName}!`);
+      toast.success(t("Welcome back, {name}!", { name: firstName }));
       // GuestRoute performs the redirect now that the session exists.
     } catch (error) {
       console.error("TripSathi login error:", error);
-      setFormError("Something went wrong. Please try again.");
+      setFormError(t("Something went wrong. Please try again."));
       setSubmitting(false);
     }
   };
 
   return (
     <AuthShell
-      title="Welcome back"
-      subtitle="Log in to see your saved trips and keep planning."
+      title={t("Welcome back")}
+      subtitle={t("Log in to see your saved trips and keep planning.")}
       footer={
         <>
-          Don&apos;t have an account? <Link to="/register">Create one</Link>
+          {t("Don't have an account?")} <Link to="/register">{t("Create one")}</Link>
         </>
       }
     >
       {redirected && !formError && (
         <div className="alert alert--info auth__alert" role="status">
           <FiInfo className="alert__icon" size={18} aria-hidden="true" />
-          <span>Please log in to continue.</span>
+          <span>{t("Please log in to continue.")}</span>
         </div>
       )}
 
@@ -124,7 +126,7 @@ export default function Login() {
 
       <form className="auth__form" onSubmit={handleSubmit} noValidate>
         <Input
-          label="Email"
+          label={t("Email")}
           name="email"
           type="email"
           required
@@ -139,12 +141,12 @@ export default function Login() {
         />
 
         <Input
-          label="Password"
+          label={t("Password")}
           name="password"
           type="password"
           required
           leftIcon={<FiLock size={18} />}
-          placeholder="Enter your password"
+          placeholder={t("Enter your password")}
           autoComplete="current-password"
           value={values.password}
           onChange={handleChange}
@@ -153,7 +155,7 @@ export default function Login() {
         />
 
         <p className="auth__forgot">
-          <Link to="/forgot-password">Forgot password?</Link>
+          <Link to="/forgot-password">{t("Forgot password?")}</Link>
         </p>
 
         <Button type="submit" size="lg" block loading={submitting}>

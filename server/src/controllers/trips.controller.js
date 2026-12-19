@@ -1,6 +1,7 @@
 import * as expenses from "../services/expenses.service.js";
 import * as share from "../services/share.service.js";
 import * as checklist from "../services/checklist.service.js";
+import * as readiness from "../services/readiness.service.js";
 import * as tripsService from "../services/trips.service.js";
 import { serializePlan, serializeTrip } from "../services/tripSerializer.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -12,8 +13,8 @@ export const createTrip = asyncHandler(async (req, res) => {
 });
 
 export const previewTrip = asyncHandler(async (req, res) => {
-  const plan = await tripsService.previewTrip(req.valid.body);
-  sendSuccess(res, { ...serializePlan(plan), disclaimer: tripsService.ESTIMATE_DISCLAIMER });
+  const { plan, feasibility } = await tripsService.previewTripWithFeasibility(req.valid.body);
+  sendSuccess(res, { ...serializePlan(plan), feasibility, disclaimer: tripsService.ESTIMATE_DISCLAIMER });
 });
 
 export const listTrips = asyncHandler(async (req, res) => {
@@ -51,22 +52,43 @@ export const simulate = asyncHandler(async (req, res) => {
   sendSuccess(res, { ...result, simulated: serializePlan(simulated), disclaimer: tripsService.WHAT_IF_DISCLAIMER });
 });
 
+export const simulateBoard = asyncHandler(async (req, res) => {
+  sendSuccess(res, await tripsService.simulateBoard(req.user._id, req.valid.params.id, req.valid.body));
+});
+
+export const getSensitivity = asyncHandler(async (req, res) => {
+  sendSuccess(res, await tripsService.getTripSensitivity(req.user._id, req.valid.params.id, req.valid.query));
+});
+
 export const saveSimulation = asyncHandler(async (req, res) => {
   const trip = await tripsService.saveSimulation(req.user, req.valid.params.id, req.valid.body);
   sendSuccess(res, serializeTrip(trip), { status: 201 });
 });
 
 export const getOptimization = asyncHandler(async (req, res) => {
-  sendSuccess(res, await tripsService.getTripOptimization(req.user._id, req.valid.params.id));
+  sendSuccess(res, await tripsService.getTripOptimization(req.user._id, req.valid.params.id, req.valid.query));
+});
+
+export const getFeasibility = asyncHandler(async (req, res) => {
+  sendSuccess(res, await tripsService.getTripFeasibility(req.user._id, req.valid.params.id, req.valid.query));
+});
+
+export const getWeatherPlan = asyncHandler(async (req, res) => {
+  sendSuccess(res, await tripsService.getTripWeatherPlan(req.user._id, req.valid.params.id));
+});
+
+export const applyWeatherProposal = asyncHandler(async (req, res) => {
+  const trip = await tripsService.applyWeatherProposal(req.user._id, req.valid.params.id, req.valid.body);
+  sendSuccess(res, serializeTrip(trip));
 });
 
 export const getAlternatives = asyncHandler(async (req, res) => {
-  sendSuccess(res, await tripsService.getTripAlternatives(req.user._id, req.valid.params.id));
+  sendSuccess(res, await tripsService.getTripAlternatives(req.user._id, req.valid.params.id, req.valid.query));
 });
 
 export const compareTrips = asyncHandler(async (req, res) => {
-  const { a, b } = req.valid.body;
-  sendSuccess(res, await tripsService.compareOwnedTrips(req.user._id, a, b));
+  const { a, b, priority } = req.valid.body;
+  sendSuccess(res, await tripsService.compareOwnedTrips(req.user._id, a, b, { priority }));
 });
 
 export const listVersions = asyncHandler(async (req, res) => {
@@ -129,4 +151,20 @@ export const saveExpenses = asyncHandler(async (req, res) => {
 export const duplicateTrip = asyncHandler(async (req, res) => {
   const trip = await tripsService.duplicateTrip(req.user, req.valid.params.id, req.valid.body);
   sendSuccess(res, serializeTrip(trip), { status: 201 });
+});
+
+export const getReadiness = asyncHandler(async (req, res) => {
+  sendSuccess(res, await readiness.getTripReadiness(req.user._id, req.valid.params.id));
+});
+
+export const saveReadiness = asyncHandler(async (req, res) => {
+  sendSuccess(res, await readiness.saveConfirmations(req.user._id, req.valid.params.id, req.valid.body.confirmed));
+});
+
+/** The trip as a calendar file. Sent as a download; owner only. */
+export const exportCalendar = asyncHandler(async (req, res) => {
+  const { fileName, text } = await readiness.exportCalendar(req.user._id, req.valid.params.id);
+  res.set("Content-Type", "text/calendar; charset=utf-8");
+  res.set("Content-Disposition", `attachment; filename="${fileName}"`);
+  res.send(text);
 });

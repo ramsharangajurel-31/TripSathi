@@ -6,6 +6,7 @@ import { ESTIMATE_DISCLAIMER } from "../../data/destinations";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { CHILD_FACTOR, MISC_RATE, getTripCosts } from "../../utils/tripUtils";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 // Same colours as --chart-1 to --chart-5 in variables.css. Recharts draws
 // SVG, so plain hex values are used here instead of CSS variables.
@@ -15,6 +16,8 @@ const CATEGORIES = [
   { key: "food", label: "Food", color: "#0b2538", swatch: "swatch--3" },
   { key: "activities", label: "Activities", color: "#38bdf8", swatch: "swatch--4" },
   { key: "misc", label: "Miscellaneous", color: "#a78bfa", swatch: "swatch--5" },
+  // Shown only for trips that visit a national park or conservation area.
+  { key: "parkFees", label: "Park entry fees", color: "#fb7185", swatch: "swatch--6", optional: true },
 ];
 
 function ChartTooltip({ active, payload }) {
@@ -40,12 +43,16 @@ function ChartTooltip({ active, payload }) {
  * information as text.
  */
 export default function BudgetBreakdown({ trip }) {
+  const { t } = useT();
   const costs = getTripCosts(trip);
   const budget = trip.budget?.total || 0;
   const children = trip.travelers?.children || 0;
 
-  const chartData = CATEGORIES.map((category) => ({
-    name: category.label,
+  const visibleCategories = CATEGORIES.filter((category) => !category.optional || (costs[category.key] || 0) > 0);
+  const feeLines = trip.parkFeeLines || [];
+
+  const chartData = visibleCategories.map((category) => ({
+    name: t(category.label),
     value: costs[category.key],
     color: category.color,
   })).filter((item) => item.value > 0);
@@ -58,7 +65,7 @@ export default function BudgetBreakdown({ trip }) {
       : "";
 
   return (
-    <Card title="Budget breakdown" headingLevel="h2">
+    <Card title={t("Budget breakdown")} headingLevel="h2">
       {costs.isOverBudget && (
         <div className="alert alert--warning" role="status" style={{ marginBottom: "1.5rem" }}>
           <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
@@ -95,7 +102,7 @@ export default function BudgetBreakdown({ trip }) {
               </ResponsiveContainer>
 
               <div className="chart-box__center">
-                <span className="chart-box__center-label">Estimated total</span>
+                <span className="chart-box__center-label">{t("Estimated total")}</span>
                 <span className="chart-box__center-value">{formatCurrency(costs.total)}</span>
               </div>
             </>
@@ -104,11 +111,9 @@ export default function BudgetBreakdown({ trip }) {
 
         <div>
           <table className="cost-table">
-            <caption className="sr-only">
-              Estimated costs by category, in Nepali rupees
-            </caption>
+            <caption className="sr-only">{t("Estimated costs by category, in Nepali rupees")}</caption>
             <tbody>
-              {CATEGORIES.map((category) => (
+              {visibleCategories.map((category) => (
                 <tr key={category.key}>
                   <th scope="row">
                     <span className="cost-table__label">
@@ -116,7 +121,7 @@ export default function BudgetBreakdown({ trip }) {
                         className={classNames("cost-table__swatch", category.swatch)}
                         aria-hidden="true"
                       />
-                      {category.label}
+                      {t(category.label)}
                     </span>
                   </th>
                   <td>{formatCurrency(costs[category.key])}</td>
@@ -124,11 +129,11 @@ export default function BudgetBreakdown({ trip }) {
               ))}
 
               <tr className="cost-table__total">
-                <th scope="row">Total estimated expenses</th>
+                <th scope="row">{t("Total estimated expenses")}</th>
                 <td>{formatCurrency(costs.total)}</td>
               </tr>
               <tr>
-                <th scope="row">Your budget</th>
+                <th scope="row">{t("Your budget")}</th>
                 <td>{formatCurrency(budget)}</td>
               </tr>
               <tr
@@ -145,7 +150,7 @@ export default function BudgetBreakdown({ trip }) {
 
           <div className="meter">
             <div className="meter__header">
-              <span>Budget used</span>
+              <span>{t("Budget used")}</span>
               <span>
                 {costs.usedPercent}%{costs.isOverBudget && " (over budget)"}
               </span>
@@ -153,7 +158,7 @@ export default function BudgetBreakdown({ trip }) {
             <div
               className="meter__track"
               role="progressbar"
-              aria-label="Share of your budget used by the estimate"
+              aria-label={t("Share of your budget used by the estimate")}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={meterPercent}
@@ -172,6 +177,14 @@ export default function BudgetBreakdown({ trip }) {
           Miscellaneous is a {Math.round(MISC_RATE * 100)}% buffer added to the
           other costs for small extras.
         </li>
+        {feeLines.length > 0 && (
+          <li>
+            Park entry fees ({feeLines.map((line) => line.name).join(", ")}) are charged once per
+            person at the {feeLines[0].nationality === "nepali" ? "Nepali citizen" : feeLines[0].nationality === "saarc" ? "SAARC" : "foreign national"}{" "}
+            rate, with no VAT. Children are counted as under 10 and free. These fees are awaiting
+            verification.
+          </li>
+        )}
         {children > 0 && (
           <li>
             Children are counted at {Math.round(CHILD_FACTOR * 100)}% of the adult

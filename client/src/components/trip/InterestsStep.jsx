@@ -16,6 +16,7 @@ import {
 
 import useDestinations, { useActivities } from "../../hooks/useDestinations";
 import { INTERESTS } from "../../data/destinations";
+import useT from "../../hooks/useT";
 
 // Interest ids come from data/destinations.js; icons are chosen here.
 const ICONS = {
@@ -44,6 +45,7 @@ const ICONS = {
  *  onChange  function(changes): merges an object into the form values
  */
 export default function InterestsStep({ values, errors, onChange }) {
+  const { t } = useT();
   const selected = values.interests;
   const chosenIds = values.destinationIds;
   const { activities, loading: activitiesLoading } = useActivities();
@@ -90,23 +92,16 @@ export default function InterestsStep({ values, errors, onChange }) {
   return (
     <section aria-labelledby="wizard-step-title">
       <div className="wizard__header">
-        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>
-          What do you enjoy?
-        </h2>
-        <p className="wizard__text">
-          Choose everything that appeals to you. We use this to pick the
-          activities for each day.
-        </p>
+        <h2 id="wizard-step-title" className="wizard__title" tabIndex={-1}>{t("What do you enjoy?")}</h2>
+        <p className="wizard__text">{t("Choose everything that appeals to you. We use this to pick the activities for each day.")}</p>
       </div>
 
       <fieldset className="fieldset">
-        <legend className="fieldset__legend">
-          Travel interests
-          <span className="form-label__required" aria-hidden="true">
+        <legend className="fieldset__legend">{t("Travel interests")}{" "}<span className="form-label__required" aria-hidden="true">
             *
           </span>
         </legend>
-        <p className="wizard__section-text">Select at least one.</p>
+        <p className="wizard__section-text">{t("Select at least one.")}</p>
 
         <div className="option-grid">
           {INTERESTS.map((interest) => {
@@ -130,7 +125,7 @@ export default function InterestsStep({ values, errors, onChange }) {
                   <span className="option-card__icon" aria-hidden="true">
                     {ICONS[interest.id]}
                   </span>
-                  <span className="option-card__title">{interest.label}</span>
+                  <span className="option-card__title">{t(interest.label)}</span>
                   <span className="option-card__text">
                     {count === 0
                       ? "None in your places"

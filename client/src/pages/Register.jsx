@@ -25,6 +25,7 @@ import {
   validatePassword,
   validatePhone,
 } from "../utils/validation";
+import useT from "../hooks/useT";
 
 // Order matters: the first failing field receives focus on submit, so keep
 // this in the same order as the fields on screen.
@@ -51,6 +52,7 @@ const INITIAL_VALUES = {
  * announced politely when it changes.
  */
 function PasswordStrength({ password }) {
+  const { t } = useT();
   const { score, label, level } = getPasswordStrength(password);
 
   if (!password) return null;
@@ -66,7 +68,7 @@ function PasswordStrength({ password }) {
         ))}
       </div>
       <span className="strength__label" aria-live="polite">
-        <span className="sr-only">Password strength: </span>
+        <span className="sr-only">{t("Password strength:")} </span>
         {label}
       </span>
     </div>
@@ -80,7 +82,8 @@ function PasswordStrength({ password }) {
  * redirects to the page the visitor originally wanted, or to the dashboard.
  */
 export default function Register() {
-  usePageTitle("Create account");
+  const { t } = useT();
+  usePageTitle(t("Create account"));
 
   const { register } = useAuth();
 
@@ -151,22 +154,22 @@ export default function Register() {
         return;
       }
 
-      toast.success("Account created. Welcome to TripSathi!");
+      toast.success(t("Account created. Welcome to TripSathi!"));
       // GuestRoute performs the redirect now that the session exists.
     } catch (error) {
       console.error("TripSathi registration error:", error);
-      setFormError("Something went wrong. Please try again.");
+      setFormError(t("Something went wrong. Please try again."));
       setSubmitting(false);
     }
   };
 
   return (
     <AuthShell
-      title="Create your account"
-      subtitle="Start planning budget-aware trips across Nepal."
+      title={t("Create your account")}
+      subtitle={t("Start planning budget-aware trips across Nepal.")}
       footer={
         <>
-          Already have an account? <Link to="/login">Log in</Link>
+          {t("Already have an account?")} <Link to="/login">{t("Log in")}</Link>
         </>
       }
     >
@@ -179,11 +182,11 @@ export default function Register() {
 
       <form className="auth__form" onSubmit={handleSubmit} noValidate>
         <Input
-          label="Full name"
+          label={t("Full name")}
           name="fullName"
           required
           leftIcon={<FiUser size={18} />}
-          placeholder="e.g. Sita Sharma"
+          placeholder={t("e.g. Sita Sharma")}
           autoComplete="name"
           value={values.fullName}
           onChange={handleChange}
@@ -192,7 +195,7 @@ export default function Register() {
         />
 
         <Input
-          label="Email"
+          label={t("Email")}
           name="email"
           type="email"
           required
@@ -207,7 +210,7 @@ export default function Register() {
         />
 
         <Input
-          label="Phone number"
+          label={t("Phone number")}
           name="phone"
           type="tel"
           required
@@ -215,7 +218,7 @@ export default function Register() {
           placeholder="98XXXXXXXX"
           autoComplete="tel"
           inputMode="tel"
-          hint="Nepali mobile number, 10 digits."
+          hint={t("Nepali mobile number, 10 digits.")}
           value={values.phone}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -224,14 +227,14 @@ export default function Register() {
 
         <div>
           <Input
-            label="Password"
+            label={t("Password")}
             name="password"
             type="password"
             required
             leftIcon={<FiLock size={18} />}
-            placeholder="Create a password"
+            placeholder={t("Create a password")}
             autoComplete="new-password"
-            hint="At least 8 characters, with a letter and a number."
+            hint={t("At least 8 characters, with a letter and a number.")}
             value={values.password}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -241,12 +244,12 @@ export default function Register() {
         </div>
 
         <Input
-          label="Confirm password"
+          label={t("Confirm password")}
           name="confirmPassword"
           type="password"
           required
           leftIcon={<FiLock size={18} />}
-          placeholder="Re-enter your password"
+          placeholder={t("Re-enter your password")}
           autoComplete="new-password"
           value={values.confirmPassword}
           onChange={handleChange}

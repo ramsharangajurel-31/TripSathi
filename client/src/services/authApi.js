@@ -32,3 +32,9 @@ export const verifyEmailRequest = async (token) =>
 
 export const resendVerificationRequest = async () =>
   (await api.post("/auth/resend-verification")).data.data;
+
+// Own data: a JSON copy of everything stored for this account, and deletion.
+export const exportMyDataRequest = async () => (await api.get("/users/me/export")).data.data;
+
+export const deleteMyAccountRequest = async (password) =>
+  (await api.delete("/users/me", { data: { password } })).data.data;

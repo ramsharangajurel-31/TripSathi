@@ -20,7 +20,7 @@
 
 import { TIME_SLOTS } from "../../constants.js";
 import { getActivityCount, getTripCosts } from "./costs.js";
-import { addDays, getDurationDays } from "./dates.js";
+import { addDays, getDurationDays, parseDate } from "./dates.js";
 import { formatCurrency } from "./format.js";
 import { PlanningError, generateTrip, getMinimumTripDays } from "./generator.js";
 import {
@@ -32,6 +32,7 @@ import {
   TRIP_LIMITS,
 } from "./options.js";
 import { getRouteLeg, getStartDestinationId } from "./route.js";
+import { scoreTrip, summarizeScore } from "./scoring/index.js";
 
 export const WHAT_IF_DISCLAIMER =
   "Simulated estimates calculated from sample data with fixed rules. This is not AI optimisation and nothing is booked or saved.";
@@ -67,15 +68,28 @@ export function getScenarioDefaults(trip) {
     intensity: preferences.intensity,
     pace: preferences.pace,
     excluded: [],
+    departureDate: trip.departureDate,
+    destinationIds: [...(trip.destinationIds || [])],
   };
 }
+
+/** The scenario with any missing date or destination list taken from the trip (older callers send neither). */
+const filled = (trip, scenario) => {
+  const base = getScenarioDefaults(trip);
+  const next = scenario !== null && typeof scenario === "object" && !Array.isArray(scenario) ? scenario : {};
+  return { ...next, departureDate: next.departureDate ?? base.departureDate, destinationIds: next.destinationIds ?? base.destinationIds };
+};
+
+const sameDestinations = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && [...a].sort().join("|") === [...b].sort().join("|");
 
 /** True when the scenario differs from the trip in any way. */
 export function hasChanges(trip, scenario) {
   const base = getScenarioDefaults(trip);
-  const next = scenario ?? {};
+  const next = filled(trip, scenario);
 
   return (
+    next.departureDate !== base.departureDate ||
+    !sameDestinations(next.destinationIds, base.destinationIds) ||
     next.budgetTotal !== base.budgetTotal ||
     next.days !== base.days ||
     next.adults !== base.adults ||
@@ -88,11 +102,13 @@ export function hasChanges(trip, scenario) {
   );
 }
 
-/** True when the plan has to be rebuilt (length, intensity or pace changed). */
+/** True when the plan has to be rebuilt (length, places, intensity or pace changed). A new date alone does not. */
 export function needsReplan(trip, scenario) {
   const base = getScenarioDefaults(trip);
+  scenario = filled(trip, scenario);
 
   return (
+    !sameDestinations(scenario.destinationIds, base.destinationIds) ||
     scenario.days !== base.days ||
     scenario.intensity !== base.intensity ||
     scenario.pace !== base.pace
@@ -102,16 +118,34 @@ export function needsReplan(trip, scenario) {
 // ---------- Validation ----------
 
 /** Returns { field: message } for invalid scenario values ({} = valid). */
-export function validateScenario(trip, scenario) {
+export function validateScenario(trip, scenario, catalog = null) {
   const errors = {};
-  const next = scenario !== null && typeof scenario === "object" && !Array.isArray(scenario) ? scenario : {};
+  const next = filled(trip, scenario);
   const isInt = Number.isInteger;
 
   if (!isInt(next.budgetTotal) || next.budgetTotal < TRIP_LIMITS.minBudget || next.budgetTotal > TRIP_LIMITS.maxBudget) {
     errors.budgetTotal = `Budget must be a whole number from ${formatCurrency(TRIP_LIMITS.minBudget)} to ${formatCurrency(TRIP_LIMITS.maxBudget)}.`;
   }
 
-  const minDays = getMinimumTripDays((trip.destinationIds || []).length);
+  if (typeof next.departureDate !== "string" || parseDate(next.departureDate) === null) {
+    errors.departureDate = "Enter a real date (YYYY-MM-DD).";
+  }
+
+  const places = next.destinationIds;
+  const placesOk =
+    Array.isArray(places) &&
+    places.length >= 1 &&
+    places.length <= TRIP_LIMITS.maxDestinations &&
+    places.every((slug) => typeof slug === "string") &&
+    new Set(places).size === places.length;
+  if (!placesOk) {
+    errors.destinationIds = `Choose 1 to ${TRIP_LIMITS.maxDestinations} different places.`;
+  } else if (catalog && places.some((slug) => !(trip.destinationIds || []).includes(slug) && !catalog.getDestination(slug))) {
+    // Only NEW places are checked here: a place the trip already has is handled when the plan is rebuilt.
+    errors.destinationIds = "One of the chosen places is not available.";
+  }
+
+  const minDays = getMinimumTripDays(placesOk ? places.length : (trip.destinationIds || []).length);
   if (!isInt(next.days)) {
     errors.days = "Days must be a whole number.";
   } else if (next.days < minDays) {
@@ -181,7 +215,7 @@ function repriceAccommodation(catalog, trip, optionId) {
 
 // The travel legs that land on each day, as the generator places them: the
 // leg INTO a destination on its first day, and the return leg on the last day.
-function getLegsByDay(catalog, trip, transportId) {
+export function getLegsByDay(catalog, trip, transportId) {
   const startId = getStartDestinationId(trip.startingLocation, catalog);
   const result = {};
 
@@ -256,9 +290,9 @@ function replan(catalog, trip, scenario) {
     catalog,
     {
       startingLocation: trip.startingLocation,
-      destinationIds: trip.destinationIds,
-      departureDate: trip.departureDate,
-      returnDate: addDays(trip.departureDate, scenario.days - 1),
+      destinationIds: scenario.destinationIds,
+      departureDate: scenario.departureDate,
+      returnDate: addDays(scenario.departureDate, scenario.days - 1),
       adults: scenario.adults,
       children: scenario.children,
       budgetTotal: scenario.budgetTotal,
@@ -303,7 +337,7 @@ export function getAvailableActivities(catalog, trip, intensityId) {
 
 // ---------- Main ----------
 
-const COST_KEYS = ["transport", "accommodation", "food", "activities", "misc", "total", "perPerson", "remaining"];
+const COST_KEYS = ["transport", "accommodation", "food", "activities", "parkFees", "misc", "total", "perPerson", "remaining"];
 const zeroDeltas = () => Object.fromEntries(COST_KEYS.map((key) => [key, 0]));
 
 function listActivities(trip) {
@@ -336,9 +370,22 @@ function listActivities(trip) {
  *                 [{ key, name, dayNumber, slot, costPerPerson }]
  * }
  */
-export function simulateTrip(catalog, trip, scenario) {
+/**
+ * The shared score before and after a scenario, so the screen can show whether
+ * a change makes the plan better or worse for the traveller, not only cheaper.
+ * null when the scenario is not valid.
+ */
+export function scoreScenario(catalog, trip, result, request = {}) {
+  if (!result.simulated) return null;
+  const before = summarizeScore(scoreTrip(catalog, trip, request));
+  const after = summarizeScore(scoreTrip(catalog, result.simulated, request));
+  return { before, after, scoreChange: Math.round((after.score - before.score) * 10) / 10 };
+}
+
+export function simulateTrip(catalog, trip, rawScenario) {
+  const scenario = filled(trip, rawScenario);
   const before = getTripCosts(trip);
-  const errors = validateScenario(trip, scenario);
+  const errors = validateScenario(trip, scenario, catalog);
 
   const empty = {
     errors,
@@ -370,7 +417,7 @@ export function simulateTrip(catalog, trip, scenario) {
     }
 
     warnings.push(
-      "Changing trip length, activity intensity or pace re-plans the itinerary with the rule-based planner. Activities are chosen again from the catalog."
+      "Changing trip length, places, activity intensity or pace re-plans the itinerary with the rule-based planner. Activities are chosen again from the catalog."
     );
 
     const hasManualEdits =
@@ -381,6 +428,12 @@ export function simulateTrip(catalog, trip, scenario) {
     }
   } else {
     planned = clone(trip);
+
+    if (next.departureDate !== base.departureDate) {
+      planned.departureDate = next.departureDate;
+      planned.returnDate = addDays(next.departureDate, next.days - 1);
+      warnings.push("A new date does not change the costs here. Season, risk and weather exposure are checked again below.");
+    }
 
     planned.budget = { ...planned.budget, total: next.budgetTotal };
     planned.travelers = { adults: next.adults, children: next.children };
@@ -420,7 +473,7 @@ export function simulateTrip(catalog, trip, scenario) {
       activitiesBefore: getActivityCount(trip),
       activitiesAfter: getActivityCount(simulated),
       availableBefore: getAvailableActivities(catalog, trip, base.intensity),
-      availableAfter: getAvailableActivities(catalog, trip, next.intensity),
+      availableAfter: getAvailableActivities(catalog, { ...trip, destinationIds: next.destinationIds }, next.intensity),
     },
     activityList,
   };

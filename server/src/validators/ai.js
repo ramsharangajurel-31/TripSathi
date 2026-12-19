@@ -12,4 +12,6 @@ export const chatBody = z.strictObject({
     )
     .min(1)
     .max(40),
+  // The saved trip to talk about (signed-in only). Only the id is sent: the server reads the trip itself.
+  tripId: z.string().min(1).max(100).optional(),
 });

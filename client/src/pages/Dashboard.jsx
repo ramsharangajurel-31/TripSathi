@@ -28,6 +28,7 @@ import { countPlacesPlanned, getProvinceCounts, pickNextTrip } from "../utils/da
 import { diffInDays, todayISO } from "../utils/formatDate";
 import { getRecommendedDestinations } from "../utils/recommendations";
 import { TRIP_STATUS, getTripStatus } from "../utils/tripUtils";
+import useT from "../hooks/useT";
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -53,7 +54,8 @@ const wasDismissed = (userId) => {
  * questions for good (they stay in Profile).
  */
 export default function Dashboard() {
-  usePageTitle("Dashboard");
+  const { t } = useT();
+  usePageTitle(t("Dashboard"));
 
   const { user } = useAuth();
   const { trips, savedTrips, loading, error, reload } = useTrips();
@@ -115,11 +117,9 @@ export default function Dashboard() {
     <>
       <PageHeader
         title={`${getGreeting()}, ${firstName}`}
-        subtitle="Your trips and plans at a glance."
+        subtitle={t("Your trips and plans at a glance.")}
         actions={
-          <Button to={DASHBOARD_PATHS.createTrip} leftIcon={<FiPlus />}>
-            New trip
-          </Button>
+          <Button to={DASHBOARD_PATHS.createTrip} leftIcon={<FiPlus />}>{t("New trip")}</Button>
         }
       />
 
@@ -132,7 +132,7 @@ export default function Dashboard() {
       )}
 
       {error ? (
-        <ErrorState title="Could not load your trips" message={error.message} onRetry={reload} />
+        <ErrorState title={t("Could not load your trips")} message={error.message} onRetry={reload} />
       ) : loading ? (
         <SkeletonLoader variant="list" rows={4} />
       ) : (
@@ -170,13 +170,11 @@ export default function Dashboard() {
           <div className="dashboard-grid">
             <div className="dashboard-grid__main">
               <TripListCard
-                title="Upcoming trips"
+                title={t("Upcoming trips")}
                 trips={upcomingTrips}
                 showCountdown
                 actions={
-                  <Button to={DASHBOARD_PATHS.savedTrips} variant="ghost" size="sm">
-                    View saved trips
-                  </Button>
+                  <Button to={DASHBOARD_PATHS.savedTrips} variant="ghost" size="sm">{t("View saved trips")}</Button>
                 }
                 empty={{
                   icon: <FiCalendar />,
@@ -189,7 +187,7 @@ export default function Dashboard() {
 
               {pastTrips.length > 0 && (
                 <TripListCard
-                  title="Past trips"
+                  title={t("Past trips")}
                   trips={pastTrips}
                   empty={{
                     icon: <FiClock />,
@@ -200,7 +198,7 @@ export default function Dashboard() {
               )}
             </div>
 
-            <aside className="dashboard-grid__aside" aria-label="Favourites and suggestions">
+            <aside className="dashboard-grid__aside" aria-label={t("Favourites and suggestions")}>
               <RecommendedDestinations recommendations={recommendations} />
               <FavoritesPreview />
             </aside>

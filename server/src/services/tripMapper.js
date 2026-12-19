@@ -21,6 +21,7 @@ export function planToTripData(userId, plan, { origin = "planner" } = {}) {
     description: plan.description,
     notes: plan.notes,
     days: plan.days,
+    parkFees: plan.parkFees ?? [],
     warnings: plan.warnings ?? [],
     generationMetadata: plan.generationMetadata,
     origin,

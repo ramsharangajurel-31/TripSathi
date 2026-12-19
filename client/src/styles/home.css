@@ -429,7 +429,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   border-radius: var(--radius-full);
 }
 
@@ -504,7 +504,7 @@
   padding: var(--space-12) var(--space-8);
   text-align: center;
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   border-radius: var(--radius-xl);
 }
 

@@ -104,7 +104,7 @@
 }
 .sidebar-nav__link.is-active {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
 }
 
 /* The default teal focus ring is invisible on navy, so use white here. */
@@ -280,7 +280,7 @@
   font-size: 11px;
   font-weight: var(--font-weight-bold);
   color: var(--color-white);
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-solid);
   border-radius: var(--radius-full);
 }
 
@@ -764,7 +764,7 @@ a.stat-card:hover {
 }
 .filter-tab.is-active {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-solid);
   border-color: var(--color-primary);
 }
 
@@ -1431,7 +1431,7 @@ a.stat-card:hover {
   font-size: 0.78rem;
 }
 .journey-tile--lit {
-  background: var(--color-primary);
+  background: var(--color-primary-solid);
   color: #fff;
 }
 .journey-map__note {

@@ -50,6 +50,8 @@ describe("what-if: basics", () => {
       intensity: "moderate",
       pace: "balanced",
       excluded: [],
+      departureDate: trip.departureDate,
+      destinationIds: ["pokhara"],
     });
     assert.equal(hasChanges(trip, defaults), false);
     assert.equal(hasChanges(trip, { ...defaults, excluded: ["x"] }), true);

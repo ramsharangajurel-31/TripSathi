@@ -7,6 +7,7 @@
 //    "7 days" and "3 days"
 //  - the packing list is not finished, 3 days before leaving (only if the
 //    person has opened it)
+//  - the trip is still "not ready" 3 days or less before leaving
 //  - spending is near the budget (90%) or over it (100%)
 
 import { diffInDays } from "./planner/dates.js";
@@ -57,6 +58,17 @@ export function dueReminders(trip, today) {
         message: `${plural(open, "item")} still to pack or do, out of ${list.length}.`,
       });
     }
+  }
+
+  // "Not ready yet" three days or less before leaving. The service works the
+  // status out (it needs the catalog) and passes it in as trip.readinessStatus.
+  if (notOver && daysAway >= 0 && daysAway <= 3 && trip.readinessStatus === "not-ready") {
+    due.push({
+      key: "readiness-3",
+      type: "reminder",
+      title: `${trip.title} is not ready yet`,
+      message: "Some things still need attention before you leave. Open the trip and check Trip readiness.",
+    });
   }
 
   const budget = Number(trip.budget?.total) || 0;

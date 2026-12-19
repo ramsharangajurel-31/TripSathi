@@ -9,6 +9,15 @@
 // A leg between two places that are not directly linked goes through
 // Kathmandu and has two segments. An empty leg (same place, or no known
 // route) has no segments.
+//
+// Where a number comes from (segment.basis):
+//   stored-leg       a route leg saved in the database (admin-editable)
+//   sample-override  ROAD_ROUTE_OVERRIDES in options.js
+//   from-kathmandu  the destination's road distance from Kathmandu
+//   sample-flight    FLIGHT_ROUTES in options.js
+//   straight-line    straight line times a road factor (a position outside the list)
+// A leg that goes through Kathmandu is marked viaHub. Nothing here is
+// "verified" unless the stored leg says so.
 // ==========================================================================
 
 import {
@@ -98,34 +107,59 @@ export function getStartDestinationId(startingLocation, catalog = null) {
   return listed ? listed.slug : HUB_ID;
 }
 
-// Road distance when known (an override, or a pair that includes Kathmandu).
-function getRoadDistance(catalog, fromId, toId) {
-  const override = ROAD_ROUTE_OVERRIDES[pairKey(fromId, toId)];
-  if (override) return override.distanceKm;
+// Road distance when known, with where it came from. A stored leg wins over
+// the built-in estimates.
+function getRoadInfo(catalog, fromId, toId) {
+  const stored = catalog.getStoredLeg?.(fromId, toId, "road");
+  if (stored) {
+    return { distanceKm: stored.distanceKm, basis: "stored-leg", verificationStatus: stored.verificationStatus ?? "estimated" };
+  }
 
-  if (fromId === HUB_ID) return catalog.getDestination(toId)?.fromKathmandu?.distanceKm ?? null;
-  if (toId === HUB_ID) return catalog.getDestination(fromId)?.fromKathmandu?.distanceKm ?? null;
+  const override = ROAD_ROUTE_OVERRIDES[pairKey(fromId, toId)];
+  if (override) return { distanceKm: override.distanceKm, basis: "sample-override", verificationStatus: "estimated" };
+
+  const fromKathmandu =
+    fromId === HUB_ID
+      ? catalog.getDestination(toId)?.fromKathmandu?.distanceKm
+      : toId === HUB_ID
+        ? catalog.getDestination(fromId)?.fromKathmandu?.distanceKm
+        : undefined;
+  if (typeof fromKathmandu === "number") {
+    return { distanceKm: fromKathmandu, basis: "from-kathmandu", verificationStatus: "estimated" };
+  }
   return null;
+}
+
+// Flight fare and hours: a stored leg, or the built-in table.
+function getFlightInfo(catalog, fromId, toId) {
+  const stored = catalog.getStoredLeg?.(fromId, toId, "flight");
+  if (stored && typeof stored.fare === "number" && typeof stored.hours === "number") {
+    return { fare: stored.fare, hours: stored.hours, basis: "stored-leg", verificationStatus: stored.verificationStatus ?? "estimated" };
+  }
+  const flight = FLIGHT_ROUTES[pairKey(fromId, toId)];
+  return flight ? { fare: flight.fare, hours: flight.hours, basis: "sample-flight", verificationStatus: "estimated" } : null;
 }
 
 // One direct segment, or null when the pair has no direct link.
 function resolveDirectSegment(catalog, fromId, toId, transportId) {
-  const flight = FLIGHT_ROUTES[pairKey(fromId, toId)];
+  const flight = getFlightInfo(catalog, fromId, toId);
   const mustFly = MUST_FLY_DESTINATIONS.includes(fromId) || MUST_FLY_DESTINATIONS.includes(toId);
-  const distanceKm = getRoadDistance(catalog, fromId, toId);
+  const road = getRoadInfo(catalog, fromId, toId);
 
   if (flight && (transportId === "flight" || mustFly)) {
     return {
       from: fromId,
       to: toId,
       mode: "flight",
-      distanceKm: distanceKm ?? 0,
+      distanceKm: road?.distanceKm ?? 0,
       hours: flight.hours,
       costPerPerson: flight.fare,
+      basis: flight.basis,
+      verificationStatus: flight.verificationStatus,
     };
   }
 
-  if (distanceKm === null || mustFly) return null;
+  if (road === null || mustFly) return null;
 
   const mode = transportId === "private-car" ? "private-car" : "tourist-bus";
   const option = TRANSPORT_OPTIONS.find((item) => item.id === mode);
@@ -134,9 +168,11 @@ function resolveDirectSegment(catalog, fromId, toId, transportId) {
     from: fromId,
     to: toId,
     mode,
-    distanceKm,
-    hours: roundToHalf(distanceKm / option.speedKmh),
-    costPerPerson: Math.max(100, roundToFifty(distanceKm * option.costPerKm)),
+    distanceKm: road.distanceKm,
+    hours: roundToHalf(road.distanceKm / option.speedKmh),
+    costPerPerson: Math.max(100, roundToFifty(road.distanceKm * option.costPerKm)),
+    basis: road.basis,
+    verificationStatus: road.verificationStatus,
   };
 }
 
@@ -148,6 +184,9 @@ const emptyLeg = (fromId, toId) => ({
   hours: 0,
   costPerPerson: 0,
   label: "",
+  basis: [],
+  viaHub: false,
+  verificationStatus: "estimated",
 });
 
 // One leg from its segments (distance, time and cost add up).
@@ -167,6 +206,10 @@ function assembleLeg(catalog, fromId, toId, segments) {
     hours,
     costPerPerson,
     label: `${modes.join(" + ")} ${path.join(" → ")} (about ${formatTravelTime(hours)})`,
+    basis: [...new Set(segments.map((item) => item.basis))],
+    // Two segments that meet at the hub: the pair has no direct link of its own.
+    viaHub: segments.length === 2 && segments[0].to === HUB_ID && segments[1].from === HUB_ID && fromId !== HUB_ID && toId !== HUB_ID,
+    verificationStatus: segments.every((item) => item.verificationStatus === "verified") ? "verified" : "estimated",
   };
 }
 
@@ -186,6 +229,8 @@ function accessSegment(fromId, toId, km, transportId) {
     distanceKm,
     hours: roundToHalf(distanceKm / option.speedKmh),
     costPerPerson: Math.max(100, roundToFifty(distanceKm * option.costPerKm)),
+    basis: "straight-line",
+    verificationStatus: "estimated",
   };
 }
 

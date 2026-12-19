@@ -10,6 +10,7 @@ import useDestinations from "../../hooks/useDestinations";
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchSampleTrips } from "../../services/samplesApi";
 import { formatCurrency } from "../../utils/formatCurrency";
+import useT from "../../hooks/useT";
 
 const interestLabel = (id) => INTERESTS.find((item) => item.id === id)?.label.toLowerCase() ?? id;
 
@@ -39,14 +40,15 @@ function tripText(trip, placeName) {
  * Left out if they cannot be loaded or none can be planned.
  */
 export default function SampleItineraries() {
+  const { t } = useT();
   const { data, error, reload } = useServerQuery("sample-trips", fetchSampleTrips);
   const { getById } = useDestinations();
 
   if (error) {
     return (
-      <section className="section" aria-label="Ready-made trips">
+      <section className="section" aria-label={t("Ready-made trips")}>
         <div className="container">
-          <ErrorState title="Could not load the example trips" message={error.message} onRetry={reload} />
+          <ErrorState title={t("Could not load the example trips")} message={error.message} onRetry={reload} />
         </div>
       </section>
     );
@@ -58,14 +60,9 @@ export default function SampleItineraries() {
     <section className="section section--muted" aria-labelledby="samples-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Ready-made trips</span>
-          <h2 id="samples-title" className="section-header__title">
-            See what a plan looks like
-          </h2>
-          <p className="section-header__subtitle">
-            Real itineraries from the TripSathi planner, with the day-by-day plan and what it costs. Use one as a
-            starting point and change anything.
-          </p>
+          <span className="section-header__eyebrow">{t("Ready-made trips")}</span>
+          <h2 id="samples-title" className="section-header__title">{t("See what a plan looks like")}</h2>
+          <p className="section-header__subtitle">{t("Real itineraries from the TripSathi planner, with the day-by-day plan and what it costs. Use one as a starting point and change anything.")}</p>
         </div>
 
         {!data && <SkeletonLoader variant="card" count={3} />}
@@ -97,14 +94,14 @@ export default function SampleItineraries() {
                       {trip.withinBudget ? "Within budget" : "Over budget"}
                     </Badge>
 
-                    <ol className="sample-trip__days" aria-label="Day by day">
+                    <ol className="sample-trip__days" aria-label={t("Day by day")}>
                       {trip.days.map((day) => {
                         const extra = extraActivities(day);
                         return (
                           <li key={day.day}>
                             <span className="sample-trip__day">Day {day.day}</span>
                             <span className="sample-trip__what">
-                              <span className="sample-trip__what-title">{day.title}</span>
+                              <span className="sample-trip__what-title">{t(day.title)}</span>
                               {extra.length > 0 && (
                                 <span className="sample-trip__what-extra">Also: {extra.join(", ")}</span>
                               )}
@@ -122,9 +119,7 @@ export default function SampleItineraries() {
                       variant="primary"
                       block
                       rightIcon={<FiArrowRight />}
-                    >
-                      Use this plan
-                    </Button>
+                    >{t("Use this plan")}</Button>
                   </Card>
                 </li>
               );

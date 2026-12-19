@@ -1,6 +1,6 @@
 # TripSathi — API reference
 
-Base path `/api`. JSON in, JSON out. Status at v0.17.1: **88 endpoints** (86 under `/api` plus 2 health routes), counted from the route files. If you add a route, add it here.
+Base path `/api`. JSON in, JSON out. Status at v0.17.12: **114 endpoints** (112 under `/api` plus 2 health routes), counted from the route files. If you add a route, add it here.
 
 ## Conventions
 
@@ -40,6 +40,8 @@ Base path `/api`. JSON in, JSON out. Status at v0.17.1: **88 endpoints** (86 und
 | GET | `/profile` | — | Read profile |
 | PATCH | `/profile` | credentials | Update name, phone, location, image, preferences |
 | PATCH | `/password` | credentials | Change password (ends other sessions) |
+| GET | `/me/export` | credentials | Download a JSON copy of your own data |
+| DELETE | `/me` | credentials | Delete your account and data; body `{ password }` |
 | GET | `/favorites` | — | List favorite destinations |
 | PUT | `/favorites/:slug` | — | Add a favorite |
 | DELETE | `/favorites/:slug` | — | Remove a favorite |
@@ -65,7 +67,7 @@ Only `active` records are returned.
 
 | Method | Path | Auth | Limit | Purpose |
 | --- | --- | --- | --- | --- |
-| POST | `/plan/preview` | public | planning | Build a trip from requirements without saving |
+| POST | `/plan/preview` | public | planning | Build a trip from requirements without saving; the answer includes `feasibility` (risks and permits) |
 
 ## Trips — `/api/trips` (all need sign-in; users see only their own trips)
 
@@ -74,17 +76,25 @@ Only `active` records are returned.
 | GET | `/` | — | List my trips |
 | POST | `/` | tripCreate | Plan and save a trip |
 | POST | `/preview` | planning | Same preview, signed in |
-| POST | `/compare` | planning | Compare two trips |
+| POST | `/compare` | planning | Compare two trips; each side has a `fit` result and the answer has `betterFit`. Optional body field `priority` |
 | GET | `/:id` | — | One trip |
 | PATCH | `/:id` | — | Edit (title, notes, days, activities) |
 | PATCH | `/:id/saved` | — | Mark or unmark as saved |
 | DELETE | `/:id` | — | Delete |
-| GET | `/:id/alternatives` | planning | Swaps and cheaper options |
-| GET | `/:id/optimize` | planning | Budget optimizer options |
-| POST | `/:id/simulate` | planning | What-if simulation (not saved) |
+| GET | `/:id/alternatives` | planning | Swaps and cheaper options; swaps and stays carry `scoreChange` and `classification`. Optional `?priority=` |
+| GET | `/:id/weather-plan` | planning | Weather check: `days` (rating good/caution/poor with reasons and weather, or null when there is no forecast), `destinations` (status: forecast, too-far, past, no-location, unavailable), `proposals` (move or swap, with reason and cost change), `notes`, `disclaimer`, `tripVersion`. Forecast days only (next 16 days) |
+| POST | `/:id/weather-plan/apply` | planning | Body `{ baseVersion, proposalId }`. Applies one suggestion as a new version. 409 `VERSION_CONFLICT` or `PROPOSAL_STALE` |
+| GET | `/:id/feasibility` | planning | Risks, permits and fit for a saved trip: `classification`, `riskClass`, `items` (worst first), `permits`, `betterMonths`, `explanation`, `dataNotes`, `disclaimer`. Optional `?priority=` |
+| GET | `/:id/optimize` | planning | Budget optimizer options; each option and `current` carry `classification`, `score`, `explanation`, `dataNotes`. Optional `?priority=balanced\|budget\|comfort\|interests` |
+| POST | `/:id/simulate` | planning | What-if simulation (not saved); answer includes `scores: { before, after, scoreChange }`, `risk` and `emissions`. Scenario fields include `departureDate` and `destinationIds` (1 to 4). Optional body field `priority` |
 | POST | `/:id/simulate/save` | tripCreate | Save a what-if result as a new trip |
+| POST | `/:id/simulate/compare` | planning | Body `{ scenarios: [1 to 4 of { name?, ...scenario fields }], priority? }`. Returns `{ current, rows[] }`; each valid row has total, remaining, fitsBudget, classification, riskClass, riskChange, emissionsKg, reasons, warnings and `scenario` (ready for `/simulate/save`); an invalid row has `errors`. Nothing is saved |
+| GET | `/:id/sensitivity` | planning | The saved plan at -30% to +30% of its budget: `rows`, `minimumBudget`, `comfortBudget`, `note`. Optional `?priority=` |
 | POST | `/:id/duplicate` | tripCreate | Copy on new dates |
 | POST | `/:id/regenerate` | planning | Re-plan the trip |
+| GET | `/:id/readiness` | planning | Trip readiness: `status` (ready, almost, not-ready, over), `summary`, `counts`, `daysAway`, `items` [{ key, label, status ready/todo/attention/info, reason, self?, confirmKey? }], `disclaimer`. No score. Weather is read only within 16 days of leaving |
+| PUT | `/:id/readiness` | — | Body `{ confirmed: [transport, stay, documents, insurance] }`. Saves what the traveller says is done (not verified, no new version); returns the new readiness. 400 for an unknown key |
+| GET | `/:id/calendar.ics` | planning | The trip as an iCalendar file (`text/calendar`, attachment). Owner only |
 | GET / PUT / DELETE | `/:id/checklist` | — | Read, save, reset the packing checklist |
 | GET / PUT | `/:id/expenses` | — | Read, save the expense log |
 | GET / POST / DELETE | `/:id/share` | — | Read, start, stop the public share link |
@@ -125,7 +135,7 @@ Only `active` records are returned.
 | --- | --- | --- | --- | --- |
 | GET | `/status` | public | — | `{ enabled }`: is an AI key set |
 | POST | `/extract` | optional | aiExtract (visitor 5 / user 30 per hour) | Turn a free-text trip description into planner form values |
-| POST | `/chat` | optional | aiChat (visitor 10 / user 60 per hour) | Travel assistant reply |
+| POST | `/chat` | optional | aiChat (visitor 10 / user 60 per hour) | Travel assistant reply. With `tripId` (sign-in required, 401 otherwise; 404 for a trip that is not yours) it answers about that trip using read-only tools and returns `tripAware`, `toolsUsed` |
 
 Visitors who run out receive `429` with a message that suggests signing in.
 
@@ -144,11 +154,22 @@ Visitors who run out receive `429` with a message that suggests signing in.
 | GET, PATCH, DELETE | `/attractions/:id` | Read, edit, delete |
 | GET, POST | `/activities` | List, create |
 | GET, PATCH, DELETE | `/activities/:id` | Read, edit, delete |
+| GET | `/ai-usage` | AI usage summary: `?days=1..90` (default 30). Calls, tokens, average time per feature; cost only if prices are set in `.env`. No text is stored |
+| GET | `/data-quality` | Verified and estimated counts per collection, missing coordinates and road legs |
+| GET | `/system` | Database state, uptime, whether email and the AI assistant are configured, and in-memory counters (requests, 5xx, 429, failed sign-ins) since the server started. No secrets |
+| GET | `/audit-log/export.csv` | The change history as CSV (same filters as the list, no paging; newest 10,000 lines; header `X-Export-Truncated: true` when cut) |
+| GET | `/audit-log` | Change history (filters: `entity`, `action`, `entityId`, `actor`, `q`), newest first |
+| GET | `/protected-areas`, `/protected-areas/:id` | Park entry fees (filters: `status`, `verification`, `q`) |
+| PATCH | `/protected-areas/:id` | Correct fees or mark verified (needs a source name) |
+| GET | `/risk-profiles`, `/risk-profiles/:id` | Risk profiles (filters: `status`, `verification`, `q`) |
+| PATCH | `/risk-profiles/:id` | Edit hazards, closed months, permits; mark verified (needs a source name) |
+| GET, POST | `/route-legs` | List (filters: `mode`, `status`, `verification`, `method`, `q`), create (stored in alphabetical order, method `manual`) |
+| GET, PATCH, DELETE | `/route-legs/:id` | Read, edit (the pair and mode never change), delete |
 
-Admin screens do bulk hide/show and import in the browser by calling these routes row by row; there is no bulk endpoint yet. Location CSVs are applied by the scripts in `server/scripts/` (`npm run data:locations`). There is no audit log of admin changes yet (planned Phase 15).
+Admin screens do bulk hide/show and import in the browser by calling these routes row by row; there is no bulk endpoint yet. Location CSVs are applied by the scripts in `server/scripts/` (`npm run data:locations`). Every admin change to a user, destination, attraction, activity, park fee or route leg is written to the audit log (`GET /audit-log`). Passwords, tokens and internal fields are never recorded.
 
 ## Count
 
-Auth 9 · Users 6 · Destinations 5 · Attractions 2 · Activities 2 · Samples 1 · Plan 1 · Trips 25 · Shared 2 · Notifications 5 · Weather 2 · Maps 3 · AI 3 · Admin 20 · Health 2 = **88**
+Auth 9 · Users 8 · Destinations 5 · Attractions 2 · Activities 2 · Samples 1 · Plan 1 · Trips 33 · Shared 2 · Notifications 5 · Weather 2 · Maps 3 · AI 3 · Admin 36 · Health 2 = **114**
 
-This matches the total in `PROJECT_AUDIT.md` (88).
+`PROJECT_AUDIT.md` counted 88 at v0.17.0; Phase 3 added 10 admin endpoints and Phase 5 added 3 admin endpoints and 1 trip endpoint (`/feasibility`); Phase 6 added 2 trip endpoints (`/weather-plan`, `/weather-plan/apply`); Phase 7 added 1 admin endpoint (`/ai-usage`); Phase 12 added 2 trip endpoints (`/simulate/compare`, `/sensitivity`).

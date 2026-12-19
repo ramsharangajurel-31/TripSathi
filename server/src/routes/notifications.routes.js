@@ -9,7 +9,7 @@ import { notificationIdParams, notificationListQuery } from "../validators/notif
 // Every route needs a signed-in user, and only ever touches their own notifications.
 const router = Router();
 
-router.use(requireAuth, noStore);
+router.use(noStore, requireAuth);
 
 router.get("/", validate({ query: notificationListQuery }), list);
 router.get("/unread-count", unreadCount);

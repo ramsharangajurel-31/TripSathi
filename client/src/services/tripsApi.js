@@ -1,3 +1,4 @@
+import { noteOfflineCopy } from "../utils/offline";
 import api from "./api";
 
 // Calls to /api/trips. The server decides everything that matters (costs,
@@ -21,7 +22,11 @@ export async function fetchTrips() {
   return trips;
 }
 
-export const fetchTrip = async (id) => (await api.get(`/trips/${id}`)).data.data;
+export async function fetchTrip(id) {
+  const response = await api.get(`/trips/${id}`);
+  noteOfflineCopy(response.headers); // a saved copy is labelled as one
+  return response.data.data;
+}
 
 /** Builds and saves a new itinerary from the wizard answers. */
 export const createTripRequest = async (body) => (await api.post("/trips", body)).data.data;

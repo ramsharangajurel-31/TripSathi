@@ -6,6 +6,7 @@ import {
   FiPrinter,
   FiSliders,
 } from "react-icons/fi";
+import useT from "../../hooks/useT";
 
 const FEATURES = [
   {
@@ -47,6 +48,7 @@ const FEATURES = [
  * The id lets the navbar link "/#features" scroll here.
  */
 export default function WhyTripSathi() {
+  const { t } = useT();
   return (
     <section
       id="features"
@@ -55,14 +57,9 @@ export default function WhyTripSathi() {
     >
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Why TripSathi</span>
-          <h2 id="why-title" className="section-header__title">
-            Plan with confidence, not guesswork
-          </h2>
-          <p className="section-header__subtitle">
-            Built around the questions travelers actually ask: can we afford it,
-            will it fit in our days, and what are our options?
-          </p>
+          <span className="section-header__eyebrow">{t("Why TripSathi")}</span>
+          <h2 id="why-title" className="section-header__title">{t("Plan with confidence, not guesswork")}</h2>
+          <p className="section-header__subtitle">{t("Built around the questions travelers actually ask: can we afford it, will it fit in our days, and what are our options?")}</p>
         </div>
 
         <ul className="feature-grid">
@@ -77,10 +74,7 @@ export default function WhyTripSathi() {
           ))}
         </ul>
 
-        <p className="estimate-note">
-          TripSathi is a planning tool. It does not book hotels, flights or
-          tours, and it does not take payments. Costs shown are estimates.
-        </p>
+        <p className="estimate-note">{t("TripSathi is a planning tool. It does not book hotels, flights or tours, and it does not take payments. Costs shown are estimates.")}</p>
       </div>
     </section>
   );

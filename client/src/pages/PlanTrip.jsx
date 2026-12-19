@@ -21,6 +21,7 @@ import { refreshTrips } from "../hooks/useTrips";
 import { toApiError } from "../services/api";
 import { createTripRequest } from "../services/tripsApi";
 import { toTripBody } from "../utils/tripPayload";
+import useT from "../hooks/useT";
 
 // Where "Create account" and "Log in" send the visitor back to. On arrival the
 // plan they just made is saved for them (see the effect in PlanTrip).
@@ -35,10 +36,11 @@ const FINISH_PATH = "/plan?finish=1";
  * Reads two optional URL parameters once: ?q=<text> and ?destination=<slug>.
  */
 export default function PlanTrip() {
+  const { t } = useT();
   useSeo({
-    title: "Plan your trip to Nepal",
+    title: t("Plan your trip to Nepal"),
     description:
-      "Plan a trip to Nepal in minutes: choose where you start, your places, dates and budget, and see a day-by-day itinerary with a cost estimate. No account needed.",
+      t("Plan a trip to Nepal in minutes: choose where you start, your places, dates and budget, and see a day-by-day itinerary with a cost estimate. No account needed."),
   });
 
   const navigate = useNavigate();
@@ -74,22 +76,22 @@ export default function PlanTrip() {
     createTripRequest(toTripBody(guestDraft.values))
       .then((trip) => {
         refreshTrips();
-        toast.success("Welcome! Your trip is saved.");
+        toast.success(t("Welcome! Your trip is saved."));
         navigate(tripPath(trip.id), { replace: true });
         clearGuestDraft();
       })
       .catch((error) => {
-        toast.error(`${toApiError(error).message} Your answers are still here.`);
+        toast.error(`${toApiError(error).message} ${t("Your answers are still here.")}`);
         setFinishing(false);
       });
-  }, [finishing, user, guestDraft, clearGuestDraft, navigate]);
+  }, [finishing, user, guestDraft, clearGuestDraft, navigate, t]);
 
   const save = async () => {
     setSaving(true);
     try {
       const trip = await createTripRequest(toTripBody(result.values));
       refreshTrips();
-      toast.success("Trip saved.");
+      toast.success(t("Trip saved."));
       navigate(tripPath(trip.id));
     } catch (error) {
       toast.error(toApiError(error).message);
@@ -110,17 +112,11 @@ export default function PlanTrip() {
         </div>
         <div className="plan-save__actions">
           {user ? (
-            <Button leftIcon={<FiBookmark />} onClick={save} loading={saving}>
-              Save to my trips
-            </Button>
+            <Button leftIcon={<FiBookmark />} onClick={save} loading={saving}>{t("Save to my trips")}</Button>
           ) : (
             <>
-              <Button to="/register" state={{ from: FINISH_PATH }} leftIcon={<FiUserPlus />}>
-                Create a free account
-              </Button>
-              <Button to="/login" state={{ from: FINISH_PATH }} variant="secondary" leftIcon={<FiLogIn />}>
-                Log in
-              </Button>
+              <Button to="/register" state={{ from: FINISH_PATH }} leftIcon={<FiUserPlus />}>{t("Create a free account")}</Button>
+              <Button to="/login" state={{ from: FINISH_PATH }} variant="secondary" leftIcon={<FiLogIn />}>{t("Log in")}</Button>
             </>
           )}
         </div>
@@ -131,7 +127,7 @@ export default function PlanTrip() {
   if (finishing && user && guestDraft?.values) {
     return (
       <div className="container plan-page" role="status" aria-live="polite">
-        <p className="plan-page__title">Saving your trip…</p>
+        <p className="plan-page__title">{t("Saving your trip…")}</p>
       </div>
     );
   }
@@ -143,9 +139,7 @@ export default function PlanTrip() {
     return (
       <div className="container plan-page">
         <div className="plan-page__bar">
-          <Button variant="ghost" leftIcon={<FiArrowLeft />} onClick={() => setResult(null)}>
-            Change my answers
-          </Button>
+          <Button variant="ghost" leftIcon={<FiArrowLeft />} onClick={() => setResult(null)}>{t("Change my answers")}</Button>
           <h1 className="plan-page__title">{plan.title}</h1>
         </div>
 
@@ -158,7 +152,7 @@ export default function PlanTrip() {
             <div className="alert alert--info" role="note">
               <FiInfo className="alert__icon" size={18} aria-hidden="true" />
               <div>
-                <p className="font-semibold">Things to know about this plan</p>
+                <p className="font-semibold">{t("Things to know about this plan")}</p>
                 <ul>
                   {notes.map((note) => (
                     <li key={note}>{note}</li>
@@ -183,12 +177,11 @@ export default function PlanTrip() {
   return (
     <div className="container plan-page">
       <header className="plan-page__intro">
-        <h1 className="plan-page__title">Plan your trip</h1>
+        <h1 className="plan-page__title">{t("Plan your trip")}</h1>
         <p>
           Answer a few questions and see a day-by-day itinerary with a cost estimate. No account is needed to look.{" "}
           {!user && (
-            <>
-              Already have one? <Link to="/login">Log in</Link>.
+            <>{t("Already have one?")}{" "}<Link to="/login">{t("Log in")}</Link>.
             </>
           )}
         </p>

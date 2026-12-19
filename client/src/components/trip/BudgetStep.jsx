@@ -22,6 +22,7 @@ import {
   getPayingUnits,
 } from "../../utils/tripUtils";
 import useDestinations from "../../hooks/useDestinations";
+import useT from "../../hooks/useT";
 
 const TIER_INFO = {
   budget: {
@@ -139,6 +140,7 @@ export default function BudgetStep({
   errors,
   onChange,
 }) {
+  const { t } = useT();
   useDestinations(); // loads every destination, so names and costs are known for all of them
   const budget = Number(values.budgetTotal);
 
@@ -206,20 +208,15 @@ export default function BudgetStep({
           id="wizard-step-title"
           className="wizard__title"
           tabIndex={-1}
-        >
-          Budget and travelers
-        </h2>
+        >{t("Budget and travelers")}</h2>
 
-        <p className="wizard__text">
-          Tell us how much you can spend in total and
-          who is travelling.
-        </p>
+        <p className="wizard__text">{t("Tell us how much you can spend in total and who is travelling.")}</p>
       </div>
 
       {/* Total Budget */}
       <div className="wizard__section">
         <Input
-          label="Total budget (NPR)"
+          label={t("Total budget (NPR)")}
           name="budgetTotal"
           required
           inputMode="numeric"
@@ -227,17 +224,11 @@ export default function BudgetStep({
           maxLength={String(
             TRIP_LIMITS.maxBudget
           ).length}
-          placeholder="e.g. 40000"
+          placeholder={t("e.g. 40000")}
           hint={
             hasBudget
-              ? `${formatCurrency(
-                  budget
-                )} for the whole trip and everyone travelling.`
-              : `Between ${formatCurrency(
-                  TRIP_LIMITS.minBudget
-                )} and ${formatCurrency(
-                  TRIP_LIMITS.maxBudget
-                )}.`
+              ? t("{amount} for the whole trip and everyone travelling.", { amount: formatCurrency(budget) })
+              : t("Between {min} and {max}.", { min: formatCurrency(TRIP_LIMITS.minBudget), max: formatCurrency(TRIP_LIMITS.maxBudget) })
           }
           value={values.budgetTotal}
           onChange={handleBudgetChange}
@@ -247,14 +238,12 @@ export default function BudgetStep({
 
       {/* Travelers */}
       <div className="wizard__section">
-        <h3 className="wizard__section-title">
-          Travelers
-        </h3>
+        <h3 className="wizard__section-title">{t("Travelers")}</h3>
 
         <Counter
           id="adults"
-          label="Adults"
-          hint="Estimated at the full cost per person."
+          label={t("Adults")}
+          hint={t("Estimated at the full cost per person.")}
           value={values.adults}
           min={TRIP_LIMITS.minAdults}
           max={TRIP_LIMITS.maxAdults}
@@ -265,10 +254,8 @@ export default function BudgetStep({
 
         <Counter
           id="children"
-          label="Children"
-          hint={`Estimated at ${Math.round(
-            CHILD_FACTOR * 100
-          )}% of the adult cost.`}
+          label={t("Children")}
+          hint={t("Estimated at {percent}% of the adult cost.", { percent: Math.round(CHILD_FACTOR * 100) })}
           value={values.children}
           min={0}
           max={TRIP_LIMITS.maxChildren}
@@ -295,10 +282,7 @@ export default function BudgetStep({
       <div className="wizard__section">
         <fieldset className="fieldset">
 
-          <legend className="fieldset__legend">
-            Budget level
-
-            <span
+          <legend className="fieldset__legend">{t("Budget level")}<span
               className="form-label__required"
               aria-hidden="true"
             >
@@ -306,11 +290,7 @@ export default function BudgetStep({
             </span>
           </legend>
 
-          <p className="wizard__section-text">
-            This sets the typical price of stays, food
-            and local transport. Average amounts are
-            per person per day.
-          </p>
+          <p className="wizard__section-text">{t("This sets the typical price of stays, food and local transport. Average amounts are per person per day.")}</p>
 
           <div className="option-grid option-grid--wide option-grid--list">
 
@@ -344,7 +324,7 @@ export default function BudgetStep({
                   </span>
 
                   <span className="option-card__title">
-                    {TIER_INFO[tier].label}
+                    {t(TIER_INFO[tier].label)}
                   </span>
 
                   <span className="option-card__text">
@@ -391,9 +371,7 @@ export default function BudgetStep({
       {/* Budget Summary */}
       <div className="wizard__section">
 
-        <h3 className="wizard__section-title">
-          Budget summary
-        </h3>
+        <h3 className="wizard__section-title">{t("Budget summary")}</h3>
 
         <div
           className="budget-summary"
@@ -401,9 +379,7 @@ export default function BudgetStep({
         >
 
           <div className="budget-summary__item">
-            <span className="budget-summary__label">
-              Total budget
-            </span>
+            <span className="budget-summary__label">{t("Total budget")}</span>
 
             <span className="budget-summary__value">
               {hasBudget
@@ -413,9 +389,7 @@ export default function BudgetStep({
           </div>
 
           <div className="budget-summary__item">
-            <span className="budget-summary__label">
-              Travelers
-            </span>
+            <span className="budget-summary__label">{t("Travelers")}</span>
 
             <span className="budget-summary__value">
               {headcount}{" "}
@@ -424,9 +398,7 @@ export default function BudgetStep({
           </div>
 
           <div className="budget-summary__item budget-summary__item--highlight">
-            <span className="budget-summary__label">
-              Estimated per person
-            </span>
+            <span className="budget-summary__label">{t("Estimated per person")}</span>
 
             <span className="budget-summary__value">
               {perPerson !== null
@@ -462,14 +434,7 @@ export default function BudgetStep({
             />
 
             <span>
-              This may be tight. The Budget level
-              averages about{" "}
-              {formatCurrency(cheapestDaily)} per
-              person per day for stays, food and
-              local transport, before travel between
-              cities. You can still continue, and the
-              itinerary will show where the estimate
-              falls.
+              {t("This may be tight. The Budget level averages about {amount} per person per day for stays, food and local transport, before travel between cities. You can still continue, and the itinerary will show where the estimate falls.", { amount: formatCurrency(cheapestDaily) })}
             </span>
           </div>
         )}

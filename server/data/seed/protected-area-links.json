@@ -1,0 +1,36 @@
+{
+  "_note": "Which catalog destinations lie inside which protected area. Editorial mapping made in Phase 3, NOT from an official list: review before relying on it. A destination listed here has that area's entry fee added to a trip that visits it. Only destinations that exist in the catalog may be listed. Areas with no destination (for example Blackbuck Conservation Area) are stored but never charged.",
+  "links": {
+    "Chitwan National Park": ["chitwan"],
+    "Sagarmatha National Park": ["everest-region", "gokyo"],
+    "Banke National Park": ["banke-national-park"],
+    "Bardiya National Park": ["bardia-national-park"],
+    "Khaptad National Park": ["khaptad-national-park"],
+    "Langtang National Park": ["langtang", "gosaikunda"],
+    "Makalu-Barun National Park": ["makalu-barun"],
+    "Parsa National Park": ["parsa-national-park"],
+    "Rara National Park": ["rara-lake"],
+    "Shey-Phoksundo National Park": ["shey-phoksundo", "upper-dolpo"],
+    "Shivapuri-Nagarjun National Park": ["shivapuri-nagarjun"],
+    "Shuklaphanta National Park": ["shuklaphanta-national-park"],
+    "Koshi Tappu Wildlife Reserve": ["koshi-tappu"],
+    "Api Nampa Conservation Area": ["api-nampa"],
+    "Annapurna Conservation Area": [
+      "annapurna-base-camp",
+      "annapurna-circuit",
+      "ghandruk",
+      "poon-hill",
+      "manang",
+      "mustang",
+      "upper-mustang",
+      "kagbeni",
+      "muktinath",
+      "tilicho"
+    ],
+    "Blackbuck Conservation Area": [],
+    "Gaurishankar Conservation Area": ["rolwaling"],
+    "Kanchenjunga Conservation Area": ["kanchenjunga-region"],
+    "Manaslu Conservation Area": ["manaslu", "tsum-valley"],
+    "Dhorpatan Hunting Reserve": ["dhorpatan"]
+  }
+}

@@ -105,6 +105,7 @@ export function getTripCosts(trip) {
     accommodation,
     food,
     activities,
+    parkFees: 0, // the server adds park fees; a trip without server costs has none
     misc,
     total,
     perPerson: headcount > 0 ? Math.round(total / headcount) : 0,

@@ -19,6 +19,7 @@ import WhyTripSathi from "../components/home/WhyTripSathi";
 import Button from "../components/ui/Button";
 import { FAQ_JSON_LD } from "../data/faq";
 import useSeo from "../hooks/useSeo";
+import useT from "../hooks/useT";
 
 /**
  * Landing page. Section order:
@@ -30,24 +31,16 @@ import useSeo from "../hooks/useSeo";
  * so this file only composes them.
  */
 function CallToAction() {
+  const { t } = useT();
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container">
         <div className="cta-band">
-          <h2 id="cta-title" className="cta-band__title">
-            Ready to plan your Nepal trip?
-          </h2>
-          <p className="cta-band__text">
-            Start now and see your itinerary and its cost without an account.
-            Create one later to save, compare and edit your plans.
-          </p>
+          <h2 id="cta-title" className="cta-band__title">{t("Ready to plan your Nepal trip?")}</h2>
+          <p className="cta-band__text">{t("Start now and see your itinerary and its cost without an account. Create one later to save, compare and edit your plans.")}</p>
           <div className="cta-band__actions">
-            <Button to="/plan" variant="light" size="lg">
-              Plan a trip
-            </Button>
-            <Button to="/register" variant="outline-light" size="lg">
-              Create an account
-            </Button>
+            <Button to="/plan" variant="light" size="lg">{t("Plan a trip")}</Button>
+            <Button to="/register" variant="outline-light" size="lg">{t("Create an account")}</Button>
           </div>
         </div>
       </div>

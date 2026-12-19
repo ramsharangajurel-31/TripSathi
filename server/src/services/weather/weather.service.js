@@ -74,6 +74,8 @@ export function averageYears(yearsOfDays, from, to) {
       rainMm: mean(samples.map((day) => day.rainMm)),
       rainChance: null,
       code: null,
+      windGustKph: null,
+      snowCm: null,
     });
   }
   return days;
@@ -172,6 +174,9 @@ export async function getDestinationWeather(idOrSlug, { from, to }, { now = Date
       maxC: Math.round(day.maxC),
       rainMm: round1(day.rainMm),
       rainChance: day.rainChance,
+      code: day.code ?? null,
+      windGustKph: day.windGustKph ?? null,
+      snowCm: day.snowCm ?? null,
       summary: describeDay(day, mode),
     })),
   };

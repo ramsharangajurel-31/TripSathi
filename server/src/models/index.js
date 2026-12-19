@@ -1,15 +1,34 @@
 import Activity from "./Activity.js";
+import AiUsage from "./AiUsage.js";
 import Attraction from "./Attraction.js";
+import AuditLog from "./AuditLog.js";
 import Destination from "./Destination.js";
 import Notification from "./Notification.js";
+import ProtectedArea from "./ProtectedArea.js";
 import RefreshToken from "./RefreshToken.js";
+import RiskProfile from "./RiskProfile.js";
+import RouteLeg from "./RouteLeg.js";
 import Trip from "./Trip.js";
 import TripVersion from "./TripVersion.js";
 import User from "./User.js";
 
-export { Activity, Attraction, Destination, Notification, RefreshToken, Trip, TripVersion, User };
+export { Activity, AiUsage, Attraction, AuditLog, Destination, Notification, ProtectedArea, RefreshToken, RiskProfile, RouteLeg, Trip, TripVersion, User };
 
-export const models = [User, RefreshToken, Destination, Attraction, Activity, Trip, TripVersion, Notification];
+export const models = [
+  User,
+  RefreshToken,
+  Destination,
+  Attraction,
+  Activity,
+  AuditLog,
+  AiUsage,
+  ProtectedArea,
+  RiskProfile,
+  RouteLeg,
+  Trip,
+  TripVersion,
+  Notification,
+];
 
 /**
  * Creates any missing indexes (never drops one). The server calls this at

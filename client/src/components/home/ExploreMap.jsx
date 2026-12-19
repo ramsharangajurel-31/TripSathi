@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import useCurrentWeather from "../../hooks/useCurrentWeather";
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchMapAttractions, fetchMapPlaces } from "../../services/mapsApi";
+import useT from "../../hooks/useT";
 
 // The map library is large: it is only loaded once this section is near the screen.
 const NepalMap = lazy(() => import("./NepalMap"));
@@ -14,6 +15,7 @@ const NepalMap = lazy(() => import("./NepalMap"));
  * If the map cannot load, the section is simply left out.
  */
 export default function ExploreMap() {
+  const { t } = useT();
   const navigate = useNavigate();
   const sectionRef = useRef(null);
   const [near, setNear] = useState(false);
@@ -50,18 +52,13 @@ export default function ExploreMap() {
     <section ref={sectionRef} id="map" className="section section--muted" aria-labelledby="map-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Explore Nepal</span>
-          <h2 id="map-title" className="section-header__title">
-            See where each place is
-          </h2>
-          <p className="section-header__subtitle">
-            Hover a pin for the place and the weather right now. Select it to start planning there, or select a
-            province to explore it.
-          </p>
+          <span className="section-header__eyebrow">{t("Explore Nepal")}</span>
+          <h2 id="map-title" className="section-header__title">{t("See where each place is")}</h2>
+          <p className="section-header__subtitle">{t("Hover a pin for the place and the weather right now. Select it to start planning there, or select a province to explore it.")}</p>
         </div>
 
         {places ? (
-          <Suspense fallback={<div className="trip-map trip-map--home trip-map--loading" role="status">Loading map...</div>}>
+          <Suspense fallback={<div className="trip-map trip-map--home trip-map--loading" role="status">{t("Loading map...")}</div>}>
             <NepalMap
               places={places}
               attractions={attractions ?? []}
@@ -71,9 +68,7 @@ export default function ExploreMap() {
             />
           </Suspense>
         ) : (
-          <div className="trip-map trip-map--home trip-map--loading" role="status">
-            Loading map...
-          </div>
+          <div className="trip-map trip-map--home trip-map--loading" role="status">{t("Loading map...")}</div>
         )}
       </div>
     </section>

@@ -25,6 +25,7 @@ import { formatDateRange } from "../../utils/formatDate";
 import { getDurationDays, getHeadcount, getTripCosts, getTripStatus } from "../../utils/tripUtils";
 import { describeStart } from "../../utils/startLocation";
 import useDestinations from "../../hooks/useDestinations";
+import useT from "../../hooks/useT";
 
 const TIER_LABELS = { budget: "Budget", standard: "Standard", premium: "Premium" };
 const INTEREST_LABELS = Object.fromEntries(
@@ -60,6 +61,7 @@ function Fact({ icon, label, children, large = false }) {
  *  actions  React node placed beside the heading (Save, Edit, Print ...)
  */
 export default function TripSummary({ trip, actions }) {
+  const { t } = useT();
   useDestinations(); // loads every destination, so names and costs are known for all of them
   const costs = getTripCosts(trip);
   const status = TRIP_STATUS_BADGES[getTripStatus(trip)];
@@ -76,12 +78,10 @@ export default function TripSummary({ trip, actions }) {
     <Card>
       <div className="trip-summary__header">
         <div className="trip-summary__badges">
-          <h2 className="sr-only">Trip overview</h2>
-          <Badge variant={status.variant}>{status.label}</Badge>
+          <h2 className="sr-only">{t("Trip overview")}</h2>
+          <Badge variant={status.variant}>{t(status.label)}</Badge>
           {trip.saved && (
-            <Badge variant="primary" icon={<FiBookmark size={12} />}>
-              Saved
-            </Badge>
+            <Badge variant="primary" icon={<FiBookmark size={12} />}>{t("Saved")}</Badge>
           )}
           {costs.isOverBudget && (
             <Badge variant="danger" icon={<FiAlertTriangle size={12} />}>
@@ -93,30 +93,30 @@ export default function TripSummary({ trip, actions }) {
       </div>
 
       <dl className="fact-grid">
-        <Fact icon={<FiMapPin />} label="Destinations">
+        <Fact icon={<FiMapPin />} label={t("Destinations")}>
           {destinationNames.length > 0 ? destinationNames.join(" → ") : "—"}
         </Fact>
-        <Fact icon={<FiNavigation />} label="Starting from">
+        <Fact icon={<FiNavigation />} label={t("Starting from")}>
           {describeStart(trip.startingLocation) || "—"}
         </Fact>
-        <Fact icon={<FiCalendar />} label="Travel dates">
+        <Fact icon={<FiCalendar />} label={t("Travel dates")}>
           {formatDateRange(trip.departureDate, trip.returnDate)}
           <span className="fact__sub">
             {days} {days === 1 ? "day" : "days"}
           </span>
         </Fact>
-        <Fact icon={<FiUsers />} label="Travelers">
+        <Fact icon={<FiUsers />} label={t("Travelers")}>
           {adults} {adults === 1 ? "adult" : "adults"}
           {children > 0 && `, ${children} ${children === 1 ? "child" : "children"}`}
           <span className="fact__sub">{getHeadcount(trip)} in total</span>
         </Fact>
-        <Fact icon={<FiCreditCard />} label="Estimated total cost" large>
+        <Fact icon={<FiCreditCard />} label={t("Estimated total cost")} large>
           {formatCurrency(costs.total)}
           <span className="fact__sub">
             Your budget: {formatCurrency(trip.budget?.total)}
           </span>
         </Fact>
-        <Fact icon={<FiUser />} label="Estimated cost per person" large>
+        <Fact icon={<FiUser />} label={t("Estimated cost per person")} large>
           {formatCurrency(costs.perPerson)}
           <span className="fact__sub">
             {TIER_LABELS[trip.budget?.category] || "Standard"} budget level
@@ -125,7 +125,7 @@ export default function TripSummary({ trip, actions }) {
       </dl>
 
       <div className="trip-summary__preferences">
-        <h3 className="trip-summary__preferences-title">Travel preferences</h3>
+        <h3 className="trip-summary__preferences-title">{t("Travel preferences")}</h3>
         <ul className="trip-summary__tags">
           {preferences.accommodation && (
             <li>

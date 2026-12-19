@@ -4,6 +4,7 @@ import { FiCalendar, FiClock } from "react-icons/fi";
 import SafeImage from "../common/SafeImage";
 import classNames from "../../utils/classNames";
 import useDestinations from "../../hooks/useDestinations";
+import useT from "../../hooks/useT";
 
 /**
  * "Featured destinations" section: large image cards with a text overlay.
@@ -15,6 +16,7 @@ import useDestinations from "../../hooks/useDestinations";
  * no row has a gap. Otherwise all cards are equal width.
  */
 export default function FeaturedDestinations() {
+  const { t } = useT();
   const { destinations } = useDestinations();
   const featured = destinations.filter((destination) => destination.featured);
 
@@ -26,14 +28,9 @@ export default function FeaturedDestinations() {
     <section className="section section--muted" aria-labelledby="featured-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Featured destinations</span>
-          <h2 id="featured-title" className="section-header__title">
-            Beyond the usual route
-          </h2>
-          <p className="section-header__subtitle">
-            Hill towns, high-altitude deserts and trekking regions for travelers
-            who want something different.
-          </p>
+          <span className="section-header__eyebrow">{t("Featured destinations")}</span>
+          <h2 id="featured-title" className="section-header__title">{t("Beyond the usual route")}</h2>
+          <p className="section-header__subtitle">{t("Hill towns, high-altitude deserts and trekking regions for travelers who want something different.")}</p>
         </div>
 
         <div className="featured-grid">

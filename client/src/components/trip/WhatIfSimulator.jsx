@@ -25,10 +25,12 @@ import {
   TRANSPORT_OPTIONS,
   TRIP_LIMITS,
 } from "../../data/tripOptions";
+import useDestinations from "../../hooks/useDestinations";
 import useServerQuery from "../../hooks/useServerQuery";
 import { refreshTrips } from "../../hooks/useTrips";
 import { toApiError } from "../../services/api";
 import { simulateRequest } from "../../services/planningApi";
+import { describeFitChange, fitLabel, riskLabel } from "../../utils/fitLabels";
 import { saveSimulationRequest } from "../../services/tripsApi";
 import { toScenarioBody } from "../../utils/tripPayload";
 import { tripPath } from "../../data/dashboardData";
@@ -57,6 +59,7 @@ const COST_ROWS = [
   { key: "accommodation", label: "Accommodation" },
   { key: "food", label: "Food" },
   { key: "activities", label: "Activities" },
+  { key: "parkFees", label: "Park entry fees", optional: true },
   { key: "misc", label: "Miscellaneous" },
   { key: "total", label: "Total estimated expenses", strong: true },
 ];
@@ -145,7 +148,13 @@ function SimulatorBody({ trip, onClose }) {
     }
   };
 
-  const minDays = getMinimumTripDays((trip.destinationIds || []).length);
+  const { destinations, getById } = useDestinations();
+  const minDays = getMinimumTripDays((scenario.destinationIds || trip.destinationIds || []).length);
+  const chosenPlaces = scenario.destinationIds || [];
+  const placeOptions = [
+    { value: "", label: chosenPlaces.length >= TRIP_LIMITS.maxDestinations ? "Most places chosen" : "Add a place…" },
+    ...destinations.filter((place) => !chosenPlaces.includes(place.id)).map((place) => ({ value: place.id, label: place.name })),
+  ];
   const excluded = new Set(scenario.excluded);
 
   const toggleActivity = (key, included) => {
@@ -187,6 +196,13 @@ function SimulatorBody({ trip, onClose }) {
           </span>
           {hasFigures && <span className={totalDelta.className}>{totalDelta.text}</span>}
         </div>
+        {hasFigures && view.scores && (
+          <div className="budget-summary__item">
+            <span className="budget-summary__label">Fit for your needs</span>
+            <span className="budget-summary__value">{fitLabel(view.scores.after.classification).text}</span>
+            {changed && <span className="delta">{describeFitChange(view.scores.before, view.scores.after)}</span>}
+          </div>
+        )}
         <div className="budget-summary__item">
           <span className="budget-summary__label">Simulated budget</span>
           <span className="budget-summary__value">
@@ -248,6 +264,52 @@ function SimulatorBody({ trip, onClose }) {
                   min={0}
                   max={TRIP_LIMITS.maxChildren}
                   onChange={(value) => update({ children: value })}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="whatif-when">
+            <h3 id="whatif-when" className="whatif__group-title">
+              Dates and places
+            </h3>
+            <div className="flex flex-col gap-4">
+              <Input
+                label="Departure date"
+                name="whatIfDeparture"
+                type="date"
+                value={scenario.departureDate}
+                onChange={(event) => update({ departureDate: event.target.value })}
+                error={fieldErrors.departureDate}
+                hint="A new date keeps the costs and checks season and risk again."
+              />
+              <div>
+                <p className="form-label">Places</p>
+                <ul className="whatif__places">
+                  {chosenPlaces.map((id) => (
+                    <li key={id}>
+                      <span>{getById(id)?.name || id.replace(/-/g, " ")}</span>
+                      <button
+                        type="button"
+                        className="whatif__remove"
+                        aria-label={`Remove ${getById(id)?.name || id}`}
+                        disabled={chosenPlaces.length <= 1}
+                        onClick={() => update({ destinationIds: chosenPlaces.filter((item) => item !== id) })}
+                      >
+                        <FiX aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <Select
+                  label="Add a place"
+                  name="whatIfAddPlace"
+                  options={placeOptions}
+                  value=""
+                  disabled={chosenPlaces.length >= TRIP_LIMITS.maxDestinations}
+                  onChange={(event) => event.target.value && update({ destinationIds: [...chosenPlaces, event.target.value] })}
+                  error={fieldErrors.destinationIds}
+                  hint="Changing places re-plans the itinerary."
                 />
               </div>
             </div>
@@ -413,7 +475,9 @@ function SimulatorBody({ trip, onClose }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {COST_ROWS.map((row) => {
+                      {COST_ROWS.filter(
+                        (row) => !row.optional || (view.before[row.key] || 0) > 0 || (view.after[row.key] || 0) > 0
+                      ).map((row) => {
                         const delta = describeDelta(view.deltas[row.key]);
                         return (
                           <tr key={row.key} className={row.strong ? "compare-table__strong" : undefined}>
@@ -478,6 +542,45 @@ function SimulatorBody({ trip, onClose }) {
                     />
                   </div>
                 </div>
+              </div>
+
+              <div>
+                <h3 className="whatif__group-title">Risk and travel emissions</h3>
+                {view.risk && (
+                  <dl className="info-list">
+                    <div className="info-list__row">
+                      <dt>Risk</dt>
+                      <dd>
+                        {view.risk.before.riskClass === view.risk.after.riskClass
+                          ? riskLabel(view.risk.after.riskClass).text
+                          : `${riskLabel(view.risk.before.riskClass).text} → ${riskLabel(view.risk.after.riskClass).text}`}
+                      </dd>
+                    </div>
+                    {view.risk.newProblems.map((item) => (
+                      <div key={`new-${item.code}-${item.destinationId}`} className="info-list__row">
+                        <dt>New problem</dt>
+                        <dd>{item.message}</dd>
+                      </div>
+                    ))}
+                    {view.risk.resolvedProblems.map((item) => (
+                      <div key={`gone-${item.code}-${item.destinationId}`} className="info-list__row">
+                        <dt>No longer a problem</dt>
+                        <dd>{item.message}</dd>
+                      </div>
+                    ))}
+                    {view.emissions && (
+                      <div className="info-list__row">
+                        <dt>Travel emissions (indicative)</dt>
+                        <dd>
+                          {view.emissions.before === view.emissions.after
+                            ? `${view.emissions.after} kg CO2e`
+                            : `${view.emissions.before} → ${view.emissions.after} kg CO2e`}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
+                {view.emissions && <p className="results-note">{view.emissions.note}</p>}
               </div>
 
               <div>

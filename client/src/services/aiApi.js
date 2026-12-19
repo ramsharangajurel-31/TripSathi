@@ -8,5 +8,10 @@ export const fetchAiStatus = async (signal) => (await api.get("/ai/status", { si
 /** Reads a trip described in words. Resolves to { form, understood[], questions[] }. */
 export const extractTripRequest = async (text) => (await api.post("/ai/extract", { text }, { timeout: 45000 })).data.data;
 
-/** One reply from the travel assistant. Resolves to { reply, places: [{ slug, name }] }. */
-export const chatRequest = async (messages) => (await api.post("/ai/chat", { messages }, { timeout: 45000 })).data.data;
+/**
+ * One reply from the travel assistant. Resolves to { reply, places: [{ slug, name }] }.
+ * With a `tripId` (signed-in only) the assistant answers about that saved trip and
+ * also returns { tripAware: true, toolsUsed: [names] }. Only the id is sent.
+ */
+export const chatRequest = async (messages, tripId) =>
+  (await api.post("/ai/chat", tripId ? { messages, tripId } : { messages }, { timeout: 60000 })).data.data;

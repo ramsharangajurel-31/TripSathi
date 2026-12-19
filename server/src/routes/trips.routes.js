@@ -6,8 +6,16 @@ import {
   deleteTrip,
   duplicateTrip,
   getAlternatives,
+  getFeasibility,
+  getWeatherPlan,
+  getSensitivity,
+  simulateBoard,
+  applyWeatherProposal,
   getOptimization,
   getChecklist,
+  getReadiness,
+  saveReadiness,
+  exportCalendar,
   getExpenses,
   getShare,
   getTrip,
@@ -34,6 +42,7 @@ import {
   checklistBody,
   expensesBody,
   compareBody,
+  priorityQuery,
   createTripBody,
   duplicateBody,
   previewTripBody,
@@ -42,6 +51,9 @@ import {
   savedBody,
   scenarioBody,
   tripIdParams,
+  weatherApplyBody,
+  boardBody,
+  readinessBody,
   tripListQuery,
   updateTripBody,
   versionParams,
@@ -51,7 +63,7 @@ import {
 export function createTripsRouter(limiters) {
   const router = Router();
 
-  router.use(requireAuth, noStore);
+  router.use(noStore, requireAuth);
 
   router.get("/", validate({ query: tripListQuery }), listTrips);
   router.post("/", limiters.tripCreate, validate({ body: createTripBody }), createTrip);
@@ -65,8 +77,18 @@ export function createTripsRouter(limiters) {
   router.patch("/:id", validate({ params: tripIdParams, body: updateTripBody }), updateTrip);
   router.delete("/:id", validate({ params: tripIdParams }), deleteTrip);
 
-  router.get("/:id/alternatives", limiters.planning, validate({ params: tripIdParams }), getAlternatives);
-  router.get("/:id/optimize", limiters.planning, validate({ params: tripIdParams }), getOptimization);
+  router.get("/:id/alternatives", limiters.planning, validate({ params: tripIdParams, query: priorityQuery }), getAlternatives);
+  router.get("/:id/feasibility", limiters.planning, validate({ params: tripIdParams, query: priorityQuery }), getFeasibility);
+  router.get("/:id/weather-plan", limiters.planning, validate({ params: tripIdParams }), getWeatherPlan);
+  router.post(
+    "/:id/weather-plan/apply",
+    limiters.planning,
+    validate({ params: tripIdParams, body: weatherApplyBody }),
+    applyWeatherProposal
+  );
+  router.get("/:id/optimize", limiters.planning, validate({ params: tripIdParams, query: priorityQuery }), getOptimization);
+  router.get("/:id/sensitivity", limiters.planning, validate({ params: tripIdParams, query: priorityQuery }), getSensitivity);
+  router.post("/:id/simulate/compare", limiters.planning, validate({ params: tripIdParams, body: boardBody }), simulateBoard);
   router.post("/:id/simulate", limiters.planning, validate({ params: tripIdParams, body: scenarioBody }), simulate);
   router.post(
     "/:id/simulate/save",
@@ -76,6 +98,10 @@ export function createTripsRouter(limiters) {
   );
   router.post("/:id/duplicate", limiters.tripCreate, validate({ params: tripIdParams, body: duplicateBody }), duplicateTrip);
   router.post("/:id/regenerate", limiters.planning, validate({ params: tripIdParams, body: regenerateBody }), regenerateTrip);
+
+  router.get("/:id/readiness", limiters.planning, validate({ params: tripIdParams }), getReadiness);
+  router.put("/:id/readiness", validate({ params: tripIdParams, body: readinessBody }), saveReadiness);
+  router.get("/:id/calendar.ics", limiters.planning, validate({ params: tripIdParams }), exportCalendar);
 
   router.get("/:id/checklist", validate({ params: tripIdParams }), getChecklist);
   router.put("/:id/checklist", validate({ params: tripIdParams, body: checklistBody }), saveChecklist);

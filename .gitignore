@@ -1,0 +1,13 @@
+# Secrets and local files
+.env
+.env.*
+!.env.example
+
+# Local backups (git bundles)
+backups/
+
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+*.log

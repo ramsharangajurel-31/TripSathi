@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 
 import QuickPlanner from "./QuickPlanner";
 import SearchTrip from "./SearchTrip";
+import useT from "../../hooks/useT";
 
 const TABS = [
   { id: "budget", label: "Budget planner" },
@@ -13,6 +14,7 @@ const TABS = [
  * Arrow keys move between the tabs (Home and End jump to the first and last).
  */
 export default function HeroPlanner({ onSearch }) {
+  const { t } = useT();
   const [active, setActive] = useState("budget");
   const base = useId();
 
@@ -29,7 +31,7 @@ export default function HeroPlanner({ onSearch }) {
 
   return (
     <div className="hero-planner">
-      <div className="hero-planner__tabs" role="tablist" aria-label="Start your trip" onKeyDown={handleKeyDown}>
+      <div className="hero-planner__tabs" role="tablist" aria-label={t("Start your trip")} onKeyDown={handleKeyDown}>
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -42,7 +44,7 @@ export default function HeroPlanner({ onSearch }) {
             className={`hero-planner__tab${active === tab.id ? " is-active" : ""}`}
             onClick={() => setActive(tab.id)}
           >
-            {tab.label}
+            {t(tab.label)}
           </button>
         ))}
       </div>

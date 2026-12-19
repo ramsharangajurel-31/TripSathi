@@ -5,6 +5,7 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 import { extractTripRequest } from "../../services/aiApi";
 import { toApiError } from "../../services/api";
+import useT from "../../hooks/useT";
 
 const EXAMPLE = "e.g. A relaxed 5-day trip to Pokhara for 2 adults and a child in October, budget around Rs 80,000, we love lakes and good food.";
 
@@ -17,6 +18,7 @@ const EXAMPLE = "e.g. A relaxed 5-day trip to Pokhara for 2 adults and a child i
  *  onApply(form)   puts the understood answers into the wizard
  */
 export default function AiDescribeTrip({ onApply }) {
+  const { t } = useT();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -42,23 +44,21 @@ export default function AiDescribeTrip({ onApply }) {
     <form className="ai-describe" onSubmit={run}>
       <div className="ai-describe__head">
         <FiZap aria-hidden="true" />
-        <strong>Describe your trip, we fill the form</strong>
+        <strong>{t("Describe your trip, we fill the form")}</strong>
       </div>
       <Input
         as="textarea"
         rows={3}
         name="aiDescribe"
-        label="Your trip in your own words"
+        label={t("Your trip in your own words")}
         placeholder={EXAMPLE}
         maxLength={1500}
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
       <div className="ai-describe__actions">
-        <Button type="submit" size="sm" loading={busy} disabled={text.trim().length < 5} leftIcon={<FiZap />}>
-          Fill the form for me
-        </Button>
-        <span className="ai-describe__note">You can check and change every answer before anything is planned.</span>
+        <Button type="submit" size="sm" loading={busy} disabled={text.trim().length < 5} leftIcon={<FiZap />}>{t("Fill the form for me")}</Button>
+        <span className="ai-describe__note">{t("You can check and change every answer before anything is planned.")}</span>
       </div>
 
       {error && (
@@ -69,7 +69,7 @@ export default function AiDescribeTrip({ onApply }) {
 
       {result && (
         <div className="ai-describe__result" role="status">
-          {Object.keys(result.form).length === 0 && <p>I could not find trip details in that. Try adding a place, days, group size or budget.</p>}
+          {Object.keys(result.form).length === 0 && <p>{t("I could not find trip details in that. Try adding a place, days, group size or budget.")}</p>}
           {result.understood.length > 0 && (
             <ul>
               {result.understood.map((line) => (
@@ -80,8 +80,7 @@ export default function AiDescribeTrip({ onApply }) {
           {result.questions.length > 0 && (
             <div className="ai-describe__questions">
               <p>
-                <FiInfo aria-hidden="true" /> Still missing:
-              </p>
+                <FiInfo aria-hidden="true" />{t("Still missing:")}</p>
               <ul>
                 {result.questions.map((line) => (
                   <li key={line}>{line}</li>

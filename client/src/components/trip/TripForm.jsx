@@ -20,6 +20,7 @@ import useTripForm from "../../hooks/useTripForm";
 import useAiEnabled from "../../hooks/useAiEnabled";
 import AiDescribeTrip from "./AiDescribeTrip";
 import { tripPath } from "../../data/dashboardData";
+import useT from "../../hooks/useT";
 
 // Order matches STEP_VALIDATORS in utils/tripValidation.js and the step
 // indexes used by the review screen's "Edit" buttons.
@@ -44,6 +45,7 @@ const STEPS = [
  * failed validation moves keyboard focus to the first problem.
  */
 export default function TripForm({ initialParams, guest = false, onGuestPlan }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const form = useTripForm(initialParams, { guest });
   const aiEnabled = useAiEnabled();
@@ -101,10 +103,10 @@ export default function TripForm({ initialParams, guest = false, onGuestPlan }) 
     if (result.ok && guest) {
       onGuestPlan?.(result.plan, form.values);
     } else if (result.ok) {
-      toast.success("Your itinerary has been created.");
+      toast.success(t("Your itinerary has been created."));
       navigate(tripPath(result.trip.id));
     } else if (result.reason === "invalid") {
-      toast.error("Please fix the highlighted fields.");
+      toast.error(t("Please fix the highlighted fields."));
     }
   };
 
@@ -132,10 +134,8 @@ export default function TripForm({ initialParams, guest = false, onGuestPlan }) 
       {form.restored && (
         <div className="alert alert--info wizard__notice" role="status">
           <FiInfo className="alert__icon" size={18} aria-hidden="true" />
-          <span>We restored your unfinished trip.</span>
-          <Button variant="ghost" size="sm" onClick={form.startOver}>
-            Start over
-          </Button>
+          <span>{t("We restored your unfinished trip.")}</span>
+          <Button variant="ghost" size="sm" onClick={form.startOver}>{t("Start over")}</Button>
         </div>
       )}
 

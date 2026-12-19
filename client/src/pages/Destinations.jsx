@@ -15,6 +15,7 @@ import useDestinations from "../hooks/useDestinations";
 import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
 import { fetchDestinationFacets, fetchDestinationPage, fetchDestinationsForMap } from "../services/catalogApi";
+import useT from "../hooks/useT";
 
 // The map library is large: load it only when the map view is opened.
 const ResultsMap = lazy(() => import("../components/explore/ResultsMap"));
@@ -37,6 +38,7 @@ const withCount = (item) => ({ value: item.name, label: `${item.name} (${item.co
  * bookmarked and reached from the home page.
  */
 export default function Destinations() {
+  const { t } = useT();
   // Names offered while typing in the search box (the browser filters them).
   const { destinations: everyDestination } = useDestinations();
   const suggestions = everyDestination.map((item) => item.name);
@@ -134,23 +136,20 @@ export default function Destinations() {
     <>
       <section className="explore-hero">
         <div className="container">
-          <h1 className="explore-hero__title">Explore Nepal</h1>
-          <p className="explore-hero__text">
-            Mountains, lakes, parks, temples and villages across all seven provinces. Filter by place or by what you
-            like, then plan a trip from any of them.
-          </p>
+          <h1 className="explore-hero__title">{t("Explore Nepal")}</h1>
+          <p className="explore-hero__text">{t("Mountains, lakes, parks, temples and villages across all seven provinces. Filter by place or by what you like, then plan a trip from any of them.")}</p>
         </div>
       </section>
 
-      <section className="section explore" aria-label="Destinations">
+      <section className="section explore" aria-label={t("Destinations")}>
         <div className="container">
           <form className="explore-filters" role="search" onSubmit={(event) => event.preventDefault()}>
             <div className="explore-filters__search">
               <Input
-                label="Search"
+                label={t("Search")}
                 name="q"
                 type="search"
-                placeholder="A place, district or province"
+                placeholder={t("A place, district or province")}
                 maxLength={50}
                 autoComplete="off"
                 list="destination-suggestions"
@@ -164,18 +163,18 @@ export default function Destinations() {
                 ))}
               </datalist>
             </div>
-            <Select label="Province" name="province" options={provinceOptions} value={filters.province} onChange={handleChange} />
+            <Select label={t("Province")} name="province" options={provinceOptions} value={filters.province} onChange={handleChange} />
             <Select
-              label="District"
+              label={t("District")}
               name="district"
               options={districtOptions}
               value={filters.district}
               onChange={handleChange}
               disabled={!facets}
             />
-            <Select label="Category" name="category" options={categoryOptions} value={filters.category} onChange={handleChange} />
-            <Select label="Interest" name="interest" options={interestOptions} value={filters.interest} onChange={handleChange} />
-            <Select label="Sort by" name="sort" options={SORTS} value={filters.sort} onChange={handleChange} />
+            <Select label={t("Category")} name="category" options={categoryOptions} value={filters.category} onChange={handleChange} />
+            <Select label={t("Interest")} name="interest" options={interestOptions} value={filters.interest} onChange={handleChange} />
+            <Select label={t("Sort by")} name="sort" options={SORTS} value={filters.sort} onChange={handleChange} />
           </form>
 
           <div className="explore-toolbar">
@@ -184,44 +183,38 @@ export default function Destinations() {
             </p>
             <div className="explore-toolbar__actions">
               {anyFilter && (
-                <Button variant="ghost" size="sm" leftIcon={<FiX />} onClick={clearFilters}>
-                  Clear filters
-                </Button>
+                <Button variant="ghost" size="sm" leftIcon={<FiX />} onClick={clearFilters}>{t("Clear filters")}</Button>
               )}
-              <div className="view-toggle" role="group" aria-label="View">
+              <div className="view-toggle" role="group" aria-label={t("View")}>
                 <button
                   type="button"
                   className={`view-toggle__btn${mapView ? "" : " is-active"}`}
                   aria-pressed={!mapView}
                   onClick={() => update({ view: "" }, { replace: true })}
                 >
-                  <FiGrid aria-hidden="true" /> List
-                </button>
+                  <FiGrid aria-hidden="true" />{t("List")}</button>
                 <button
                   type="button"
                   className={`view-toggle__btn${mapView ? " is-active" : ""}`}
                   aria-pressed={mapView}
                   onClick={() => update({ view: "map" }, { replace: true })}
                 >
-                  <FiMap aria-hidden="true" /> Map
-                </button>
+                  <FiMap aria-hidden="true" />{t("Map")}</button>
               </div>
             </div>
           </div>
 
           {mapView && mapQuery.error && !mapQuery.data && (
-            <ErrorState title="Could not load the map" message={mapQuery.error.message} onRetry={mapQuery.reload} />
+            <ErrorState title={t("Could not load the map")} message={mapQuery.error.message} onRetry={mapQuery.reload} />
           )}
 
           {mapView && !mapQuery.data && !mapQuery.error && (
-            <div className="trip-map trip-map--results trip-map--loading" role="status">
-              Loading map...
-            </div>
+            <div className="trip-map trip-map--results trip-map--loading" role="status">{t("Loading map...")}</div>
           )}
 
           {mapView && mapQuery.data && (
             <>
-              <Suspense fallback={<div className="trip-map trip-map--results trip-map--loading" role="status">Loading map...</div>}>
+              <Suspense fallback={<div className="trip-map trip-map--results trip-map--loading" role="status">{t("Loading map...")}</div>}>
                 <ResultsMap
                   places={mapPlaces}
                   activeProvince={filters.province}
@@ -238,7 +231,7 @@ export default function Destinations() {
           )}
 
           {!mapView && shown.error && !shown.data && (
-            <ErrorState title="Could not load destinations" message={shown.error.message} onRetry={shown.reload} />
+            <ErrorState title={t("Could not load destinations")} message={shown.error.message} onRetry={shown.reload} />
           )}
 
           {!mapView && !shown.data && !shown.error && <SkeletonLoader variant="card" count={6} />}
@@ -246,8 +239,8 @@ export default function Destinations() {
           {!mapView && data && data.items.length === 0 && (
             <EmptyState
               icon={<FiSearch />}
-              title="No destinations match"
-              message="Try a different word, or remove a filter."
+              title={t("No destinations match")}
+              message={t("Try a different word, or remove a filter.")}
               actionLabel="Clear filters"
               onAction={clearFilters}
             />
@@ -276,10 +269,7 @@ export default function Destinations() {
             </>
           )}
 
-          <p className="estimate-note">
-            Costs, altitudes and travel times are estimates until marked verified. Check current prices and road
-            conditions before you travel.
-          </p>
+          <p className="estimate-note">{t("Costs, altitudes and travel times are estimates until marked verified. Check current prices and road conditions before you travel.")}</p>
         </div>
       </section>
     </>

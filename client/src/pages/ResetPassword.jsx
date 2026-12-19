@@ -9,6 +9,7 @@ import usePageTitle from "../hooks/usePageTitle";
 import { toApiError } from "../services/api";
 import { resetPasswordRequest } from "../services/authApi";
 import { hasErrors, validateConfirmPassword, validateForm, validatePassword } from "../utils/validation";
+import useT from "../hooks/useT";
 
 const RULES = {
   password: (values) => validatePassword(values.password),
@@ -17,7 +18,8 @@ const RULES = {
 
 /** Opened from the emailed link: /reset-password?token=... */
 export default function ResetPassword() {
-  usePageTitle("Reset password");
+  const { t } = useT();
+  usePageTitle(t("Reset password"));
 
   const [params] = useSearchParams();
   const token = params.get("token") || "";
@@ -56,11 +58,11 @@ export default function ResetPassword() {
 
   return (
     <AuthShell
-      title="Choose a new password"
-      subtitle="Use at least 8 characters with a letter and a number."
+      title={t("Choose a new password")}
+      subtitle={t("Use at least 8 characters with a letter and a number.")}
       footer={
         <>
-          Back to <Link to="/login">Log in</Link>
+          {t("Back to")} <Link to="/login">{t("Log in")}</Link>
         </>
       }
     >
@@ -68,14 +70,14 @@ export default function ResetPassword() {
         <div className="alert alert--danger auth__alert" role="alert">
           <FiAlertCircle className="alert__icon" size={18} aria-hidden="true" />
           <span>
-            This link is not complete. <Link to="/forgot-password">Ask for a new one</Link>.
+            {t("This link is not complete.")} <Link to="/forgot-password">{t("Ask for a new one")}</Link>.
           </span>
         </div>
       ) : done ? (
         <div className="alert alert--success auth__alert" role="status">
           <FiCheckCircle className="alert__icon" size={18} aria-hidden="true" />
           <span>
-            Your password has been changed. <Link to="/login">Log in</Link> with the new password.
+            {t("Your password has been changed.")} <Link to="/login">{t("Log in")}</Link> {t("with the new password.")}
           </span>
         </div>
       ) : (
@@ -84,12 +86,12 @@ export default function ResetPassword() {
             <div className="alert alert--danger auth__alert" role="alert">
               <FiAlertCircle className="alert__icon" size={18} aria-hidden="true" />
               <span>
-                {formError} <Link to="/forgot-password">Ask for a new link</Link>.
+                {formError} <Link to="/forgot-password">{t("Ask for a new link")}</Link>.
               </span>
             </div>
           )}
           <Input
-            label="New password"
+            label={t("New password")}
             name="password"
             type="password"
             required
@@ -100,7 +102,7 @@ export default function ResetPassword() {
             error={errors.password}
           />
           <Input
-            label="Confirm new password"
+            label={t("Confirm new password")}
             name="confirmPassword"
             type="password"
             required

@@ -9,6 +9,7 @@ import {
   TRANSPORT_TYPES,
 } from "../constants.js";
 import { DEFAULT_PREFERENCES, TRIP_LIMITS } from "../services/planner/options.js";
+import { NATIONALITIES } from "../services/planner/parkFees.js";
 import { whole } from "./shared.js";
 
 const { Schema } = mongoose;
@@ -57,7 +58,29 @@ export const preferencesSchema = new Schema(
     transport: { type: String, enum: TRANSPORT_TYPES, default: DEFAULT_PREFERENCES.transport },
     intensity: { type: String, enum: INTENSITIES, default: DEFAULT_PREFERENCES.intensity },
     pace: { type: String, enum: PACES, default: DEFAULT_PREFERENCES.pace },
+    nationality: { type: String, enum: NATIONALITIES, default: DEFAULT_PREFERENCES.nationality },
     special: { type: String, trim: true, maxlength: 300, default: "" },
+  },
+  { _id: false }
+);
+
+// A snapshot of one protected area's entry fee, taken when the plan was made
+// (see services/planner/parkFees.js). Fees are rupees per person per entry.
+export const parkFeeSchema = new Schema(
+  {
+    slug: { type: String, required: true, trim: true, maxlength: 80, match: SLUG },
+    name: { type: String, required: true, trim: true, maxlength: 80 },
+    category: { type: String, trim: true, maxlength: 40 },
+    fees: {
+      nepali: { type: Number, required: true, min: 0, max: 100_000, validate: whole },
+      saarc: { type: Number, required: true, min: 0, max: 100_000, validate: whole },
+      foreigner: { type: Number, required: true, min: 0, max: 100_000, validate: whole },
+    },
+    childFreeBelowAge: { type: Number, min: 0, max: 18, default: 10, validate: whole },
+    destinations: { type: [{ type: String, trim: true, maxlength: 80 }], default: [] },
+    verificationStatus: { type: String, enum: ["estimated", "verified"], default: "estimated" },
+    checkedOn: { type: String, trim: true, maxlength: 10 },
+    sourceName: { type: String, trim: true, maxlength: 120 },
   },
   { _id: false }
 );

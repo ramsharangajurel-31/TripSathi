@@ -57,9 +57,29 @@ Indexes: `destination+nameKey` unique; `destination+category+intensity`; `costPe
 
 ### trips
 `user` (immutable), `title`, `destinationIds[]` (1–4 slugs), `startingLocation` (a name or `geo:lat,lng`), `departureDate`, `returnDate` (text `YYYY-MM-DD`), `travelers{adults, children}`, `budget{total, category}`, `interests[]`, `preferences`, `description`, `notes`, `days[]` (each day has three slots holding activity items with cost), `warnings[]`, `generationMetadata`, `origin` (`planner`/`what-if`), `saved`, `version`, `editedAt`.
-Hidden by default (`select: false`): `checklist[]`, `expenses[]`, `remindersSent[]`, `shareToken` (unique, partial), `sharedAt`.
+Hidden by default (`select: false`): `checklist[]`, `expenses[]`, `remindersSent[]`, `readinessConfirmed[]` (keys the traveller ticked in the readiness check; not verified), `shareToken` (unique, partial), `sharedAt`.
 Validation on save: the number of days must match the dates; day numbers run 1, 2, 3 …; each day's destination must be one of the trip's; day and item ids are unique.
 Indexes: `user+createdAt`; `user+saved+createdAt`; `user+departureDate`; `shareToken` unique (partial).
+
+Phase 3 additions: `preferences.nationality` (`nepali` default, `saarc`, `foreigner`) and `parkFees[]`, a snapshot taken when the trip is generated (area name, `fees{nepali,saarc,foreigner}`, `childFreeBelowAge`, linked `destinations`, `verificationStatus`, `checkedOn`, `sourceName`). The cost is worked out when the trip is read, once per area per adult for the traveller's nationality; children under the free age pay nothing. Trips saved before Phase 3 have no snapshot and count 0 until regenerated.
+
+### protectedareas
+`name`, `slug` (immutable), `category`, `fees{nepali, saarc, foreigner}` (whole NPR per person), `unit`, `childFreeBelowAge` (default 10), `vatNote`, `sourceNote`, `checkedOn`, `destinations[]` (destination slugs), `status`, quality fields. Loaded from `server/data/seed/protected-area-fees.csv` by `npm run seed:parks`. All rows start as `estimated`.
+Indexes: `slug` unique; `status+destinations`.
+
+### routelegs
+`from`, `to` (destination slugs, always in alphabetical order), `mode` (`road`/`flight`), `distanceKm`, `hours`, `fare`, `durationMinutes`, `confidence`, `method` (`seed-estimate`/`osrm`/`manual`), `note`, `status`, quality fields. A flight needs a fare and hours. Loaded by `npm run seed:routes`; `npm run routes:compute` can add map-based distances.
+Indexes: `from+to+mode` unique.
+
+### riskprofiles
+`destination` (slug, immutable, unique), `remote`, `flightDependent`, `closedMonths[1-12]` and `closedNote`, `hazards[{type, months[], severity, note}]` (types: monsoon-road, snow-cold, flight-weather, landslide, other; severity moderate/high/severe), `permits[{name, restricted, note}]`, `note`, `status`, quality fields. Loaded by `npm run seed:risk` from `data/seed/risk-profiles.json` (32 draft profiles: every destination at 2,500 m or above, and the places usually reached by air). **All are drafts written from general knowledge and stored as `estimated`; they need review.** Permit fees are deliberately not stored.
+Indexes: `destination` unique; `status`.
+
+### aiusages
+`user` (absent for visitors), `feature` (`chat`, `trip-chat`, `extract`), `provider`, `model`, `inputTokens`, `outputTokens`, `modelCalls`, `latencyMs`, `status` (`ok`/`error`), `errorCode`, `toolsUsed[]`, `fallback`, `createdAt`. **No question or answer text.** TTL index: deleted after 90 days. Indexes: `createdAt` (TTL); `feature+createdAt`.
+
+### auditlogs
+`actor`, `actorName`, `actorEmail`, `action` (`create`/`update`/`delete`/`status`/`verify`), `entity` (also `audit-log`, for a clean-up), `entityId`, `label`, `changes[{field, from, to}]` (long values cut to 280 characters, at most 30 changes), `note`. Written by the admin controllers; a failure to write never blocks the change itself.
 
 ### tripversions
 `trip`, `user`, `version` (1, 2, 3 …), `reason` (`created`/`edited`/`regenerated`/`restored`), `snapshot` (title, dates, travelers, budget, notes, days).
@@ -80,8 +100,7 @@ Indexes: `user+createdAt`; `user+isRead+createdAt`; `user+dedupeKey` unique (par
 
 | Gap | Planned in |
 | --- | --- |
-| No collection for route legs between places (only `fromKathmandu`) | Phase 3, see `DATA_MODEL_ROUTES.md` |
-| No collection for protected-area fees, events, closures or risk data | Phase 3 and 5 |
-| No audit log of admin changes | Phase 15 |
+| Events, closures and risk data have no collection | Phase 5 |
+| Audit log: kept forever by default; export on the admin page; manual `npm run audit:prune` (see docs/ADMIN_GUIDE.md) | Done v0.17.11 |
 | No AI usage or cost records | Phase 7 |
 | Trip dates are text, not Date values (works, but sorting relies on the format) | review in Phase 16 |

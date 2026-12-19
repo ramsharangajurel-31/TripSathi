@@ -21,6 +21,7 @@ import { addDays, getDurationDays } from "./dates.js";
 import { formatCurrency } from "./format.js";
 import { ACCOMMODATION_OPTIONS, DEFAULT_PREFERENCES, INTENSITY_OPTIONS } from "./options.js";
 import { formatTravelTime, getRouteLeg, getStartDestinationId } from "./route.js";
+import { scoreTrip } from "./scoring/index.js";
 
 export const ALTERNATIVES_DISCLAIMER = "Suggestions and savings are calculated from sample estimates.";
 
@@ -43,6 +44,34 @@ const dailyCost = (destination, tier) => {
 
 const tripActivities = (trip) => (trip.days || []).flatMap(getDayActivities);
 
+// How the shared score changes if `variant` replaces the trip. Positive is better.
+// An alternative that would make the plan infeasible is reported as such.
+function scoreChange(catalog, trip, variant, request) {
+  const before = scoreTrip(catalog, trip, request);
+  const after = scoreTrip(catalog, variant, request);
+  return {
+    scoreChange: Math.round((after.score - before.score) * 10) / 10,
+    classification: after.classification,
+  };
+}
+
+const withActivity = (trip, activityId, replacement) => ({
+  ...trip,
+  days: (trip.days || []).map((day) => ({
+    ...day,
+    slots: Object.fromEntries(
+      Object.entries(day.slots || {}).map(([slot, items]) => [
+        slot,
+        (items || []).map((item) =>
+          item.activityId === activityId
+            ? { ...item, activityId: replacement.id, name: replacement.name, costPerPerson: replacement.costPerPerson }
+            : item
+        ),
+      ])
+    ),
+  })),
+});
+
 // The calendar months (1 to 12) the trip covers.
 function tripMonths(trip) {
   const months = new Set();
@@ -63,7 +92,7 @@ const isInSeason = (activity, months) => {
 
 // ---------- Activities ----------
 
-function findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months) {
+function findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months, request) {
   const interests = trip.interests || [];
   const seen = new Set();
   const swaps = [];
@@ -104,6 +133,7 @@ function findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months) {
       description: best.description ?? "",
       costPerPerson: best.costPerPerson,
       savingTotal,
+      ...scoreChange(catalog, trip, withActivity(trip, item.activityId, best), request),
       reason:
         best.costPerPerson === 0
           ? `Free instead of ${formatCurrency(item.costPerPerson)} per person. Saves about ${formatCurrency(savingTotal)} for your group.`
@@ -111,7 +141,10 @@ function findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months) {
     });
   });
 
-  return swaps.sort((a, b) => b.savingTotal - a.savingTotal).slice(0, MAX_PER_GROUP.swaps);
+  // Best for the traveller first: biggest score gain, then biggest saving.
+  return swaps
+    .sort((a, b) => b.scoreChange - a.scoreChange || b.savingTotal - a.savingTotal)
+    .slice(0, MAX_PER_GROUP.swaps);
 }
 
 function findMoreToExplore(catalog, trip, maxRank, usedIds, months) {
@@ -215,7 +248,22 @@ function findSimilarDestinations(catalog, trip) {
 
 // ---------- Accommodation ----------
 
-function findCheaperStays(catalog, trip, units) {
+const withStay = (catalog, trip, tier, option) => ({
+  ...trip,
+  days: (trip.days || []).map((day) =>
+    day.accommodation
+      ? {
+          ...day,
+          accommodation: {
+            ...day.accommodation,
+            costPerPerson: Math.round((catalog.getDestination(day.destinationId)?.costPerDay?.[tier]?.stay || 0) * option.costFactor),
+          },
+        }
+      : day
+  ),
+});
+
+function findCheaperStays(catalog, trip, units, request) {
   const tier = trip.budget?.category || "standard";
   const nights = (trip.days || []).filter((day) => day.accommodation);
   if (nights.length === 0) return [];
@@ -238,6 +286,7 @@ function findCheaperStays(catalog, trip, units) {
       accommodation: option.id,
       title: option.label,
       savingTotal,
+      ...scoreChange(catalog, trip, withStay(catalog, trip, tier, option), request),
       reason: `Saves about ${formatCurrency(savingTotal)} over ${nights.length} ${
         nights.length === 1 ? "night" : "nights"
       } for your group.`,
@@ -250,7 +299,7 @@ function findCheaperStays(catalog, trip, units) {
  * Returns { activities: { swaps[], explore[] }, destinations[], accommodation[] }.
  * Any group can be empty; that is normal, not an error.
  */
-export function getAlternatives(catalog, trip) {
+export function getAlternatives(catalog, trip, request = {}) {
   const units = getPayingUnits(trip);
   const maxRank = rankOf(trip.preferences?.intensity ?? DEFAULT_PREFERENCES.intensity);
   const usedIds = new Set(tripActivities(trip).map((item) => item.activityId));
@@ -258,10 +307,10 @@ export function getAlternatives(catalog, trip) {
 
   return {
     activities: {
-      swaps: findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months),
+      swaps: findCheaperSwaps(catalog, trip, units, maxRank, usedIds, months, request),
       explore: findMoreToExplore(catalog, trip, maxRank, usedIds, months),
     },
     destinations: findSimilarDestinations(catalog, trip),
-    accommodation: findCheaperStays(catalog, trip, units),
+    accommodation: findCheaperStays(catalog, trip, units, request),
   };
 }

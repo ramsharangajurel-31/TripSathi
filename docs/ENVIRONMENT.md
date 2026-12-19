@@ -52,6 +52,7 @@ Check with: `node scripts/testMail.js you@example.com` (prints settings, never t
 | `AI_BASE_URL` | `https://api.openai.com/v1` | Change for another provider (for example Groq). |
 | `AI_MODEL` | `gpt-4o-mini` (or a Claude Haiku model for `anthropic`) | The model name, exactly as the provider lists it. |
 | `AI_TIMEOUT_SECONDS` | 30 | 5 to 120. |
+| `AI_PRICE_INPUT_PER_1K` / `AI_PRICE_OUTPUT_PER_1K` | unset | Optional. Price in US dollars per 1,000 tokens, copied from your provider's price list. Only used for the cost estimate in the admin AI usage summary. Leave empty for token counts only. |
 
 Check with: `node scripts/testAi.js` (and `--models` to list models). The key is never printed.
 Hourly allowances (fixed in code, `authRateLimiters.js`): visitors 10 chat / 5 describe-trip per IP; signed-in 60 / 30 per account.
@@ -80,6 +81,11 @@ The client reads no secrets. In development, Vite proxies `/api` to the server (
 | `npm test` | All server tests (integration tests need the Atlas test database) |
 | `npm run db:check` / `db:indexes` / `db:verify` | Check connection, sync indexes, check constraints |
 | `npm run seed:catalog` / `seed:activities` | Load destinations, attractions and activities |
+| `npm run seed:parks` (`-- --dry-run`, `-- --update`) | Load park entry fees from the CSV; every row is stored as an estimate |
+| `npm run seed:risk` (`-- --dry-run`, `-- --update`) | Load the draft risk profiles (hazards, closures, permits); every record is stored as an estimate |
+| `npm run seed:routes` | Load route legs from the planner's built-in tables |
+| `npm run routes:compute` (`-- --write`, `-- --refresh`) | Ask the map service for road distances; shows a preview unless `--write` is given |
+| `npm run data:quality` | Print verified/estimated counts and missing data |
 | `npm run data:locations` / `data:missing` / `data:photos` | Fill coordinates and photos |
 | `npm run seed:export` / `sitemap` / `smoke:catalog` | Export client data, build sitemap, smoke-test the catalog |
 | `npm run admin:create` | Create an admin account |

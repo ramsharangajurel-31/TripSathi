@@ -1,5 +1,6 @@
 import { getActivityCount, getTripCosts, getTripStatus } from "./planner/costs.js";
 import { getDurationDays, todayISO } from "./planner/dates.js";
+import { getParkFeeLines } from "./planner/parkFees.js";
 
 /**
  * A full trip for the browser: the stored fields, plus values the SERVER
@@ -13,6 +14,7 @@ export function serializeTrip(trip, today = todayISO()) {
     ...trip.toJSON(),
     status: getTripStatus(plain, today),
     costs: getTripCosts(plain),
+    parkFeeLines: getParkFeeLines(plain),
   };
 }
 
@@ -58,10 +60,12 @@ export function serializePlan(plan) {
     description: plan.description,
     notes: plan.notes,
     days: plan.days,
+    parkFees: plan.parkFees ?? [],
     warnings,
     generationNotes: warnings.map((warning) => warning.message),
     generationMetadata: plan.generationMetadata,
     costs: getTripCosts(plan),
+    parkFeeLines: getParkFeeLines(plan),
   };
 }
 

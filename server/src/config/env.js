@@ -49,6 +49,10 @@ const schema = z.object({
   AI_BASE_URL: z.string().trim().url("must be a web address").default("https://api.openai.com/v1"),
   AI_MODEL: blankIsUnset(z.string().trim().optional()),
   AI_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
+  // Optional: price per 1,000 tokens (in US dollars) so the admin summary can estimate cost.
+  // Leave empty to show token counts only.
+  AI_PRICE_INPUT_PER_1K: blankIsUnset(z.coerce.number().min(0).max(1000).optional()),
+  AI_PRICE_OUTPUT_PER_1K: blankIsUnset(z.coerce.number().min(0).max(1000).optional()),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -130,6 +134,8 @@ export const env = Object.freeze({
     baseUrl: data.AI_BASE_URL,
     model: data.AI_MODEL ?? (data.AI_PROVIDER === "anthropic" ? "claude-haiku-5-5" : "gpt-4o-mini"),
     timeoutMs: data.AI_TIMEOUT_SECONDS * 1000,
+    priceInputPer1k: data.AI_PRICE_INPUT_PER_1K ?? null,
+    priceOutputPer1k: data.AI_PRICE_OUTPUT_PER_1K ?? null,
   }),
   auth: Object.freeze({
     accessSecret: data.JWT_ACCESS_SECRET ?? TEST_ONLY_SECRET,

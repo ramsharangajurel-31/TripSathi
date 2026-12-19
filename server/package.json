@@ -1,6 +1,6 @@
 {
   "name": "server",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "",
   "main": "src/server.js",
   "scripts": {
@@ -13,12 +13,21 @@
     "seed:export": "node scripts/exportClientData.js",
     "seed:catalog": "node scripts/seedCatalog.js",
     "seed:activities": "node scripts/seedDerivedActivities.js",
+    "seed:parks": "node scripts/seedProtectedAreas.js",
+    "seed:risk": "node scripts/seedRiskProfiles.js",
+    "seed:routes": "node scripts/seedRouteLegs.js",
+    "routes:compute": "node scripts/computeRouteLegs.js",
+    "data:quality": "node scripts/dataQuality.js",
     "data:locations": "node scripts/resolveLocations.js",
     "data:missing": "node scripts/resolveMissing.js",
     "data:photos": "node scripts/findPhotos.js",
     "sitemap": "node scripts/generateSitemap.js",
     "smoke:catalog": "node scripts/smokeCatalog.js",
-    "admin:create": "node scripts/createAdmin.js"
+    "admin:create": "node scripts/createAdmin.js",
+    "audit:prune": "node scripts/pruneAudit.js",
+    "audit:deps": "npm audit --omit=dev",
+    "scan:secrets": "node scripts/scanSecrets.js",
+    "ai:eval": "node scripts/evalAi.js"
   },
   "keywords": [],
   "author": "",

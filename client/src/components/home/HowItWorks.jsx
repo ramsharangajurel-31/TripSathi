@@ -1,4 +1,5 @@
 import { FiEdit3, FiMap, FiSave, FiSliders } from "react-icons/fi";
+import useT from "../../hooks/useT";
 
 const STEPS = [
   {
@@ -28,23 +29,19 @@ const STEPS = [
  * The id lets the navbar link "/#how-it-works" scroll here.
  */
 export default function HowItWorks() {
+  const { t } = useT();
   return (
     <section id="how-it-works" className="section" aria-labelledby="how-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">How it works</span>
-          <h2 id="how-title" className="section-header__title">
-            From idea to itinerary in four steps
-          </h2>
-          <p className="section-header__subtitle">
-            No spreadsheets and no guesswork. Just the details that matter for
-            your trip.
-          </p>
+          <span className="section-header__eyebrow">{t("How it works")}</span>
+          <h2 id="how-title" className="section-header__title">{t("From idea to itinerary in four steps")}</h2>
+          <p className="section-header__subtitle">{t("No spreadsheets and no guesswork. Just the details that matter for your trip.")}</p>
         </div>
 
         <ol className="steps">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="step">
+            <li key={t(step.title)} className="step">
               <span className="step__number" aria-hidden="true">
                 {index + 1}
               </span>
@@ -53,9 +50,9 @@ export default function HowItWorks() {
               </span>
               <h3 className="step__title">
                 <span className="sr-only">Step {index + 1}: </span>
-                {step.title}
+                {t(step.title)}
               </h3>
-              <p className="step__text">{step.text}</p>
+              <p className="step__text">{t(step.text)}</p>
             </li>
           ))}
         </ol>

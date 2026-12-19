@@ -3,6 +3,7 @@ import { FiCompass, FiHome, FiLogIn, FiMap, FiPlus, FiUser } from "react-icons/f
 
 import useAuth from "../../hooks/useAuth";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Thumb-reach navigation for phones (hidden above 768px by CSS).
@@ -13,6 +14,7 @@ import classNames from "../../utils/classNames";
  * "Plan" is the raised middle button, since planning is the main job of the site.
  */
 export default function MobileTabBar() {
+  const { t } = useT();
   const { isAuthenticated } = useAuth();
 
   const tabs = isAuthenticated
@@ -32,7 +34,7 @@ export default function MobileTabBar() {
       ];
 
   return (
-    <nav className="tabbar no-print" aria-label="Quick navigation">
+    <nav className="tabbar no-print" aria-label={t("Quick navigation")}>
       {tabs.map(({ label, to, icon: Icon, end, primary }) => (
         <NavLink
           key={label}
@@ -45,7 +47,7 @@ export default function MobileTabBar() {
           <span className="tabbar__icon" aria-hidden="true">
             <Icon />
           </span>
-          <span className="tabbar__label">{label}</span>
+          <span className="tabbar__label">{t(label)}</span>
         </NavLink>
       ))}
     </nav>

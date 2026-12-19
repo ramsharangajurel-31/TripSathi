@@ -4,6 +4,7 @@ import { FiArrowRight, FiMessageSquare } from "react-icons/fi";
 
 import Button from "../ui/Button";
 import Input from "../ui/Input";
+import useT from "../../hooks/useT";
 
 const MIN_LENGTH = 10;
 const MAX_LENGTH = 500;
@@ -26,6 +27,7 @@ const EXAMPLES = [
  * (ProtectedRoute, Phase 3), which will keep this URL so they return here.
  */
 export default function SearchTrip() {
+  const { t } = useT();
   const navigate = useNavigate();
   const textareaRef = useRef(null);
   const [text, setText] = useState("");
@@ -66,29 +68,24 @@ export default function SearchTrip() {
       aria-labelledby="trip-search-title"
     >
       <h2 id="trip-search-title" className="trip-search__title">
-        <FiMessageSquare aria-hidden="true" />
-        Describe your trip
-      </h2>
-      <p className="trip-search__subtitle">
-        Write it the way you would tell a friend. You can adjust every detail in
-        the next step.
-      </p>
+        <FiMessageSquare aria-hidden="true" />{t("Describe your trip")}</h2>
+      <p className="trip-search__subtitle">{t("Write it the way you would tell a friend. You can adjust every detail in the next step.")}</p>
 
       <Input
         ref={textareaRef}
         as="textarea"
         rows={4}
         name="tripDescription"
-        label="Your ideal trip"
+        label={t("Your ideal trip")}
         value={text}
         onChange={handleChange}
         maxLength={MAX_LENGTH}
-        placeholder="e.g. 4 days in Pokhara with friends, total budget NPR 40,000, we enjoy nature and adventure."
+        placeholder={t("e.g. 4 days in Pokhara with friends, total budget NPR 40,000, we enjoy nature and adventure.")}
         error={error}
         hint={`${text.length}/${MAX_LENGTH} characters`}
       />
 
-      <div className="trip-search__examples" aria-label="Example descriptions">
+      <div className="trip-search__examples" aria-label={t("Example descriptions")}>
         {EXAMPLES.map((example) => (
           <button
             key={example}
@@ -107,13 +104,9 @@ export default function SearchTrip() {
         size="lg"
         block
         rightIcon={<FiArrowRight />}
-      >
-        Plan my trip
-      </Button>
+      >{t("Plan my trip")}</Button>
 
-      <p className="trip-search__note">
-        Cost figures are sample estimates. No booking or payment is involved.
-      </p>
+      <p className="trip-search__note">{t("Cost figures are sample estimates. No booking or payment is involved.")}</p>
     </form>
   );
 }

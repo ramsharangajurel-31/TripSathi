@@ -18,6 +18,7 @@ import useTrips from "../hooks/useTrips";
 import { toApiError } from "../services/api";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
 import { getTripCosts, getTripDestinationNames } from "../utils/tripUtils";
+import useT from "../hooks/useT";
 
 const PAGE_SIZE = 6;
 
@@ -43,7 +44,8 @@ const SORTERS = {
  * on the dashboard) and delete (with confirmation).
  */
 export default function SavedTrips() {
-  usePageTitle("Saved trips");
+  const { t } = useT();
+  usePageTitle(t("Saved trips"));
 
   const { trips, savedTrips, loading, error, reload, toggleSaved, deleteTrip } = useTrips();
 
@@ -94,7 +96,7 @@ export default function SavedTrips() {
 
     try {
       await deleteTrip(trip.id);
-      toast.info("Trip deleted.");
+      toast.info(t("Trip deleted."));
     } catch (failure) {
       toast.error(toApiError(failure).message);
     }
@@ -103,7 +105,7 @@ export default function SavedTrips() {
   return (
     <>
       <PageHeader
-        title="Saved trips"
+        title={t("Saved trips")}
         subtitle={
           savedTrips.length > 0
             ? `${savedTrips.length} saved ${savedTrips.length === 1 ? "itinerary" : "itineraries"}.`
@@ -120,13 +122,9 @@ export default function SavedTrips() {
                 to={DASHBOARD_PATHS.compare}
                 variant="secondary"
                 leftIcon={<FiColumns />}
-              >
-                Compare trips
-              </Button>
+              >{t("Compare trips")}</Button>
             )}
-            <Button to={DASHBOARD_PATHS.createTrip} leftIcon={<FiPlus />}>
-              Create a trip
-            </Button>
+            <Button to={DASHBOARD_PATHS.createTrip} leftIcon={<FiPlus />}>{t("Create a trip")}</Button>
           </>
         }
       />
@@ -134,12 +132,12 @@ export default function SavedTrips() {
       {loading ? (
         <SkeletonLoader variant="list" rows={4} />
       ) : error ? (
-        <ErrorState title="Could not load your trips" message={error.message} onRetry={reload} />
+        <ErrorState title={t("Could not load your trips")} message={error.message} onRetry={reload} />
       ) : savedTrips.length === 0 ? (
         <EmptyState
           icon={<FiBookmark />}
-          title="No saved trips"
-          message="Open a trip and choose Save trip to keep it here. Trips you have not saved are still listed on your dashboard."
+          title={t("No saved trips")}
+          message={t("Open a trip and choose Save trip to keep it here. Trips you have not saved are still listed on your dashboard.")}
           actionLabel="Create a trip"
           actionTo={DASHBOARD_PATHS.createTrip}
           secondaryLabel="Go to dashboard"
@@ -149,17 +147,17 @@ export default function SavedTrips() {
         <>
           <div className="saved-toolbar">
             <Input
-              label="Search saved trips"
+              label={t("Search saved trips")}
               name="search"
               type="search"
               leftIcon={<FiSearch size={18} />}
-              placeholder="Search by name or destination"
+              placeholder={t("Search by name or destination")}
               autoComplete="off"
               value={query}
               onChange={handleQueryChange}
             />
             <Select
-              label="Sort by"
+              label={t("Sort by")}
               name="sort"
               options={SORT_OPTIONS}
               value={sort}
@@ -174,8 +172,8 @@ export default function SavedTrips() {
           {results.length === 0 ? (
             <EmptyState
               icon={<FiSearch />}
-              title="No trips match your search"
-              message="Try a different name or destination, or clear the search."
+              title={t("No trips match your search")}
+              message={t("Try a different name or destination, or clear the search.")}
               actionLabel="Clear search"
               onAction={() => {
                 setQuery("");
@@ -196,18 +194,14 @@ export default function SavedTrips() {
                           leftIcon={<FiBookmark />}
                           onClick={() => handleUnsave(trip)}
                           aria-label={`Remove ${trip.title} from saved trips`}
-                        >
-                          Remove from saved
-                        </Button>
+                        >{t("Remove from saved")}</Button>
                         <Button
                           variant="ghost"
                           size="sm"
                           leftIcon={<FiTrash2 />}
                           onClick={() => setPendingDelete(trip)}
                           aria-label={`Delete ${trip.title}`}
-                        >
-                          Delete
-                        </Button>
+                        >{t("Delete")}</Button>
                       </div>
                     </li>
                   ))}
@@ -228,13 +222,13 @@ export default function SavedTrips() {
 
       <ConfirmDialog
         isOpen={Boolean(pendingDelete)}
-        title="Delete this trip?"
+        title={t("Delete this trip?")}
         message={
           pendingDelete
             ? `"${pendingDelete.title}" will be permanently removed from your account. This cannot be undone.`
             : ""
         }
-        confirmLabel="Delete trip"
+        confirmLabel={t("Delete trip")}
         onConfirm={handleConfirmDelete}
         onCancel={() => setPendingDelete(null)}
       />

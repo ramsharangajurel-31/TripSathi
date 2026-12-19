@@ -1,4 +1,4 @@
-import { FiActivity, FiFlag, FiGrid, FiMapPin, FiUsers } from "react-icons/fi";
+import { FiActivity, FiClock, FiCpu, FiDatabase, FiFlag, FiGrid, FiMapPin, FiUsers } from "react-icons/fi";
 
 import SidebarShell from "../common/SidebarShell";
 import { ADMIN_NAV, ADMIN_PATHS } from "../../data/adminNavigation";
@@ -9,6 +9,9 @@ const ICONS = {
   attractions: <FiFlag />,
   activities: <FiActivity />,
   users: <FiUsers />,
+  dataSources: <FiDatabase />,
+  auditLog: <FiClock />,
+  aiUsage: <FiCpu />,
 };
 
 /** Admin panel sidebar. Props come from the layout (see PanelLayout). */

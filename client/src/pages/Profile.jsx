@@ -1,6 +1,7 @@
 import PageHeader from "../components/common/PageHeader";
 import AccountSummary from "../components/dashboard/AccountSummary";
 import ChangePasswordForm from "../components/dashboard/ChangePasswordForm";
+import AccountData from "../components/dashboard/AccountData";
 import TravelPreferences from "../components/dashboard/TravelPreferences";
 import ProfileForm from "../components/dashboard/ProfileForm";
 import useAuth from "../hooks/useAuth";
@@ -31,6 +32,7 @@ export default function Profile() {
           <ProfileForm user={user} />
           <TravelPreferences />
           <ChangePasswordForm />
+          <AccountData isAdmin={user?.role === "admin"} />
         </div>
       </div>
     </>
