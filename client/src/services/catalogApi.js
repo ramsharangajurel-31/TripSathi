@@ -53,6 +53,7 @@ export function toActivity(record) {
     costPerPerson: record.costPerPerson,
     intensity: record.intensity,
     bestTime: record.bestTime,
+    localExperience: Boolean(record.localExperience),
   };
 }
 

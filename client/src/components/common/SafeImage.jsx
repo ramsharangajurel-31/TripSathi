@@ -16,8 +16,7 @@ import classNames from "../../utils/classNames";
  *  priority        true for above-the-fold images (hero): loads immediately
  *                  instead of lazily
  *  className       extra class for the wrapper
- *  imgClassName    extra class for the <img>
- *  ...rest         other <img> attributes (width, height, sizes ...)
+ *  imgClassName    extra class for the <img>* ...rest other<img> attributes (width, height, sizes ...)
  *
  * The wrapper fills its parent (width and height 100%). Give the parent a
  * size or aspect ratio, as .card__media already does.

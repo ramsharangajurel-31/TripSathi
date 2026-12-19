@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { toast } from "react-toastify";
 import { FiCalendar, FiClock, FiPlus } from "react-icons/fi";
 
 import PageHeader from "../components/common/PageHeader";
@@ -15,6 +16,7 @@ import TravelBadges from "../components/dashboard/TravelBadges";
 import NextTripCard from "../components/dashboard/NextTripCard";
 import TravelPreferences from "../components/dashboard/TravelPreferences";
 import TripListCard from "../components/dashboard/TripListCard";
+import SharedTrips from "../components/dashboard/SharedTrips";
 import RecommendedDestinations from "../components/dashboard/RecommendedDestinations";
 import useAuth from "../hooks/useAuth";
 import useDestinations from "../hooks/useDestinations";
@@ -27,6 +29,8 @@ import { getBadges } from "../utils/badges";
 import { countPlacesPlanned, getProvinceCounts, pickNextTrip } from "../utils/dashboardStats";
 import { diffInDays, todayISO } from "../utils/formatDate";
 import { getRecommendedDestinations } from "../utils/recommendations";
+import useRecommendations from "../hooks/useRecommendations";
+import { INTERESTS } from "../data/destinations";
 import { TRIP_STATUS, getTripStatus } from "../utils/tripUtils";
 import useT from "../hooks/useT";
 
@@ -92,10 +96,30 @@ export default function Dashboard() {
     [trips]
   );
 
-  const recommendations = useMemo(
-    () => getRecommendedDestinations(trips, destinations, 3, user.travelPreferences),
-    [trips, destinations, user.travelPreferences]
-  );
+  // The server ranks the places and gives the reasons. If it cannot be reached,
+  // the older rule in the browser (interests only) is used instead.
+  const suggestions = useRecommendations();
+  const recommendations = useMemo(() => {
+    if (suggestions.error || suggestions.loading) {
+      return getRecommendedDestinations(trips, destinations, 3, user.travelPreferences).map(({ destination, matchedInterests }) => ({
+        destination,
+        reasons: matchedInterests.length > 0 ? [{ type: "interest", labels: matchedInterests }] : [],
+      }));
+    }
+    const labelOf = Object.fromEntries(INTERESTS.map((interest) => [interest.id, interest.label]));
+    return suggestions.items
+      .map(({ slug, reasons }) => ({
+        destination: destinations.find((item) => item.id === slug),
+        reasons: reasons.map((reason) => ({ type: reason.type, labels: (reason.interests ?? []).map((id) => labelOf[id] || id) })),
+      }))
+      .filter((item) => item.destination)
+      .slice(0, 3);
+  }, [suggestions.error, suggestions.loading, suggestions.items, trips, destinations, user.travelPreferences]);
+
+  const hideSuggestion = async (id) => {
+    const result = await suggestions.hide(id);
+    if (!result.ok) toast.error(result.error);
+  };
 
   const provinceCounts = useMemo(() => getProvinceCounts(trips, destinations), [trips, destinations]);
   const provincesPlanned = useMemo(() => [...provinceCounts.values()].filter((count) => count > 0).length, [provinceCounts]);
@@ -169,6 +193,8 @@ export default function Dashboard() {
 
           <div className="dashboard-grid">
             <div className="dashboard-grid__main">
+              <SharedTrips />
+
               <TripListCard
                 title={t("Upcoming trips")}
                 trips={upcomingTrips}
@@ -199,7 +225,12 @@ export default function Dashboard() {
             </div>
 
             <aside className="dashboard-grid__aside" aria-label={t("Favourites and suggestions")}>
-              <RecommendedDestinations recommendations={recommendations} />
+              <RecommendedDestinations
+                recommendations={recommendations}
+                hiddenCount={suggestions.error ? 0 : suggestions.hidden.length}
+                onHide={suggestions.error ? undefined : hideSuggestion}
+                onShowAll={suggestions.error ? undefined : suggestions.showAll}
+              />
               <FavoritesPreview />
             </aside>
           </div>

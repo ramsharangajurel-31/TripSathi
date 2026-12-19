@@ -6,6 +6,7 @@ import { formatCurrency } from "../../utils/formatCurrency";
 import { diffInDays, formatDateRange, todayISO } from "../../utils/formatDate";
 import { pickNextTrip } from "../../utils/dashboardStats";
 import { getDurationDays, getHeadcount, getTripCosts, getTripDestinationNames } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 function countdownText({ state, days }, duration) {
   if (state === "ongoing") return { big: `Day ${Math.min(days, duration)}`, small: `of ${duration}, happening now` };
@@ -19,19 +20,18 @@ function countdownText({ state, days }, duration) {
  * one to leave, with a countdown. With no trip, an invitation to plan one.
  */
 export default function NextTripCard({ trips }) {
+  const { t } = useT();
   const next = pickNextTrip(trips, todayISO(), diffInDays);
 
   if (!next) {
     return (
-      <section className="next-trip next-trip--empty" aria-label="Your next trip">
+      <section className="next-trip next-trip--empty" aria-label={t("Your next trip")}>
         <div>
-          <p className="next-trip__eyebrow">Your next trip</p>
-          <h2 className="next-trip__title">Where to next?</h2>
-          <p className="next-trip__meta">Plan a trip and see its itinerary, route and cost here.</p>
+          <p className="next-trip__eyebrow">{t("Your next trip")}</p>
+          <h2 className="next-trip__title">{t("Where to next?")}</h2>
+          <p className="next-trip__meta">{t("Plan a trip and see its itinerary, route and cost here.")}</p>
         </div>
-        <Button to={DASHBOARD_PATHS.createTrip} variant="accent" size="lg" leftIcon={<FiPlus />}>
-          Plan a trip
-        </Button>
+        <Button to={DASHBOARD_PATHS.createTrip} variant="accent" size="lg" leftIcon={<FiPlus />}>{t("Plan a trip")}</Button>
       </section>
     );
   }
@@ -42,7 +42,7 @@ export default function NextTripCard({ trips }) {
   const countdown = countdownText(next, duration);
 
   return (
-    <section className="next-trip" aria-label="Your next trip">
+    <section className="next-trip" aria-label={t("Your next trip")}>
       <div className="next-trip__main">
         <p className="next-trip__eyebrow">{next.state === "ongoing" ? "Happening now" : "Your next trip"}</p>
         <h2 className="next-trip__title">{trip.title}</h2>
@@ -57,9 +57,7 @@ export default function NextTripCard({ trips }) {
             <FiUsers aria-hidden="true" /> {getHeadcount(trip)} {getHeadcount(trip) === 1 ? "traveller" : "travellers"} · estimated {formatCurrency(costs.total)}
           </li>
         </ul>
-        <Button to={tripPath(trip.id)} variant="light" rightIcon={<FiArrowRight />}>
-          Open trip
-        </Button>
+        <Button to={tripPath(trip.id)} variant="light" rightIcon={<FiArrowRight />}>{t("Open trip")}</Button>
       </div>
 
       <div className="next-trip__count" aria-label={`${countdown.big} ${countdown.small}`}>

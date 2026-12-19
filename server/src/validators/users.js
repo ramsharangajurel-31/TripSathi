@@ -49,6 +49,8 @@ export const updateProfileBody = z
     profileImage: profileImage.optional(),
     // null removes the saved preferences; an object REPLACES them.
     travelPreferences: travelPreferences.nullable().optional(),
+    // Lets the assistant use the saved preferences to tailor its answers.
+    aiPersonalization: z.boolean().optional(),
     // Only needed (and only used) when the email changes.
     currentPassword: loginPasswordField.optional(),
   })

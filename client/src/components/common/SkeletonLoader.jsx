@@ -1,4 +1,5 @@
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Placeholder shapes shown while content loads. Uses the `.skeleton` classes
@@ -139,6 +140,7 @@ export default function SkeletonLoader({
   height = 120,
   className,
 }) {
+  const { t } = useT();
   const renderOne = (key) => {
     switch (variant) {
       case "title":
@@ -183,7 +185,7 @@ export default function SkeletonLoader({
       aria-busy="true"
       aria-live="polite"
     >
-      <span className="sr-only">Loading content</span>
+      <span className="sr-only">{t("Loading content")}</span>
       {items}
     </div>
   );

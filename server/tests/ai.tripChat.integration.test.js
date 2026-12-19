@@ -116,7 +116,8 @@ describe("the trip assistant against a real database", () => {
     assert.match(modelRequests[0].messages[0].content, new RegExp(trip.title.split(" ")[0]));
     assert.ok(modelRequests[0].tools.length === 6);
 
-    const rows = await AiUsage.find({ feature: "trip-chat" }).lean();
+    // Only this call: the earlier test's refused request is recorded as an error row.
+    const rows = await AiUsage.find({ feature: "trip-chat", status: "ok" }).lean();
     assert.equal(rows.length, 1);
     assert.equal(rows[0].status, "ok");
     assert.equal(rows[0].inputTokens, 240);

@@ -10,6 +10,7 @@ import useExpenses, { EXPENSE_CATEGORIES } from "../../hooks/useExpenses";
 import classNames from "../../utils/classNames";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDate, todayISO } from "../../utils/formatDate";
+import useT from "../../hooks/useT";
 
 // A new expense starts on today's date, kept inside the trip's dates.
 const startDate = (trip) => {
@@ -27,6 +28,7 @@ const labelOf = (key) => EXPENSE_CATEGORIES.find((category) => category.key === 
  * totals are calculated by the server.
  */
 export default function SpendingTracker({ trip }) {
+  const { t } = useT();
   const { items, summary, status, error, saving, reload, add, remove } = useExpenses(trip.id);
   const base = useId();
   const [form, setForm] = useState(() => ({ date: startDate(trip), category: "food", amount: "", note: "" }));
@@ -50,20 +52,18 @@ export default function SpendingTracker({ trip }) {
   const newest = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <Card title="What I spent" headingLevel="h2" className="spending">
+    <Card title={t("What I spent")} headingLevel="h2" className="spending">
       {status === "loading" && <SkeletonLoader variant="block" height={180} />}
 
-      {status === "error" && <ErrorState title="Could not load your spending" message={error.message} onRetry={reload} />}
+      {status === "error" && <ErrorState title={t("Could not load your spending")} message={error.message} onRetry={reload} />}
 
       {status === "ready" && summary && (
         <>
-          <p className="spending__intro">
-            Write down what you really spend and see it next to the plan. The plan's figures are estimates.
-          </p>
+          <p className="spending__intro">{t("Write down what you really spend and see it next to the plan. The plan's figures are estimates.")}</p>
 
           <div className="spending__totals">
             <div>
-              <span className="spending__label">Spent so far</span>
+              <span className="spending__label">{t("Spent so far")}</span>
               <strong className="spending__value">{formatCurrency(summary.spent)}</strong>
               <span className="spending__hint">{summary.perPerson > 0 ? `${formatCurrency(summary.perPerson)} per person` : " "}</span>
             </div>
@@ -75,7 +75,7 @@ export default function SpendingTracker({ trip }) {
               <span className="spending__hint">Budget {formatCurrency(summary.budget)}</span>
             </div>
             <div>
-              <span className="spending__label">Plan's estimate</span>
+              <span className="spending__label">{t("Plan's estimate")}</span>
               <strong className="spending__value">{formatCurrency(summary.estimate)}</strong>
               <span className="spending__hint">
                 {summary.spent === 0
@@ -89,7 +89,7 @@ export default function SpendingTracker({ trip }) {
 
           <div className="meter">
             <div className="meter__header">
-              <span>Budget spent</span>
+              <span>{t("Budget spent")}</span>
               <span>
                 {percent}%{summary.isOverBudget && " (over budget)"}
               </span>
@@ -97,7 +97,7 @@ export default function SpendingTracker({ trip }) {
             <div
               className="meter__track"
               role="progressbar"
-              aria-label="Share of your budget spent"
+              aria-label={t("Share of your budget spent")}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.min(percent, 100)}
@@ -107,12 +107,12 @@ export default function SpendingTracker({ trip }) {
           </div>
 
           <table className="cost-table spending__table">
-            <caption className="sr-only">Spent and estimated, by category, in Nepali rupees</caption>
+            <caption className="sr-only">{t("Spent and estimated, by category, in Nepali rupees")}</caption>
             <thead>
               <tr>
-                <th scope="col">Category</th>
-                <th scope="col" className="spending__num">Spent</th>
-                <th scope="col" className="spending__num">Estimate</th>
+                <th scope="col">{t("Category")}</th>
+                <th scope="col" className="spending__num">{t("Spent")}</th>
+                <th scope="col" className="spending__num">{t("Estimate")}</th>
               </tr>
             </thead>
             <tbody>
@@ -128,11 +128,11 @@ export default function SpendingTracker({ trip }) {
 
           <form className="spending__form no-print" onSubmit={handleAdd} noValidate>
             <div>
-              <label htmlFor={`${base}-date`}>Date</label>
+              <label htmlFor={`${base}-date`}>{t("Date")}</label>
               <input id={`${base}-date`} className="form-control" type="date" name="date" value={form.date} onChange={change} required />
             </div>
             <div>
-              <label htmlFor={`${base}-category`}>Category</label>
+              <label htmlFor={`${base}-category`}>{t("Category")}</label>
               <select id={`${base}-category`} className="form-control" name="category" value={form.category} onChange={change}>
                 {EXPENSE_CATEGORIES.map((category) => (
                   <option key={category.key} value={category.key}>
@@ -153,22 +153,20 @@ export default function SpendingTracker({ trip }) {
                 name="amount"
                 value={form.amount}
                 onChange={change}
-                placeholder="e.g. 450"
+                placeholder={t("e.g. 450")}
               />
             </div>
             <div className="spending__note">
               <label htmlFor={`${base}-note`}>Note (optional)</label>
-              <input id={`${base}-note`} className="form-control" type="text" name="note" maxLength={80} value={form.note} onChange={change} placeholder="Lunch, taxi, souvenir…" />
+              <input id={`${base}-note`} className="form-control" type="text" name="note" maxLength={80} value={form.note} onChange={change} placeholder={t("Lunch, taxi, souvenir…")} />
             </div>
-            <Button type="submit" leftIcon={<FiPlus />} disabled={!form.amount}>
-              Add
-            </Button>
+            <Button type="submit" leftIcon={<FiPlus />} disabled={!form.amount}>{t("Add")}</Button>
           </form>
 
-          {saving && <p className="spending__hint" aria-live="polite">Saving…</p>}
+          {saving && <p className="spending__hint" aria-live="polite">{t("Saving…")}</p>}
 
           {newest.length === 0 ? (
-            <p className="spending__empty">Nothing recorded yet.</p>
+            <p className="spending__empty">{t("Nothing recorded yet.")}</p>
           ) : (
             <ul className="spending__list">
               {newest.map((entry) => (

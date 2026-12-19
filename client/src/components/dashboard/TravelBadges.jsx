@@ -2,6 +2,7 @@ import { FiAward, FiCompass, FiFlag, FiHeart, FiMap, FiMapPin, FiNavigation, FiS
 
 import Card from "../ui/Card";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const ICONS = {
   "first-trip": FiNavigation,
@@ -15,10 +16,11 @@ const ICONS = {
 
 /** The travel badges: earned ones are coloured, the rest say how to earn them. */
 export default function TravelBadges({ badges }) {
+  const { t } = useT();
   const earned = badges.filter((badge) => badge.earned).length;
 
   return (
-    <Card title="Travel badges" headingLevel="h2" actions={<span className="badges__count">{earned} of {badges.length}</span>}>
+    <Card title={t("Travel badges")} headingLevel="h2" actions={<span className="badges__count">{earned} of {badges.length}</span>}>
       <ul className="badges">
         {badges.map((badge) => {
           const Icon = ICONS[badge.id] || FiAward;
@@ -28,9 +30,9 @@ export default function TravelBadges({ badges }) {
                 <Icon size={20} />
               </span>
               <span className="badge-tile__text">
-                <strong>{badge.title}</strong>
+                <strong>{t(badge.title)}</strong>
                 <span>
-                  {badge.earned ? "Earned" : `${badge.hint} (${badge.have}/${badge.goal})`}
+                  {badge.earned ? "Earned" : `${t(badge.hint)} (${badge.have}/${badge.goal})`}
                 </span>
               </span>
             </li>

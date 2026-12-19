@@ -4,12 +4,14 @@ import Modal from "../common/Modal";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import { DAY_NOTE_MAX } from "../../utils/tripValidation";
+import useT from "../../hooks/useT";
 
 /**
  * Small dialog to write or clear the note of one day.
  * Props: day, onSave(note), onClose()
  */
 export default function DayNoteModal({ day, onSave, onClose }) {
+  const { t } = useT();
   const [note, setNote] = useState(day.notes || "");
   const [error, setError] = useState("");
 
@@ -31,12 +33,8 @@ export default function DayNoteModal({ day, onSave, onClose }) {
       closeOnOverlayClick={false}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" form="day-note-form">
-            Save note
-          </Button>
+          <Button variant="ghost" onClick={onClose}>{t("Cancel")}</Button>
+          <Button type="submit" form="day-note-form">{t("Save note")}</Button>
         </>
       }
     >
@@ -44,7 +42,7 @@ export default function DayNoteModal({ day, onSave, onClose }) {
         <Input
           as="textarea"
           rows={4}
-          label="Note"
+          label={t("Note")}
           name="note"
           maxLength={DAY_NOTE_MAX}
           value={note}

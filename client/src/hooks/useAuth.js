@@ -18,6 +18,7 @@ export const AuthContext = createContext(null);
  *  logout()
  *  updateProfile({ fullName, email, phone, location }) -> Promise<{ ok, error?, user? }>
  *  savePreferences({ interests, budgetCategory, pace } | null) -> Promise<{ ok, error?, user? }>
+ *  saveAssistantSetting(enabled) -> Promise<{ ok, error?, user? }>  lets the assistant use the saved preferences
  *  changePassword(currentPassword, newPassword)        -> Promise<{ ok, error? }>
  *
  * The actions are async on purpose: when the backend exists they become

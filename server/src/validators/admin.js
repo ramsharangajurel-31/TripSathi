@@ -126,6 +126,7 @@ const activityShape = {
   bestTime: z.enum(TIME_SLOTS).optional(),
   seasonalAvailability: z.array(z.number().int().min(1).max(12)).max(12).optional(),
   restrictions: z.array(required(200)).max(10).optional(),
+  localExperience: z.boolean().optional(),
   status: z.enum(RECORD_STATUSES).optional(),
   ...dataQuality,
 };

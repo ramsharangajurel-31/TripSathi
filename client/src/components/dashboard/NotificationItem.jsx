@@ -15,14 +15,11 @@ import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
 import { NOTIFICATION_TYPES } from "../../data/notifications";
 import { formatRelativeTime } from "../../utils/formatDate";
+import useT from "../../hooks/useT";
 
 // NOTIFICATION_TYPES refers to icons by key.
 const ICONS = {
-  trip: <FiMap />,
-  budget: <FiAlertTriangle />,
-  reminder: <FiClock />,
-  tip: <FiZap />,
-  system: <FiBell />,
+  trip: <FiMap />, budget:<FiAlertTriangle />, reminder:<FiClock />, tip:<FiZap />, system:<FiBell />,
 };
 
 /**
@@ -38,6 +35,7 @@ const ICONS = {
  *  onDelete       function(notification), the page asks for confirmation
  */
 export default function NotificationItem({ notification, onMarkRead, onDelete }) {
+  const { t } = useT();
   const { id, type, title, message, link, createdAt, read } = notification;
   const typeInfo = NOTIFICATION_TYPES[type] || NOTIFICATION_TYPES.system;
 
@@ -51,7 +49,7 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
         <div className="notification__title-line">
           {!read && <span className="notification__dot" aria-hidden="true" />}
           <h3 className="notification__title">
-            {!read && <span className="sr-only">Unread: </span>}
+            {!read && <span className="sr-only">{t("Unread:")}</span>}
             {title}
           </h3>
         </div>
@@ -59,7 +57,7 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
         <p className="notification__message">{message}</p>
 
         <div className="notification__meta">
-          <Badge variant={typeInfo.variant}>{typeInfo.label}</Badge>
+          <Badge variant={typeInfo.variant}>{t(typeInfo.label)}</Badge>
           <time dateTime={createdAt}>{formatRelativeTime(createdAt)}</time>
         </div>
       </div>
@@ -72,9 +70,7 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
             size="sm"
             rightIcon={<FiArrowRight />}
             onClick={() => !read && onMarkRead(id)}
-          >
-            View
-          </Button>
+          >{t("View")}</Button>
         )}
 
         {!read && (
@@ -83,9 +79,7 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
             size="sm"
             leftIcon={<FiCheck />}
             onClick={() => onMarkRead(id)}
-          >
-            Mark as read
-          </Button>
+          >{t("Mark as read")}</Button>
         )}
 
         <Button

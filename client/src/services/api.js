@@ -1,3 +1,4 @@
+import { getLang } from "../i18n/lang";
 import axios from "axios";
 
 // ==========================================================================
@@ -20,6 +21,12 @@ const api = axios.create({
   withCredentials: true,
   timeout: 20000,
   headers: { Accept: "application/json" },
+});
+
+// Tells the server which language the website is in, so it can answer known messages in Nepali.
+api.interceptors.request.use((config) => {
+  if (getLang() === "ne") config.headers["Accept-Language"] = "ne";
+  return config;
 });
 
 // Auth calls never trigger a refresh: a 401 there is a real answer

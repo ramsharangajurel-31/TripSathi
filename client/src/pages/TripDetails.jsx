@@ -29,6 +29,9 @@ import ExportItinerary, { PrintHeader } from "../components/trip/ExportItinerary
 import RouteMap from "../components/trip/RouteMap";
 import SpendingTracker from "../components/trip/SpendingTracker";
 import ShareTrip from "../components/trip/ShareTrip";
+import SustainabilityPanel from "../components/trip/SustainabilityPanel";
+import TripComments from "../components/trip/TripComments";
+import TripPeople from "../components/trip/TripPeople";
 import TripChecklist from "../components/trip/TripChecklist";
 import TripReadiness from "../components/trip/TripReadiness";
 import TripSectionNav from "../components/trip/TripSectionNav";
@@ -152,6 +155,12 @@ function TripDetailsView({ tripId }) {
     }
   };
 
+  // The owner can do everything. An editor can change the plan, notes, checklist and spending;
+  // a viewer can only look. The server checks every one of these again.
+  const role = trip.role || "owner";
+  const isOwner = role === "owner";
+  const canEdit = role !== "viewer";
+
   const notes = trip.generationNotes || [];
   const hasPersonalText = Boolean(trip.description?.trim() || trip.notes?.trim());
 
@@ -160,45 +169,57 @@ function TripDetailsView({ tripId }) {
       <PageHeader
         className="no-print"
         title={trip.title}
-        subtitle={t("Your day-by-day plan with estimated costs.")}
+        subtitle={isOwner ? t("Your day-by-day plan with estimated costs.") : t("A day-by-day plan shared with you, with estimated costs.")}
         breadcrumbs={[
           { label: "Dashboard", to: DASHBOARD_PATHS.home },
           { label: trip.title },
         ]}
         actions={
           <>
-            <Button
-              variant="secondary"
-              leftIcon={<FiSliders />}
-              onClick={() => setDetailsOpen(true)}
-            >{t("Edit details")}</Button>
-            <Button
-              variant={editing ? "accent" : "secondary"}
-              leftIcon={editing ? <FiCheck /> : <FiEdit2 />}
-              onClick={() => setEditing((previous) => !previous)}
-              aria-pressed={editing}
-            >
-              {editing ? "Done editing" : "Edit itinerary"}
-            </Button>
-            <Button
-              to={`${DASHBOARD_PATHS.compare}?a=${trip.id}`}
-              variant="secondary"
-              leftIcon={<FiColumns />}
-            >{t("Compare")}</Button>
-            <Button variant="secondary" leftIcon={<FiCopy />} onClick={() => setAgainOpen(true)}>{t("Plan again")}</Button>
+            {canEdit && (
+              <>
+                <Button
+                  variant="secondary"
+                  leftIcon={<FiSliders />}
+                  onClick={() => setDetailsOpen(true)}
+                >{t("Edit details")}</Button>
+                <Button
+                  variant={editing ? "accent" : "secondary"}
+                  leftIcon={editing ? <FiCheck /> : <FiEdit2 />}
+                  onClick={() => setEditing((previous) => !previous)}
+                  aria-pressed={editing}
+                >
+                  {editing ? "Done editing" : "Edit itinerary"}
+                </Button>
+              </>
+            )}
+            {isOwner && (
+              <>
+                <Button
+                  to={`${DASHBOARD_PATHS.compare}?a=${trip.id}`}
+                  variant="secondary"
+                  leftIcon={<FiColumns />}
+                >{t("Compare")}</Button>
+                <Button variant="secondary" leftIcon={<FiCopy />} onClick={() => setAgainOpen(true)}>{t("Plan again")}</Button>
+              </>
+            )}
             <ExportItinerary trip={trip} />
-            <Button
-              variant={trip.saved ? "secondary" : "primary"}
-              leftIcon={<FiBookmark />}
-              onClick={handleToggleSaved}
-            >
-              {trip.saved ? "Remove from saved" : "Save trip"}
-            </Button>
-            <Button
-              variant="outline-danger"
-              leftIcon={<FiTrash2 />}
-              onClick={() => setConfirmOpen(true)}
-            >{t("Delete")}</Button>
+            {isOwner && (
+              <>
+                <Button
+                  variant={trip.saved ? "secondary" : "primary"}
+                  leftIcon={<FiBookmark />}
+                  onClick={handleToggleSaved}
+                >
+                  {trip.saved ? "Remove from saved" : "Save trip"}
+                </Button>
+                <Button
+                  variant="outline-danger"
+                  leftIcon={<FiTrash2 />}
+                  onClick={() => setConfirmOpen(true)}
+                >{t("Delete")}</Button>
+              </>
+            )}
           </>
         }
       />
@@ -210,7 +231,14 @@ function TripDetailsView({ tripId }) {
 
         <TripSummary trip={trip} />
 
-        <TripSectionNav />
+        <TripSectionNav isOwner={isOwner} />
+
+        {!isOwner && (
+          <div className="alert alert--info no-print" role="note">
+            <FiInfo className="alert__icon" size={18} aria-hidden="true" />
+            <p>{canEdit ? t("This trip belongs to someone else. You can change the days, notes, checklist and spending.") : t("You can view this trip but not change it.")}</p>
+          </div>
+        )}
 
         {notes.length > 0 && (
           <div className="alert alert--info" role="note">
@@ -238,7 +266,7 @@ function TripDetailsView({ tripId }) {
         </div>
 
         <div id="trip-itinerary" className="results__section">
-          <EditableItinerary trip={trip} editing={editing} onChange={handleItineraryChange} />
+          <EditableItinerary trip={trip} editing={editing && canEdit} onChange={handleItineraryChange} />
         </div>
 
         <div id="trip-map" className="results__section">
@@ -246,51 +274,75 @@ function TripDetailsView({ tripId }) {
         </div>
 
         <div id="trip-weather" className="results__section results__section--stack">
-          <WeatherCheck trip={trip} onApplied={reload} />
+          {isOwner && <WeatherCheck trip={trip} onApplied={reload} />}
 
           <WeatherSection trip={trip} />
         </div>
 
         <div id="trip-readiness" className="no-print results__section">
-          <TripReadiness trip={trip} />
+          <fieldset className="view-only" disabled={!canEdit}>
+            <TripReadiness trip={trip} />
+          </fieldset>
         </div>
 
         <div id="trip-packing" className="results__section">
-          <TripChecklist trip={trip} />
+          <fieldset className="view-only" disabled={!canEdit}>
+            <TripChecklist trip={trip} />
+          </fieldset>
         </div>
 
         <div id="trip-spending" className="no-print results__section">
-          <SpendingTracker trip={trip} />
+          <fieldset className="view-only" disabled={!canEdit}>
+            <SpendingTracker trip={trip} />
+          </fieldset>
         </div>
 
-        <div id="trip-share" className="no-print results__section">
-          <ShareTrip trip={trip} />
+        <div id="trip-eco" className="no-print results__section">
+          <SustainabilityPanel trip={trip} />
         </div>
 
-        <div id="trip-improve" className="no-print results__section">
-          <BudgetOptimizer trip={trip} />
+        {isOwner && (
+          <div id="trip-share" className="no-print results__section">
+            <ShareTrip trip={trip} />
+          </div>
+        )}
+
+        <div id="trip-people" className="no-print results__section">
+          <TripPeople trip={trip} role={role} />
         </div>
 
-        <div className="no-print">
-          <AlternativeSuggestions trip={trip} />
+        <div id="trip-comments" className="no-print results__section">
+          <TripComments trip={trip} />
         </div>
 
-        <div id="trip-what-if" className="no-print results__section">
-          {/* The key changes with every edit, so the simulator never works from outdated figures. */}
-          <WhatIfSimulator key={trip.version} trip={trip} />
-        </div>
+        {isOwner && (
+          <>
+            <div id="trip-improve" className="no-print results__section">
+              <BudgetOptimizer trip={trip} />
+            </div>
 
-        <div className="no-print">
-          <BudgetSensitivity trip={trip} />
-        </div>
+            <div className="no-print">
+              <AlternativeSuggestions trip={trip} />
+            </div>
 
-        <div className="no-print">
-          <ScenarioBoard key={trip.version} trip={trip} />
-        </div>
+            <div id="trip-what-if" className="no-print results__section">
+              {/* The key changes with every edit, so the simulator never works from outdated figures. */}
+              <WhatIfSimulator key={trip.version} trip={trip} />
+            </div>
 
-        <div id="trip-history" className="no-print results__section">
-          <VersionHistory trip={trip} onRestored={reload} />
-        </div>
+            <div className="no-print">
+              <BudgetSensitivity trip={trip} />
+            </div>
+
+            <div className="no-print">
+              <ScenarioBoard key={trip.version} trip={trip} />
+            </div>
+
+            <div id="trip-history" className="no-print results__section">
+              <VersionHistory trip={trip} onRestored={reload} />
+            </div>
+          </>
+        )}
 
         {hasPersonalText && (
           <Card title={t("Your notes")} headingLevel="h2">

@@ -12,6 +12,7 @@ import Badge from "../components/ui/Badge";
 import FavoriteButton from "../components/common/FavoriteButton";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
+import LocalExperiences from "../components/explore/LocalExperiences";
 import { BUDGET_TIERS, INTERESTS, getDailyCost } from "../data/destinations";
 import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
@@ -21,6 +22,7 @@ import {
   fetchNearbyDestinations,
 } from "../services/catalogApi";
 import { formatCurrency } from "../utils/formatCurrency";
+import useT from "../hooks/useT";
 
 // The map library is large: it loads only when a destination page needs it.
 const PlaceMap = lazy(() => import("../components/explore/PlaceMap"));
@@ -45,12 +47,13 @@ function Fact({ icon, label, children }) {
 }
 
 function Attractions({ slug }) {
+  const { t } = useT();
   const { data, error, reload } = useServerQuery(`attractions-${slug}`, (signal) => fetchAttractionsOf(slug, signal));
 
-  if (error) return <ErrorState title="Could not load attractions" message={error.message} onRetry={reload} />;
+  if (error) return <ErrorState title={t("Could not load attractions")} message={error.message} onRetry={reload} />;
   if (!data) return <SkeletonLoader variant="list" count={3} />;
   if (data.length === 0) {
-    return <p className="detail-muted">No attractions have been added for this place yet.</p>;
+    return <p className="detail-muted">{t("No attractions have been added for this place yet.")}</p>;
   }
 
   return (
@@ -67,12 +70,13 @@ function Attractions({ slug }) {
           </li>
         ))}
       </ul>
-      <p className="estimate-note">Entry fees are left unknown until they are checked. Ask locally before you go.</p>
+      <p className="estimate-note">{t("Entry fees are left unknown until they are checked. Ask locally before you go.")}</p>
     </>
   );
 }
 
 function MapAndNearby({ destination }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const nearby = useServerQuery(`nearby-${destination.id}`, (signal) =>
     fetchNearbyDestinations(destination.id, { limit: 6, maxKm: 150 }, signal)
@@ -83,12 +87,10 @@ function MapAndNearby({ destination }) {
   return (
     <>
       <section className="detail-section" aria-labelledby="map-heading">
-        <h2 id="map-heading" className="detail-section__title">
-          On the map
-        </h2>
+        <h2 id="map-heading" className="detail-section__title">{t("On the map")}</h2>
 
         {center ? (
-          <Suspense fallback={<div className="trip-map trip-map--place trip-map--loading" role="status">Loading map...</div>}>
+          <Suspense fallback={<div className="trip-map trip-map--place trip-map--loading" role="status">{t("Loading map...")}</div>}>
             <PlaceMap
               center={center}
               others={nearby.data ?? []}
@@ -96,15 +98,13 @@ function MapAndNearby({ destination }) {
             />
           </Suspense>
         ) : (
-          <p className="detail-muted">The location of this place has not been added yet.</p>
+          <p className="detail-muted">{t("The location of this place has not been added yet.")}</p>
         )}
       </section>
 
       {nearby.data && nearby.data.length > 0 && (
         <section className="detail-section" aria-labelledby="nearby-heading">
-          <h2 id="nearby-heading" className="detail-section__title">
-            Nearby destinations
-          </h2>
+          <h2 id="nearby-heading" className="detail-section__title">{t("Nearby destinations")}</h2>
           <ul className="nearby-list">
             {nearby.data.map((place) => (
               <li key={place.slug}>
@@ -126,6 +126,7 @@ function MapAndNearby({ destination }) {
 
 /** One destination: facts, estimated costs, attractions, map and nearby places. */
 export default function DestinationDetails() {
+  const { t } = useT();
   const { slug } = useParams();
   const { data: destination, error, reload } = useServerQuery(`destination-${slug}`, (signal) =>
     fetchDestinationDetails(slug, signal)
@@ -162,8 +163,8 @@ export default function DestinationDetails() {
       <section className="section">
         <div className="container">
           <EmptyState
-            title="Destination not found"
-            message="It may have been renamed or hidden."
+            title={t("Destination not found")}
+            message={t("It may have been renamed or hidden.")}
             actionLabel="Explore destinations"
             actionTo="/destinations"
           />
@@ -176,7 +177,7 @@ export default function DestinationDetails() {
     return (
       <section className="section">
         <div className="container">
-          <ErrorState title="Could not load this destination" message={error.message} onRetry={reload} />
+          <ErrorState title={t("Could not load this destination")} message={error.message} onRetry={reload} />
         </div>
       </section>
     );
@@ -207,8 +208,7 @@ export default function DestinationDetails() {
 
         <div className="container detail-hero__inner">
           <Link to="/destinations" className="detail-hero__back">
-            <FiArrowLeft aria-hidden="true" /> All destinations
-          </Link>
+            <FiArrowLeft aria-hidden="true" />{t("All destinations")}</Link>
 
           <div className="detail-hero__badges">
             {destination.category && <Badge variant="primary">{destination.category}</Badge>}
@@ -222,9 +222,7 @@ export default function DestinationDetails() {
           <p className="detail-hero__tagline">{destination.tagline}</p>
 
           <div className="detail-hero__actions">
-            <Button to={`/plan?destination=${destination.id}`} variant="accent" size="lg">
-              Plan a trip here
-            </Button>
+            <Button to={`/plan?destination=${destination.id}`} variant="accent" size="lg">{t("Plan a trip here")}</Button>
             <FavoriteButton slug={destination.id} name={destination.name} className="favorite-btn--inline" />
             <WeatherNow destinationId={destination.id} className="detail-hero__weather" />
           </div>
@@ -239,7 +237,7 @@ export default function DestinationDetails() {
             </h2>
             <p className="detail-about">{destination.description}</p>
 
-            <ul className="detail-tags" aria-label="Good for">
+            <ul className="detail-tags" aria-label={t("Good for")}>
               {destination.interests.map((id) => (
                 <li key={id}>
                   <Badge variant="neutral">{INTEREST_LABELS[id] || id}</Badge>
@@ -248,16 +246,16 @@ export default function DestinationDetails() {
             </ul>
 
             <dl className="detail-facts">
-              <Fact icon={<FiCalendar />} label="Best season">
+              <Fact icon={<FiCalendar />} label={t("Best season")}>
                 {destination.bestSeason}
               </Fact>
-              <Fact icon={<FiClock />} label="Suggested stay">
+              <Fact icon={<FiClock />} label={t("Suggested stay")}>
                 {destination.recommendedDays} {destination.recommendedDays === 1 ? "day" : "days"}
               </Fact>
-              <Fact icon={<FiTrendingUp />} label="Altitude">
+              <Fact icon={<FiTrendingUp />} label={t("Altitude")}>
                 About {destination.altitudeM.toLocaleString("en")} m
               </Fact>
-              <Fact icon={<FiNavigation />} label="Getting there">
+              <Fact icon={<FiNavigation />} label={t("Getting there")}>
                 {isKathmandu
                   ? "You start here when you come from Kathmandu."
                   : `About ${access.distanceKm} km from Kathmandu, about ${access.hours} h. ${access.mode}.`}
@@ -266,17 +264,17 @@ export default function DestinationDetails() {
           </section>
 
           <section className="detail-section" aria-labelledby="attractions-heading">
-            <h2 id="attractions-heading" className="detail-section__title">
-              Things to see
-            </h2>
+            <h2 id="attractions-heading" className="detail-section__title">{t("Things to see")}</h2>
             <Attractions slug={destination.id} />
           </section>
+
+          <LocalExperiences slug={destination.id} />
 
           <MapAndNearby destination={destination} />
         </div>
 
-        <aside className="detail-side" aria-label="Costs and sources">
-          <Card title="Estimated daily cost" headingLevel="h2" actions={<Badge variant="warning">Estimate</Badge>}>
+        <aside className="detail-side" aria-label={t("Costs and sources")}>
+          <Card title={t("Estimated daily cost")} headingLevel="h2" actions={<Badge variant="warning">{t("Estimate")}</Badge>}>
             <ul className="detail-costs">
               {BUDGET_TIERS.map((tier) => (
                 <li key={tier}>
@@ -285,15 +283,11 @@ export default function DestinationDetails() {
                 </li>
               ))}
             </ul>
-            <p className="detail-muted">
-              Per person per day: stay, food and local transport together. Sample estimates, not quotes.
-            </p>
-            <Button to={`/plan?destination=${destination.id}`} block>
-              Plan a trip here
-            </Button>
+            <p className="detail-muted">{t("Per person per day: stay, food and local transport together. Sample estimates, not quotes.")}</p>
+            <Button to={`/plan?destination=${destination.id}`} block>{t("Plan a trip here")}</Button>
           </Card>
 
-          <Card title="About this information" headingLevel="h2">
+          <Card title={t("About this information")} headingLevel="h2">
             <p className="detail-muted">
               {destination.verificationStatus === "verified"
                 ? "These details were checked against a source."

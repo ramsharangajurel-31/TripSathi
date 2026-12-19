@@ -14,10 +14,12 @@ import useTrips from "../hooks/useTrips";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
 import { compareRequest } from "../services/planningApi";
 import { formatDateRange } from "../utils/formatDate";
+import useT from "../hooks/useT";
 
 // The server compares the two trips. The versions are part of the key, so
 // editing a trip makes the comparison fresh again.
 function ComparePair({ tripA, tripB }) {
+  const { t } = useT();
   const { data, error, reload } = useServerQuery(
     `${tripA.id}:${tripA.version}|${tripB.id}:${tripB.version}`,
     (signal) => compareRequest(tripA.id, tripB.id, signal)
@@ -26,7 +28,7 @@ function ComparePair({ tripA, tripB }) {
   if (!data && error) {
     return (
       <ErrorState
-        title="Could not compare these trips"
+        title={t("Could not compare these trips")}
         message={error.message}
         onRetry={reload}
       />
@@ -47,15 +49,16 @@ function ComparePair({ tripA, tripB }) {
  * the page broken.
  */
 export default function CompareTrips() {
-  usePageTitle("Compare trips");
+  const { t } = useT();
+  usePageTitle(t("Compare trips"));
 
   const { trips, loading, error, reload } = useTrips();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const header = (
     <PageHeader
-      title="Compare trips"
-      subtitle="Put two itineraries side by side to compare cost, length and pace."
+      title={t("Compare trips")}
+      subtitle={t("Put two itineraries side by side to compare cost, length and pace.")}
       breadcrumbs={[
         { label: "Dashboard", to: DASHBOARD_PATHS.home },
         { label: "Compare trips" },
@@ -76,7 +79,7 @@ export default function CompareTrips() {
     return (
       <>
         {header}
-        <ErrorState title="Could not load your trips" message={error.message} onRetry={reload} />
+        <ErrorState title={t("Could not load your trips")} message={error.message} onRetry={reload} />
       </>
     );
   }
@@ -87,7 +90,7 @@ export default function CompareTrips() {
         {header}
         <EmptyState
           icon={<FiColumns />}
-          title="You need two trips to compare"
+          title={t("You need two trips to compare")}
           message={
             trips.length === 0
               ? "Create at least two itineraries and they can be compared here."
@@ -134,7 +137,7 @@ export default function CompareTrips() {
 
       <div className="compare-toolbar no-print">
         <Select
-          label="First trip"
+          label={t("First trip")}
           name="compareA"
           options={options}
           value={tripA.id}
@@ -144,12 +147,12 @@ export default function CompareTrips() {
           variant="secondary"
           iconOnly
           onClick={() => apply(tripB.id, tripA.id)}
-          aria-label="Swap the two trips"
+          aria-label={t("Swap the two trips")}
         >
           <FiRepeat aria-hidden="true" />
         </Button>
         <Select
-          label="Second trip"
+          label={t("Second trip")}
           name="compareB"
           options={options}
           value={tripB.id}
@@ -157,9 +160,7 @@ export default function CompareTrips() {
         />
       </div>
 
-      <p className="wizard__note" style={{ marginTop: 0, marginBottom: "1.5rem" }}>
-        Choosing the trip shown on the other side swaps the two.
-      </p>
+      <p className="wizard__note" style={{ marginTop: 0, marginBottom: "1.5rem" }}>{t("Choosing the trip shown on the other side swaps the two.")}</p>
 
       <ComparePair key={`${tripA.id}-${tripB.id}`} tripA={tripA} tripB={tripB} />
     </>

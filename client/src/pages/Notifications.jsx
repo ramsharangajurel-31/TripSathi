@@ -14,6 +14,7 @@ import useNotifications from "../hooks/useNotifications";
 import usePageTitle from "../hooks/usePageTitle";
 import classNames from "../utils/classNames";
 import { DASHBOARD_PATHS } from "../data/dashboardData";
+import useT from "../hooks/useT";
 
 /**
  * Notifications page: filter (All / Unread), mark as read, mark all as read
@@ -21,7 +22,8 @@ import { DASHBOARD_PATHS } from "../data/dashboardData";
  * (the server).
  */
 export default function Notifications() {
-  usePageTitle("Notifications");
+  const { t } = useT();
+  usePageTitle(t("Notifications"));
 
   const {
     notifications,
@@ -57,7 +59,7 @@ export default function Notifications() {
 
   const handleMarkAll = async () => {
     const result = await markAllAsRead();
-    if (result.ok) toast.success("All notifications marked as read.");
+    if (result.ok) toast.success(t("All notifications marked as read."));
     else toast.error(result.error);
   };
 
@@ -67,7 +69,7 @@ export default function Notifications() {
     setPendingDelete(null);
 
     const result = await deleteNotification(target.id);
-    if (result.ok) toast.info("Notification deleted.");
+    if (result.ok) toast.info(t("Notification deleted."));
     else toast.error(result.error);
   };
 
@@ -78,7 +80,7 @@ export default function Notifications() {
   return (
     <>
       <PageHeader
-        title="Notifications"
+        title={t("Notifications")}
         subtitle={
           unreadCount > 0
             ? `You have ${unreadCount} unread ${
@@ -97,9 +99,7 @@ export default function Notifications() {
               leftIcon={<FiCheckCircle />}
               onClick={handleMarkAll}
               disabled={unreadCount === 0}
-            >
-              Mark all as read
-            </Button>
+            >{t("Mark all as read")}</Button>
           )
         }
       />
@@ -108,21 +108,21 @@ export default function Notifications() {
         <SkeletonLoader variant="list" rows={4} />
       ) : showError ? (
         <ErrorState
-          title="Could not load your notifications"
+          title={t("Could not load your notifications")}
           message={error.message}
           onRetry={reload}
         />
       ) : notifications.length === 0 ? (
         <EmptyState
           icon={<FiBell />}
-          title="No notifications"
-          message="Updates about your trips, budgets and tips will appear here."
+          title={t("No notifications")}
+          message={t("Updates about your trips, budgets and tips will appear here.")}
           actionLabel="Create a trip"
           actionTo={DASHBOARD_PATHS.createTrip}
         />
       ) : (
         <>
-          <div className="filter-tabs" role="group" aria-label="Filter notifications">
+          <div className="filter-tabs" role="group" aria-label={t("Filter notifications")}>
             {filters.map((item) => (
               <button
                 key={item.id}
@@ -131,7 +131,7 @@ export default function Notifications() {
                 aria-pressed={filter === item.id}
                 onClick={() => setFilter(item.id)}
               >
-                {item.label}
+                {t(item.label)}
                 <span className="filter-tab__count">{item.count}</span>
               </button>
             ))}
@@ -145,8 +145,8 @@ export default function Notifications() {
           {visible.length === 0 ? (
             <EmptyState
               icon={<FiCheckCircle />}
-              title="No unread notifications"
-              message="You have read everything. Nice work."
+              title={t("No unread notifications")}
+              message={t("You have read everything. Nice work.")}
               actionLabel="Show all notifications"
               onAction={() => setFilter("all")}
             />
@@ -170,9 +170,9 @@ export default function Notifications() {
 
       <ConfirmDialog
         isOpen={Boolean(pendingDelete)}
-        title="Delete this notification?"
-        message="It will be removed from your list. This cannot be undone."
-        confirmLabel="Delete"
+        title={t("Delete this notification?")}
+        message={t("It will be removed from your list. This cannot be undone.")}
+        confirmLabel={t("Delete")}
         onConfirm={handleConfirmDelete}
         onCancel={() => setPendingDelete(null)}
       />

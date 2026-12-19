@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { Attraction, Destination, Trip, TripVersion } from "../models/index.js";
+import { Attraction, Destination, Trip, TripVersion, User } from "../models/index.js";
 import { HttpError, badRequest, conflict, notFound } from "../utils/httpError.js";
 import { logger } from "../utils/logger.js";
 import { getPaging, paginationMeta } from "../utils/pagination.js";
@@ -24,7 +24,7 @@ import { findSharedTripPlain } from "./share.service.js";
 import { planToTripData } from "./tripMapper.js";
 import { COST_SORTS, TRIP_SORTS, buildTripFilter } from "./tripQuery.js";
 import { serializeTripSummary } from "./tripSerializer.js";
-import { MAX_VERSIONS, deleteOwnedTrip, findOwnedTrip, recordVersion } from "./tripStore.service.js";
+import { MAX_VERSIONS, deleteOwnedTrip, findOwnedTrip, findTripFor, recordVersion } from "./tripStore.service.js";
 
 export const MAX_TRIPS_PER_USER = 200;
 
@@ -49,9 +49,9 @@ function planningFailure(error) {
 
 // The version history is secondary: if writing a snapshot fails, the change
 // the user asked for still stands, and the failure is logged, never hidden.
-async function recordVersionSafely(trip, reason) {
+async function recordVersionSafely(trip, reason, editedBy) {
   try {
-    await recordVersion(trip, reason);
+    await recordVersion(trip, reason, editedBy);
   } catch (error) {
     logger.error({ err: error, tripId: String(trip._id), reason }, "Could not record a trip version");
   }
@@ -97,17 +97,17 @@ async function commitChange(userId, trip, baseVersion, { set, unset = [] }, reas
   const update = { $set: fields };
   if (unset.length > 0) update.$unset = Object.fromEntries(unset.map((path) => [path, ""]));
 
-  const result = await Trip.updateOne({ _id: trip._id, user: userId, version: baseVersion }, update);
+  const result = await Trip.updateOne({ _id: trip._id, user: trip.user, version: baseVersion }, update);
 
   if (result.matchedCount === 0) {
     // Somebody else got there first (or the trip was deleted meanwhile).
-    const current = await Trip.findOne({ _id: trip._id, user: userId }).select("version").lean();
+    const current = await Trip.findOne({ _id: trip._id, user: trip.user }).select("version").lean();
     if (!current) throw notFound("Trip not found.", "TRIP_NOT_FOUND");
     throw versionConflict(current.version);
   }
 
-  await recordVersionSafely(trip, reason);
-  await notifyBudgetStatus(userId, trip);
+  await recordVersionSafely(trip, reason, userId);
+  await notifyBudgetStatus(trip.user, trip);
   return trip;
 }
 
@@ -223,7 +223,7 @@ export async function listTrips(userId, query, today = todayISO()) {
   return { items: trips.map((trip) => serializeTripSummary(trip, today)), meta: paginationMeta(page, limit, total) };
 }
 
-export const getTrip = (userId, tripId) => findOwnedTrip(userId, tripId);
+export const getTrip = (userId, tripId) => findTripFor(userId, tripId, "view");
 
 // ---------- Edit ----------
 
@@ -234,7 +234,7 @@ export const getTrip = (userId, tripId) => findOwnedTrip(userId, tripId);
 export async function updateTrip(userId, tripId, input) {
   const { baseVersion, ...edit } = input;
 
-  const trip = await findOwnedTrip(userId, tripId);
+  const trip = await findTripFor(userId, tripId, "edit");
   if (trip.version !== baseVersion) throw versionConflict(trip.version);
 
   const before = pickEditable(trip.toObject());
@@ -511,9 +511,13 @@ export async function compareOwnedTrips(userId, idA, idB, request = {}) {
 
 // ---------- Versions ----------
 
-const versionSummary = (doc, currentVersion) => ({
+// editedByName is set only when somebody other than the owner made the version.
+const versionSummary = (doc, currentVersion, names = new Map()) => ({
   version: doc.version,
   reason: doc.reason,
+  ...(doc.editedBy && String(doc.editedBy) !== String(doc.user) && names.has(String(doc.editedBy))
+    ? { editedByName: names.get(String(doc.editedBy)) }
+    : {}),
   createdAt: doc.createdAt,
   current: doc.version === currentVersion,
   title: doc.snapshot.title,
@@ -526,8 +530,13 @@ export async function listVersions(userId, tripId) {
   const trip = await findOwnedTrip(userId, tripId);
   const docs = await TripVersion.find({ trip: trip._id, user: userId }).sort({ version: -1 }).lean();
 
+  const others = [...new Set(docs.filter((doc) => doc.editedBy && String(doc.editedBy) !== String(doc.user)).map((doc) => String(doc.editedBy)))];
+  const names = new Map(
+    (others.length ? await User.find({ _id: { $in: others } }).select("fullName").lean() : []).map((user) => [String(user._id), user.fullName])
+  );
+
   return {
-    items: docs.map((doc) => versionSummary(doc, trip.version)),
+    items: docs.map((doc) => versionSummary(doc, trip.version, names)),
     meta: { currentVersion: trip.version, maxKept: MAX_VERSIONS },
   };
 }

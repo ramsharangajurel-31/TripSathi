@@ -31,6 +31,8 @@ const activitySchema = new Schema(
         message: "An activity can have at most 10 restrictions.",
       },
     },
+    // True for activities that meet local people, food, crafts or village life. An editorial tag, not a rating.
+    localExperience: { type: Boolean, default: false },
     status: { type: String, enum: RECORD_STATUSES, default: "active", required: true },
   },
   schemaOptions()

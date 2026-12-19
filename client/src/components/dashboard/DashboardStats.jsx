@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiBookmark, FiCalendar, FiFlag, FiMap } from "react-icons/fi";
 
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
+import useT from "../../hooks/useT";
 
 /**
  * Four statistic cards (trips, saved, upcoming, provinces planned). Cards with a destination are links.
@@ -13,6 +14,7 @@ export default function DashboardStats({
   upcomingTrips,
   provincesPlanned,
 }) {
+  const { t } = useT();
   const stats = [
     { id: "total", label: "Trips created", value: totalTrips, icon: <FiMap /> },
     {
@@ -37,7 +39,7 @@ export default function DashboardStats({
   ];
 
   return (
-    <ul className="stats-grid" aria-label="Your trip statistics">
+    <ul className="stats-grid" aria-label={t("Your trip statistics")}>
       {stats.map((stat) => {
         const content = (
           <>
@@ -46,7 +48,7 @@ export default function DashboardStats({
             </span>
             <span>
               <span className="stat-card__value">{stat.value}</span>
-              <span className="stat-card__label">{stat.label}</span>
+              <span className="stat-card__label">{t(stat.label)}</span>
             </span>
           </>
         );

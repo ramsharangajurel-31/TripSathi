@@ -46,7 +46,8 @@
         "alt": "Kathmandu, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "काठमाडौँ"
   },
   {
     "name": "Pokhara",
@@ -95,7 +96,8 @@
         "alt": "Pokhara, Nepal",
         "credit": "Photo: Kaushal Subedi on Unsplash"
       }
-    ]
+    ],
+    "nameNe": "पोखरा"
   },
   {
     "name": "Chitwan",
@@ -144,7 +146,8 @@
         "alt": "Chitwan, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "चितवन"
   },
   {
     "name": "Lumbini",
@@ -192,7 +195,8 @@
         "alt": "Lumbini, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "लुम्बिनी"
   },
   {
     "name": "Bandipur",
@@ -241,7 +245,8 @@
         "alt": "Bandipur, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "बन्दीपुर"
   },
   {
     "name": "Mustang",
@@ -290,7 +295,8 @@
         "alt": "Mustang, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "मुस्ताङ"
   },
   {
     "name": "Nagarkot",
@@ -338,7 +344,8 @@
         "alt": "Nagarkot, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "नगरकोट"
   },
   {
     "name": "Ilam",
@@ -386,7 +393,8 @@
         "alt": "Ilam, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "इलाम"
   },
   {
     "name": "Ghandruk",
@@ -434,7 +442,8 @@
         "alt": "Ghandruk, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "घान्द्रुक"
   },
   {
     "name": "Everest Region",
@@ -483,6 +492,7 @@
         "alt": "Everest Region, Nepal",
         "credit": ""
       }
-    ]
+    ],
+    "nameNe": "सगरमाथा क्षेत्र"
   }
 ]

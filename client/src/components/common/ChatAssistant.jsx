@@ -5,6 +5,7 @@ import { FiMessageCircle, FiSend, FiX } from "react-icons/fi";
 import useAiEnabled from "../../hooks/useAiEnabled";
 import { chatRequest } from "../../services/aiApi";
 import { toApiError } from "../../services/api";
+import useT from "../../hooks/useT";
 
 const STARTERS = ["Where should I go in October?", "Best places for a family with kids?", "What is a good budget for 5 days in Pokhara?"];
 const GREETING = "Hi! I am the TripSathi assistant. Ask me about places, seasons, festivals or budgets in Nepal.";
@@ -30,6 +31,7 @@ const TOOL_LABELS = {
  *  planPath   where "Plan this" goes: "/plan" or the dashboard's create-trip page
  */
 export default function ChatAssistant({ planPath = "/plan" }) {
+  const { t } = useT();
   const enabled = useAiEnabled();
   const tripId = useMatch("/dashboard/trips/:tripId")?.params.tripId;
   const [open, setOpen] = useState(false);
@@ -82,10 +84,10 @@ export default function ChatAssistant({ planPath = "/plan" }) {
   return (
     <div className="chat no-print">
       {open && (
-        <section className="chat__panel" role="dialog" aria-label="Travel assistant">
+        <section className="chat__panel" role="dialog" aria-label={t("Travel assistant")}>
           <header className="chat__header">
             <strong>{tripId ? "Ask about this trip" : "TripSathi assistant"}</strong>
-            <button type="button" className="chat__close" onClick={() => setOpen(false)} aria-label="Close the assistant">
+            <button type="button" className="chat__close" onClick={() => setOpen(false)} aria-label={t("Close the assistant")}>
               <FiX aria-hidden="true" />
             </button>
           </header>
@@ -116,9 +118,7 @@ export default function ChatAssistant({ planPath = "/plan" }) {
                         <Link to={`/destinations/${place.slug}`} onClick={() => setOpen(false)}>
                           {place.name}
                         </Link>
-                        <Link to={`${planPath}?destination=${place.slug}`} onClick={() => setOpen(false)}>
-                          Plan this
-                        </Link>
+                        <Link to={`${planPath}?destination=${place.slug}`} onClick={() => setOpen(false)}>{t("Plan this")}</Link>
                       </span>
                     ))}
                   </div>
@@ -126,7 +126,7 @@ export default function ChatAssistant({ planPath = "/plan" }) {
               </div>
             ))}
 
-            {busy && <p className="chat__bubble chat__bubble--bot chat__typing">Thinking...</p>}
+            {busy && <p className="chat__bubble chat__bubble--bot chat__typing">{t("Thinking...")}</p>}
             {error && (
               <p className="chat__error" role="alert">
                 {error}
@@ -148,10 +148,10 @@ export default function ChatAssistant({ planPath = "/plan" }) {
               value={draft}
               maxLength={1000}
               onChange={(event) => setDraft(event.target.value)}
-              placeholder="Ask about Nepal..."
-              aria-label="Your question"
+              placeholder={t("Ask about Nepal...")}
+              aria-label={t("Your question")}
             />
-            <button type="submit" className="chat__send" disabled={busy || !draft.trim()} aria-label="Send">
+            <button type="submit" className="chat__send" disabled={busy || !draft.trim()} aria-label={t("Send")}>
               <FiSend aria-hidden="true" />
             </button>
           </form>
@@ -161,9 +161,7 @@ export default function ChatAssistant({ planPath = "/plan" }) {
             {messages.length > 0 && (
               <>
                 {" "}
-                <button type="button" className="chat__chip" onClick={() => setMessages([])}>
-                  Clear conversation
-                </button>
+                <button type="button" className="chat__chip" onClick={() => setMessages([])}>{t("Clear conversation")}</button>
               </>
             )}
           </p>
@@ -171,9 +169,9 @@ export default function ChatAssistant({ planPath = "/plan" }) {
       )}
 
       {!open && (
-        <button type="button" className="chat__launcher" onClick={() => setOpen(true)} aria-label="Ask the travel assistant">
+        <button type="button" className="chat__launcher" onClick={() => setOpen(true)} aria-label={t("Ask the travel assistant")}>
           <FiMessageCircle aria-hidden="true" />
-          <span>Ask</span>
+          <span>{t("Ask")}</span>
         </button>
       )}
     </div>

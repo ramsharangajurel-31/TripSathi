@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-import { INTERESTS, TIME_SLOTS } from "../constants.js";
+import { INTERESTS, MAX_MEMBERS, MEMBER_ROLES, TIME_SLOTS } from "../constants.js";
 import { getDurationDays, parseDate } from "../services/planner/dates.js";
 import { EXPENSE_KEYS, MAX_EXPENSES, MAX_EXPENSE_AMOUNT } from "../services/expenseSummary.js";
 import { CHECKLIST_GROUPS, MAX_CHECKLIST_ITEMS } from "../services/checklistBuilder.js";
@@ -143,6 +143,26 @@ const tripSchema = new Schema(
     },
     // Reminders already sent for this trip (for example "depart-3"), so each is sent once.
     remindersSent: { type: [{ type: String, trim: true, maxlength: 40 }], default: undefined, select: false },
+    // People the owner shared the trip with (Module 9). Never in the trip object:
+    // read and changed only through /trips/:id/members. The owner is not listed here.
+    members: {
+      type: [
+        new Schema(
+          {
+            user: { type: Schema.Types.ObjectId, ref: "User", required: true },
+            role: { type: String, enum: MEMBER_ROLES, required: true },
+            addedAt: { type: Date, default: Date.now },
+          },
+          { _id: false }
+        ),
+      ],
+      default: undefined,
+      select: false,
+      validate: [
+        { validator: (list) => !list || list.length <= MAX_MEMBERS, message: `A trip can have at most ${MAX_MEMBERS} members.` },
+        { validator: (list) => !list || new Set(list.map((member) => String(member.user))).size === list.length, message: "Each person can be a member only once." },
+      ],
+    },
     // Read-only sharing. A random token in a link; removing it ends the sharing.
     // Never in the trip object: read and changed only through /trips/:id/share.
     shareToken: { type: String, select: false, match: /^[A-Za-z0-9_-]{32}$/ },

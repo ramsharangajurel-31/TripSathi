@@ -17,12 +17,14 @@ import useAuth from "../hooks/useAuth";
 import useSeo from "../hooks/useSeo";
 import useServerQuery from "../hooks/useServerQuery";
 import { fetchSharedTrip } from "../services/shareApi";
+import useT from "../hooks/useT";
 
 /**
  * A trip someone shared by link, at /shared/:token. Read-only, no account
  * needed. Search engines are told not to list it.
  */
 export default function SharedTrip() {
+  const { t } = useT();
   const { token } = useParams();
   const location = useLocation();
   const { isAuthenticated } = useAuth();
@@ -71,13 +73,9 @@ export default function SharedTrip() {
         <h1 className="plan-page__title">{trip.title}</h1>
         <div className="plan-page__actions">
           {isAuthenticated ? (
-            <Button leftIcon={<FiCopy />} onClick={() => setCopyOpen(true)}>
-              Copy this trip
-            </Button>
+            <Button leftIcon={<FiCopy />} onClick={() => setCopyOpen(true)}>{t("Copy this trip")}</Button>
           ) : (
-            <Button to="/register" state={{ from: location }} leftIcon={<FiCopy />}>
-              Sign up to copy this trip
-            </Button>
+            <Button to="/register" state={{ from: location }} leftIcon={<FiCopy />}>{t("Sign up to copy this trip")}</Button>
           )}
           <ExportItinerary trip={trip} />
         </div>
@@ -93,18 +91,15 @@ export default function SharedTrip() {
 
         <div className="plan-save no-print">
           <div>
-            <h2 className="plan-save__title">Plan your own trip</h2>
-            <p>Tell TripSathi your budget and days and see an itinerary with its cost. No account needed.</p>
+            <h2 className="plan-save__title">{t("Plan your own trip")}</h2>
+            <p>{t("Tell TripSathi your budget and days and see an itinerary with its cost. No account needed.")}</p>
           </div>
-          <Button to="/plan" leftIcon={<FiCompass />}>
-            Plan a trip
-          </Button>
+          <Button to="/plan" leftIcon={<FiCompass />}>{t("Plan a trip")}</Button>
         </div>
       </div>
 
       {!isAuthenticated && (
-        <p className="shared-login no-print">
-          Already have an account? <Link to="/login" state={{ from: location }}>Log in to copy this trip</Link>.
+        <p className="shared-login no-print">{t("Already have an account?")}{" "}<Link to="/login" state={{ from: location }}>{t("Log in to copy this trip")}</Link>.
         </p>
       )}
 

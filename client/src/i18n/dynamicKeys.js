@@ -1,0 +1,32 @@
+// English strings that the code translates through a variable, e.g. t(item.label).
+// They cannot be found by scanning for t("..."), so they are listed here and the
+// tests require a Nepali version of each. Add a line when you add such a string.
+export const DYNAMIC_KEYS = [
+  "Account", "Explore", "Guide", "Home", "Log in", "My trips", "Plan",
+  "Accommodation", "Activities", "Food", "Miscellaneous", "Park entry fees", "Transportation",
+  "Budget", "Standard", "Premium",
+  "Simple stays and local food. The most affordable option.",
+  "Comfortable mid-range hotels and restaurants.",
+  "Higher-end stays and dining, with more comfort.",
+  "Destination and dates", "Budget and travelers", "Interests", "Preferences", "Review",
+  "Itinerary", "Map", "Packing", "Readiness", "Risks", "Save money", "Share", "Spending", "Weather", "What if", "History",
+  "Compare trips", "Completed", "Create a new trip", "Create trip", "Favourite places", "In progress",
+  "Keep your name, phone number and location up to date.", "Notifications", "Open, edit, compare or print the itineraries you saved.",
+  "Overview", "Profile", "Saved trips", "Set your budget and interests and get a day-by-day plan.", "Upcoming",
+  "Update your profile", "View saved trips", "Dashboard", "Admin panel",
+  "Best places this month", "Create account", "Destinations", "Features", "How it works", "Itinerary planner",
+  "Plan a trip", "Questions and answers", "Travel guide", "Travel tools", "Why TripSathi",
+  "About 1 activity a day, with plenty of free time.", "About 2 activities a day.", "Balanced",
+  "Citizens of SAARC countries other than Nepal.", "Citizens of all other countries.",
+  "Comfortable mid-range hotels. The standard choice.", "Domestic flight where available",
+  "Faster on routes with flights. Other routes use a tourist bus.", "Guesthouse", "Higher-end resorts with extra facilities.",
+  "Homestay", "Hotel", "More comfortable and flexible. Costs shared in a group.", "Nepali citizen",
+  "Nepali citizens' entry fee.", "Other foreign national", "Packed", "Private car or jeep", "Relaxed", "Resort",
+  "SAARC national", "Small, friendly lodges with basic comforts.", "Stay with a local family. Simple and affordable.",
+  "The most affordable way to travel between cities.", "Tourist bus", "Up to 3 activities a day to see as much as possible.",
+  "Departure date (soonest)", "Estimated cost (high to low)", "Estimated cost (low to high)", "Name (A to Z)", "Recently created",
+  "No past trips", "No upcoming trips", "No overnight stay",
+  "Budget breakdown in NPR for every trip", "Compare options and test what-if changes",
+  "Day-by-day itineraries you can edit", "Save, print and export your plans",
+  "Admin", "Carry your rubbish out of villages and mountains, and refill a bottle instead of buying new ones.", "Stay on marked trails and keep a distance from wildlife; follow the park rules.", "Eat and shop locally: homestays, teahouses and village shops keep money in the community.", "Use less hot water and power in the mountains, where both are scarce.", "Ask before taking photos of people, and dress modestly at temples and monasteries.", "Ask before taking photos of people.", "Dress modestly at temples and monasteries, and take off shoes and hats where asked.", "Walk clockwise around stupas and prayer wheels.", "Buy from local shops and eat at local teahouses and restaurants.", "Carry your rubbish out of villages and the mountains.", "Viewer", "Editor", "Owner", "People", "Comments", "Assistant", "No preference", "Private car or jeep", "Domestic flight where available", "Where I like to stay", "How I like to get around", "How active I like to be", "Welcome! Tell us what you like", "Adventure", "Afternoon", "Almost ready", "Bandipur and Pokhara", "Bardia wild west", "Better hotels and transport", "Budget planner", "Challenging", "Chitwan wildlife safari", "Choose destinations and dates, or simply write what you have in mind in your own words.", "Comfortable and balanced", "Culture", "Custom activity (fill in below)", "Destinations across Nepal", "Dharan and Dhankuta", "Dhulikhel and Namobuddha", "Districts with places to visit", "Documents and money", "Easy", "Edit activities, test what-if changes, compare options, then save, print or export the plan.", "Enter your total budget in NPR, the number of travelers and what you enjoy, from nature to culture.", "Evening", "Family", "Food", "Forecast", "Gorkha and Manakamana", "Gosaikunda holy lakes trek", "Historical places", "Itinerary planned", "Janakpur and Mithila", "Kathmandu valley heritage", "Langtang valley trek", "Lumbini pilgrimage", "Moderate", "Morning", "Muktinath and Kagbeni", "Nature", "No change", "Not ready yet", "Packing list", "Photography", "Pilgrimage", "Pokhara family holiday", "Pokhara weekend", "Poon Hill sunrise trek", "Provinces covered", "Provinces in your plans", "Rara Lake escape", "Ready", "Refine, save and share", "Relaxation", "Religious tourism", "Review your itinerary", "Sample data", "See a day-by-day plan with activities, transport, stays and a clear cost breakdown.", "Set budget and interests", "Short breaks", "Shuklaphanta swamp deer", "Simple stays, local food", "Tansen and Lumbini", "Traveler", "Trekking", "Trip ended", "Trips created", "Typical", "Unread", "Wildlife",
+];

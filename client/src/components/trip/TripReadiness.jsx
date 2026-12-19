@@ -10,6 +10,7 @@ import Card from "../ui/Card";
 import useReadiness from "../../hooks/useReadiness";
 import { toApiError } from "../../services/api";
 import { downloadCalendarFile } from "../../services/planningApi";
+import useT from "../../hooks/useT";
 
 const OVERALL = {
   ready: { label: "Ready", variant: "success" },
@@ -19,10 +20,7 @@ const OVERALL = {
 };
 
 const ICONS = {
-  ready: <FiCheckCircle />,
-  todo: <FiCircle />,
-  attention: <FiAlertTriangle />,
-  info: <FiInfo />,
+  ready: <FiCheckCircle />, todo:<FiCircle />, attention:<FiAlertTriangle />, info:<FiInfo />,
 };
 const STATUS_TEXT = { ready: "Ready", todo: "To do", attention: "Needs attention", info: "Not known" };
 
@@ -32,6 +30,7 @@ const STATUS_TEXT = { ready: "Ready", todo: "To do", attention: "Needs attention
  * and are not verified by TripSathi. "Add to calendar" downloads an .ics file.
  */
 export default function TripReadiness({ trip }) {
+  const { t } = useT();
   const { readiness, status, error, saving, reload, setConfirmed } = useReadiness(trip.id);
   const [downloading, setDownloading] = useState(false);
 
@@ -65,23 +64,19 @@ export default function TripReadiness({ trip }) {
 
   return (
     <Card
-      title="Trip readiness"
+      title={t("Trip readiness")}
       headingLevel="h2"
       className="readiness"
       actions={
         <div className="readiness__actions no-print">
-          <Button variant="ghost" size="sm" leftIcon={<FiRefreshCw />} onClick={reload}>
-            Check again
-          </Button>
-          <Button variant="outline" size="sm" leftIcon={<FiCalendar />} loading={downloading} onClick={handleCalendar}>
-            Add to calendar
-          </Button>
+          <Button variant="ghost" size="sm" leftIcon={<FiRefreshCw />} onClick={reload}>{t("Check again")}</Button>
+          <Button variant="outline" size="sm" leftIcon={<FiCalendar />} loading={downloading} onClick={handleCalendar}>{t("Add to calendar")}</Button>
         </div>
       }
     >
       {status === "loading" && <SkeletonLoader variant="block" height={140} />}
 
-      {status === "error" && <ErrorState title="Could not check readiness" message={error.message} onRetry={reload} />}
+      {status === "error" && <ErrorState title={t("Could not check readiness")} message={error.message} onRetry={reload} />}
 
       {status === "ready" && (
         <>
@@ -105,11 +100,11 @@ export default function TripReadiness({ trip }) {
                         onChange={(event) => handleConfirm(item.confirmKey, event.target.checked)}
                       />
                       <span>
-                        <strong>{item.label}</strong> <em>You confirm</em>
+                        <strong>{t(item.label)}</strong> <em>{t("You confirm")}</em>
                       </span>
                     </label>
                   ) : (
-                    <strong>{item.label}</strong>
+                    <strong>{t(item.label)}</strong>
                   )}
                   <span className="readiness__reason">
                     <span className="sr-only">{STATUS_TEXT[item.status]}. </span>

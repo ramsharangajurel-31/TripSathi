@@ -15,6 +15,7 @@ import {
 import { isGeo } from "../../utils/startLocation";
 import useDestinations from "../../hooks/useDestinations";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const isRoad = (segment) => segment.mode !== "flight";
 
@@ -74,6 +75,7 @@ function LegDetails({ leg }) {
  * through every destination and back.
  */
 export default function RouteMap({ trip }) {
+  const { t } = useT();
   const transport = trip.preferences?.transport || "tourist-bus";
   useDestinations(); // loads every destination, so the route can be worked out for all of them
   const startId = getStartDestinationId(trip.startingLocation);
@@ -83,8 +85,8 @@ export default function RouteMap({ trip }) {
 
   if (route.legs.length === 0) {
     return (
-      <Card title="Route overview" headingLevel="h2">
-        <p className="results-note">This trip has no route to show.</p>
+      <Card title={t("Route overview")} headingLevel="h2">
+        <p className="results-note">{t("This trip has no route to show.")}</p>
       </Card>
     );
   }
@@ -95,19 +97,15 @@ export default function RouteMap({ trip }) {
   const mapStops = [...new Set(stops)].filter((id) => !isGeo(id)); // the map shows listed places only
 
   return (
-    <Card title="Route overview" headingLevel="h2">
+    <Card title={t("Route overview")} headingLevel="h2">
       <div className="alert alert--info" role="note" style={{ marginBottom: "1.5rem" }}>
         <FiInfo className="alert__icon" size={18} aria-hidden="true" />
-        <span>
-          The map shows the driving route from OpenStreetMap data. The times,
-          costs and distances in the summary are sample estimates, not a live
-          timetable.
-        </span>
+        <span>{t("The map shows the driving route from OpenStreetMap data. The times, costs and distances in the summary are sample estimates, not a live timetable.")}</span>
       </div>
 
       <TripMapView stopIds={mapStops} />
 
-      <ol className="route" aria-label="Route stops in order">
+      <ol className="route" aria-label={t("Route stops in order")}>
         {stops.map((placeId, index) => {
           const leg = route.legs[index];
           const isFirst = index === 0;
@@ -144,7 +142,7 @@ export default function RouteMap({ trip }) {
             <FiClock />
           </span>
           <div>
-            <dt className="fact__label">Total travel time between cities</dt>
+            <dt className="fact__label">{t("Total travel time between cities")}</dt>
             <dd className="fact__value">About {formatTravelTime(route.totalHours)}</dd>
           </div>
         </div>
@@ -153,10 +151,10 @@ export default function RouteMap({ trip }) {
             <FiCreditCard />
           </span>
           <div>
-            <dt className="fact__label">Estimated travel cost</dt>
+            <dt className="fact__label">{t("Estimated travel cost")}</dt>
             <dd className="fact__value">
               {formatCurrency(route.totalCostPerPerson)}
-              <span className="fact__sub">per adult, whole route</span>
+              <span className="fact__sub">{t("per adult, whole route")}</span>
             </dd>
           </div>
         </div>
@@ -166,7 +164,7 @@ export default function RouteMap({ trip }) {
               <FiNavigation />
             </span>
             <div>
-              <dt className="fact__label">Road distance</dt>
+              <dt className="fact__label">{t("Road distance")}</dt>
               <dd className="fact__value">About {totalRoadKm} km</dd>
             </div>
           </div>
@@ -174,7 +172,7 @@ export default function RouteMap({ trip }) {
       </dl>
 
       <ul className="cost-notes">
-        <li>Local taxis and rickshaws are in the daily costs, not in these figures.</li>
+        <li>{t("Local taxis and rickshaws are in the daily costs, not in these figures.")}</li>
         <li>{ESTIMATE_DISCLAIMER}</li>
       </ul>
     </Card>

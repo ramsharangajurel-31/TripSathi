@@ -19,6 +19,7 @@ import {
   getTripDestinationNames,
   getTripStatus,
 } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 function getCountdown(departureDate) {
   const days = daysUntil(departureDate);
@@ -37,6 +38,7 @@ function getCountdown(departureDate) {
  *  showCountdown   adds "In 21 days" for upcoming trips
  */
 export default function TripRow({ trip, showCountdown = false }) {
+  const { t } = useT();
   const costs = getTripCosts(trip);
   const status = getTripStatus(trip);
   const statusBadge = TRIP_STATUS_BADGES[status];
@@ -51,7 +53,7 @@ export default function TripRow({ trip, showCountdown = false }) {
           {trip.saved && (
             <span className="trip-row__saved">
               <FiBookmark size={16} aria-hidden="true" />
-              <span className="sr-only">Saved</span>
+              <span className="sr-only">{t("Saved")}</span>
             </span>
           )}
         </div>
@@ -73,7 +75,7 @@ export default function TripRow({ trip, showCountdown = false }) {
         </ul>
 
         <div className="trip-row__badges">
-          <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
+          <Badge variant={statusBadge.variant}>{t(statusBadge.label)}</Badge>
           {showCountdown && status === TRIP_STATUS.upcoming && (
             <Badge variant="primary">{getCountdown(trip.departureDate)}</Badge>
           )}

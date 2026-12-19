@@ -7,12 +7,14 @@ import Badge from "../ui/Badge";
 import Card from "../ui/Card";
 import { getDailyCost } from "../../data/destinations";
 import { formatCurrency } from "../../utils/formatCurrency";
+import useT from "../../hooks/useT";
 
 /**
  * A destination in the "Explore Nepal" grid. The whole card is a link to the
  * destination's page. Costs are the budget-level ESTIMATE per person per day.
  */
 export default function ExploreCard({ destination }) {
+  const { t } = useT();
   const place = [destination.district, destination.province].filter(Boolean).join(", ");
 
   return (
@@ -34,7 +36,7 @@ export default function ExploreCard({ destination }) {
           {destination.rating > 0 && (
             <span className="destination-card__rating">
               <FiStar size={12} aria-hidden="true" />
-              <span className="sr-only">Rated </span>
+              <span className="sr-only">{t("Rated")}</span>
               {destination.rating.toFixed(1)}
             </span>
           )}
@@ -52,9 +54,9 @@ export default function ExploreCard({ destination }) {
 
         <div className="destination-card__footer">
           <span className="destination-card__price">
-            <small>From about </small>
+            <small>{t("From about")}</small>
             {formatCurrency(getDailyCost(destination, "budget"))}
-            <small> / person / day</small>
+            <small>{t("/ person / day")}</small>
           </span>
           <span className="destination-card__days">
             <FiClock size={14} aria-hidden="true" />

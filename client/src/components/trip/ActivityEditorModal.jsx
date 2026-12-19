@@ -17,6 +17,7 @@ import {
 } from "../../utils/tripValidation";
 import { getDayActivities, getPayingUnits } from "../../utils/tripUtils";
 import { hasErrors } from "../../utils/validation";
+import useT from "../../hooks/useT";
 
 const CATEGORY_OPTIONS = INTERESTS.map((item) => ({ value: item.id, label: item.label }));
 const SLOT_OPTIONS = ACTIVITY_SLOTS.map((slot) => ({ value: slot.id, label: slot.label }));
@@ -52,13 +53,14 @@ function toValues(trip, initial) {
  *  onClose  function()
  */
 export default function ActivityEditorModal({ mode, trip, initial, onSave, onClose }) {
+  const { t } = useT();
   const isEdit = mode === "edit";
   const [values, setValues] = useState(() => toValues(trip, initial));
   const [errors, setErrors] = useState({});
 
   const dayOptions = trip.days.map((day) => ({
     value: day.id,
-    label: `Day ${day.dayNumber}: ${day.title}`,
+    label: `Day ${day.dayNumber}: ${t(day.title)}`,
   }));
 
   // Catalog activities for the selected day's destination that are not
@@ -140,9 +142,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
       closeOnOverlayClick={false}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
+          <Button variant="ghost" onClick={onClose}>{t("Cancel")}</Button>
           <Button type="submit" form="activity-form">
             {isEdit ? "Save changes" : "Add activity"}
           </Button>
@@ -152,7 +152,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
       <form id="activity-form" className="auth__form" onSubmit={handleSubmit} noValidate>
         {!isEdit && (
           <Select
-            label="Start from the catalog"
+            label={t("Start from the catalog")}
             name="catalogId"
             options={[
               { value: "", label: "Custom activity (fill in below)" },
@@ -174,7 +174,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
         )}
 
         <Input
-          label="Activity name"
+          label={t("Activity name")}
           name="name"
           required
           maxLength={80}
@@ -186,7 +186,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
 
         <div className="form-row">
           <Select
-            label="Type"
+            label={t("Type")}
             name="category"
             required
             options={CATEGORY_OPTIONS}
@@ -195,7 +195,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
             error={errors.category}
           />
           <Input
-            label="Duration (hours)"
+            label={t("Duration (hours)")}
             name="durationHours"
             type="number"
             required
@@ -210,7 +210,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
         </div>
 
         <Input
-          label="Cost per person (NPR)"
+          label={t("Cost per person (NPR)")}
           name="costPerPerson"
           required
           inputMode="numeric"
@@ -228,7 +228,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
 
         <div className="form-row">
           <Select
-            label="Day"
+            label={t("Day")}
             name="dayId"
             required
             options={dayOptions}
@@ -237,7 +237,7 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
             error={errors.dayId}
           />
           <Select
-            label="Time of day"
+            label={t("Time of day")}
             name="slot"
             required
             options={SLOT_OPTIONS}
@@ -247,15 +247,13 @@ export default function ActivityEditorModal({ mode, trip, initial, onSave, onClo
           />
         </div>
         {isEdit && (
-          <p className="wizard__note">
-            Choose a different day or time to move this activity there.
-          </p>
+          <p className="wizard__note">{t("Choose a different day or time to move this activity there.")}</p>
         )}
 
         <Input
           as="textarea"
           rows={3}
-          label="Notes"
+          label={t("Notes")}
           name="notes"
           maxLength={ACTIVITY_NOTES_MAX}
           value={values.notes}

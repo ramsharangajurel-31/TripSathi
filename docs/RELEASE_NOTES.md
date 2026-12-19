@@ -38,7 +38,7 @@ Per-version detail: `CHANGELOG.md`.
 
 ## Known limits
 - No booking, payments or live prices (by design).
-- Nepali language not built (Phase 14); optional modules 8 to 11 not built.
+- Nepali (Phase 14, v0.18.3) covers the traveller screens, server messages and destination names; catalog descriptions, emails and the admin panel stay English. It is machine-drafted and unreviewed. All four optional modules are built (8 to 11, v0.19.0 to v0.22.0); each is described in the changelog with what is not verified.
 - Rate limits and admin counters are in server memory (reset on restart; one instance only).
 - Weather forecasts reach 16 days ahead; destinations without a map location get no weather.
 - Estimates are estimates: costs come from catalog data and fixed rules, not live prices.

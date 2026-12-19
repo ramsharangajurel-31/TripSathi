@@ -6,9 +6,7 @@ import classNames from "../../utils/classNames";
 import useT from "../../hooks/useT";
 
 const ICONS = {
-  create: <FiPlusCircle />,
-  saved: <FiBookmark />,
-  profile: <FiUser />,
+  create: <FiPlusCircle />, saved:<FiBookmark />, profile:<FiUser />,
 };
 
 /** Large action cards driven by QUICK_ACTIONS in data/dashboardData.js. */
@@ -16,9 +14,7 @@ export default function QuickActions() {
   const { t } = useT();
   return (
     <section className="dashboard-section" aria-labelledby="quick-actions-title">
-      <h2 id="quick-actions-title" className="sr-only">
-        Quick actions
-      </h2>
+      <h2 id="quick-actions-title" className="sr-only">{t("Quick actions")}</h2>
 
       <ul className="quick-actions">
         {QUICK_ACTIONS.map((action) => (

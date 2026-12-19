@@ -10,14 +10,14 @@ import { diffInDays, todayISO } from "./planner/dates.js";
 import { getFeasibility } from "./planner/feasibility.js";
 import { buildWeatherPlan } from "./planner/weather/replan.js";
 import { CONFIRMATION_KEYS, buildReadiness } from "./readiness.js";
-import { findOwnedTrip } from "./tripStore.service.js";
+import { findTripFor } from "./tripStore.service.js";
 import { gatherForecasts } from "./weather/tripForecasts.js";
 import { logger } from "../utils/logger.js";
 
 const FORECAST_WINDOW_DAYS = 15; // today .. today + 15 (see the weather module)
 
 async function loadFacts(userId, tripId) {
-  const owned = await findOwnedTrip(userId, tripId); // 404 for a trip that is not theirs
+  const owned = await findTripFor(userId, tripId, "view"); // 404 for a trip that is not theirs
   const extra = await Trip.findById(owned._id).select("+checklist +expenses +readinessConfirmed").lean();
   return { trip: owned.toObject(), extra };
 }
@@ -55,7 +55,7 @@ export async function getTripReadiness(userId, tripId, { now = Date.now(), fetch
 
 /** Replaces the list of things the traveller says are done. Not part of the plan: no new version. */
 export async function saveConfirmations(userId, tripId, keys) {
-  const owned = await findOwnedTrip(userId, tripId);
+  const owned = await findTripFor(userId, tripId, "edit");
   const unique = [...new Set(keys)];
   if (unique.some((key) => !CONFIRMATION_KEYS.includes(key))) throw badRequest("Unknown confirmation.");
 
@@ -65,7 +65,7 @@ export async function saveConfirmations(userId, tripId, keys) {
 
 /** The trip as an .ics file: { fileName, text }. */
 export async function exportCalendar(userId, tripId) {
-  const owned = await findOwnedTrip(userId, tripId);
+  const owned = await findTripFor(userId, tripId, "view");
   const catalog = await loadCatalog();
   return buildCalendar(owned.toObject(), catalog);
 }

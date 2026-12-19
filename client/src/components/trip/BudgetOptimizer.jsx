@@ -17,6 +17,7 @@ import { toApiError } from "../../services/api";
 import { saveSimulationRequest } from "../../services/tripsApi";
 import formatCurrency from "../../utils/formatCurrency";
 import { PRIORITY_OPTIONS } from "../../utils/fitLabels";
+import useT from "../../hooks/useT";
 
 /**
  * "Best plan for my budget": the server tries every combination of stay,
@@ -24,6 +25,7 @@ import { PRIORITY_OPTIONS } from "../../utils/fitLabels";
  * trip with those choices; the original is never changed.
  */
 export default function BudgetOptimizer({ trip }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const [creating, setCreating] = useState("");
   const [priority, setPriority] = useState("balanced");
@@ -36,7 +38,7 @@ export default function BudgetOptimizer({ trip }) {
     try {
       const created = await saveSimulationRequest(trip.id, option.scenario);
       refreshTrips();
-      toast.success("New trip created with this plan.");
+      toast.success(t("New trip created with this plan."));
       navigate(tripPath(created.id));
     } catch (failure) {
       toast.error(toApiError(failure).message);
@@ -46,15 +48,15 @@ export default function BudgetOptimizer({ trip }) {
 
   if (!data) {
     return (
-      <Card title="Best plan for your budget" headingLevel="h2">
+      <Card title={t("Best plan for your budget")} headingLevel="h2">
         {loading && <SkeletonLoader variant="list" rows={2} />}
-        {error && <ErrorState title="Could not work this out" message={error.message} onRetry={reload} />}
+        {error && <ErrorState title={t("Could not work this out")} message={error.message} onRetry={reload} />}
       </Card>
     );
   }
 
   return (
-    <Card title="Best plan for your budget" headingLevel="h2">
+    <Card title={t("Best plan for your budget")} headingLevel="h2">
       <p className="optimizer__intro">
         {data.fits ? (
           <>
@@ -68,18 +70,18 @@ export default function BudgetOptimizer({ trip }) {
       </p>
 
       <Select
-        label="What matters most to you?"
+        label={t("What matters most to you?")}
         name="priority"
         options={PRIORITY_OPTIONS}
         value={priority}
         onChange={(event) => setPriority(event.target.value)}
-        hint="Changes which plan is picked as the best match. It never changes your costs."
+        hint={t("Changes which plan is picked as the best match. It never changes your costs.")}
       />
 
       <ul className="optimizer">
         {data.options.map((option) => (
           <li key={option.id} className="optimizer__item">
-            <h3 className="optimizer__title">{option.title}</h3>
+            <h3 className="optimizer__title">{t(option.title)}</h3>
             <p className="optimizer__total">
               {formatCurrency(option.total)}
               {option.overBy > 0 ? (
@@ -98,7 +100,7 @@ export default function BudgetOptimizer({ trip }) {
                 {option.savesVsCurrent > 0 && <li>Saves {formatCurrency(option.savesVsCurrent)}</li>}
               </ul>
             ) : (
-              <p className="optimizer__reason">No changes needed.</p>
+              <p className="optimizer__reason">{t("No changes needed.")}</p>
             )}
             {option.changes.length > 0 && (
               <Button size="sm" variant="secondary" loading={creating === option.id} disabled={Boolean(creating)} onClick={() => use(option)}>

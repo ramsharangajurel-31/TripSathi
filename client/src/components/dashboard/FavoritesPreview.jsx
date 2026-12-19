@@ -7,11 +7,13 @@ import Card from "../ui/Card";
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
 import useDestinations from "../../hooks/useDestinations";
 import useFavorites from "../../hooks/useFavorites";
+import useT from "../../hooks/useT";
 
 const SHOWN = 4;
 
 /** The newest favourite places, with a link to all of them. */
 export default function FavoritesPreview() {
+  const { t } = useT();
   const { slugs, loading } = useFavorites();
   const { getById } = useDestinations();
 
@@ -21,7 +23,7 @@ export default function FavoritesPreview() {
 
   return (
     <Card
-      title="Favourite places"
+      title={t("Favourite places")}
       headingLevel="h2"
       actions={
         places.length > 0 ? (
@@ -34,7 +36,7 @@ export default function FavoritesPreview() {
       {places.length === 0 ? (
         <p className="favorites-preview__empty">
           <FiHeart aria-hidden="true" /> Tap the heart on a place to keep it here.{" "}
-          <Link to="/destinations">Explore Nepal</Link>
+          <Link to="/destinations">{t("Explore Nepal")}</Link>
         </p>
       ) : (
         <ul className="favorites-preview">

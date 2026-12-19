@@ -5,7 +5,7 @@ import { sendVerification } from "./accountMail.service.js";
 import { revokeAllForUser, startSession } from "./session.service.js";
 
 // The ONLY fields a user may change on their own profile.
-const EDITABLE = ["fullName", "email", "phone", "location", "profileImage", "travelPreferences"];
+const EDITABLE = ["fullName", "email", "phone", "location", "profileImage", "travelPreferences", "aiPersonalization"];
 
 const NO_ACCOUNT = () => unauthorized("Your session is not valid. Please sign in again.", "INVALID_TOKEN");
 

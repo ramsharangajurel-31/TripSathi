@@ -49,6 +49,7 @@ import {
   validateScenario,
 } from "../../utils/whatIfUtils";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const toOptions = (list) => list.map((item) => ({ value: item.id, label: item.label }));
 
@@ -97,6 +98,7 @@ const listTripActivities = (trip) =>
   );
 
 function SimulatorBody({ trip, onClose }) {
+  const { t } = useT();
   const initial = useMemo(() => {
     const defaults = getScenarioDefaults(trip);
     return { ...defaults, budgetTotal: String(defaults.budgetTotal) };
@@ -141,7 +143,7 @@ function SimulatorBody({ trip, onClose }) {
     try {
       const created = await saveSimulationRequest(trip.id, body);
       refreshTrips();
-      toast.success("New trip created from your simulation.");
+      toast.success(t("New trip created from your simulation."));
       navigate(tripPath(created.id));
     } catch (failure) {
       toast.error(toApiError(failure).message);
@@ -190,7 +192,7 @@ function SimulatorBody({ trip, onClose }) {
       {/* Live summary: stays at the top so the effect is visible on small screens too */}
       <div className="budget-summary whatif__summary" aria-live="polite">
         <div className="budget-summary__item budget-summary__item--highlight">
-          <span className="budget-summary__label">Simulated total</span>
+          <span className="budget-summary__label">{t("Simulated total")}</span>
           <span className="budget-summary__value">
             {hasFigures ? formatCurrency(view.after.total) : "—"}
           </span>
@@ -198,13 +200,13 @@ function SimulatorBody({ trip, onClose }) {
         </div>
         {hasFigures && view.scores && (
           <div className="budget-summary__item">
-            <span className="budget-summary__label">Fit for your needs</span>
+            <span className="budget-summary__label">{t("Fit for your needs")}</span>
             <span className="budget-summary__value">{fitLabel(view.scores.after.classification).text}</span>
             {changed && <span className="delta">{describeFitChange(view.scores.before, view.scores.after)}</span>}
           </div>
         )}
         <div className="budget-summary__item">
-          <span className="budget-summary__label">Simulated budget</span>
+          <span className="budget-summary__label">{t("Simulated budget")}</span>
           <span className="budget-summary__value">
             {hasFigures ? formatCurrency(budgetAfter) : "—"}
           </span>
@@ -226,13 +228,11 @@ function SimulatorBody({ trip, onClose }) {
         {/* ---------- Controls ---------- */}
         <div className="whatif__controls">
           <section aria-labelledby="whatif-money">
-            <h3 id="whatif-money" className="whatif__group-title">
-              Budget and travelers
-            </h3>
+            <h3 id="whatif-money" className="whatif__group-title">{t("Budget and travelers")}</h3>
 
             <div className="flex flex-col gap-4">
               <Input
-                label="Total budget (NPR)"
+                label={t("Total budget (NPR)")}
                 name="whatIfBudget"
                 inputMode="numeric"
                 autoComplete="off"
@@ -250,7 +250,7 @@ function SimulatorBody({ trip, onClose }) {
               <div>
                 <Counter
                   id="whatif-adults"
-                  label="Adults"
+                  label={t("Adults")}
                   value={scenario.adults}
                   min={TRIP_LIMITS.minAdults}
                   max={TRIP_LIMITS.maxAdults}
@@ -258,7 +258,7 @@ function SimulatorBody({ trip, onClose }) {
                 />
                 <Counter
                   id="whatif-children"
-                  label="Children"
+                  label={t("Children")}
                   hint={`Counted at ${Math.round(CHILD_FACTOR * 100)}% of the adult cost.`}
                   value={scenario.children}
                   min={0}
@@ -270,21 +270,19 @@ function SimulatorBody({ trip, onClose }) {
           </section>
 
           <section aria-labelledby="whatif-when">
-            <h3 id="whatif-when" className="whatif__group-title">
-              Dates and places
-            </h3>
+            <h3 id="whatif-when" className="whatif__group-title">{t("Dates and places")}</h3>
             <div className="flex flex-col gap-4">
               <Input
-                label="Departure date"
+                label={t("Departure date")}
                 name="whatIfDeparture"
                 type="date"
                 value={scenario.departureDate}
                 onChange={(event) => update({ departureDate: event.target.value })}
                 error={fieldErrors.departureDate}
-                hint="A new date keeps the costs and checks season and risk again."
+                hint={t("A new date keeps the costs and checks season and risk again.")}
               />
               <div>
-                <p className="form-label">Places</p>
+                <p className="form-label">{t("Places")}</p>
                 <ul className="whatif__places">
                   {chosenPlaces.map((id) => (
                     <li key={id}>
@@ -302,27 +300,25 @@ function SimulatorBody({ trip, onClose }) {
                   ))}
                 </ul>
                 <Select
-                  label="Add a place"
+                  label={t("Add a place")}
                   name="whatIfAddPlace"
                   options={placeOptions}
                   value=""
                   disabled={chosenPlaces.length >= TRIP_LIMITS.maxDestinations}
                   onChange={(event) => event.target.value && update({ destinationIds: [...chosenPlaces, event.target.value] })}
                   error={fieldErrors.destinationIds}
-                  hint="Changing places re-plans the itinerary."
+                  hint={t("Changing places re-plans the itinerary.")}
                 />
               </div>
             </div>
           </section>
 
           <section aria-labelledby="whatif-length">
-            <h3 id="whatif-length" className="whatif__group-title">
-              Trip length
-            </h3>
+            <h3 id="whatif-length" className="whatif__group-title">{t("Trip length")}</h3>
             <Counter
               id="whatif-days"
-              label="Days"
-              hint="Changing this re-plans the itinerary."
+              label={t("Days")}
+              hint={t("Changing this re-plans the itinerary.")}
               value={scenario.days}
               min={minDays}
               max={TRIP_LIMITS.maxDays}
@@ -334,53 +330,51 @@ function SimulatorBody({ trip, onClose }) {
           </section>
 
           <section aria-labelledby="whatif-prefs">
-            <h3 id="whatif-prefs" className="whatif__group-title">
-              Travel preferences
-            </h3>
+            <h3 id="whatif-prefs" className="whatif__group-title">{t("Travel preferences")}</h3>
 
             <div className="flex flex-col gap-4">
               <Select
-                label="Accommodation"
+                label={t("Accommodation")}
                 name="whatIfAccommodation"
                 options={toOptions(ACCOMMODATION_OPTIONS)}
                 value={scenario.accommodation}
                 onChange={(event) => update({ accommodation: event.target.value })}
               />
               <Select
-                label="Transport between cities"
+                label={t("Transport between cities")}
                 name="whatIfTransport"
                 options={toOptions(TRANSPORT_OPTIONS)}
                 value={scenario.transport}
                 onChange={(event) => update({ transport: event.target.value })}
               />
               <Select
-                label="Activity intensity"
+                label={t("Activity intensity")}
                 name="whatIfIntensity"
                 options={toOptions(INTENSITY_OPTIONS)}
                 value={scenario.intensity}
                 onChange={(event) => update({ intensity: event.target.value })}
-                hint="Changing this re-plans the itinerary."
+                hint={t("Changing this re-plans the itinerary.")}
               />
               <Select
-                label="Travel pace"
+                label={t("Travel pace")}
                 name="whatIfPace"
                 options={toOptions(PACE_OPTIONS)}
                 value={scenario.pace}
                 onChange={(event) => update({ pace: event.target.value })}
-                hint="Changing this re-plans the itinerary."
+                hint={t("Changing this re-plans the itinerary.")}
               />
             </div>
           </section>
 
           <fieldset className="fieldset">
-            <legend className="whatif__group-title">Activities in this plan</legend>
+            <legend className="whatif__group-title">{t("Activities in this plan")}</legend>
             <p className="wizard__section-text">
               Untick an activity to see what skipping it would change.
               {scenario.excluded.length > 0 && ` ${scenario.excluded.length} unticked.`}
             </p>
 
             {activityList.length === 0 ? (
-              <p className="results-note">This plan has no activities.</p>
+              <p className="results-note">{t("This plan has no activities.")}</p>
             ) : (
               <ul className="activity-check">
                 {activityList.map((item, index) => {
@@ -421,22 +415,16 @@ function SimulatorBody({ trip, onClose }) {
               <FiAlertTriangle className="alert__icon" size={18} aria-hidden="true" />
               <span>
                 {requestError.message}{" "}
-                <Button variant="ghost" size="sm" onClick={reload}>
-                  Try again
-                </Button>
+                <Button variant="ghost" size="sm" onClick={reload}>{t("Try again")}</Button>
               </span>
             </div>
           )}
 
           {hasFieldErrors ? (
-            <p className="results-note">
-              Enter valid values to see the simulation.
-            </p>
+            <p className="results-note">{t("Enter valid values to see the simulation.")}</p>
           ) : !hasFigures ? (
             !requestError && (
-              <p className="results-note" role="status">
-                Calculating the simulation...
-              </p>
+              <p className="results-note" role="status">{t("Calculating the simulation...")}</p>
             )
           ) : (
             <>
@@ -448,30 +436,24 @@ function SimulatorBody({ trip, onClose }) {
               ))}
 
               {!changed && (
-                <p className="results-note">
-                  Change a value on the left to see how it affects the estimate.
-                </p>
+                <p className="results-note">{t("Change a value on the left to see how it affects the estimate.")}</p>
               )}
 
               {updating && (
-                <p className="results-note" role="status">
-                  Updating...
-                </p>
+                <p className="results-note" role="status">{t("Updating...")}</p>
               )}
 
               <div>
-                <h3 className="whatif__group-title">Estimated expenses</h3>
+                <h3 className="whatif__group-title">{t("Estimated expenses")}</h3>
                 <div className="table-wrapper">
                   <table className="table compare-table">
-                    <caption className="sr-only">
-                      Current and simulated costs, in Nepali rupees
-                    </caption>
+                    <caption className="sr-only">{t("Current and simulated costs, in Nepali rupees")}</caption>
                     <thead>
                       <tr>
-                        <th scope="col">Item</th>
-                        <th scope="col">Current</th>
-                        <th scope="col">Simulated</th>
-                        <th scope="col">Change</th>
+                        <th scope="col">{t("Item")}</th>
+                        <th scope="col">{t("Current")}</th>
+                        <th scope="col">{t("Simulated")}</th>
+                        <th scope="col">{t("Change")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -481,7 +463,7 @@ function SimulatorBody({ trip, onClose }) {
                         const delta = describeDelta(view.deltas[row.key]);
                         return (
                           <tr key={row.key} className={row.strong ? "compare-table__strong" : undefined}>
-                            <th scope="row">{row.label}</th>
+                            <th scope="row">{t(row.label)}</th>
                             <td>{formatCurrency(view.before[row.key])}</td>
                             <td>{formatCurrency(view.after[row.key])}</td>
                             <td className={delta.className}>{delta.text}</td>
@@ -489,7 +471,7 @@ function SimulatorBody({ trip, onClose }) {
                         );
                       })}
                       <tr>
-                        <th scope="row">Your budget</th>
+                        <th scope="row">{t("Your budget")}</th>
                         <td>{formatCurrency(trip.budget?.total)}</td>
                         <td>{formatCurrency(budgetAfter)}</td>
                         <td className={describeDelta(budgetAfter - (trip.budget?.total || 0), true).className}>
@@ -497,13 +479,13 @@ function SimulatorBody({ trip, onClose }) {
                         </td>
                       </tr>
                       <tr className="compare-table__strong">
-                        <th scope="row">Remaining budget</th>
+                        <th scope="row">{t("Remaining budget")}</th>
                         <td>{describeRemaining(view.before.remaining)}</td>
                         <td>{describeRemaining(view.after.remaining)}</td>
                         <td className={remainingDelta.className}>{remainingDelta.text}</td>
                       </tr>
                       <tr>
-                        <th scope="row">Cost per person</th>
+                        <th scope="row">{t("Cost per person")}</th>
                         <td>{formatCurrency(view.before.perPerson)}</td>
                         <td>{formatCurrency(view.after.perPerson)}</td>
                         <td className={describeDelta(view.deltas.perPerson).className}>
@@ -516,7 +498,7 @@ function SimulatorBody({ trip, onClose }) {
 
                 <div className="meter">
                   <div className="meter__header">
-                    <span>Simulated budget used</span>
+                    <span>{t("Simulated budget used")}</span>
                     <span>
                       {view.after.usedPercent}%{view.after.isOverBudget && " (over budget)"}
                     </span>
@@ -524,7 +506,7 @@ function SimulatorBody({ trip, onClose }) {
                   <div
                     className="meter__track"
                     role="progressbar"
-                    aria-label="Share of the simulated budget used"
+                    aria-label={t("Share of the simulated budget used")}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={Math.min(view.after.usedPercent, 100)}
@@ -545,11 +527,11 @@ function SimulatorBody({ trip, onClose }) {
               </div>
 
               <div>
-                <h3 className="whatif__group-title">Risk and travel emissions</h3>
+                <h3 className="whatif__group-title">{t("Risk and travel emissions")}</h3>
                 {view.risk && (
                   <dl className="info-list">
                     <div className="info-list__row">
-                      <dt>Risk</dt>
+                      <dt>{t("Risk")}</dt>
                       <dd>
                         {view.risk.before.riskClass === view.risk.after.riskClass
                           ? riskLabel(view.risk.after.riskClass).text
@@ -558,13 +540,13 @@ function SimulatorBody({ trip, onClose }) {
                     </div>
                     {view.risk.newProblems.map((item) => (
                       <div key={`new-${item.code}-${item.destinationId}`} className="info-list__row">
-                        <dt>New problem</dt>
+                        <dt>{t("New problem")}</dt>
                         <dd>{item.message}</dd>
                       </div>
                     ))}
                     {view.risk.resolvedProblems.map((item) => (
                       <div key={`gone-${item.code}-${item.destinationId}`} className="info-list__row">
-                        <dt>No longer a problem</dt>
+                        <dt>{t("No longer a problem")}</dt>
                         <dd>{item.message}</dd>
                       </div>
                     ))}
@@ -584,10 +566,10 @@ function SimulatorBody({ trip, onClose }) {
               </div>
 
               <div>
-                <h3 className="whatif__group-title">Effect on the plan</h3>
+                <h3 className="whatif__group-title">{t("Effect on the plan")}</h3>
                 <dl className="info-list">
                   <div className="info-list__row">
-                    <dt>Trip length</dt>
+                    <dt>{t("Trip length")}</dt>
                     <dd>
                       {view.counts.daysBefore === view.counts.daysAfter
                         ? `${view.counts.daysAfter} days`
@@ -595,7 +577,7 @@ function SimulatorBody({ trip, onClose }) {
                     </dd>
                   </div>
                   <div className="info-list__row">
-                    <dt>Activities planned</dt>
+                    <dt>{t("Activities planned")}</dt>
                     <dd>
                       {view.counts.activitiesBefore === view.counts.activitiesAfter
                         ? view.counts.activitiesAfter
@@ -603,7 +585,7 @@ function SimulatorBody({ trip, onClose }) {
                     </dd>
                   </div>
                   <div className="info-list__row">
-                    <dt>Activities available at this intensity</dt>
+                    <dt>{t("Activities available at this intensity")}</dt>
                     <dd>
                       {view.counts.availableAfter.total} ({view.counts.availableAfter.matching} match
                       your interests)
@@ -620,7 +602,7 @@ function SimulatorBody({ trip, onClose }) {
                     {view.simulated.days.map((day) => (
                       <li key={day.id || day.dayNumber}>
                         <strong>
-                          Day {day.dayNumber}: {day.title}
+                          Day {day.dayNumber}: {t(day.title)}
                         </strong>
                         <span>
                           {getDayActivities(day).length}{" "}
@@ -643,29 +625,23 @@ function SimulatorBody({ trip, onClose }) {
           leftIcon={<FiRotateCcw />}
           onClick={() => setScenario(initial)}
           disabled={!changed}
-        >
-          Reset changes
-        </Button>
+        >{t("Reset changes")}</Button>
         <Button
           leftIcon={<FiCopy />}
           onClick={() => setConfirmOpen(true)}
           disabled={!changed || hasFieldErrors || !hasFigures || loading}
-        >
-          Save as a new trip
-        </Button>
+        >{t("Save as a new trip")}</Button>
         <ConfirmDialog
           isOpen={confirmOpen}
           variant="warning"
           icon={<FiCopy />}
-          title="Save this simulation as a new trip?"
-          message="A separate trip will be created with these changes. Your original trip stays exactly as it is."
-          confirmLabel="Create new trip"
+          title={t("Save this simulation as a new trip?")}
+          message={t("A separate trip will be created with these changes. Your original trip stays exactly as it is.")}
+          confirmLabel={t("Create new trip")}
           onConfirm={handleCreateTrip}
           onCancel={() => setConfirmOpen(false)}
         />
-        <Button variant="secondary" leftIcon={<FiX />} onClick={onClose}>
-          Close simulator
-        </Button>
+        <Button variant="secondary" leftIcon={<FiX />} onClick={onClose}>{t("Close simulator")}</Button>
       </div>
     </>
   );
@@ -678,25 +654,21 @@ function SimulatorBody({ trip, onClose }) {
  * never works from outdated figures.
  */
 export default function WhatIfSimulator({ trip }) {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Card
-      title="What-if simulator"
+      title={t("What-if simulator")}
       headingLevel="h2"
-      actions={<Badge variant="info">Simulated estimates</Badge>}
+      actions={<Badge variant="info">{t("Simulated estimates")}</Badge>}
     >
       {open ? (
         <SimulatorBody trip={trip} onClose={() => setOpen(false)} />
       ) : (
         <>
-          <p className="results-note">
-            See how a different budget, trip length, group size, preferences or
-            activities would change the cost. Your saved trip is not changed.
-          </p>
-          <Button leftIcon={<FiSliders />} onClick={() => setOpen(true)}>
-            Start simulating
-          </Button>
+          <p className="results-note">{t("See how a different budget, trip length, group size, preferences or activities would change the cost. Your saved trip is not changed.")}</p>
+          <Button leftIcon={<FiSliders />} onClick={() => setOpen(true)}>{t("Start simulating")}</Button>
         </>
       )}
     </Card>

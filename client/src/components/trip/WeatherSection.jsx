@@ -5,6 +5,7 @@ import WeatherCard from "./WeatherCard";
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchDestinationWeather } from "../../services/weatherApi";
 import { WEATHER_DISCLAIMER, getTripWeather } from "../../data/weatherSamples";
+import useT from "../../hooks/useT";
 
 /**
  * Weather section of the results page: one card per destination, for the
@@ -15,6 +16,7 @@ import { WEATHER_DISCLAIMER, getTripWeather } from "../../data/weatherSamples";
  * loading, a card shows the built-in sample figures, marked "Sample data".
  */
 export default function WeatherSection({ trip }) {
+  const { t } = useT();
   const cards = getTripWeather(trip);
   const key = cards.map((card) => `${card.destinationId}|${card.startDate}|${card.endDate}`).join(",");
 
@@ -38,7 +40,7 @@ export default function WeatherSection({ trip }) {
   const hasSample = lives.some((live) => !live);
 
   return (
-    <Card title="Weather outlook" headingLevel="h2">
+    <Card title={t("Weather outlook")} headingLevel="h2">
       <div className="alert alert--info" role="note" style={{ marginBottom: "1.5rem" }}>
         <FiInfo className="alert__icon" size={18} aria-hidden="true" />
         <span>

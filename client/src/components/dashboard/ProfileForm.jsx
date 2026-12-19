@@ -22,6 +22,7 @@ import {
   validateFullName,
   validatePhone,
 } from "../../utils/validation";
+import useT from "../../hooks/useT";
 
 const RULES = {
   fullName: (values) => validateFullName(values.fullName),
@@ -46,6 +47,7 @@ const toValues = (user) => ({
  * Save is enabled only when something actually changed.
  */
 export default function ProfileForm({ user }) {
+  const { t } = useT();
   const { updateProfile } = useAuth();
   const formRef = useRef(null);
 
@@ -123,10 +125,10 @@ export default function ProfileForm({ user }) {
 
       setValues(toValues(result.user));
       setIsEditing(false);
-      toast.success("Profile updated.");
+      toast.success(t("Profile updated."));
     } catch (error) {
       console.error("TripSathi profile update error:", error);
-      setFormError("Something went wrong. Please try again.");
+      setFormError(t("Something went wrong. Please try again."));
     } finally {
       setSaving(false);
     }
@@ -134,7 +136,7 @@ export default function ProfileForm({ user }) {
 
   return (
     <Card
-      title="Personal information"
+      title={t("Personal information")}
       headingLevel="h2"
       actions={
         !isEditing && (
@@ -144,9 +146,7 @@ export default function ProfileForm({ user }) {
             size="sm"
             leftIcon={<FiEdit2 />}
             onClick={startEditing}
-          >
-            Edit profile
-          </Button>
+          >{t("Edit profile")}</Button>
         )
       }
     >
@@ -160,7 +160,7 @@ export default function ProfileForm({ user }) {
       <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="form-row">
           <Input
-            label="Full name"
+            label={t("Full name")}
             name="fullName"
             required
             leftIcon={<FiUser size={18} />}
@@ -172,7 +172,7 @@ export default function ProfileForm({ user }) {
             error={errors.fullName}
           />
           <Input
-            label="Email"
+            label={t("Email")}
             name="email"
             type="email"
             required
@@ -186,7 +186,7 @@ export default function ProfileForm({ user }) {
             error={errors.email}
           />
           <Input
-            label="Phone number"
+            label={t("Phone number")}
             name="phone"
             type="tel"
             required
@@ -201,7 +201,7 @@ export default function ProfileForm({ user }) {
             error={errors.phone}
           />
           <Input
-            label="Location"
+            label={t("Location")}
             name="location"
             leftIcon={<FiMapPin size={18} />}
             placeholder={isEditing ? "e.g. Kathmandu, Nepal" : "Not set"}
@@ -216,13 +216,13 @@ export default function ProfileForm({ user }) {
 
         {isEditing && emailChanged && (
           <Input
-            label="Current password"
+            label={t("Current password")}
             name="currentPassword"
             type="password"
             required
             leftIcon={<FiLock size={18} />}
             autoComplete="current-password"
-            hint="Needed to change your email address."
+            hint={t("Needed to change your email address.")}
             value={values.currentPassword}
             onChange={handleChange}
             error={errors.currentPassword}
@@ -231,12 +231,8 @@ export default function ProfileForm({ user }) {
 
         {isEditing && (
           <div className="form-actions">
-            <Button key="cancel" variant="ghost" onClick={cancelEditing} disabled={saving}>
-              Cancel
-            </Button>
-            <Button key="save" type="submit" loading={saving} disabled={!isDirty}>
-              Save changes
-            </Button>
+            <Button key="cancel" variant="ghost" onClick={cancelEditing} disabled={saving}>{t("Cancel")}</Button>
+            <Button key="save" type="submit" loading={saving} disabled={!isDirty}>{t("Save changes")}</Button>
           </div>
         )}
       </form>

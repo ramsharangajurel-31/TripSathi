@@ -2,6 +2,57 @@
 
 All notable changes to TripSathi. Versions follow the roadmap in `docs/ENHANCEMENT_ROADMAP.md`.
 
+## v0.22.0 — Module 11: Sustainability (unreleased until you tag it)
+
+- **Travel impact on every trip:** `GET /api/trips/:id/sustainability` repeats the existing indicative travel-emission estimate for each way of getting around (tourist bus, private car or jeep, domestic flight) and works out, on the server, which switch would save how much. The trip page shows it with a table, tips and a short "Travel lightly" list. Viewers and editors can read it.
+- **Honest limits:** travel between places only, UK Government factors as a stand-in, no local taxis, stays or food, no score, no offsets. It is not a carbon footprint.
+- Tests: tip rules (offline) and the endpoint in the role-matrix database test (syntax-checked only).
+
+## v0.21.0 — Module 10: Local experiences (unreleased until you tag it)
+
+- **Tag:** activities have an optional `localExperience` flag (admin API accepts it; `GET /api/activities?local=true` filters). I tagged 10 of the 40 seed activities that are about local food, villages, culture or markets (Newari food trail, Tharu cultural show, Village nature walk, Bandipur Bazaar walk, Kagbeni village exploration, Muktinath to Jharkot village walk, Tea garden walk, Local tea and food tasting, Gurung Museum visit, Stone-paved village trail walk). **This is my editorial choice, not reviewed by anyone local.**
+- **Destination pages** show a "Local experiences" section (only where something is tagged) and a short fixed "Good manners" list.
+- Run `npm run seed:catalog -- --update` to store the tags.
+- Not built: community-run homestay listings, booking, festival data moved to the server, admin form field for the tag (the API accepts it).
+
+## v0.20.0 — Module 9: Group collaboration (unreleased until you tag it)
+
+- **People on a trip:** the owner invites an email address as Viewer or Editor (up to 8 people, 20 waiting invitations, 30 days). The answer is the same whether or not the address has an account. Invitations show in Dashboard > Shared trips once the person has a confirmed email address; they accept or decline. Owners can change roles, remove people or cancel invitations; members can leave.
+- **What each role can do:** viewers read the trip, budget, readiness, checklist and spending; editors also change days, notes, checklist, spending and readiness confirmations. Everything else stays owner-only and members get the same 404 as strangers. Version history records who made each change.
+- **Comments:** short comments (500 characters, 200 per trip) from any member; delete your own, the owner can delete any.
+- **Privacy:** members see names, never email addresses; invitations, memberships and comments are removed with an account or a trip; the data export lists your comments.
+- Notifications for invitations and "joined your trip" (English and Nepali). No emails are sent.
+- New tests: offline (validation, models, Nepali texts) and one database file with the full role matrix (checked for syntax only). Not verified: that file, browser checks (G13), Nepali layouts.
+- Out of scope: live co-editing (changes appear on reload), emailed invitations, splitting expenses, voting, chat.
+
+## v0.19.0 — Module 8: Personalization (unreleased until you tag it)
+
+- **Saved choices used:** the profile now saves where you stay, how you get around and how active you like to be, besides interests, budget level and pace. A new trip form starts from them (a restored draft, a ready-made trip or anything you typed is never changed).
+- **Server suggestions:** `GET /api/users/recommendations` ranks destinations with fixed rules: 3 points for each saved interest, 2 for each interest of earlier trips, 1 for a daily cost at or under the middle for your budget level, 1 or minus 3 for altitude against your activity level (easy up to 2,500 m, moderate up to 3,500 m), 1 for a favourite, and rating only to break ties. Every suggestion carries its reasons. No learning, no tracking.
+- **"Not for me":** hide a suggestion, show it again, or show all again; stored on the account, included in the data export, deleted with the account.
+- **Assistant:** is told the saved choices (fixed words only, never your name, email, trips or typed text) unless you switch it off in Profile. It cannot change a cost or date.
+- New tests (server rules, validation, assistant line; client prefill), plus a database test file that was checked for syntax only.
+- Not verified: the database test file, browser checks (G12), the live assistant's use of the preferences. The point values and altitude limits are my choices, not tested against real traveller data.
+- Out of scope: machine learning, browsing tracking, booking and payments.
+
+## v0.18.3 — Phase 14 continued: more Nepali (unreleased until you tag it)
+
+- **Trip panels and pages (v0.18.1):** about 330 more Nepali texts and about 130 labels (interests, difficulty, times of day, trip ideas); the whole traveller side except the items listed in `docs/I18N_GUIDE.md`. The assistant window is included.
+- **Server messages (v0.18.2):** the website sends `Accept-Language: ne`; `server/src/i18n/ne.js` translates known error messages and the server's own notification texts (also patterns such as "{trip} is over budget"). Unknown text, error codes and statuses never change; stored notifications are unchanged. 7 new server tests, including a scan that fails if a new error message in the code has no Nepali text.
+- **Nepali place names (v0.18.3):** optional `nameNe` on destinations and attractions (models, seed data for all 10 and 81), shown for destinations when the site is in Nepali. Run `npm run seed:catalog -- --update`. Attraction names, map popups and search are not Nepali yet.
+- Fixes found while doing this: a text-wrapping script broke icon maps and one comparison (`value > 0 : value < 0`); both were repaired and lint is clean.
+- **Still machine-drafted and unreviewed.** Not verified: layouts in a browser, `npm run build`, the seed in your database.
+
+## v0.18.0 — Phase 14: Nepali (unreleased until you tag it)
+
+- Language switch (English / नेपाली) in the top bar. No new packages: the English text is the key, a missing Nepali text falls back to English (`client/src/i18n/`).
+- About 450 Nepali texts: navigation, footer, sign in and up, password screens, the planning wizard, home page, saved trips, dashboard and trip page headings, budget categories, form checks, dialogs and states. See `docs/I18N_GUIDE.md` for what is not translated.
+- Devanagari font loaded only for Nepali; `<html lang>` follows the choice; the choice is kept in the browser (not on the account).
+- AI assistant: the chat sends `language: "ne"` and the server adds one rule to answer in Nepali (`chatBody` accepts only `en` or `ne`). Quality not verified.
+- Tests: client `i18n.test.js` (7: every `t("...")` in the code has a Nepali text, placeholders match, no leftovers, fallback to English); server test for the language field.
+- **The Nepali is machine-drafted and has not been reviewed by a native speaker.** Layouts in a browser were not checked.
+- Not done (decided narrower than proposed): Nepali destination names (`nameNe`), translated server error messages, Devanagari digits, translated catalog content and the admin panel.
+
 ## v1.0.0-rc.1 — Phase 17: release candidate (unreleased until you tag it)
 
 - Package versions set to `1.0.0-rc.1` (both `package.json` and lock files). Root `.gitignore` added (keeps `.env` and `backups/` out).

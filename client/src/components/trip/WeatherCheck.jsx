@@ -12,6 +12,7 @@ import { refreshTrips } from "../../hooks/useTrips";
 import { toApiError } from "../../services/api";
 import { applyWeatherProposalRequest, fetchWeatherPlan } from "../../services/planningApi";
 import { formatCurrency } from "../../utils/formatCurrency";
+import useT from "../../hooks/useT";
 
 const RATING = {
   good: { text: "Good", variant: "success" },
@@ -37,6 +38,7 @@ const describeProposal = (proposal) =>
  * "Apply", which saves a new version that can be restored. Weather is never part of the cost.
  */
 export default function WeatherCheck({ trip, onApplied }) {
+  const { t } = useT();
   const { data, loading, error, reload } = useServerQuery(`${trip.id}:${trip.version}`, (signal) =>
     fetchWeatherPlan(trip.id, signal)
   );
@@ -46,7 +48,7 @@ export default function WeatherCheck({ trip, onApplied }) {
     setApplying(proposal.id);
     try {
       await applyWeatherProposalRequest(trip.id, trip.version, proposal.id);
-      toast.success("Change saved as a new version. You can restore the old plan from the version history.");
+      toast.success(t("Change saved as a new version. You can restore the old plan from the version history."));
       refreshTrips();
       onApplied();
     } catch (failure) {
@@ -64,9 +66,9 @@ export default function WeatherCheck({ trip, onApplied }) {
 
   if (!data) {
     return (
-      <Card title="Weather check" headingLevel="h2">
+      <Card title={t("Weather check")} headingLevel="h2">
         {loading && <SkeletonLoader variant="list" rows={2} />}
-        {error && <ErrorState title="Could not check the weather" message={error.message} onRetry={reload} />}
+        {error && <ErrorState title={t("Could not check the weather")} message={error.message} onRetry={reload} />}
       </Card>
     );
   }
@@ -75,7 +77,7 @@ export default function WeatherCheck({ trip, onApplied }) {
   const unavailable = data.destinations.filter((place) => place.status !== "forecast" && STATUS_TEXT[place.status]);
 
   return (
-    <Card title="Weather check" headingLevel="h2">
+    <Card title={t("Weather check")} headingLevel="h2">
       {rated.length === 0 && <p className="results-note">{unavailable.length > 0 ? STATUS_TEXT[unavailable[0].status] : "No forecast for this trip."}</p>}
 
       {rated.length > 0 && (
@@ -98,8 +100,8 @@ export default function WeatherCheck({ trip, onApplied }) {
 
       {data.proposals.length > 0 && (
         <div className="risk__permits">
-          <h3>Suggested changes</h3>
-          <p className="risk__note">Nothing changes unless you apply it. Each change is saved as a new version you can restore.</p>
+          <h3>{t("Suggested changes")}</h3>
+          <p className="risk__note">{t("Nothing changes unless you apply it. Each change is saved as a new version you can restore.")}</p>
           <ul className="weather-proposals">
             {data.proposals.map((proposal) => (
               <li key={proposal.id}>

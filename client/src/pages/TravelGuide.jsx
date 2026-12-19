@@ -6,12 +6,14 @@ import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { GUIDE_REVIEWED, GUIDE_SECTIONS, GUIDE_SOURCES, PACKING_LIST } from "../data/travelGuide";
 import useSeo from "../hooks/useSeo";
+import useT from "../hooks/useT";
 
 /**
  * Travel guide: permits, altitude, seasons, transport, money, respect and a
  * packing checklist. Links such as /travel-guide#permits scroll to a section.
  */
 export default function TravelGuide() {
+  const { t } = useT();
   useSeo({
     title: "Travel guide for Nepal",
     description:
@@ -33,7 +35,7 @@ export default function TravelGuide() {
     <>
       <section className="explore-hero">
         <div className="container">
-          <h1 className="explore-hero__title">Travel guide for Nepal</h1>
+          <h1 className="explore-hero__title">{t("Travel guide for Nepal")}</h1>
           <p className="explore-hero__text">
             The basics before you go: permits, altitude, seasons, getting around and what to pack. Reviewed {GUIDE_REVIEWED}.
           </p>
@@ -42,7 +44,7 @@ export default function TravelGuide() {
 
       <section className="section">
         <div className="container guide">
-          <nav className="guide__nav" aria-label="On this page">
+          <nav className="guide__nav" aria-label={t("On this page")}>
             {anchors.map((section) => (
               <a key={section.id} href={`#${section.id}`} className="chip">
                 {section.title}
@@ -66,10 +68,8 @@ export default function TravelGuide() {
             ))}
 
             <Card as="section" id="packing" className="guide__card" aria-labelledby="packing-title">
-              <h2 id="packing-title" className="guide__title">
-                Packing checklist
-              </h2>
-              <p className="guide__summary">Tick things off as you pack. Adjust for the season and how high you will go.</p>
+              <h2 id="packing-title" className="guide__title">{t("Packing checklist")}</h2>
+              <p className="guide__summary">{t("Tick things off as you pack. Adjust for the season and how high you will go.")}</p>
               <div className="guide__packing">
                 {PACKING_LIST.map((group) => (
                   <fieldset key={group.group} className="guide__group">
@@ -86,9 +86,7 @@ export default function TravelGuide() {
           </div>
 
           <aside className="guide__sources" aria-labelledby="sources-title">
-            <h2 id="sources-title" className="guide__title">
-              Check the official sources
-            </h2>
+            <h2 id="sources-title" className="guide__title">{t("Check the official sources")}</h2>
             <p>
               Rules and fees change. This guide is general information, reviewed {GUIDE_REVIEWED}, and is not legal or
               medical advice.
@@ -102,9 +100,7 @@ export default function TravelGuide() {
                 </li>
               ))}
             </ul>
-            <Button to="/plan" variant="primary">
-              Plan a trip
-            </Button>
+            <Button to="/plan" variant="primary">{t("Plan a trip")}</Button>
           </aside>
         </div>
       </section>

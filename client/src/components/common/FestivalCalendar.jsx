@@ -7,6 +7,7 @@ import useDestinations from "../../hooks/useDestinations";
 import { FESTIVALS } from "../../data/festivals";
 import { MONTH_NAMES, currentMonthInNepal } from "../../utils/season";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const MONTHS_AHEAD = 12;
 
@@ -20,6 +21,7 @@ const MONTHS_AHEAD = 12;
  *  compact    show fewer festivals (for the dashboard)
  */
 export default function FestivalCalendar({ planPath = "/plan", compact = false }) {
+  const { t } = useT();
   const { destinations, getById } = useDestinations();
   const thisMonth = currentMonthInNepal();
   const [month, setMonth] = useState(thisMonth);
@@ -31,8 +33,8 @@ export default function FestivalCalendar({ planPath = "/plan", compact = false }
   const list = FESTIVALS.filter((festival) => festival.months.includes(month)).slice(0, compact ? 3 : undefined);
 
   return (
-    <Card title="Festival calendar" headingLevel="h2">
-      <div className="festival__months" role="group" aria-label="Choose a month">
+    <Card title={t("Festival calendar")} headingLevel="h2">
+      <div className="festival__months" role="group" aria-label={t("Choose a month")}>
         {months.map((value) => (
           <button
             key={value}
@@ -62,8 +64,7 @@ export default function FestivalCalendar({ planPath = "/plan", compact = false }
                 {festival.tip && <p className="festival__tip">{festival.tip}</p>}
                 {slug && (
                   <Link to={`${planPath}?destination=${slug}`} className="festival__plan">
-                    <FiMapPin aria-hidden="true" /> Plan around this
-                  </Link>
+                    <FiMapPin aria-hidden="true" />{t("Plan around this")}</Link>
                 )}
               </li>
             );
@@ -71,7 +72,7 @@ export default function FestivalCalendar({ planPath = "/plan", compact = false }
         </ul>
       )}
 
-      <p className="festival__note">Most festival dates follow the lunar calendar and change every year. Check the exact days before you book.</p>
+      <p className="festival__note">{t("Most festival dates follow the lunar calendar and change every year. Check the exact days before you book.")}</p>
     </Card>
   );
 }

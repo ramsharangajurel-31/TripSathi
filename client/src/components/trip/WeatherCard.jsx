@@ -2,8 +2,10 @@ import { FiCloudRain, FiMapPin } from "react-icons/fi";
 
 import Badge from "../ui/Badge";
 import { formatDate, formatDateRange } from "../../utils/formatDate";
+import useT from "../../hooks/useT";
 
 function LiveBody({ live }) {
+  const { t } = useT();
   const { summary, days, mode, basedOnYears } = live;
   const isForecast = mode === "forecast";
 
@@ -25,7 +27,7 @@ function LiveBody({ live }) {
       <p className="weather-card__advice">{summary.advice}</p>
 
       <details>
-        <summary>Day by day</summary>
+        <summary>{t("Day by day")}</summary>
         <ul className="insights" style={{ marginTop: "0.5rem", marginBottom: 0 }}>
           {days.map((day) => (
             <li key={day.date}>
@@ -51,6 +53,7 @@ function LiveBody({ live }) {
  *           figures and says so, so a sample is never mistaken for a forecast.
  */
 export default function WeatherCard({ weather, live = null }) {
+  const { t } = useT();
   const { name, startDate, endDate, month, minC, maxC, summary, rain, advice, altitudeM } = weather;
 
   const rainLevel = live ? live.summary.rain : rain;
@@ -67,7 +70,7 @@ export default function WeatherCard({ weather, live = null }) {
           <h3 className="weather-card__name">{name}</h3>
           <p className="weather-card__dates">{formatDateRange(startDate, endDate)}</p>
         </div>
-        <Badge variant={badge.variant}>{badge.label}</Badge>
+        <Badge variant={badge.variant}>{t(badge.label)}</Badge>
       </header>
 
       {live ? (

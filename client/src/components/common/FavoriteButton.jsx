@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import useAuth from "../../hooks/useAuth";
 import useFavorites from "../../hooks/useFavorites";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * A heart that saves a destination to the signed-in user's favourites.
@@ -17,6 +18,7 @@ import classNames from "../../utils/classNames";
  *  className  extra class
  */
 export default function FavoriteButton({ slug, name, className }) {
+  const { t } = useT();
   const { isAuthenticated } = useAuth();
   const { isFavorite, toggle } = useFavorites();
   const location = useLocation();
@@ -28,7 +30,7 @@ export default function FavoriteButton({ slug, name, className }) {
         state={{ from: location }}
         className={classNames("favorite-btn", className)}
         aria-label={`Sign in to save ${name} to your favourites`}
-        title="Sign in to save"
+        title={t("Sign in to save")}
       >
         <FiHeart aria-hidden="true" />
       </Link>

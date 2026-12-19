@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchTripRoute } from "../../services/mapsApi";
+import useT from "../../hooks/useT";
 
 // The map library is large, so it is only loaded when a trip page needs it.
 const TripMap = lazy(() => import("./TripMap"));
@@ -14,6 +15,7 @@ const TripMap = lazy(() => import("./TripMap"));
  * summary does not depend on it.
  */
 export default function TripMapView({ stopIds }) {
+  const { t } = useT();
   const key = stopIds.join(",");
   const { data, error } = useServerQuery(key, (signal) => fetchTripRoute(stopIds, signal), {
     enabled: stopIds.length > 0,
@@ -23,11 +25,9 @@ export default function TripMapView({ stopIds }) {
 
   if (!data) {
     return error ? (
-      <p className="results-note no-print">The map is not available right now. The route summary below still applies.</p>
+      <p className="results-note no-print">{t("The map is not available right now. The route summary below still applies.")}</p>
     ) : (
-      <div className="trip-map trip-map--loading no-print" role="status">
-        Loading map...
-      </div>
+      <div className="trip-map trip-map--loading no-print" role="status">{t("Loading map...")}</div>
     );
   }
 
@@ -37,18 +37,14 @@ export default function TripMapView({ stopIds }) {
     <>
       <Suspense
         fallback={
-          <div className="trip-map trip-map--loading no-print" role="status">
-            Loading map...
-          </div>
+          <div className="trip-map trip-map--loading no-print" role="status">{t("Loading map...")}</div>
         }
       >
         <TripMap stops={data.stops} legs={data.legs} />
       </Suspense>
 
       {hasStraightLeg && (
-        <p className="results-note no-print">
-          Dashed lines are straight lines: the road route could not be loaded for that part of the trip.
-        </p>
+        <p className="results-note no-print">{t("Dashed lines are straight lines: the road route could not be loaded for that part of the trip.")}</p>
       )}
     </>
   );

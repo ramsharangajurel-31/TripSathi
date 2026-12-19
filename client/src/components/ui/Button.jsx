@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import classNames from "../../utils/classNames";
 
 /**
- * Reusable button. Renders a <button>, a router <Link> (when `to` is given)
+ * Reusable button. Renders a <button>, a router{" "}<Link> (when `to` is given)
  * or a plain <a> (when `href` is given) with identical styling.
  *
  * Props

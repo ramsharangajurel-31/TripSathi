@@ -1,4 +1,5 @@
-import { Notification, RefreshToken, Trip, TripVersion, User } from "../models/index.js";
+import { Notification, RefreshToken, Trip, TripComment, TripVersion, User } from "../models/index.js";
+import { removeUserFromCollaboration } from "./members.service.js";
 import { badRequest, forbidden } from "../utils/httpError.js";
 import { verifyPassword } from "../utils/password.js";
 
@@ -10,12 +11,13 @@ const NO_ACCOUNT = () => forbidden("Your account could not be found.", "NO_ACCOU
  * or anything that belongs to someone else.
  */
 export async function exportAccount(userId) {
-  const user = await User.findById(userId).select("+favoriteDestinations");
+  const user = await User.findById(userId).select("+favoriteDestinations +hiddenDestinations");
   if (!user) throw NO_ACCOUNT();
 
-  const [trips, notifications] = await Promise.all([
+  const [trips, notifications, writtenComments] = await Promise.all([
     Trip.find({ user: user._id }).select("+checklist +expenses +readinessConfirmed").sort({ createdAt: 1 }).lean(),
     Notification.find({ user: user._id }).sort({ createdAt: 1 }).lean(),
+    TripComment.find({ author: user._id }).sort({ createdAt: 1 }).lean(),
   ]);
 
   const profile = user.toJSON();
@@ -23,6 +25,8 @@ export async function exportAccount(userId) {
     exportedAt: new Date().toISOString(),
     profile,
     favoriteDestinations: user.favoriteDestinations ?? [],
+    hiddenSuggestions: user.hiddenDestinations ?? [],
+    comments: writtenComments.map((comment) => ({ text: comment.text, createdAt: comment.createdAt })),
     trips: trips.map((trip) => {
       const { _id, __v, user: _owner, shareToken: _token, remindersSent: _sent, ...rest } = trip;
       return { id: String(_id), ...rest };
@@ -59,6 +63,7 @@ export async function deleteOwnAccount(userId, password) {
 
   // Sign-in is blocked first, so nothing new can be created while we clean up.
   await User.updateOne({ _id: user._id }, { $set: { status: "inactive" }, $inc: { tokenVersion: 1 } });
+  await removeUserFromCollaboration(user);
 
   const [trips, versions, notifications, sessions] = await Promise.all([
     Trip.deleteMany({ user: user._id }),

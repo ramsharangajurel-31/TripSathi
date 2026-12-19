@@ -1,4 +1,5 @@
 import * as favorites from "../services/favorites.service.js";
+import * as recommendations from "../services/recommendations.service.js";
 import * as accountData from "../services/accountData.service.js";
 import * as userService from "../services/user.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
@@ -35,6 +36,22 @@ export const addFavorite = asyncHandler(async (req, res) => {
 
 export const removeFavorite = asyncHandler(async (req, res) => {
   sendSuccess(res, { slugs: await favorites.removeFavorite(req.user._id, req.valid.params.slug) });
+});
+
+export const getRecommendations = asyncHandler(async (req, res) => {
+  sendSuccess(res, await recommendations.getRecommendations(req.user._id));
+});
+
+export const hideRecommendation = asyncHandler(async (req, res) => {
+  sendSuccess(res, { hidden: await recommendations.hideDestination(req.user._id, req.valid.params.slug) });
+});
+
+export const showRecommendation = asyncHandler(async (req, res) => {
+  sendSuccess(res, { hidden: await recommendations.showDestination(req.user._id, req.valid.params.slug) });
+});
+
+export const showAllRecommendations = asyncHandler(async (req, res) => {
+  sendSuccess(res, { hidden: await recommendations.showAllDestinations(req.user._id) });
 });
 
 export const exportAccount = asyncHandler(async (req, res) => {

@@ -52,9 +52,13 @@ describe("admin analytics, system card and export (Phase 15)", () => {
     await disconnectDatabase();
   });
 
+  // One administrator for the whole file: registering the same address again would be refused.
+  let admin;
   async function adminClient() {
-    const admin = await signUp("Report Admin", "reportadmin@example.com");
-    await makeAdmin("reportadmin@example.com");
+    if (!admin) {
+      admin = await signUp("Report Admin", "reportadmin@example.com");
+      await makeAdmin("reportadmin@example.com");
+    }
     return admin;
   }
 

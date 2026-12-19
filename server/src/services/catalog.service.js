@@ -64,6 +64,7 @@ export function buildActivityFilter(query, destinationIds) {
   if (query.category) filter.category = query.category;
   if (query.intensity) filter.intensity = query.intensity;
   if (query.bestTime) filter.bestTime = query.bestTime;
+  if (query.local !== undefined) filter.localExperience = query.local;
   if (query.maxCost !== undefined) filter.costPerPerson = { $lte: query.maxCost };
 
   // An empty season list means "available all year".

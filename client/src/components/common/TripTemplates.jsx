@@ -36,12 +36,12 @@ export default function TripTemplates({ target, compact = false }) {
         const first = getById(idea.destinationIds[0]);
         return (
           <li key={idea.id}>
-            <Link to={`${target}?template=${idea.id}`} className="template-card" aria-label={`Start from ${idea.title}`}>
+            <Link to={`${target}?template=${idea.id}`} className="template-card" aria-label={t("Start from {name}", { name: t(idea.title) })}>
               <span className="template-card__media">
                 <SafeImage src={first?.image} alt="" fallbackLabel={first?.name} />
               </span>
               <span className="template-card__body">
-                <strong className="template-card__title">{idea.title}</strong>
+                <strong className="template-card__title">{t(idea.title)}</strong>
                 <span className="template-card__text">{idea.tagline}</span>
                 <span className="template-card__meta">
                   <span>

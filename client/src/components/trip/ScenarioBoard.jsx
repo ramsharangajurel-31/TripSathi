@@ -18,6 +18,7 @@ import { tripPath } from "../../data/dashboardData";
 import { fitLabel, riskLabel } from "../../utils/fitLabels";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { getScenarioDefaults } from "../../utils/whatIfUtils";
+import useT from "../../hooks/useT";
 
 const MAX_SCENARIOS = 4;
 const toOptions = (list) => list.map((item) => ({ value: item.id, label: item.label }));
@@ -51,6 +52,7 @@ function toRequest(trip, scenario) {
  * saved until you choose "Save as new trip" on a row, and the original trip never changes.
  */
 export default function ScenarioBoard({ trip }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [scenarios, setScenarios] = useState(() => [blank(trip, 0), blank(trip, 1)]);
@@ -79,7 +81,7 @@ export default function ScenarioBoard({ trip }) {
     try {
       const created = await saveSimulationRequest(trip.id, row.scenario);
       refreshTrips();
-      toast.success("New trip created from your scenario.");
+      toast.success(t("New trip created from your scenario."));
       navigate(tripPath(created.id));
     } catch (failure) {
       toast.error(toApiError(failure).message);
@@ -89,11 +91,11 @@ export default function ScenarioBoard({ trip }) {
   const rows = board ? [board.current, ...board.rows] : [];
 
   return (
-    <Card title="Compare scenarios" headingLevel="h2" actions={<Badge variant="info">Simulated estimates</Badge>}>
+    <Card title={t("Compare scenarios")} headingLevel="h2" actions={<Badge variant="info">{t("Simulated estimates")}</Badge>}>
       {!open ? (
         <>
           <p className="results-note">Try up to {MAX_SCENARIOS} different plans side by side: dates, budget, length, stay, transport and pace. Your saved trip is not changed.</p>
-          <Button onClick={() => setOpen(true)}>Compare scenarios</Button>
+          <Button onClick={() => setOpen(true)}>{t("Compare scenarios")}</Button>
         </>
       ) : (
         <>
@@ -101,32 +103,26 @@ export default function ScenarioBoard({ trip }) {
             {scenarios.map((scenario, index) => (
               <fieldset key={index} className="board__scenario">
                 <legend className="sr-only">Scenario {index + 1}</legend>
-                <Input label="Name" name={`board-name-${index}`} maxLength={40} value={scenario.name} onChange={(event) => change(index, { name: event.target.value })} />
-                <Input label="Departure date" name={`board-date-${index}`} type="date" value={scenario.departureDate} onChange={(event) => change(index, { departureDate: event.target.value })} />
-                <Input label="Budget (NPR)" name={`board-budget-${index}`} inputMode="numeric" value={scenario.budgetTotal} onChange={(event) => change(index, { budgetTotal: event.target.value.replace(/\D/g, "") })} />
-                <Input label="Days" name={`board-days-${index}`} inputMode="numeric" value={scenario.days} onChange={(event) => change(index, { days: event.target.value.replace(/\D/g, "") })} />
-                <Select label="Accommodation" name={`board-stay-${index}`} options={toOptions(ACCOMMODATION_OPTIONS)} value={scenario.accommodation} onChange={(event) => change(index, { accommodation: event.target.value })} />
-                <Select label="Transport" name={`board-transport-${index}`} options={toOptions(TRANSPORT_OPTIONS)} value={scenario.transport} onChange={(event) => change(index, { transport: event.target.value })} />
-                <Select label="Pace" name={`board-pace-${index}`} options={toOptions(PACE_OPTIONS)} value={scenario.pace} onChange={(event) => change(index, { pace: event.target.value })} />
+                <Input label={t("Name")} name={`board-name-${index}`} maxLength={40} value={scenario.name} onChange={(event) => change(index, { name: event.target.value })} />
+                <Input label={t("Departure date")} name={`board-date-${index}`} type="date" value={scenario.departureDate} onChange={(event) => change(index, { departureDate: event.target.value })} />
+                <Input label={t("Budget (NPR)")} name={`board-budget-${index}`} inputMode="numeric" value={scenario.budgetTotal} onChange={(event) => change(index, { budgetTotal: event.target.value.replace(/\D/g, "") })} />
+                <Input label={t("Days")} name={`board-days-${index}`} inputMode="numeric" value={scenario.days} onChange={(event) => change(index, { days: event.target.value.replace(/\D/g, "") })} />
+                <Select label={t("Accommodation")} name={`board-stay-${index}`} options={toOptions(ACCOMMODATION_OPTIONS)} value={scenario.accommodation} onChange={(event) => change(index, { accommodation: event.target.value })} />
+                <Select label={t("Transport")} name={`board-transport-${index}`} options={toOptions(TRANSPORT_OPTIONS)} value={scenario.transport} onChange={(event) => change(index, { transport: event.target.value })} />
+                <Select label={t("Pace")} name={`board-pace-${index}`} options={toOptions(PACE_OPTIONS)} value={scenario.pace} onChange={(event) => change(index, { pace: event.target.value })} />
                 {scenarios.length > 1 && (
-                  <Button variant="ghost" size="sm" leftIcon={<FiTrash2 />} onClick={() => setScenarios((list) => list.filter((_, position) => position !== index))}>
-                    Remove
-                  </Button>
+                  <Button variant="ghost" size="sm" leftIcon={<FiTrash2 />} onClick={() => setScenarios((list) => list.filter((_, position) => position !== index))}>{t("Remove")}</Button>
                 )}
               </fieldset>
             ))}
           </div>
 
           <div className="form-actions">
-            <Button variant="secondary" leftIcon={<FiPlus />} disabled={scenarios.length >= MAX_SCENARIOS} onClick={() => setScenarios((list) => [...list, blank(trip, list.length)])}>
-              Add a scenario
-            </Button>
+            <Button variant="secondary" leftIcon={<FiPlus />} disabled={scenarios.length >= MAX_SCENARIOS} onClick={() => setScenarios((list) => [...list, blank(trip, list.length)])}>{t("Add a scenario")}</Button>
             <Button onClick={compare} disabled={busy}>
               {busy ? "Comparing…" : "Compare"}
             </Button>
-            <Button variant="ghost" onClick={() => setOpen(false)}>
-              Close
-            </Button>
+            <Button variant="ghost" onClick={() => setOpen(false)}>{t("Close")}</Button>
           </div>
 
           {error && (
@@ -138,18 +134,18 @@ export default function ScenarioBoard({ trip }) {
           {board && (
             <div className="table-wrapper">
               <table className="table compare-table">
-                <caption className="sr-only">Scenarios compared with the current plan</caption>
+                <caption className="sr-only">{t("Scenarios compared with the current plan")}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Scenario</th>
-                    <th scope="col">Estimated total</th>
-                    <th scope="col">Budget left</th>
-                    <th scope="col">Fit</th>
-                    <th scope="col">Risk</th>
+                    <th scope="col">{t("Scenario")}</th>
+                    <th scope="col">{t("Estimated total")}</th>
+                    <th scope="col">{t("Budget left")}</th>
+                    <th scope="col">{t("Fit")}</th>
+                    <th scope="col">{t("Risk")}</th>
                     <th scope="col">Travel CO2e (indicative)</th>
-                    <th scope="col">Notes</th>
+                    <th scope="col">{t("Notes")}</th>
                     <th scope="col">
-                      <span className="sr-only">Action</span>
+                      <span className="sr-only">{t("Action")}</span>
                     </th>
                   </tr>
                 </thead>
@@ -170,9 +166,7 @@ export default function ScenarioBoard({ trip }) {
                         <td>{[...row.reasons, ...row.newProblems, ...row.warnings].join(" ") || "—"}</td>
                         <td>
                           {index > 0 && row.changed && (
-                            <Button variant="ghost" size="sm" leftIcon={<FiCopy />} onClick={() => setSaving(row)}>
-                              Save as new trip
-                            </Button>
+                            <Button variant="ghost" size="sm" leftIcon={<FiCopy />} onClick={() => setSaving(row)}>{t("Save as new trip")}</Button>
                           )}
                         </td>
                       </tr>
@@ -193,9 +187,9 @@ export default function ScenarioBoard({ trip }) {
             isOpen={Boolean(saving)}
             variant="warning"
             icon={<FiCopy />}
-            title="Save this scenario as a new trip?"
-            message="A separate trip will be created with these changes. Your original trip stays exactly as it is."
-            confirmLabel="Create new trip"
+            title={t("Save this scenario as a new trip?")}
+            message={t("A separate trip will be created with these changes. Your original trip stays exactly as it is.")}
+            confirmLabel={t("Create new trip")}
             onConfirm={save}
             onCancel={() => setSaving(null)}
           />

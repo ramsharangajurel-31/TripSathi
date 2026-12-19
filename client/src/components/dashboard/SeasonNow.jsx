@@ -6,11 +6,13 @@ import SafeImage from "../common/SafeImage";
 import Card from "../ui/Card";
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
 import { MONTH_NAMES, currentMonthInNepal, inSeason } from "../../utils/season";
+import useT from "../../hooks/useT";
 
 const SHOWN = 4;
 
 /** Places whose best season covers this month, each with a heart and a way to plan it. */
 export default function SeasonNow({ destinations }) {
+  const { t } = useT();
   const month = currentMonthInNepal();
 
   const picks = destinations
@@ -25,8 +27,7 @@ export default function SeasonNow({ destinations }) {
       title={`Best to visit in ${MONTH_NAMES[month]}`}
       headingLevel="h2"
       actions={
-        <Link to="/destinations" className="season-now__all">
-          All places <FiArrowRight aria-hidden="true" />
+        <Link to="/destinations" className="season-now__all">{t("All places")}<FiArrowRight aria-hidden="true" />
         </Link>
       }
     >
@@ -39,9 +40,7 @@ export default function SeasonNow({ destinations }) {
             <FavoriteButton slug={place.id} name={place.name} />
             <strong className="season-now__name">{place.name}</strong>
             <span className="season-now__season">{place.bestSeason}</span>
-            <Link to={`${DASHBOARD_PATHS.createTrip}?destination=${place.id}`} className="season-now__plan">
-              Plan this
-            </Link>
+            <Link to={`${DASHBOARD_PATHS.createTrip}?destination=${place.id}`} className="season-now__plan">{t("Plan this")}</Link>
           </li>
         ))}
       </ul>

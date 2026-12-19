@@ -4,6 +4,7 @@ import Button from "../ui/Button";
 import useAuth from "../../hooks/useAuth";
 import { ESTIMATE_DISCLAIMER } from "../../data/destinations";
 import { formatDate, todayISO } from "../../utils/formatDate";
+import useT from "../../hooks/useT";
 
 /**
  * Block shown only on paper (and in the saved PDF): brand, trip title,
@@ -11,12 +12,12 @@ import { formatDate, todayISO } from "../../utils/formatDate";
  * On screen it is hidden by the .print-only rule in global.css.
  */
 export function PrintHeader({ trip }) {
+  const { t } = useT();
   const { user } = useAuth();
 
   return (
     <div className="print-only print-header">
-      <p className="print-header__brand">
-        TripSathi <span>Your Intelligent Travel Companion</span>
+      <p className="print-header__brand">{t("TripSathi")}{" "}<span>{t("Your Intelligent Travel Companion")}</span>
       </p>
       <p className="print-header__title">{trip.title}</p>
       <p className="print-header__meta">
@@ -39,6 +40,7 @@ export function PrintHeader({ trip }) {
  * browsers suggest a meaningful file name. It is restored afterwards.
  */
 export default function ExportItinerary({ trip }) {
+  const { t } = useT();
   const handlePrint = () => {
     const previousTitle = document.title;
     document.title = `TripSathi - ${trip.title}`;
@@ -53,8 +55,6 @@ export default function ExportItinerary({ trip }) {
   };
 
   return (
-    <Button variant="secondary" leftIcon={<FiPrinter />} onClick={handlePrint}>
-      Print / Save as PDF
-    </Button>
+    <Button variant="secondary" leftIcon={<FiPrinter />} onClick={handlePrint}>{t("Print / Save as PDF")}</Button>
   );
 }

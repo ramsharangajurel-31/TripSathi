@@ -11,12 +11,14 @@ import { toApiError } from "../../services/api";
 import { duplicateTripRequest } from "../../services/tripsApi";
 import { addDays, formatDateRange, todayISO } from "../../utils/formatDate";
 import { getDurationDays } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 /**
  * "Plan again": asks for a new departure date and makes a copy of the trip on
  * those dates. The original is not changed. Mounted only while open.
  */
 export default function PlanAgainModal({ trip, onClose }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const length = getDurationDays(trip.departureDate, trip.returnDate);
   const [departureDate, setDepartureDate] = useState(() => addDays(todayISO(), 30));
@@ -33,7 +35,7 @@ export default function PlanAgainModal({ trip, onClose }) {
     try {
       const copy = await duplicateTripRequest(trip.id, { departureDate });
       refreshTrips();
-      toast.success("New trip created.");
+      toast.success(t("New trip created."));
       navigate(tripPath(copy.id));
     } catch (failure) {
       setError(toApiError(failure).message);
@@ -45,16 +47,12 @@ export default function PlanAgainModal({ trip, onClose }) {
     <Modal
       isOpen
       onClose={busy ? () => {} : onClose}
-      title="Plan this trip again"
+      title={t("Plan this trip again")}
       size="sm"
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={busy}>
-            Cancel
-          </Button>
-          <Button type="submit" form="plan-again-form" loading={busy}>
-            Create copy
-          </Button>
+          <Button variant="secondary" onClick={onClose} disabled={busy}>{t("Cancel")}</Button>
+          <Button type="submit" form="plan-again-form" loading={busy}>{t("Create copy")}</Button>
         </>
       }
     >
@@ -63,7 +61,7 @@ export default function PlanAgainModal({ trip, onClose }) {
           Makes a new trip with the same plan, {length} {length === 1 ? "day" : "days"} long. Your original stays as it is.
         </p>
         <Input
-          label="New departure date"
+          label={t("New departure date")}
           type="date"
           name="departureDate"
           min={todayISO()}

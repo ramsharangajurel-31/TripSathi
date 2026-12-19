@@ -20,16 +20,7 @@ import useT from "../../hooks/useT";
 
 // Interest ids come from data/destinations.js; icons are chosen here.
 const ICONS = {
-  adventure: <FiZap />,
-  nature: <FiSun />,
-  culture: <FiGlobe />,
-  historical: <FiClock />,
-  food: <FiCoffee />,
-  relaxation: <FiWind />,
-  wildlife: <FiEye />,
-  photography: <FiCamera />,
-  trekking: <FiTrendingUp />,
-  religious: <FiStar />,
+  adventure: <FiZap />, nature:<FiSun />, culture:<FiGlobe />, historical:<FiClock />, food:<FiCoffee />, relaxation:<FiWind />, wildlife:<FiEye />, photography:<FiCamera />, trekking:<FiTrendingUp />, religious:<FiStar />,
 };
 
 /**

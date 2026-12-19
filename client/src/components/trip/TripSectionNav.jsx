@@ -11,22 +11,25 @@ const TRIP_SECTIONS = [
   { id: "readiness", label: "Readiness" },
   { id: "packing", label: "Packing" },
   { id: "spending", label: "Spending" },
-  { id: "share", label: "Share" },
-  { id: "improve", label: "Save money" },
-  { id: "what-if", label: "What if" },
-  { id: "history", label: "History" },
+  { id: "eco", label: "Travel impact" },
+  { id: "share", label: "Share", ownerOnly: true },
+  { id: "people", label: "People" },
+  { id: "comments", label: "Comments" },
+  { id: "improve", label: "Save money", ownerOnly: true },
+  { id: "what-if", label: "What if", ownerOnly: true },
+  { id: "history", label: "History", ownerOnly: true },
 ];
 
 /**
  * "On this page": links that jump to a section of the trip page. Nothing is
- * hidden or moved; it is only a way to get around a long page. Hidden when printing.
+ * hidden or moved (people who were invited to a trip do not see the owner-only sections); it is only a way to get around a long page. Hidden when printing.
  */
-export default function TripSectionNav() {
+export default function TripSectionNav({ isOwner = true }) {
   const { t } = useT();
   return (
     <nav className="section-nav no-print" aria-label={t("On this page")}>
       <ul className="section-nav__list">
-        {TRIP_SECTIONS.map((section) => (
+        {TRIP_SECTIONS.filter((section) => isOwner || !section.ownerOnly).map((section) => (
           <li key={section.id}>
             <Link className="section-nav__link" to={{ hash: `#trip-${section.id}` }} replace>
               {t(section.label)}

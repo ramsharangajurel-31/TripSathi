@@ -45,6 +45,18 @@ Base path `/api`. JSON in, JSON out. Status at v0.17.12: **114 endpoints** (112 
 | GET | `/favorites` | — | List favorite destinations |
 | PUT | `/favorites/:slug` | — | Add a favorite |
 | DELETE | `/favorites/:slug` | — | Remove a favorite |
+| GET | `/recommendations` | — | Up to 6 suggested destinations: `{ personalized, items: [{ slug, reasons }], hidden }`. Reasons are `interest`, `trip-interest`, `budget`, `intensity`, `favorite` |
+| PUT | `/recommendations/hidden/:slug` | — | "Not for me": hide a suggestion (up to 100); repeats change nothing |
+| DELETE | `/recommendations/hidden/:slug` | — | Show one hidden place again |
+| DELETE | `/recommendations/hidden` | — | Show all hidden places again |
+
+**Shared trips.** `GET /users/shared-trips` lists trips others shared with you (title, dates, owner name, your role). `GET /users/invitations` lists invitations for your confirmed email address (`needsVerification: true` and no items until it is confirmed). `POST /users/invitations/:inviteId/accept` joins (needs a confirmed email); `DELETE /users/invitations/:inviteId` declines.
+
+**Who may do what on a trip.** Owner: everything. Editor: `GET /:id`, `PATCH /:id`, checklist, expenses, readiness (read and change), calendar, members list, comments. Viewer: the same reads and comments, no changes (403 `TRIP_READ_ONLY`). Everything else (delete, share link, versions, alternatives, optimizer, what-if, regenerate, duplicate, saved, members management) is owner-only: members and strangers get the same 404 as for a missing trip. Trip responses carry `role`.
+
+`PATCH /profile` also accepts `aiPersonalization` (true or false, default true): whether the assistant is told the saved preferences. `travelPreferences` replaces the whole saved object, so send every choice you want to keep. The data export includes `hiddenSuggestions`.
+
+**Language.** Send `Accept-Language: ne` to get known error messages and notifications in Nepali. `POST /api/ai/chat` accepts an optional `language` (`"en"` or `"ne"`).
 
 ## Catalog (public, read only)
 
@@ -57,7 +69,7 @@ Base path `/api`. JSON in, JSON out. Status at v0.17.12: **114 endpoints** (112 
 | GET | `/destinations/:id` | One destination, with its attractions and activities |
 | GET | `/attractions` | List attractions |
 | GET | `/attractions/:id` | One attraction |
-| GET | `/activities` | List activities |
+| GET | `/activities` | List activities (`?local=true` for local experiences) |
 | GET | `/activities/:id` | One activity |
 | GET | `/samples` | Sample trips for the home page |
 
@@ -69,7 +81,7 @@ Only `active` records are returned.
 | --- | --- | --- | --- | --- |
 | POST | `/plan/preview` | public | planning | Build a trip from requirements without saving; the answer includes `feasibility` (risks and permits) |
 
-## Trips — `/api/trips` (all need sign-in; users see only their own trips)
+## Trips — `/api/trips` (all need sign-in; users see their own trips and trips shared with them)
 
 | Method | Path | Limit | Purpose |
 | --- | --- | --- | --- |
@@ -98,6 +110,16 @@ Only `active` records are returned.
 | GET / PUT / DELETE | `/:id/checklist` | — | Read, save, reset the packing checklist |
 | GET / PUT | `/:id/expenses` | — | Read, save the expense log |
 | GET / POST / DELETE | `/:id/share` | — | Read, start, stop the public share link |
+| GET | `/:id/sustainability` | planning | Indicative travel emissions of the trip for each way of getting around (`current`, `options`, `tips`, `legs`, `note`). Members can read it |
+| GET | `/:id/members` | — | Who is on the trip. Owner also gets member ids and waiting invitations; never email addresses of members |
+| POST | `/:id/members/invitations` | tripCreate | Owner invites `{ email, role }` (viewer or editor). Same answer for any address; up to 8 members, 20 waiting invitations |
+| DELETE | `/:id/members/invitations/:inviteId` | — | Owner cancels an invitation |
+| PATCH | `/:id/members/:userId` | — | Owner changes a role |
+| DELETE | `/:id/members/:userId` | — | Owner removes a member |
+| DELETE | `/:id/members/me` | — | A member leaves (the owner cannot) |
+| GET | `/:id/comments` | — | Newest 100 comments (any member) |
+| POST | `/:id/comments` | — | Add a comment `{ text }`, 1 to 500 characters (any member; 200 per trip) |
+| DELETE | `/:id/comments/:commentId` | — | Delete your own comment (the owner: any) |
 | GET | `/:id/versions` | — | Version history |
 | GET | `/:id/versions/:version` | — | One version |
 | POST | `/:id/versions/:version/restore` | — | Restore a version (makes a new version) |

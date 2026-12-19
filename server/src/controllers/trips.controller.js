@@ -1,4 +1,5 @@
 import * as expenses from "../services/expenses.service.js";
+import * as sustainability from "../services/sustainability.service.js";
 import * as share from "../services/share.service.js";
 import * as checklist from "../services/checklist.service.js";
 import * as readiness from "../services/readiness.service.js";
@@ -24,12 +25,12 @@ export const listTrips = asyncHandler(async (req, res) => {
 
 export const getTrip = asyncHandler(async (req, res) => {
   const trip = await tripsService.getTrip(req.user._id, req.valid.params.id);
-  sendSuccess(res, serializeTrip(trip));
+  sendSuccess(res, { ...serializeTrip(trip), role: trip.accessRole });
 });
 
 export const updateTrip = asyncHandler(async (req, res) => {
   const trip = await tripsService.updateTrip(req.user._id, req.valid.params.id, req.valid.body);
-  sendSuccess(res, serializeTrip(trip));
+  sendSuccess(res, { ...serializeTrip(trip), role: trip.accessRole });
 });
 
 export const setSaved = asyncHandler(async (req, res) => {
@@ -71,6 +72,10 @@ export const getOptimization = asyncHandler(async (req, res) => {
 
 export const getFeasibility = asyncHandler(async (req, res) => {
   sendSuccess(res, await tripsService.getTripFeasibility(req.user._id, req.valid.params.id, req.valid.query));
+});
+
+export const getSustainability = asyncHandler(async (req, res) => {
+  sendSuccess(res, await sustainability.getTripSustainability(req.user._id, req.valid.params.id));
 });
 
 export const getWeatherPlan = asyncHandler(async (req, res) => {

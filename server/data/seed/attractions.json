@@ -4,566 +4,647 @@
     "name": "Pashupatinath Temple",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पशुपतिनाथ मन्दिर"
   },
   {
     "destination": "kathmandu",
     "name": "Boudhanath Stupa",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "बौद्धनाथ स्तुपा"
   },
   {
     "destination": "kathmandu",
     "name": "Swayambhunath",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "स्वयम्भूनाथ"
   },
   {
     "destination": "kathmandu",
     "name": "Kathmandu Durbar Square",
     "type": "Historical site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "काठमाडौँ दरबार स्क्वायर"
   },
   {
     "destination": "pokhara",
     "name": "Phewa Lake",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "फेवा ताल"
   },
   {
     "destination": "pokhara",
     "name": "World Peace Pagoda",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "विश्व शान्ति स्तूप"
   },
   {
     "destination": "pokhara",
     "name": "Sarangkot sunrise",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सराङकोट सूर्योदय"
   },
   {
     "destination": "pokhara",
     "name": "Paragliding",
     "type": "Adventure",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "प्याराग्लाइडिङ"
   },
   {
     "destination": "chitwan",
     "name": "Chitwan National Park jeep safari",
     "type": "Wildlife",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "चितवन राष्ट्रिय निकुञ्ज जिप सफारी"
   },
   {
     "destination": "chitwan",
     "name": "Rapti River canoe ride",
     "type": "Wildlife",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "राप्ती नदी डुङ्गा सयर"
   },
   {
     "destination": "chitwan",
     "name": "Elephant Breeding Centre",
     "type": "Wildlife",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "हात्ती प्रजनन केन्द्र"
   },
   {
     "destination": "chitwan",
     "name": "Tharu cultural show",
     "type": "Cultural",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "थारु सांस्कृतिक कार्यक्रम"
   },
   {
     "destination": "lumbini",
     "name": "Maya Devi Temple",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "मायादेवी मन्दिर"
   },
   {
     "destination": "lumbini",
     "name": "Ashoka Pillar",
     "type": "Historical site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "अशोक स्तम्भ"
   },
   {
     "destination": "lumbini",
     "name": "Monastic Zone",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "विहार क्षेत्र"
   },
   {
     "destination": "lumbini",
     "name": "Lumbini Museum",
     "type": "Museum",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "लुम्बिनी संग्रहालय"
   },
   {
     "destination": "bandipur",
     "name": "Bandipur Bazaar",
     "type": "Cultural",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "बन्दीपुर बजार"
   },
   {
     "destination": "bandipur",
     "name": "Siddha Cave",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सिद्ध गुफा"
   },
   {
     "destination": "bandipur",
     "name": "Thani Mai Temple",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "थानीमाई मन्दिर"
   },
   {
     "destination": "bandipur",
     "name": "Tundikhel viewpoint",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "टुँडिखेल दृश्यस्थल"
   },
   {
     "destination": "mustang",
     "name": "Jomsom",
     "type": "Cultural",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "जोमसोम"
   },
   {
     "destination": "mustang",
     "name": "Muktinath Temple",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "मुक्तिनाथ मन्दिर"
   },
   {
     "destination": "mustang",
     "name": "Kagbeni village",
     "type": "Cultural",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "कागबेनी गाउँ"
   },
   {
     "destination": "mustang",
     "name": "Kali Gandaki gorge",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "कालीगण्डकी घाटी"
   },
   {
     "destination": "nagarkot",
     "name": "Sunrise viewpoint",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सूर्योदय दृश्यस्थल"
   },
   {
     "destination": "nagarkot",
     "name": "Nagarkot–Changu Narayan hike",
     "type": "Trail / trek",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "नगरकोट–चाँगुनारायण पदयात्रा"
   },
   {
     "destination": "nagarkot",
     "name": "Himalayan panorama",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "हिमालय दृश्यावलोकन"
   },
   {
     "destination": "nagarkot",
     "name": "Hill-top resorts",
     "type": "Other",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पहाडी चुचुरोका रिसोर्टहरू"
   },
   {
     "destination": "ilam",
     "name": "Ilam tea gardens",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "इलाम चियाबगान"
   },
   {
     "destination": "ilam",
     "name": "Antu Danda sunrise",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "अन्तु डाँडा सूर्योदय"
   },
   {
     "destination": "ilam",
     "name": "Kanyam tea estate",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "कन्याम चिया बगान"
   },
   {
     "destination": "ilam",
     "name": "Mai Pokhari",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "माई पोखरी"
   },
   {
     "destination": "ghandruk",
     "name": "Gurung Museum",
     "type": "Museum",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "गुरुङ संग्रहालय"
   },
   {
     "destination": "ghandruk",
     "name": "Annapurna South views",
     "type": "Viewpoint",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "अन्नपूर्ण दक्षिण दृश्य"
   },
   {
     "destination": "ghandruk",
     "name": "Stone-paved village trail",
     "type": "Trail / trek",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "ढुङ्गा छापिएको गाउँको बाटो"
   },
   {
     "destination": "ghandruk",
     "name": "Poon Hill route access",
     "type": "Trail / trek",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पुनहिल मार्ग प्रवेश"
   },
   {
     "destination": "everest-region",
     "name": "Everest Base Camp trek",
     "type": "Trail / trek",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सगरमाथा आधार शिविर ट्रेक"
   },
   {
     "destination": "everest-region",
     "name": "Namche Bazaar",
     "type": "Cultural",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "नाम्चे बजार"
   },
   {
     "destination": "everest-region",
     "name": "Tengboche Monastery",
     "type": "Religious site",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "तेङबोचे गुम्बा"
   },
   {
     "destination": "everest-region",
     "name": "Sagarmatha National Park",
     "type": "Nature",
     "description": "",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सगरमाथा राष्ट्रिय निकुञ्ज"
   },
   {
     "destination": "kathmandu",
     "name": "Garden of Dreams",
     "type": "Cultural",
     "description": "A restored neo-classical garden near Thamel with lawns, pavilions and a quiet cafe.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सपनाको बगैँचा"
   },
   {
     "destination": "kathmandu",
     "name": "Narayanhiti Palace Museum",
     "type": "Museum",
     "description": "The former royal palace, now a museum of the Nepali monarchy.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "नारायणहिटी दरबार संग्रहालय"
   },
   {
     "destination": "kathmandu",
     "name": "Kopan Monastery",
     "type": "Religious site",
     "description": "A Tibetan Buddhist monastery on a hill north of the city, known for its courses and views.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "कोपन गुम्बा"
   },
   {
     "destination": "kathmandu",
     "name": "Chandragiri Hills",
     "type": "Viewpoint",
     "description": "A hill on the western rim of the valley with a cable car and wide Himalayan views.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "चन्द्रागिरि डाँडा"
   },
   {
     "destination": "kathmandu",
     "name": "Thamel",
     "type": "Cultural",
     "description": "The busiest tourist quarter, with shops, restaurants and trekking agencies.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "ठमेल"
   },
   {
     "destination": "kathmandu",
     "name": "National Museum of Nepal",
     "type": "Museum",
     "description": "Nepal's main museum of art, history and natural history, near Swayambhunath.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "नेपालको राष्ट्रिय संग्रहालय"
   },
   {
     "destination": "kathmandu",
     "name": "Asan Bazaar",
     "type": "Cultural",
     "description": "A crowded old market square where people buy spices, vegetables and household goods.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "असन बजार"
   },
   {
     "destination": "pokhara",
     "name": "Davis Falls",
     "type": "Nature",
     "description": "A waterfall that disappears into a deep narrow tunnel in the rock.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "डेभिस फल्स (पाताले छाँगो)"
   },
   {
     "destination": "pokhara",
     "name": "Gupteshwor Mahadev Cave",
     "type": "Religious site",
     "description": "A long cave with a Shiva shrine, near Davis Falls.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "गुप्तेश्वर महादेव गुफा"
   },
   {
     "destination": "pokhara",
     "name": "International Mountain Museum",
     "type": "Museum",
     "description": "A museum about the Himalaya, its climbers and mountain peoples.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "अन्तर्राष्ट्रिय पर्वतीय संग्रहालय"
   },
   {
     "destination": "pokhara",
     "name": "Bindhyabasini Temple",
     "type": "Religious site",
     "description": "A hilltop temple in the old bazaar, dedicated to the goddess Bhagwati.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "विन्ध्यवासिनी मन्दिर"
   },
   {
     "destination": "pokhara",
     "name": "Tal Barahi Temple",
     "type": "Religious site",
     "description": "A two-storey temple on a small island in Phewa Lake, reached by boat.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "ताल वाराही मन्दिर"
   },
   {
     "destination": "pokhara",
     "name": "Seti River Gorge",
     "type": "Nature",
     "description": "A narrow gorge cut deep into the rock by the Seti River as it flows through the city.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सेती नदी घाटी"
   },
   {
     "destination": "pokhara",
     "name": "Mahendra Cave",
     "type": "Nature",
     "description": "A limestone cave north of the city that visitors walk through with a torch.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "महेन्द्र गुफा"
   },
   {
     "destination": "pokhara",
     "name": "Pumdikot Shiva Statue",
     "type": "Religious site",
     "description": "A tall hilltop statue of Shiva above Pokhara, with views of the lake.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पुम्दीकोट शिव मूर्ति"
   },
   {
     "destination": "chitwan",
     "name": "Bird-watching in Chitwan National Park",
     "type": "Wildlife",
     "description": "Guided walks and boat trips to see many kinds of birds in the park and along its rivers.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "चितवन राष्ट्रिय निकुञ्जमा पन्छी अवलोकन"
   },
   {
     "destination": "chitwan",
     "name": "Tharu Cultural Museum",
     "type": "Museum",
     "description": "A small museum about the life and crafts of the Tharu people, in Sauraha.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "थारु सांस्कृतिक संग्रहालय"
   },
   {
     "destination": "chitwan",
     "name": "Bishazari Tal",
     "type": "Nature",
     "description": "A set of lakes and wetlands in the forest buffer zone, good for birds and wildlife.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "बिसहजारी ताल"
   },
   {
     "destination": "chitwan",
     "name": "Sauraha Village",
     "type": "Cultural",
     "description": "The village at the park's edge where most visitors stay.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "सौराहा गाउँ"
   },
   {
     "destination": "chitwan",
     "name": "Devghat",
     "type": "Religious site",
     "description": "A holy place where two rivers meet, with temples and ashrams.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "देवघाट"
   },
   {
     "destination": "chitwan",
     "name": "Gharial Breeding Centre, Kasara",
     "type": "Wildlife",
     "description": "A centre that raises gharial crocodiles for release into Nepal's rivers.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "घडियाल प्रजनन केन्द्र, कसरा"
   },
   {
     "destination": "lumbini",
     "name": "Sacred Garden",
     "type": "Historical site",
     "description": "The protected area around the Maya Devi Temple, with ruins and the sacred pond.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पवित्र उद्यान"
   },
   {
     "destination": "lumbini",
     "name": "Puskarini Sacred Pond",
     "type": "Religious site",
     "description": "The pond where Queen Maya Devi is said to have bathed before the Buddha's birth.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "पुष्करिणी पवित्र पोखरी"
   },
   {
     "destination": "lumbini",
     "name": "Lumbini Crane Sanctuary",
     "type": "Wildlife",
     "description": "A protected area for Sarus cranes and other birds near Lumbini.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "लुम्बिनी सारस संरक्षण क्षेत्र"
   },
   {
     "destination": "lumbini",
     "name": "World Peace Pagoda, Lumbini",
     "type": "Religious site",
     "description": "A large white stupa built in the Lumbini development area.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "विश्व शान्ति स्तूप, लुम्बिनी"
   },
   {
     "destination": "lumbini",
     "name": "Eternal Peace Flame",
     "type": "Other",
     "description": "A flame kept burning in the Lumbini gardens as a symbol of peace.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "अनन्त शान्ति ज्योति"
   },
   {
     "destination": "bandipur",
     "name": "Tindhara",
     "type": "Cultural",
     "description": "Stone water spouts in the old bazaar where residents still collect water.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "तीनधारा"
   },
   {
     "destination": "bandipur",
     "name": "Raniban Forest",
     "type": "Nature",
     "description": "A forest on the hill above Bandipur with walking paths.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "रानीवन"
   },
   {
     "destination": "bandipur",
     "name": "Gurungche Hill",
     "type": "Viewpoint",
     "description": "A hill near Bandipur with views of the valley and the mountains.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "गुरुङचे डाँडा"
   },
   {
     "destination": "mustang",
     "name": "Lo Manthang",
     "type": "Cultural",
     "description": "The walled capital of the old kingdom of Lo, in Upper Mustang.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "लो मन्थाङ"
   },
   {
     "destination": "mustang",
     "name": "Chhoser Caves",
     "type": "Nature",
     "description": "Cliff caves and cave dwellings in the dry valley near Chhoser village.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "छोसेर गुफाहरू"
   },
   {
     "destination": "mustang",
     "name": "Ghar Gompa",
     "type": "Religious site",
     "description": "A monastery in Upper Mustang that is said to be one of the oldest in the region.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "घर गुम्बा"
   },
   {
     "destination": "mustang",
     "name": "Tsarang Monastery",
     "type": "Religious site",
     "description": "A large monastery and old fort on the trail to Lo Manthang.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "छाराङ गुम्बा"
   },
   {
     "destination": "mustang",
     "name": "Mustang Eco Museum, Jomsom",
     "type": "Museum",
     "description": "A small museum about the culture and nature of Mustang.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "मुस्ताङ इको संग्रहालय, जोमसोम"
   },
   {
     "destination": "ghandruk",
     "name": "Tadapani Viewpoint",
     "type": "Viewpoint",
     "description": "A forest ridge on the Poon Hill trail with views of Annapurna South and Machhapuchhre.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "ताडापानी दृश्यस्थल"
   },
   {
     "destination": "ghandruk",
     "name": "Chhomrong Village",
     "type": "Cultural",
     "description": "A Gurung village on the way to Annapurna Base Camp, built on steep terraces.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "छोम्रोङ गाउँ"
   },
   {
     "destination": "ghandruk",
     "name": "Landruk Village",
     "type": "Cultural",
     "description": "A village on the trail between Ghandruk and Dhampus, with terraced fields.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "लान्द्रुक गाउँ"
   },
   {
     "destination": "everest-region",
     "name": "Kala Patthar",
     "type": "Viewpoint",
     "description": "A viewpoint above Gorak Shep with close views of Everest.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "कालापत्थर"
   },
   {
     "destination": "everest-region",
     "name": "Khumjung Village",
     "type": "Cultural",
     "description": "A Sherpa village below Syangboche with a monastery and a school.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "खुम्जुङ गाउँ"
   },
   {
     "destination": "everest-region",
     "name": "Lukla (Tenzing–Hillary Airport)",
     "type": "Other",
     "description": "The mountain airstrip where most Everest treks begin.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "लुक्ला (तेन्जिङ–हिलारी विमानस्थल)"
   },
   {
     "destination": "everest-region",
     "name": "Thame Monastery",
     "type": "Religious site",
     "description": "A Sherpa monastery in the Thame valley, west of Namche Bazaar.",
-    "entryFee": null
+    "entryFee": null,
+    "nameNe": "थामे गुम्बा"
   }
 ]

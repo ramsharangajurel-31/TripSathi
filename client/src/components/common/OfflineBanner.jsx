@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { FiWifiOff } from "react-icons/fi";
 
 import { OFFLINE_COPY_EVENT } from "../../utils/offline";
+import useT from "../../hooks/useT";
 
 /**
  * Shown when the browser is offline, or when a trip page came from the saved
  * copy. It says plainly what still works. Hidden when printing.
  */
 export default function OfflineBanner() {
+  const { t } = useT();
   const [offline, setOffline] = useState(() => typeof navigator !== "undefined" && navigator.onLine === false);
   const [savedCopy, setSavedCopy] = useState(false);
 
@@ -35,8 +37,7 @@ export default function OfflineBanner() {
     <div className="offline-banner no-print" role="status">
       <FiWifiOff aria-hidden="true" />
       <p>
-        <strong>{offline ? "You are offline." : "Showing your last saved copy."}</strong> You can read trips you opened before. Saving changes, weather, maps and the assistant need internet.
-      </p>
+        <strong>{offline ? "You are offline." : "Showing your last saved copy."}</strong>{" "}{t("You can read trips you opened before. Saving changes, weather, maps and the assistant need internet.")}</p>
     </div>
   );
 }

@@ -22,7 +22,7 @@ import useT from "../../hooks/useT";
  *      { label: "Dashboard", to: "/dashboard" },
  *      { label: "Saved trips" },
  *    ]}
- *    actions={<Button to="/dashboard/create-trip" leftIcon={<FiPlus />}>{t("New trip")}</Button>}
+ *    actions={<Button to="/dashboard/create-trip" leftIcon={<FiPlus />}>New trip</Button>}
  *  />
  */
 export default function PageHeader({

@@ -8,6 +8,7 @@ import { createTripRequest, previewTripRequest } from "../services/tripsApi";
 import { STORAGE_KEYS } from "../data/demoUsers";
 import { DEFAULT_PREFERENCES } from "../data/tripOptions";
 import { getTemplate, templateValues } from "../data/tripTemplates";
+import { applySavedPreferences } from "../utils/personalDefaults";
 import { toTripBody } from "../utils/tripPayload";
 import { DESCRIPTION_MAX, STEP_VALIDATORS } from "../utils/tripValidation";
 
@@ -57,7 +58,7 @@ function sanitizeValues(raw) {
 //     start a fresh form and ignore any old draft
 //  2. otherwise a saved draft is restored
 //  3. otherwise an empty form
-function computeInitialState(draft, params) {
+function computeInitialState(draft, params, saved = null) {
   // A ready-made trip: its answers fill the form, an old draft is ignored.
   const template = params.template ? getTemplate(params.template) : null;
   if (template) {
@@ -71,7 +72,7 @@ function computeInitialState(draft, params) {
   }
 
   if (params.q || params.destination) {
-    const values = createDefaultValues();
+    const values = applySavedPreferences(createDefaultValues(), saved);
 
     // One slug, or several separated by commas (from the favourites page).
     const wanted = String(params.destination ?? "")
@@ -104,7 +105,7 @@ function computeInitialState(draft, params) {
   }
 
   return {
-    values: createDefaultValues(),
+    values: applySavedPreferences(createDefaultValues(), saved),
     step: 0,
     restored: false,
     prefilledFromSearch: false,
@@ -153,7 +154,7 @@ export default function useTripForm(params = {}, { guest = false } = {}) {
     clearGuestDraft();
   }, [clearUserDraft, clearGuestDraft]);
 
-  const [initial] = useState(() => computeInitialState(draft, params));
+  const [initial] = useState(() => computeInitialState(draft, params, user?.travelPreferences));
 
   const [values, setValues] = useState(initial.values);
   const [stepIndex, setStepIndex] = useState(initial.step);

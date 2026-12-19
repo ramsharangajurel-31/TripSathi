@@ -271,7 +271,7 @@ describe("the trips API against a real database", () => {
 
     const res = await client.get(`/api/trips/${trip.id}`);
     assert.equal(res.status, 200);
-    assert.deepEqual(res.json.data, trip);
+    assert.deepEqual(res.json.data, { ...trip, role: "owner" }); // opening a trip also says who you are on it
     assert.equal(res.json.data.days[1].slots.afternoon[0].name, "Phewa Lake boating");
   });
 

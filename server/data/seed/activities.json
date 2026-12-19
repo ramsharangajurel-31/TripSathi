@@ -47,7 +47,8 @@
     "durationHours": 2,
     "costPerPerson": 1200,
     "intensity": "easy",
-    "bestTime": "evening"
+    "bestTime": "evening",
+    "localExperience": true
   },
   {
     "destination": "pokhara",
@@ -147,7 +148,8 @@
     "durationHours": 1.5,
     "costPerPerson": 500,
     "intensity": "easy",
-    "bestTime": "evening"
+    "bestTime": "evening",
+    "localExperience": true
   },
   {
     "destination": "chitwan",
@@ -157,7 +159,8 @@
     "durationHours": 2,
     "costPerPerson": 500,
     "intensity": "easy",
-    "bestTime": "morning"
+    "bestTime": "morning",
+    "localExperience": true
   },
   {
     "destination": "nagarkot",
@@ -197,7 +200,8 @@
     "durationHours": 2,
     "costPerPerson": 0,
     "intensity": "easy",
-    "bestTime": "afternoon"
+    "bestTime": "afternoon",
+    "localExperience": true
   },
   {
     "destination": "bandipur",
@@ -277,7 +281,8 @@
     "durationHours": 3,
     "costPerPerson": 600,
     "intensity": "easy",
-    "bestTime": "afternoon"
+    "bestTime": "afternoon",
+    "localExperience": true
   },
   {
     "destination": "mustang",
@@ -287,7 +292,8 @@
     "durationHours": 4,
     "costPerPerson": 700,
     "intensity": "moderate",
-    "bestTime": "morning"
+    "bestTime": "morning",
+    "localExperience": true
   },
   {
     "destination": "ilam",
@@ -297,7 +303,8 @@
     "durationHours": 2.5,
     "costPerPerson": 500,
     "intensity": "easy",
-    "bestTime": "morning"
+    "bestTime": "morning",
+    "localExperience": true
   },
   {
     "destination": "ilam",
@@ -327,7 +334,8 @@
     "durationHours": 1.5,
     "costPerPerson": 600,
     "intensity": "easy",
-    "bestTime": "evening"
+    "bestTime": "evening",
+    "localExperience": true
   },
   {
     "destination": "ghandruk",
@@ -337,7 +345,8 @@
     "durationHours": 1.5,
     "costPerPerson": 100,
     "intensity": "easy",
-    "bestTime": "afternoon"
+    "bestTime": "afternoon",
+    "localExperience": true
   },
   {
     "destination": "ghandruk",
@@ -347,7 +356,8 @@
     "durationHours": 3,
     "costPerPerson": 300,
     "intensity": "moderate",
-    "bestTime": "morning"
+    "bestTime": "morning",
+    "localExperience": true
   },
   {
     "destination": "ghandruk",

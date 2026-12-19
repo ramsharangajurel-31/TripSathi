@@ -12,6 +12,7 @@ import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDateRange } from "../../utils/formatDate";
 import { makeTripCard } from "../../utils/shareCard";
 import { getDurationDays, getHeadcount, getTripCosts } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 /**
  * "Share this trip": makes a read-only link to the itinerary, its costs and
@@ -19,6 +20,7 @@ import { getDurationDays, getHeadcount, getTripCosts } from "../../utils/tripUti
  * ends the link at once.
  */
 export default function ShareTrip({ trip }) {
+  const { t } = useT();
   const [share, setShare] = useState(null); // { shared, token } once loaded
   const [busy, setBusy] = useState(false);
   const [confirmStop, setConfirmStop] = useState(false);
@@ -54,11 +56,11 @@ export default function ShareTrip({ trip }) {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      toast.success("Link copied.");
+      toast.success(t("Link copied."));
     } catch {
       // No clipboard permission: select the text so the person can copy it.
       document.getElementById(fieldId)?.select();
-      toast.info("Press Ctrl+C to copy the link.");
+      toast.info(t("Press Ctrl+C to copy the link."));
     }
   };
 
@@ -90,7 +92,7 @@ export default function ShareTrip({ trip }) {
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(link.href), 2000);
     } catch (failure) {
-      if (failure?.name !== "AbortError") toast.error("Could not make the picture. Try again.");
+      if (failure?.name !== "AbortError") toast.error(t("Could not make the picture. Try again."));
     } finally {
       setMaking(false);
     }
@@ -99,54 +101,39 @@ export default function ShareTrip({ trip }) {
   const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(`${trip.title} on TripSathi: ${url}`)}`;
 
   return (
-    <Card title="Share this trip" headingLevel="h2" className="share-trip">
-      {failed && <p>Sharing is not available right now. Try again later.</p>}
+    <Card title={t("Share this trip")} headingLevel="h2" className="share-trip">
+      {failed && <p>{t("Sharing is not available right now. Try again later.")}</p>}
 
-      {!failed && !share && <p className="share-trip__text">Checking…</p>}
+      {!failed && !share && <p className="share-trip__text">{t("Checking…")}</p>}
 
       {share && !share.shared && (
         <>
-          <p className="share-trip__text">
-            Make a link that shows this itinerary, its costs and its route to anyone you send it to. They do not need
-            an account. Your notes and checklist stay private.
-          </p>
-          <Button leftIcon={<FiLink />} loading={busy} onClick={() => run(startShareRequest, "Link created.")}>
-            Create share link
-          </Button>
+          <p className="share-trip__text">{t("Make a link that shows this itinerary, its costs and its route to anyone you send it to. They do not need an account. Your notes and checklist stay private.")}</p>
+          <Button leftIcon={<FiLink />} loading={busy} onClick={() => run(startShareRequest, "Link created.")}>{t("Create share link")}</Button>
         </>
       )}
 
       {share?.shared && (
         <>
-          <p className="share-trip__text">Anyone with this link can view this trip. They cannot change it.</p>
+          <p className="share-trip__text">{t("Anyone with this link can view this trip. They cannot change it.")}</p>
           <div className="share-trip__row">
-            <label className="sr-only" htmlFor={fieldId}>
-              Share link
-            </label>
+            <label className="sr-only" htmlFor={fieldId}>{t("Share link")}</label>
             <input id={fieldId} className="form-control" readOnly value={url} onFocus={(event) => event.target.select()} />
-            <Button leftIcon={<FiCopy />} onClick={handleCopy}>
-              Copy link
-            </Button>
-            <Button variant="outline-danger" leftIcon={<FiLock />} disabled={busy} onClick={() => setConfirmStop(true)}>
-              Stop sharing
-            </Button>
+            <Button leftIcon={<FiCopy />} onClick={handleCopy}>{t("Copy link")}</Button>
+            <Button variant="outline-danger" leftIcon={<FiLock />} disabled={busy} onClick={() => setConfirmStop(true)}>{t("Stop sharing")}</Button>
           </div>
           <div className="share-trip__row share-trip__row--more">
-            <Button href={whatsAppUrl} target="_blank" rel="noopener noreferrer" variant="secondary" leftIcon={<FiMessageCircle />}>
-              Send on WhatsApp
-            </Button>
-            <Button variant="secondary" leftIcon={<FiDownload />} loading={making} onClick={handleCard}>
-              Picture for sharing
-            </Button>
+            <Button href={whatsAppUrl} target="_blank" rel="noopener noreferrer" variant="secondary" leftIcon={<FiMessageCircle />}>{t("Send on WhatsApp")}</Button>
+            <Button variant="secondary" leftIcon={<FiDownload />} loading={making} onClick={handleCard}>{t("Picture for sharing")}</Button>
           </div>
         </>
       )}
 
       <ConfirmDialog
         isOpen={confirmStop}
-        title="Stop sharing this trip?"
-        message="The link will stop working at once. If you share again later, you get a new link."
-        confirmLabel="Stop sharing"
+        title={t("Stop sharing this trip?")}
+        message={t("The link will stop working at once. If you share again later, you get a new link.")}
+        confirmLabel={t("Stop sharing")}
         variant="warning"
         onConfirm={() => {
           setConfirmStop(false);

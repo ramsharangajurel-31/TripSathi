@@ -52,6 +52,8 @@ const destinationSchema = new Schema(
       minlength: 2,
       maxlength: 60,
     },
+    // Name in Nepali (Devanagari), shown when the website is in Nepali. Optional.
+    nameNe: { type: String, trim: true, maxlength: 80 },
     // The public id used in URLs and by the frontend ("pokhara", "everest-region").
     // It never changes after creation, so links and saved trips stay valid.
     slug: {

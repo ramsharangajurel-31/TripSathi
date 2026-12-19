@@ -36,6 +36,8 @@ const attractionSchema = new Schema(
   {
     destination: { type: Schema.Types.ObjectId, ref: "Destination", required: [true, "Choose a destination."] },
     name: { type: String, required: [true, "Attraction name is required."], trim: true, minlength: 2, maxlength: 80 },
+    // Name in Nepali (Devanagari), shown when the website is in Nepali. Optional.
+    nameNe: { type: String, trim: true, maxlength: 80 },
     type: { type: String, enum: ATTRACTION_TYPES, required: [true, "Choose a type."] },
     description: { type: String, trim: true, maxlength: 400, default: "" },
     location: pointField(),

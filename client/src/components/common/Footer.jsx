@@ -28,11 +28,11 @@ export default function Footer() {
           </div>
 
           {FOOTER_LINK_GROUPS.map((group) => (
-            <nav key={group.title} aria-label={t(group.title)}>
+            <nav key={t(group.title)} aria-label={t(group.title)}>
               <h2 className="footer__heading">{t(group.title)}</h2>
               <ul className="footer__links">
                 {group.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={t(link.label)}>
                     <Link to={link.to}>{t(link.label)}</Link>
                   </li>
                 ))}
@@ -57,9 +57,7 @@ export default function Footer() {
               )}
               {CONTACT.whatsapp && (
                 <li>
-                  <a href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
+                  <a href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{t("WhatsApp")}</a>
                 </li>
               )}
             </ul>

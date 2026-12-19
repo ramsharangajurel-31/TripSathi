@@ -21,6 +21,7 @@ import {
   updateActivity,
   updateDayNote,
 } from "../../utils/tripEditUtils";
+import useT from "../../hooks/useT";
 
 /**
  * The daily itinerary, with editing controls when `editing` is true.
@@ -33,6 +34,7 @@ import {
  *            once the server has confirmed it.
  */
 export default function EditableItinerary({ trip, editing, onChange }) {
+  const { t } = useT();
   const [activityEditor, setActivityEditor] = useState(null); // { mode, dayId, slot, item?, key }
   const [noteDayId, setNoteDayId] = useState(null);
   const [editorSerial, setEditorSerial] = useState(0); // gives each opened dialog a fresh key
@@ -125,9 +127,7 @@ export default function EditableItinerary({ trip, editing, onChange }) {
         size="sm"
         leftIcon={<FiPlus />}
         onClick={() => openEditor({ mode: "add", dayId: day.id, slot: slotId })}
-      >
-        Add activity
-      </Button>
+      >{t("Add activity")}</Button>
     </div>
   );
 
@@ -154,11 +154,7 @@ export default function EditableItinerary({ trip, editing, onChange }) {
         style={{ marginBottom: "1.5rem" }}
       >
         <FiInfo className="alert__icon" size={18} aria-hidden="true" />
-        <span>
-          You are editing this itinerary. Changes save automatically and the
-          costs above update straight away. Use the arrows to reorder activities
-          within a time of day, and Edit to move one to another day.
-        </span>
+        <span>{t("You are editing this itinerary. Changes save automatically and the costs above update straight away. Use the arrows to reorder activities within a time of day, and Edit to move one to another day.")}</span>
       </div>
 
       <ItineraryTimeline
@@ -194,13 +190,13 @@ export default function EditableItinerary({ trip, editing, onChange }) {
 
       <ConfirmDialog
         isOpen={Boolean(pendingRemove)}
-        title="Remove this activity?"
+        title={t("Remove this activity?")}
         message={
           pendingRemove
             ? `"${pendingRemove.name}" will be removed from this day. You can add it again later.`
             : ""
         }
-        confirmLabel="Remove"
+        confirmLabel={t("Remove")}
         onConfirm={handleRemove}
         onCancel={() => setPendingRemove(null)}
       />

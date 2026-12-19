@@ -95,6 +95,16 @@ const userSchema = new Schema(
       select: false,
       validate: uniqueValues,
     },
+    // Suggested destinations the user chose to hide ("not for me"). Read and
+    // changed only through /users/recommendations.
+    hiddenDestinations: {
+      type: [{ type: String, trim: true, lowercase: true, match: /^[a-z0-9-]{1,80}$/ }],
+      default: [],
+      select: false,
+      validate: uniqueValues,
+    },
+    // Whether the AI assistant may be told the saved travel preferences.
+    aiPersonalization: { type: Boolean, default: true },
     // Email verification. A person is "verified" once emailVerifiedAt is set.
     emailVerifiedAt: { type: Date },
     // One-time links sent by email. Only the hash of the token is stored; never sent to clients.

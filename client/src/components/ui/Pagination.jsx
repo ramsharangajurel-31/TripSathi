@@ -1,5 +1,6 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const ELLIPSIS = "ellipsis";
 
@@ -71,6 +72,7 @@ export default function Pagination({
   itemLabel = "results",
   className,
 }) {
+  const { t } = useT();
   if (!totalItems || totalItems <= 0) return null;
 
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
@@ -89,7 +91,7 @@ export default function Pagination({
   return (
     <nav
       className={classNames("pagination", className)}
-      aria-label="Pagination"
+      aria-label={t("Pagination")}
     >
       <p className="pagination__info" aria-live="polite">
         Showing {firstItem}–{lastItem} of {totalItems} {itemLabel}
@@ -103,10 +105,10 @@ export default function Pagination({
               className="pagination__btn"
               onClick={() => goTo(safePage - 1)}
               disabled={safePage === 1}
-              aria-label="Go to previous page"
+              aria-label={t("Go to previous page")}
             >
               <FiChevronLeft aria-hidden="true" />
-              <span>Prev</span>
+              <span>{t("Prev")}</span>
             </button>
           </li>
 
@@ -144,9 +146,9 @@ export default function Pagination({
               className="pagination__btn"
               onClick={() => goTo(safePage + 1)}
               disabled={safePage === totalPages}
-              aria-label="Go to next page"
+              aria-label={t("Go to next page")}
             >
-              <span>Next</span>
+              <span>{t("Next")}</span>
               <FiChevronRight aria-hidden="true" />
             </button>
           </li>

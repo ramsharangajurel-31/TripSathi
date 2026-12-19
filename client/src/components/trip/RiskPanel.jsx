@@ -3,6 +3,7 @@ import { FiAlertTriangle, FiInfo } from "react-icons/fi";
 import Badge from "../ui/Badge";
 import Card from "../ui/Card";
 import { fitLabel, riskLabel } from "../../utils/fitLabels";
+import useT from "../../hooks/useT";
 
 const SEVERITY_VARIANT = { info: "neutral", moderate: "info", high: "warning", severe: "danger" };
 
@@ -13,6 +14,7 @@ const SEVERITY_VARIANT = { info: "neutral", moderate: "info", high: "warning", s
  * and nothing here is added to the cost.
  */
 export default function RiskPanel({ report, title = "Risks and permits" }) {
+  const { t } = useT();
   if (!report) return null;
 
   const risk = riskLabel(report.riskClass);
@@ -28,7 +30,7 @@ export default function RiskPanel({ report, title = "Risks and permits" }) {
       </p>
 
       {problems.length === 0 ? (
-        <p className="risk__ok">No season, altitude or hazard problems were found with the data we have.</p>
+        <p className="risk__ok">{t("No season, altitude or hazard problems were found with the data we have.")}</p>
       ) : (
         <ul className="risk__list">
           {problems.map((item) => (
@@ -47,19 +49,19 @@ export default function RiskPanel({ report, title = "Risks and permits" }) {
 
       {betterMonths.length > 0 && (
         <p className="risk__months">
-          <strong>Better months:</strong> {betterMonths.map(([id, months]) => `${id.replace(/-/g, " ")}: ${months}`).join("; ")}
+          <strong>{t("Better months:")}</strong> {betterMonths.map(([id, months]) => `${id.replace(/-/g, " ")}: ${months}`).join("; ")}
         </p>
       )}
 
       {report.permits.length > 0 && (
         <div className="risk__permits">
-          <h3>Permits to arrange</h3>
-          <p className="risk__note">Not included in the cost. Check the current rules and fees before you go.</p>
+          <h3>{t("Permits to arrange")}</h3>
+          <p className="risk__note">{t("Not included in the cost. Check the current rules and fees before you go.")}</p>
           <ul>
             {report.permits.map((permit) => (
               <li key={`${permit.destinationId}-${permit.name}`}>
                 <strong>{permit.destination}:</strong> {permit.name}
-                {permit.restricted && <Badge variant="warning">Restricted area</Badge>} {permit.note}
+                {permit.restricted && <Badge variant="warning">{t("Restricted area")}</Badge>} {permit.note}
               </li>
             ))}
           </ul>
@@ -68,7 +70,7 @@ export default function RiskPanel({ report, title = "Risks and permits" }) {
 
       {notes.length > 0 && (
         <details className="risk__details">
-          <summary>More notes</summary>
+          <summary>{t("More notes")}</summary>
           <ul>
             {notes.map((item) => (
               <li key={`${item.code}-${item.destinationId}-${item.message}`}>{item.message}</li>

@@ -11,12 +11,14 @@ import { toApiError } from "../../services/api";
 import { copySharedTripRequest } from "../../services/shareApi";
 import { addDays, formatDateRange, todayISO } from "../../utils/formatDate";
 import { getDurationDays } from "../../utils/tripUtils";
+import useT from "../../hooks/useT";
 
 /**
  * "Copy this trip": a signed-in visitor picks a departure date and gets their
  * own editable copy of a shared trip. Mounted only while open.
  */
 export default function CopySharedTripModal({ token, trip, onClose }) {
+  const { t } = useT();
   const navigate = useNavigate();
   const length = getDurationDays(trip.departureDate, trip.returnDate);
   const [departureDate, setDepartureDate] = useState(() => addDays(todayISO(), 30));
@@ -33,7 +35,7 @@ export default function CopySharedTripModal({ token, trip, onClose }) {
     try {
       const copy = await copySharedTripRequest(token, { departureDate });
       refreshTrips();
-      toast.success("The trip is now in your account.");
+      toast.success(t("The trip is now in your account."));
       navigate(tripPath(copy.id));
     } catch (failure) {
       setError(toApiError(failure).message);
@@ -45,16 +47,12 @@ export default function CopySharedTripModal({ token, trip, onClose }) {
     <Modal
       isOpen
       onClose={busy ? () => {} : onClose}
-      title="Copy this trip to your account"
+      title={t("Copy this trip to your account")}
       size="sm"
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={busy}>
-            Cancel
-          </Button>
-          <Button type="submit" form="copy-shared-form" loading={busy}>
-            Copy trip
-          </Button>
+          <Button variant="secondary" onClick={onClose} disabled={busy}>{t("Cancel")}</Button>
+          <Button type="submit" form="copy-shared-form" loading={busy}>{t("Copy trip")}</Button>
         </>
       }
     >
@@ -64,7 +62,7 @@ export default function CopySharedTripModal({ token, trip, onClose }) {
           track. The person who shared it keeps theirs.
         </p>
         <Input
-          label="Your departure date"
+          label={t("Your departure date")}
           type="date"
           name="departureDate"
           min={todayISO()}

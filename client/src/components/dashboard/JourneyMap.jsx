@@ -1,5 +1,6 @@
 import Card from "../ui/Card";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 // A tile map: west is on the left, the hills and mountains on the top row.
 // Not to scale. Each province is one tile.
@@ -15,11 +16,12 @@ const TILES = [
 
 /** The seven provinces, lit when a trip plans a place in them. `counts`: Map of province key to places. */
 export default function JourneyMap({ counts }) {
+  const { t } = useT();
   const visited = TILES.filter((tile) => (counts.get(tile.key) || 0) > 0).length;
 
   return (
-    <Card title="Your Nepal journey" headingLevel="h2" actions={<span className="badges__count">{visited} of 7</span>}>
-      <ul className="journey-map" aria-label="Provinces you have planned">
+    <Card title={t("Your Nepal journey")} headingLevel="h2" actions={<span className="badges__count">{visited} of 7</span>}>
+      <ul className="journey-map" aria-label={t("Provinces you have planned")}>
         {TILES.map((tile) => {
           const count = counts.get(tile.key) || 0;
           return (

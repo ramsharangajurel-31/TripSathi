@@ -1,3 +1,4 @@
+import { getLang } from "../i18n/lang";
 import api from "./api";
 
 // The AI assistant. The key lives on the server only; the browser never sees it.
@@ -14,4 +15,10 @@ export const extractTripRequest = async (text) => (await api.post("/ai/extract",
  * also returns { tripAware: true, toolsUsed: [names] }. Only the id is sent.
  */
 export const chatRequest = async (messages, tripId) =>
-  (await api.post("/ai/chat", tripId ? { messages, tripId } : { messages }, { timeout: 60000 })).data.data;
+  (
+    await api.post(
+      "/ai/chat",
+      { messages, ...(tripId && { tripId }), ...(getLang() === "ne" && { language: "ne" }) },
+      { timeout: 60000 }
+    )
+  ).data.data;

@@ -10,6 +10,7 @@ Tick each line yourself. "Expect" says what a pass looks like. Stop and tell me 
 | 4 | `cd client && npm run build` | Build finishes; `dist/` exists | |
 | 5 | `cd server && npm run scan:secrets && npm run audit:deps` and `cd client && npm run audit:deps` | "No committed secrets found."; 0 vulnerabilities | |
 | 6 | Seed: `npm run seed:catalog`, `seed:activities`, `seed:parks`, `seed:risk`, `seed:routes`, then `npm run data:quality` | No errors; read the quality report | |
+| 6b | `npm run seed:catalog -- --update` (adds the Nepali place names and the local-experience tags) | Run twice: second run says unchanged | |
 | 7 | `npm run admin:create` | You can sign in as admin | |
 | 8 | Set `SMTP_*`, run `node scripts/testMail.js you@example.com` | Message accepted and arrives | |
 | 9 | Set AI settings, run `npm run ai:eval` | Read every answer: grounded in the catalog, no invented places, refuses attacks | |

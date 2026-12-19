@@ -1,4 +1,5 @@
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Reusable card container.
@@ -38,6 +39,7 @@ export default function Card({
   children,
   ...rest
 }) {
+  const { t } = useT();
   const hasHeader = Boolean(title || actions);
 
   return (
@@ -54,7 +56,7 @@ export default function Card({
 
       {hasHeader && (
         <div className="card__header">
-          {title ? <Heading className="card__title">{title}</Heading> : <span />}
+          {title ? <Heading className="card__title">{t(title)}</Heading> : <span />}
           {actions && <div className="card__actions">{actions}</div>}
         </div>
       )}

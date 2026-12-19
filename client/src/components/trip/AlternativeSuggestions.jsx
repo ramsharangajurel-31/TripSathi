@@ -7,6 +7,7 @@ import useServerQuery from "../../hooks/useServerQuery";
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
 import { fetchAlternatives } from "../../services/planningApi";
 import { ALTERNATIVES_DISCLAIMER } from "../../utils/alternativeUtils";
+import useT from "../../hooks/useT";
 
 function AltItem({ kicker, title, description, reason, action }) {
   return (
@@ -42,6 +43,7 @@ function Group({ title, text, children }) {
  * itinerary editor.
  */
 export default function AlternativeSuggestions({ trip }) {
+  const { t } = useT();
   const { data, loading, error, reload } = useServerQuery(
     `${trip.id}:${trip.version}`,
     (signal) => fetchAlternatives(trip.id, signal)
@@ -49,11 +51,11 @@ export default function AlternativeSuggestions({ trip }) {
 
   if (!data) {
     return (
-      <Card title="Alternatives and suggestions" headingLevel="h2">
+      <Card title={t("Alternatives and suggestions")} headingLevel="h2">
         {loading && <SkeletonLoader variant="list" rows={3} />}
         {error && (
           <ErrorState
-            title="Could not load suggestions"
+            title={t("Could not load suggestions")}
             message={error.message}
             onRetry={reload}
           />
@@ -75,26 +77,23 @@ export default function AlternativeSuggestions({ trip }) {
     accommodation.length === 0;
 
   return (
-    <Card title="Alternatives and suggestions" headingLevel="h2">
+    <Card title={t("Alternatives and suggestions")} headingLevel="h2">
       {isEmpty ? (
-        <p className="results-note">
-          No alternatives were found. This plan already uses the lower-cost
-          options that fit your interests.
-        </p>
+        <p className="results-note">{t("No alternatives were found. This plan already uses the lower-cost options that fit your interests.")}</p>
       ) : (
         <>
           {swaps.length > 0 && (
             <Group
-              title="Lower-cost activity swaps"
-              text="Swap a paid activity for a cheaper one in the same place."
+              title={t("Lower-cost activity swaps")}
+              text={t("Swap a paid activity for a cheaper one in the same place.")}
             >
               <ul className="alt-list">
                 {swaps.map((item) => (
                   <AltItem
                     key={item.id}
                     kicker={`Instead of ${item.replaces}`}
-                    title={item.title}
-                    description={item.description}
+                    title={t(item.title)}
+                    description={t(item.description)}
                     reason={item.reason}
                   />
                 ))}
@@ -104,15 +103,15 @@ export default function AlternativeSuggestions({ trip }) {
 
           {explore.length > 0 && (
             <Group
-              title="More activities you may like"
-              text="Matching your interests, and not yet in your plan."
+              title={t("More activities you may like")}
+              text={t("Matching your interests, and not yet in your plan.")}
             >
               <ul className="alt-list">
                 {explore.map((item) => (
                   <AltItem
                     key={item.id}
-                    title={item.title}
-                    description={item.description}
+                    title={t(item.title)}
+                    description={t(item.description)}
                     reason={item.reason}
                   />
                 ))}
@@ -122,8 +121,8 @@ export default function AlternativeSuggestions({ trip }) {
 
           {attractions.length > 0 && (
             <Group
-              title="Well-known places in your destinations"
-              text="Other places worth knowing about while you are there."
+              title={t("Well-known places in your destinations")}
+              text={t("Other places worth knowing about while you are there.")}
             >
               <ul className="alt-places">
                 {attractions.map((item) => (
@@ -144,24 +143,22 @@ export default function AlternativeSuggestions({ trip }) {
 
           {destinations.length > 0 && (
             <Group
-              title="Similar destinations"
-              text="Places that match your interests and are cheaper per day or closer to your starting city."
+              title={t("Similar destinations")}
+              text={t("Places that match your interests and are cheaper per day or closer to your starting city.")}
             >
               <ul className="alt-list">
                 {destinations.map((item) => (
                   <AltItem
                     key={item.id}
-                    title={item.title}
-                    description={item.description}
+                    title={t(item.title)}
+                    description={t(item.description)}
                     reason={item.reason}
                     action={
                       <Button
                         to={`${DASHBOARD_PATHS.createTrip}?destination=${item.destinationId}`}
                         variant="secondary"
                         size="sm"
-                      >
-                        Plan a trip here
-                      </Button>
+                      >{t("Plan a trip here")}</Button>
                     }
                   />
                 ))}
@@ -171,15 +168,15 @@ export default function AlternativeSuggestions({ trip }) {
 
           {accommodation.length > 0 && (
             <Group
-              title="Lower-cost accommodation"
-              text="A different type of stay for the same nights."
+              title={t("Lower-cost accommodation")}
+              text={t("A different type of stay for the same nights.")}
             >
               <ul className="alt-list">
                 {accommodation.map((item) => (
                   <AltItem
                     key={item.id}
-                    title={item.title}
-                    description={item.description}
+                    title={t(item.title)}
+                    description={t(item.description)}
                     reason={item.reason}
                   />
                 ))}

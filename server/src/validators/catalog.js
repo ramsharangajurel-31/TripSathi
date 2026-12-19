@@ -63,6 +63,7 @@ export const activityListQuery = z.strictObject({
   intensity: z.enum(INTENSITIES).optional(),
   bestTime: z.enum(TIME_SLOTS).optional(),
   maxCost: intParam({ min: 0, max: 1_000_000, label: "maxCost" }).optional(),
+  local: flagParam.optional(),
   month: intParam({ min: 1, max: 12, label: "month" }).optional(),
   q: textParam.optional(),
   sort: z.enum(["name", "-name", "cost", "-cost", "duration", "-duration"]).optional(),

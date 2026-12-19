@@ -1,5 +1,6 @@
 import Badge from "../ui/Badge";
 import { fitLabel } from "../../utils/fitLabels";
+import useT from "../../hooks/useT";
 
 /**
  * How well a plan fits what the traveller asked for: a class and the reasons.
@@ -8,6 +9,7 @@ import { fitLabel } from "../../utils/fitLabels";
  * worked out on estimated data and would look more precise than it is.
  */
 export default function FitSummary({ fit, className = "" }) {
+  const { t } = useT();
   if (!fit) return null;
   const label = fitLabel(fit.classification);
 
@@ -22,7 +24,7 @@ export default function FitSummary({ fit, className = "" }) {
         </ul>
       )}
       <details className="fit__details">
-        <summary>Why this rating</summary>
+        <summary>{t("Why this rating")}</summary>
         <ul>
           {fit.explanation.map((line) => (
             <li key={line}>{line}</li>

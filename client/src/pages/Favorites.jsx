@@ -16,6 +16,7 @@ import useDestinations from "../hooks/useDestinations";
 import useFavorites from "../hooks/useFavorites";
 import usePageTitle from "../hooks/usePageTitle";
 import { formatCurrency } from "../utils/formatCurrency";
+import useT from "../hooks/useT";
 
 // A trip with many places is hard to read: the planner link carries at most this many.
 const MAX_IN_TRIP = 6;
@@ -25,7 +26,8 @@ const MAX_IN_TRIP = 6;
  * a link to its page, and one button that starts a trip with the first few.
  */
 export default function Favorites() {
-  usePageTitle("Favourite places");
+  const { t } = useT();
+  usePageTitle(t("Favourite places"));
 
   const { slugs, loading, error, reload } = useFavorites();
   const { loading: loadingDestinations, getById } = useDestinations();
@@ -44,8 +46,8 @@ export default function Favorites() {
   return (
     <>
       <PageHeader
-        title="Favourite places"
-        subtitle="Places you saved with the heart. Start a trip from them any time."
+        title={t("Favourite places")}
+        subtitle={t("Places you saved with the heart. Start a trip from them any time.")}
         breadcrumbs={[{ label: "Dashboard", to: DASHBOARD_PATHS.home }, { label: "Favourite places" }]}
         actions={
           places.length > 0 ? (
@@ -58,13 +60,13 @@ export default function Favorites() {
 
       {(loading || loadingDestinations) && <SkeletonLoader variant="card" count={3} />}
 
-      {error && <ErrorState title="Could not load your favourites" message={error.message} onRetry={reload} />}
+      {error && <ErrorState title={t("Could not load your favourites")} message={error.message} onRetry={reload} />}
 
       {!loading && !loadingDestinations && !error && places.length === 0 && (
         <EmptyState
           icon={<FiHeart />}
-          title="No favourite places yet"
-          message="Tap the heart on any destination to keep it here."
+          title={t("No favourite places yet")}
+          message={t("Tap the heart on any destination to keep it here.")}
           actionLabel="Explore Nepal"
           actionTo="/destinations"
         />
@@ -92,9 +94,9 @@ export default function Favorites() {
                     </p>
                     <div className="destination-card__footer">
                       <span className="destination-card__price">
-                        <small>From about </small>
+                        <small>{t("From about")}</small>
                         {formatCurrency(getDailyCost(place, "budget"))}
-                        <small> / person / day</small>
+                        <small>{t("/ person / day")}</small>
                       </span>
                     </div>
                   </div>

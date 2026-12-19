@@ -207,6 +207,22 @@ export default function AuthProvider({ children }) {
     [user]
   );
 
+  // Lets the travel assistant use the saved preferences (on by default).
+  const saveAssistantSetting = useCallback(
+    async (aiPersonalization) => {
+      if (!user) return { ok: false, error: "You need to be logged in." };
+
+      try {
+        const updated = await updateProfileRequest({ aiPersonalization });
+        setUser(updated);
+        return { ok: true, user: updated };
+      } catch (error) {
+        return failure(error);
+      }
+    },
+    [user]
+  );
+
   // Re-reads the signed-in user (after the email is verified, say).
   const refreshUser = useCallback(async () => {
     try {
@@ -227,10 +243,11 @@ export default function AuthProvider({ children }) {
       logout,
       updateProfile,
       savePreferences,
+      saveAssistantSetting,
       changePassword,
       refreshUser,
     }),
-    [effectiveUser, loading, login, register, logout, updateProfile, savePreferences, changePassword, refreshUser]
+    [effectiveUser, loading, login, register, logout, updateProfile, savePreferences, saveAssistantSetting, changePassword, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

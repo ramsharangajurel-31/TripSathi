@@ -2,13 +2,22 @@ import * as notifications from "../services/notifications.service.js";
 import { sendDueReminders } from "../services/reminders.service.js";
 import { sendWeatherAlerts } from "../services/weather/weatherAlerts.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
+import { languageOf, translateMessage } from "../i18n/ne.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const list = asyncHandler(async (req, res) => {
   await sendDueReminders(req.user._id); // creates what is due first, so it is in this answer
   void sendWeatherAlerts(req.user._id); // in the background: a slow weather service must not slow the list; the alert shows on the next check
   const { items, meta } = await notifications.listNotifications(req.user._id, req.valid.query);
-  sendSuccess(res, items, { meta });
+  const lang = languageOf(req.get("accept-language"));
+  // Texts written by the server are shown in the reader's language; the stored text is unchanged.
+  const shown = lang === "ne"
+    ? items.map((item) => {
+        const plain = typeof item.toJSON === "function" ? item.toJSON() : { ...item };
+        return { ...plain, title: translateMessage(plain.title, lang), message: translateMessage(plain.message, lang) };
+      })
+    : items;
+  sendSuccess(res, shown, { meta });
 });
 
 export const unreadCount = asyncHandler(async (req, res) => {

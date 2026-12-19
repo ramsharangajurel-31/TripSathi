@@ -5,6 +5,7 @@ import Card from "../ui/Card";
 import { tripPath } from "../../data/dashboardData";
 import useChecklist from "../../hooks/useChecklist";
 import useExpenses from "../../hooks/useExpenses";
+import useT from "../../hooks/useT";
 
 const DOCUMENTS_GROUP = "Documents and money";
 
@@ -27,6 +28,7 @@ function Row({ done, label, detail, to }) {
  * `trip` is a trip summary; `state` is "upcoming" or "ongoing".
  */
 export default function GetReadyCard({ trip, state }) {
+  const { t } = useT();
   const checklist = useChecklist(trip.id);
   const spending = useExpenses(trip.id);
   const link = tripPath(trip.id);
@@ -63,12 +65,12 @@ export default function GetReadyCard({ trip, state }) {
       headingLevel="h2"
       actions={<span className="badges__count">{done} of {rows.length} done</span>}
     >
-      <div className="get-ready__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Trip readiness">
+      <div className="get-ready__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t("Trip readiness")}>
         <span style={{ width: `${percent}%` }} />
       </div>
       <ul className="get-ready">
         {rows.map((row) => (
-          <Row key={row.key} done={row.done} label={row.label} detail={row.detail} to={link} />
+          <Row key={row.key} done={row.done} label={t(row.label)} detail={row.detail} to={link} />
         ))}
       </ul>
     </Card>

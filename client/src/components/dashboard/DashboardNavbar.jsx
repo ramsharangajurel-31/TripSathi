@@ -8,6 +8,7 @@ import useAuth from "../../hooks/useAuth";
 import useLogout from "../../hooks/useLogout";
 import useNotifications from "../../hooks/useNotifications";
 import { DASHBOARD_PATHS } from "../../data/dashboardData";
+import useT from "../../hooks/useT";
 
 /**
  * Sticky top bar of the dashboard: menu button and logo on small screens,
@@ -20,6 +21,7 @@ import { DASHBOARD_PATHS } from "../../data/dashboardData";
  *                  to it when the drawer closes
  */
 export default function DashboardNavbar({ menuOpen, onMenuClick, menuButtonRef }) {
+  const { t } = useT();
   const { user } = useAuth();
   const { unreadCount } = useNotifications();
   const logout = useLogout();
@@ -34,7 +36,7 @@ export default function DashboardNavbar({ menuOpen, onMenuClick, menuButtonRef }
           type="button"
           className="dashboard-topbar__menu-btn"
           onClick={onMenuClick}
-          aria-label="Open menu"
+          aria-label={t("Open menu")}
           aria-expanded={menuOpen}
           aria-controls="dashboard-sidebar"
         >

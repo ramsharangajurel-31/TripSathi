@@ -1,11 +1,12 @@
 import { env } from "../config/env.js";
 import { sendError } from "../utils/apiResponse.js";
 import { HttpError } from "../utils/httpError.js";
+import { languageOf, translateMessage } from "../i18n/ne.js";
 import { logger } from "../utils/logger.js";
 
 /** Last route handler: anything that reaches it did not match a route. */
 export function notFoundHandler(req, res) {
-  sendError(res, 404, "NOT_FOUND", "Route not found.");
+  sendError(res, 404, "NOT_FOUND", translateMessage("Route not found.", languageOf(req.get?.("accept-language"))));
 }
 
 /**
@@ -39,5 +40,6 @@ export function errorHandler(error, req, res, next) {
     if (env.nodeEnv === "development") details = { stack: error?.stack };
   }
 
-  return sendError(res, status, code, message, details);
+  // Nepali only for exact known messages; the code and status never change.
+  return sendError(res, status, code, translateMessage(message, languageOf(req.get?.("accept-language"))), details);
 }

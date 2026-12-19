@@ -8,12 +8,10 @@ import { getHomePath, resolveRedirect } from "../../utils/authRedirect";
 /**
  * Guard for pages that need a signed-in user. Use it as a layout route:
  *
- *   <Route element={<ProtectedRoute />}>             // travelers only
- *     <Route path="dashboard" element={<DashboardLayout />}> ... </Route>
+ *   <Route element={<ProtectedRoute />}>// travelers only *<Route path="dashboard" element={<DashboardLayout />}> ... </Route>
  *   </Route>
  *
- *   <Route element={<ProtectedRoute role="admin" />}> // admins only
- *     <Route path="admin" element={<AdminLayout />}> ... </Route>
+ *   <Route element={<ProtectedRoute role="admin" />}>// admins only *<Route path="admin" element={<AdminLayout />}> ... </Route>
  *   </Route>
  *
  * Behaviour

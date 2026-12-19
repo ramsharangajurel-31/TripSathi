@@ -244,3 +244,73 @@ Run each of these in light AND dark mode, at 360 px, 768 px and 1280 px wide (De
 | Use a throwaway account: with the right password you are sent to the home page, signed out; signing in again with that email fails | |
 | An administrator sees a note instead of the delete form | |
 | Run `cd server && npm run scan:secrets` (expect "No committed secrets found.") and `npm run ai:eval` with your key (read each answer yourself) | |
+
+## G11. Phase 14 checks (Nepali)
+
+| Check | Pass? |
+| --- | --- |
+| The top bar has a "नेपाली" button; pressing it changes the menu, buttons and footer to Nepali, and the button now says "English" | |
+| Reload the page: the language is remembered. Text is in a Devanagari font (not boxes or a thin fallback), lines are not clipped | |
+| Log in, Register, Forgot password: titles, labels, hints and error messages are Nepali (try a wrong email and a short password) | |
+| Plan a trip: all five steps show Nepali headings; step bar, budget level cards, stay and transport options, and the review page fit without overflow | |
+| Choose "Destinations" and the home page: section headings and buttons are Nepali; place names and descriptions stay English (expected) | |
+| Phone width (about 380 px): the top bar, the wizard footer buttons and the tab bar do not overflow | |
+| Dark mode and Nepali together: text stays readable | |
+| Switch back to English: everything returns to English, nothing is stuck in Nepali | |
+| With the language Nepali, ask the assistant a question about Pokhara: it answers in Nepali (or says so if not). Read it yourself: are the facts right? | |
+| Ask someone fluent to read `client/src/i18n/ne.js` and note wrong or awkward words | |
+| Run `npm run seed:catalog -- --update` first. In Nepali, destination cards, lists and pages show names like पोखरा and काठमाडौँ; in English they show the English names | |
+| Trip page in Nepali: every panel heading (weather, risks, what-if, readiness, spending, checklist, share, history) is Nepali, and long Nepali buttons do not overflow | |
+| In Nepali, trigger an error (wrong password at login, open a trip that does not exist): the message is Nepali; in English it is English | |
+| In Nepali, open Notifications: the welcome text and any budget or reminder texts are Nepali; the same notifications are English after switching back | |
+| The assistant window: title, hints and buttons are Nepali | |
+
+## G12. Module 8 checks (personalization)
+
+| Check | Result |
+| --- | --- |
+| Profile > Travel preferences: save interests, budget level, pace, where you stay, how you get around, how active you are; reload: all are still chosen | |
+| Plan a trip as that user (fresh form): interests, budget, stay, transport, activity level and pace start from your saved choices and can all be changed | |
+| A saved draft, a ready-made trip and a visitor's form are NOT changed by saved preferences | |
+| Dashboard "Recommended for you": each place says why (your interests, earlier trips, budget, activity level, favourite) | |
+| Choose "easy" activity: places above about 2,500 m (for example Everest region) drop down the list | |
+| Click the eye button ("Not for me"): the place disappears and the next one appears; "Show N hidden places again" brings them back | |
+| Sign out and in again: hidden places are still hidden; a second account does not see them | |
+| Switch the server off and reload the Dashboard: the older interests-only suggestions still show (no "Not for me" buttons) | |
+| Profile > Assistant: switch off "Tailor the assistant"; ask the assistant for ideas: answers no longer lean on your preferences | |
+| Nepali: all the new texts above are Nepali and fit | |
+| Download your data: it lists `hiddenSuggestions` | |
+
+## G13. Module 9 checks (sharing a trip with other people)
+
+Use three accounts (owner, a viewer and an editor), with confirmed email addresses.
+
+| Check | Result |
+| --- | --- |
+| Owner, trip page > People on this trip: invite the second account as Viewer and the third as Editor; both show under "Waiting for an answer" | |
+| Invite an address that has no account: the same "Invitation sent." message appears | |
+| Second account: Dashboard > Shared trips shows the invitation; Accept; the trip then appears in the same card with "By ..., Viewer" | |
+| An account with an unconfirmed email sees the "confirm your email" note and cannot accept | |
+| Viewer: opens the trip; sees the "view but not change" note; no edit buttons; checklist, readiness and spending controls are greyed out | |
+| Viewer: no Delete, Save, Compare, Plan again, Share, Save money, What if or History on the page; the "On this page" bar matches | |
+| Editor: can edit details and the itinerary, tick the checklist and add spending; changes show for the owner after a reload | |
+| Owner: History shows the editor's change (the plan stays the owner's trip) | |
+| Viewer and editor: the People list shows names only (no email addresses); "Leave this trip" works and the trip disappears from Shared trips | |
+| Owner: change a role, remove a person, cancel an invitation | |
+| Comments: everyone can post; you can delete your own; the owner can delete any; the 500 character limit shows | |
+| A fourth account (not invited) opening the trip link gets "Trip not found" | |
+| Nepali: the new texts are Nepali and fit; the owner's invitation notification is Nepali | |
+| Delete the viewer's account (Profile > Delete): they disappear from the owner's People list and their comments go | |
+
+## G14. Modules 10 and 11 checks (local experiences, travel impact)
+
+Run `npm run seed:catalog -- --update` first (it adds the local-experience tags).
+
+| Check | Result |
+| --- | --- |
+| Destination page for Kathmandu, Chitwan, Bandipur, Mustang, Ilam and Ghandruk: a "Local experiences" section lists the tagged activities with time and estimated cost, then "Good manners" | |
+| A destination with no tagged activity (for example Pokhara) shows no such section | |
+| Trip page > Travel impact: shows kg CO2e for the trip and per person, a table for bus, car and flight with your choice marked, and a saving tip when another way is clearly lower | |
+| Change the trip's transport (Edit details or a what-if) and reload: the numbers change, and the "chosen" row moves | |
+| A viewer or editor can open Travel impact; the "On this page" bar has a "Travel impact" link | |
+| Nepali: the new texts are Nepali and the table fits on a phone | |

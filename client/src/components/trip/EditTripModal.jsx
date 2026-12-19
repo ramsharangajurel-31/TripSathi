@@ -9,6 +9,7 @@ import { formatDateRange, addDays } from "../../utils/formatDate";
 import { NOTES_MAX, validateTripInfo } from "../../utils/tripValidation";
 import { getDurationDays } from "../../utils/tripUtils";
 import { hasErrors } from "../../utils/validation";
+import useT from "../../hooks/useT";
 
 /**
  * Dialog for the trip's basic details. Mounted only while open, so its form
@@ -20,6 +21,7 @@ import { hasErrors } from "../../utils/validation";
  *  onClose  function()
  */
 export default function EditTripModal({ trip, onSave, onClose }) {
+  const { t } = useT();
   const [values, setValues] = useState(() => ({
     title: trip.title,
     departureDate: trip.departureDate,
@@ -59,22 +61,18 @@ export default function EditTripModal({ trip, onSave, onClose }) {
     <Modal
       isOpen
       onClose={onClose}
-      title="Edit trip details"
+      title={t("Edit trip details")}
       closeOnOverlayClick={false}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" form="edit-trip-form">
-            Save changes
-          </Button>
+          <Button variant="ghost" onClick={onClose}>{t("Cancel")}</Button>
+          <Button type="submit" form="edit-trip-form">{t("Save changes")}</Button>
         </>
       }
     >
       <form id="edit-trip-form" className="auth__form" onSubmit={handleSubmit} noValidate>
         <Input
-          label="Trip name"
+          label={t("Trip name")}
           name="title"
           required
           maxLength={100}
@@ -85,7 +83,7 @@ export default function EditTripModal({ trip, onSave, onClose }) {
         />
 
         <Input
-          label="Departure date"
+          label={t("Departure date")}
           name="departureDate"
           type="date"
           required
@@ -100,7 +98,7 @@ export default function EditTripModal({ trip, onSave, onClose }) {
         />
 
         <Input
-          label="Total budget (NPR)"
+          label={t("Total budget (NPR)")}
           name="budgetTotal"
           required
           inputMode="numeric"
@@ -114,7 +112,7 @@ export default function EditTripModal({ trip, onSave, onClose }) {
 
         <div className="form-row">
           <Input
-            label="Adults"
+            label={t("Adults")}
             name="adults"
             type="number"
             required
@@ -126,7 +124,7 @@ export default function EditTripModal({ trip, onSave, onClose }) {
             error={errors.adults}
           />
           <Input
-            label="Children"
+            label={t("Children")}
             name="children"
             type="number"
             required
@@ -138,16 +136,12 @@ export default function EditTripModal({ trip, onSave, onClose }) {
             error={errors.children}
           />
         </div>
-        <p className="wizard__note">
-          Changing travelers recalculates the cost. Activities and days are not
-          changed. To plan different destinations or a different length, create
-          a new trip.
-        </p>
+        <p className="wizard__note">{t("Changing travelers recalculates the cost. Activities and days are not changed. To plan different destinations or a different length, create a new trip.")}</p>
 
         <Input
           as="textarea"
           rows={3}
-          label="Notes"
+          label={t("Notes")}
           name="notes"
           maxLength={NOTES_MAX}
           value={values.notes}

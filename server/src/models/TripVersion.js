@@ -25,6 +25,8 @@ const tripVersionSchema = new Schema(
     trip: { type: Schema.Types.ObjectId, ref: "Trip", required: true },
     user: { type: Schema.Types.ObjectId, ref: "User", required: true },
     version: { type: Number, required: true, min: 1, validate: whole },
+    // Who made this version (a member may edit the owner's trip).
+    editedBy: { type: Schema.Types.ObjectId, ref: "User" },
     reason: { type: String, enum: ["created", "edited", "regenerated", "restored"], required: true },
     snapshot: { type: snapshotSchema, required: true },
   },

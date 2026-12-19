@@ -122,7 +122,7 @@ Groq and Google Gemini have free plans with limits. Ready-made examples are in
 - Plan a trip **without an account** (the plan is kept on the device and saved after sign-up)
 - Destination pages, travel guide, shared trip links
 - Login, register, forgot password, email confirmation
-- Light and dark mode, phone tab bar, English text
+- Light and dark mode, phone tab bar, English and Nepali (नेपाली) interface; see `docs/I18N_GUIDE.md`
 - Installable, with a read-only offline copy of a trip you opened before
 
 **Traveler account**
@@ -219,4 +219,4 @@ The traveler always reviews the form; invented places and impossible values are 
 Hotel, flight or tour booking, payments, and live prices. TripSathi gives
 estimates and plans; it does not sell anything.
 
-Not built yet (planned): Nepali language (Phase 14) and the optional modules 8 to 11.
+Personalization (module 8) is built: saved preferences start new trips, the dashboard suggests places with reasons, and you can hide suggestions. Group collaboration (module 9) is built: invite people to a trip as viewer or editor, comment together. Local experiences (module 10) and travel impact (module 11) are built in a small form; see `CHANGELOG.md` for what they do and do not cover. Nepali covers the main screens only (see `docs/I18N_GUIDE.md`).

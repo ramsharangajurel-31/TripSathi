@@ -2,6 +2,7 @@ import { FiBookmark, FiCheckSquare, FiColumns, FiDollarSign, FiHeart, FiShare2 }
 
 import Button from "../ui/Button";
 import useAuth from "../../hooks/useAuth";
+import useT from "../../hooks/useT";
 
 const BENEFITS = [
   { icon: <FiBookmark />, title: "Save and edit trips", text: "Keep every plan and change the days any time." },
@@ -21,6 +22,7 @@ const BENEFITS = [
  *  id     optional anchor id
  */
 export default function AccountBenefits({ from, id }) {
+  const { t } = useT();
   const { isAuthenticated } = useAuth();
   if (isAuthenticated) return null;
 
@@ -30,11 +32,9 @@ export default function AccountBenefits({ from, id }) {
     <section id={id} className="section benefits" aria-labelledby="benefits-title">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Free account</span>
-          <h2 id="benefits-title" className="section-header__title">
-            Get more from every trip
-          </h2>
-          <p className="section-header__subtitle">Planning is free without an account. Sign up to keep and use your plans.</p>
+          <span className="section-header__eyebrow">{t("Free account")}</span>
+          <h2 id="benefits-title" className="section-header__title">{t("Get more from every trip")}</h2>
+          <p className="section-header__subtitle">{t("Planning is free without an account. Sign up to keep and use your plans.")}</p>
         </div>
 
         <ul className="benefits__grid">
@@ -52,12 +52,8 @@ export default function AccountBenefits({ from, id }) {
         </ul>
 
         <div className="section-footer">
-          <Button to="/register" state={state} size="lg">
-            Create a free account
-          </Button>
-          <Button to="/login" state={state} variant="secondary" size="lg">
-            Log in
-          </Button>
+          <Button to="/register" state={state} size="lg">{t("Create a free account")}</Button>
+          <Button to="/login" state={state} variant="secondary" size="lg">{t("Log in")}</Button>
         </div>
       </div>
     </section>

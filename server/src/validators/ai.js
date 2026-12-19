@@ -14,4 +14,6 @@ export const chatBody = z.strictObject({
     .max(40),
   // The saved trip to talk about (signed-in only). Only the id is sent: the server reads the trip itself.
   tripId: z.string().min(1).max(100).optional(),
+  // The language of the website. Only changes the language of the reply, never the rules.
+  language: z.enum(["en", "ne"]).optional(),
 });

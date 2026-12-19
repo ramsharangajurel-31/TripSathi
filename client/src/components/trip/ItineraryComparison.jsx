@@ -5,8 +5,10 @@ import Badge from "../ui/Badge";
 import Card from "../ui/Card";
 import { tripPath } from "../../data/dashboardData";
 import { buildComparisonGroups } from "../../utils/comparisonView";
+import useT from "../../hooks/useT";
 
 function Cell({ value, isBetter, tag }) {
+  const { t } = useT();
   return (
     <td>
       <span className="compare-cell">
@@ -14,7 +16,7 @@ function Cell({ value, isBetter, tag }) {
         {isBetter && tag && (
           <Badge variant="success">
             {tag}
-            <span className="sr-only"> than the other trip</span>
+            <span className="sr-only">{t("than the other trip")}</span>
           </Badge>
         )}
       </span>
@@ -33,14 +35,15 @@ function Cell({ value, isBetter, tag }) {
  *  tripA, tripB   the two trip summaries (used for the traveller counts)
  */
 export default function ItineraryComparison({ comparison, tripA, tripB }) {
+  const { t } = useT();
   const groups = useMemo(
     () => buildComparisonGroups(comparison, tripA, tripB),
     [comparison, tripA, tripB]
   );
 
   return (
-    <Card title="Comparison" headingLevel="h2">
-      <h3 className="whatif__group-title">Summary</h3>
+    <Card title={t("Comparison")} headingLevel="h2">
+      <h3 className="whatif__group-title">{t("Summary")}</h3>
       <ul className="insights">
         {comparison.insights.map((text) => (
           <li key={text}>{text}</li>
@@ -54,7 +57,7 @@ export default function ItineraryComparison({ comparison, tripA, tripB }) {
           </caption>
           <thead>
             <tr>
-              <th scope="col">Item</th>
+              <th scope="col">{t("Item")}</th>
               <th scope="col">
                 <Link to={tripPath(comparison.a.id)}>{comparison.a.title}</Link>
               </th>
@@ -65,10 +68,10 @@ export default function ItineraryComparison({ comparison, tripA, tripB }) {
           </thead>
 
           {groups.map((group) => (
-            <tbody key={group.title}>
+            <tbody key={t(group.title)}>
               <tr className="compare-table__group">
                 <th scope="rowgroup" colSpan={3}>
-                  {group.title}
+                  {t(group.title)}
                 </th>
               </tr>
               {group.rows.map((row) => (
@@ -76,7 +79,7 @@ export default function ItineraryComparison({ comparison, tripA, tripB }) {
                   key={row.key}
                   className={row.key === "total" ? "compare-table__strong" : undefined}
                 >
-                  <th scope="row">{row.label}</th>
+                  <th scope="row">{t(row.label)}</th>
                   <Cell value={row.a} isBetter={row.better === "a"} tag={row.tag} />
                   <Cell value={row.b} isBetter={row.better === "b"} tag={row.tag} />
                 </tr>
@@ -87,10 +90,7 @@ export default function ItineraryComparison({ comparison, tripA, tripB }) {
       </div>
 
       <ul className="cost-notes">
-        <li>
-          Lower and Higher mark the better value for costs and remaining budget
-          only. A cheaper trip is not always the better one.
-        </li>
+        <li>{t("Lower and Higher mark the better value for costs and remaining budget only. A cheaper trip is not always the better one.")}</li>
         <li>{comparison.intensityRule}</li>
         <li>{comparison.disclaimer}</li>
       </ul>

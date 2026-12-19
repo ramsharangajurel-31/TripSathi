@@ -93,6 +93,9 @@ export class TestClient {
     patch(path, body, options = {}) {
     return this.request("PATCH", path, { ...options, body });
   }
+  put(path, body, options = {}) {
+    return this.request("PUT", path, { ...options, body });
+  }
   delete(path, options) {
     return this.request("DELETE", path, options);
   }

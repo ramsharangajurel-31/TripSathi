@@ -2,6 +2,7 @@ import { Notification, RefreshToken, Trip, TripVersion, User } from "../models/i
 import { conflict, forbidden, notFound } from "../utils/httpError.js";
 import { getPaging, paginationMeta } from "../utils/pagination.js";
 import { escapeRegex } from "../utils/regex.js";
+import { removeUserFromCollaboration } from "./members.service.js";
 import { revokeAllForUser } from "./session.service.js";
 
 const USER_NOT_FOUND = () => notFound("User not found.", "USER_NOT_FOUND");
@@ -104,6 +105,7 @@ export async function deleteUser(actor, userId) {
 
   // Sign-in is blocked first, so nothing new can be created while we clean up.
   await User.updateOne({ _id: user._id }, { $set: { status: "inactive" }, $inc: { tokenVersion: 1 } });
+  await removeUserFromCollaboration(user);
 
   const [trips, versions, notifications, sessions] = await Promise.all([
     Trip.deleteMany({ user: user._id }),

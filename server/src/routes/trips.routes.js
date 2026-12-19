@@ -18,6 +18,7 @@ import {
   exportCalendar,
   getExpenses,
   getShare,
+  getSustainability,
   getTrip,
   getVersion,
   listTrips,
@@ -35,9 +36,28 @@ import {
   simulate,
   updateTrip,
 } from "../controllers/trips.controller.js";
+import {
+  addComment,
+  cancelInvitation,
+  deleteComment,
+  inviteMember,
+  leaveTrip,
+  listComments,
+  listMembers,
+  removeMember,
+  setMemberRole,
+} from "../controllers/collaboration.controller.js";
 import { requireAuth } from "../middleware/auth.js";
 import { noStore } from "../middleware/noStore.js";
 import { validate } from "../middleware/validate.js";
+import {
+  commentBody,
+  inviteBody,
+  memberRoleBody,
+  tripCommentParams,
+  tripInviteParams,
+  tripMemberParams,
+} from "../validators/members.js";
 import {
   checklistBody,
   expensesBody,
@@ -99,6 +119,7 @@ export function createTripsRouter(limiters) {
   router.post("/:id/duplicate", limiters.tripCreate, validate({ params: tripIdParams, body: duplicateBody }), duplicateTrip);
   router.post("/:id/regenerate", limiters.planning, validate({ params: tripIdParams, body: regenerateBody }), regenerateTrip);
 
+  router.get("/:id/sustainability", limiters.planning, validate({ params: tripIdParams }), getSustainability);
   router.get("/:id/readiness", limiters.planning, validate({ params: tripIdParams }), getReadiness);
   router.put("/:id/readiness", validate({ params: tripIdParams, body: readinessBody }), saveReadiness);
   router.get("/:id/calendar.ics", limiters.planning, validate({ params: tripIdParams }), exportCalendar);
@@ -117,6 +138,18 @@ export function createTripsRouter(limiters) {
   router.get("/:id/versions", validate({ params: tripIdParams }), listVersions);
   router.get("/:id/versions/:version", validate({ params: versionParams }), getVersion);
   router.post("/:id/versions/:version/restore", validate({ params: versionParams, body: restoreBody }), restoreVersion);
+
+  // Sharing with other people (Module 9). Members read; only the owner manages them.
+  router.get("/:id/members", validate({ params: tripIdParams }), listMembers);
+  router.post("/:id/members/invitations", limiters.tripCreate, validate({ params: tripIdParams, body: inviteBody }), inviteMember);
+  router.delete("/:id/members/invitations/:inviteId", validate({ params: tripInviteParams }), cancelInvitation);
+  router.delete("/:id/members/me", validate({ params: tripIdParams }), leaveTrip);
+  router.patch("/:id/members/:userId", validate({ params: tripMemberParams, body: memberRoleBody }), setMemberRole);
+  router.delete("/:id/members/:userId", validate({ params: tripMemberParams }), removeMember);
+
+  router.get("/:id/comments", validate({ params: tripIdParams }), listComments);
+  router.post("/:id/comments", validate({ params: tripIdParams, body: commentBody }), addComment);
+  router.delete("/:id/comments/:commentId", validate({ params: tripCommentParams }), deleteComment);
 
   return router;
 }

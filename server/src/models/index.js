@@ -9,10 +9,12 @@ import RefreshToken from "./RefreshToken.js";
 import RiskProfile from "./RiskProfile.js";
 import RouteLeg from "./RouteLeg.js";
 import Trip from "./Trip.js";
+import TripComment from "./TripComment.js";
+import TripInvite from "./TripInvite.js";
 import TripVersion from "./TripVersion.js";
 import User from "./User.js";
 
-export { Activity, AiUsage, Attraction, AuditLog, Destination, Notification, ProtectedArea, RefreshToken, RiskProfile, RouteLeg, Trip, TripVersion, User };
+export { Activity, AiUsage, Attraction, AuditLog, Destination, Notification, ProtectedArea, RefreshToken, RiskProfile, RouteLeg, Trip, TripComment, TripInvite, TripVersion, User };
 
 export const models = [
   User,
@@ -27,6 +29,8 @@ export const models = [
   RouteLeg,
   Trip,
   TripVersion,
+  TripInvite,
+  TripComment,
   Notification,
 ];
 

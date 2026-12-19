@@ -59,7 +59,7 @@ export default function SidebarShell({
           type="button"
           className="dashboard-sidebar__close"
           onClick={onClose}
-          aria-label="Close menu"
+          aria-label={t("Close menu")}
         >
           <FiX size={20} aria-hidden="true" />
         </button>
@@ -87,7 +87,7 @@ export default function SidebarShell({
               {badge && (
                 <span className="sidebar-nav__badge">
                   {badge}
-                  <span className="sr-only"> unread</span>
+                  <span className="sr-only">{t("unread")}</span>
                 </span>
               )}
             </NavLink>
@@ -105,7 +105,7 @@ export default function SidebarShell({
           <span className="sidebar-nav__icon" aria-hidden="true">
             <FiHome />
           </span>
-          <span className="sidebar-nav__label">Back to website</span>
+          <span className="sidebar-nav__label">{t("Back to website")}</span>
         </Link>
 
         <button

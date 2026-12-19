@@ -97,7 +97,7 @@ Access tokens are signed with one HS256 secret (minimum 32 characters, enforced)
 | Authentication | Tokens only in httpOnly cookies, never in a response body; bcrypt cost 12 default; equal answer for wrong password and unknown email; timing-equalizing check |
 | Sessions | Rotation, replay detection with a short grace window for two tabs, logout clears cookies, password change ends all other sessions |
 | Password reset and verification | Single-use, long URL-safe random tokens, only a hash stored, expiry, one email per minute |
-| Authorization | Role checked from the database on every request; trips, checklists, expenses, versions and share controls are owner-only; strangers and administrators get the same 404 as for a missing trip (no existence leak) |
+| Authorization | Role checked from the database on every request; trips are private to the owner and to people the owner invited (viewer or editor; only the endpoints listed in API_REFERENCE are open to them, the rest stay owner-only: delete, share, versions, planning tools, member management); strangers and administrators get the same 404 as for a missing trip (no existence leak) |
 | IDOR | Tested for every trip sub-route (ownership tests across planning, checklist, spending, sharing, versions) |
 | Input | Strict Zod schemas reject unknown fields, including attempts to set `role`; request body limited to 250 kB |
 | NoSQL injection | Operator-style query parameters are rejected by the validators; user text is escaped before being used in a regular expression |

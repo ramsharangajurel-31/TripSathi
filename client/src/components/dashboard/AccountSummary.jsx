@@ -3,12 +3,14 @@ import Card from "../ui/Card";
 import { ROLES, USER_STATUS } from "../../data/demoUsers";
 import { formatDate, toISODate } from "../../utils/formatDate";
 import getInitials from "../../utils/getInitials";
+import useT from "../../hooks/useT";
 
 /**
  * Identity card and account information.
  * Read-only: nothing here can be edited.
  */
 export default function AccountSummary({ user }) {
+  const { t } = useT();
   const memberSince = formatDate(toISODate(new Date(user.createdAt)));
   const isActive = user.status === USER_STATUS.active;
 
@@ -22,14 +24,14 @@ export default function AccountSummary({ user }) {
         <p className="account-summary__email">{user.email}</p>
       </div>
 
-      <h3 className="account-summary__heading">Account information</h3>
+      <h3 className="account-summary__heading">{t("Account information")}</h3>
       <dl className="info-list">
         <div className="info-list__row">
-          <dt>Account type</dt>
+          <dt>{t("Account type")}</dt>
           <dd>{user.role === ROLES.admin ? "Administrator" : "Traveler"}</dd>
         </div>
         <div className="info-list__row">
-          <dt>Status</dt>
+          <dt>{t("Status")}</dt>
           <dd>
             <Badge variant={isActive ? "success" : "danger"}>
               {isActive ? "Active" : "Inactive"}
@@ -37,7 +39,7 @@ export default function AccountSummary({ user }) {
           </dd>
         </div>
         <div className="info-list__row">
-          <dt>Member since</dt>
+          <dt>{t("Member since")}</dt>
           <dd>{memberSince}</dd>
         </div>
       </dl>

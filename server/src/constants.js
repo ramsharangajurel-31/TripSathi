@@ -80,6 +80,14 @@ export const INTEREST_LABELS = {
   religious: "Religious tourism",
 };
 
+// Trip collaboration (Module 9).
+export const MEMBER_ROLES = ["viewer", "editor"];
+export const MAX_MEMBERS = 8;
+export const MAX_PENDING_INVITES = 20;
+export const MAX_COMMENTS_PER_TRIP = 200;
+export const COMMENT_MAX_LENGTH = 500;
+export const INVITE_DAYS = 30;
+
 export const NOTIFICATION_TYPES = ["trip", "budget", "tip", "system", "reminder"];
 
 // Where the frontend shows a trip. Notifications carry this link so the page

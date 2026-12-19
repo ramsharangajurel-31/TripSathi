@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { FiX } from "react-icons/fi";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -63,6 +64,7 @@ export default function Modal({
   className,
   children,
 }) {
+  const { t } = useT();
   const titleId = useId();
   const dialogRef = useRef(null);
 
@@ -183,7 +185,7 @@ export default function Modal({
                 type="button"
                 className="modal__close"
                 onClick={onClose}
-                aria-label="Close dialog"
+                aria-label={t("Close dialog")}
               >
                 <FiX size={20} aria-hidden="true" />
               </button>

@@ -1,6 +1,7 @@
 import { forwardRef, useId } from "react";
 import { FiAlertCircle } from "react-icons/fi";
 import classNames from "../../utils/classNames";
+import useT from "../../hooks/useT";
 
 /**
  * Reusable native select with label, hint and error message.
@@ -39,6 +40,7 @@ const Select = forwardRef(function Select(
   },
   ref
 ) {
+  const { t } = useT();
   const generatedId = useId();
 
   const fieldId = id || `${name || "select"}-${generatedId}`;
@@ -96,7 +98,7 @@ const Select = forwardRef(function Select(
             value={option.value}
             disabled={option.disabled}
           >
-            {option.label}
+            {t(option.label)}
           </option>
         ))}
 

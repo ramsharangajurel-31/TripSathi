@@ -13,6 +13,7 @@ import {
   validateLoginPassword,
   validatePassword,
 } from "../../utils/validation";
+import useT from "../../hooks/useT";
 
 const RULES = {
   currentPassword: (values) => validateLoginPassword(values.currentPassword),
@@ -36,6 +37,7 @@ const INITIAL_VALUES = {
 
 /** Change-password card. Fields are cleared after a successful change. */
 export default function ChangePasswordForm() {
+  const { t } = useT();
   const { changePassword } = useAuth();
 
   const [values, setValues] = useState(INITIAL_VALUES);
@@ -94,17 +96,17 @@ export default function ChangePasswordForm() {
 
       setValues(INITIAL_VALUES);
       setErrors({});
-      toast.success("Password changed.");
+      toast.success(t("Password changed."));
     } catch (error) {
       console.error("TripSathi password change error:", error);
-      setFormError("Something went wrong. Please try again.");
+      setFormError(t("Something went wrong. Please try again."));
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <Card title="Change password" headingLevel="h2">
+    <Card title={t("Change password")} headingLevel="h2">
       {formError && (
         <div className="alert alert--danger auth__alert" role="alert">
           <FiAlertCircle className="alert__icon" size={18} aria-hidden="true" />
@@ -114,7 +116,7 @@ export default function ChangePasswordForm() {
 
       <form className="auth__form" onSubmit={handleSubmit} noValidate>
         <Input
-          label="Current password"
+          label={t("Current password")}
           name="currentPassword"
           type="password"
           required
@@ -128,20 +130,20 @@ export default function ChangePasswordForm() {
 
         <div className="form-row">
           <Input
-            label="New password"
+            label={t("New password")}
             name="newPassword"
             type="password"
             required
             leftIcon={<FiLock size={18} />}
             autoComplete="new-password"
-            hint="At least 8 characters, with a letter and a number."
+            hint={t("At least 8 characters, with a letter and a number.")}
             value={values.newPassword}
             onChange={handleChange}
             onBlur={handleBlur}
             error={errors.newPassword}
           />
           <Input
-            label="Confirm new password"
+            label={t("Confirm new password")}
             name="confirmPassword"
             type="password"
             required
@@ -155,9 +157,7 @@ export default function ChangePasswordForm() {
         </div>
 
         <div className="form-actions">
-          <Button type="submit" loading={saving}>
-            Change password
-          </Button>
+          <Button type="submit" loading={saving}>{t("Change password")}</Button>
         </div>
       </form>
     </Card>

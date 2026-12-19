@@ -14,13 +14,7 @@ import { DASHBOARD_NAV, DASHBOARD_PATHS } from "../../data/dashboardData";
 
 // Menu items in dashboardData.js refer to icons by key.
 const ICONS = {
-  overview: <FiGrid />,
-  create: <FiPlusCircle />,
-  saved: <FiBookmark />,
-  compare: <FiColumns />,
-  favorites: <FiHeart />,
-  notifications: <FiBell />,
-  profile: <FiUser />,
+  overview: <FiGrid />, create:<FiPlusCircle />, saved:<FiBookmark />, compare:<FiColumns />, favorites:<FiHeart />, notifications:<FiBell />, profile:<FiUser />,
 };
 
 /**
