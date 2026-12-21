@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import useAuth from "./useAuth";
-import useLocalStorage from "./useLocalStorage";
+import useLocalStorage from "./UseLocalStorage";
 import { refreshTrips } from "./useTrips";
 import { toApiError } from "../services/api";
 import { createTripRequest, previewTripRequest } from "../services/tripsApi";

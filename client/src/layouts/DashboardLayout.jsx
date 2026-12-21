@@ -1,5 +1,5 @@
 import PanelLayout from "./PanelLayout";
-import DashboardSidebar from "../components/dashboard/DashboardSidebar";
+import DashboardSidebar from "../components/dashboard/DashboardSideBar";
 import DashboardNavbar from "../components/dashboard/DashboardNavbar";
 
 /** Layout for the signed-in traveler area (every /dashboard route). */

@@ -14,7 +14,7 @@ import TripForm from "../components/trip/TripForm";
 import TripSummary from "../components/trip/TripSummary";
 import { tripPath } from "../data/dashboardData";
 import { STORAGE_KEYS } from "../data/demoUsers";
-import useLocalStorage from "../hooks/useLocalStorage";
+import useLocalStorage from "../hooks/UseLocalStorage";
 import useAuth from "../hooks/useAuth";
 import useSeo from "../hooks/useSeo";
 import { refreshTrips } from "../hooks/useTrips";
