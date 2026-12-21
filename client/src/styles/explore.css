@@ -70,16 +70,20 @@
 }
 
 /* ---------- Province cards (home) ---------- */
+/* Seven provinces: a flex row that wraps and centres, so the last row is not left with a gap. */
 .province-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
+  --province-gap: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--province-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .province-grid > li {
+  flex: 0 0 calc((100% - 3 * var(--province-gap)) / 4);
   min-width: 0;
 }
 
@@ -406,8 +410,8 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .province-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .province-grid > li {
+    flex-basis: calc((100% - var(--province-gap)) / 2);
   }
 
   .detail-layout {
@@ -434,9 +438,12 @@
   .explore-filters,
   .detail-facts,
   .detail-attractions,
-  .nearby-list,
-  .province-grid {
+  .nearby-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .province-grid > li {
+    flex-basis: 100%;
   }
 
   .trip-map--place {
@@ -1013,6 +1020,18 @@
   animation: seasonal-drift var(--duration) linear infinite;
 }
 
+/* Stops while you point at it or tab into it, so a card can be read and chosen. */
+.seasonal__slider:hover .seasonal__track--moving,
+.seasonal__slider:focus-within .seasonal__track--moving {
+  animation-play-state: paused;
+}
+
+/* Soft edges: a card that slides out of view fades instead of being cut. */
+.seasonal__viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+}
+
 @keyframes seasonal-drift {
   from {
     transform: translateX(0);
@@ -1203,44 +1222,92 @@
 .festival__months {
   display: flex;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
-  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-2);
   overflow-x: auto;
 }
 .festival__month {
+  position: relative;
   flex: 0 0 auto;
-  min-width: 52px;
-  padding: 6px 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  padding: 6px 14px;
   color: var(--color-text-secondary);
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 600;
+  line-height: 1.2;
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 14px;
   cursor: pointer;
+}
+.festival__month:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+.festival__month:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.festival__month-year {
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.festival__month.has-festivals::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
 }
 .festival__month.is-active {
   color: var(--color-text-inverse);
   background: var(--color-primary-solid);
   border-color: var(--color-primary);
 }
+.festival__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+.festival__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* One festival per full-width row: name and date, description, status and link. */
 .festival__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .festival__item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5);
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg, 12px);
+}
+.festival__head {
+  display: grid;
+  gap: 4px;
 }
 .festival__name {
   color: var(--color-heading);
@@ -1250,14 +1317,17 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-accent-hover);
+  color: var(--color-primary-text);
   font-size: var(--font-size-sm);
   font-weight: 600;
 }
+.festival__body {
+  display: grid;
+  gap: var(--space-1);
+}
 .festival__blurb,
 .festival__tip,
-.festival__empty,
-.festival__note {
+.festival__empty {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
@@ -1266,19 +1336,109 @@
   color: var(--color-warning);
   font-weight: 600;
 }
+.festival__empty {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg, 12px);
+}
+.festival__dates {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.festival__date {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+}
+.festival__date-main,
+.festival__date-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-3);
+}
+.festival__date-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+.festival__date-label,
+.festival__date-scope,
+.festival__source,
+.festival__pending {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs, 0.8rem);
+}
+.festival__source a {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.festival__pending {
+  font-style: italic;
+}
+.festival__side {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+}
 .festival__plan {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: auto;
-  color: var(--color-primary);
+  padding: 5px 12px;
+  color: var(--color-primary-text);
+  font-size: var(--font-size-sm);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
 }
 .festival__plan:hover {
-  text-decoration: underline;
+  background: var(--color-primary-soft);
+}
+.festival__plan:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 .festival__note {
-  margin-top: var(--space-4);
-  font-size: 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  background: var(--color-surface-muted);
+  border-left: 3px solid var(--color-warning);
+  border-radius: var(--radius-md, 8px);
+}
+.festival__note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--color-warning);
+}
+
+@media (max-width: 720px) {
+  .festival__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .festival__side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-2) var(--space-3);
+  }
 }

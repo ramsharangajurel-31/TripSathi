@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import useLogout from "../../hooks/useLogout";
 
@@ -11,6 +11,7 @@ import { getAccountLinks } from "../../utils/accountLinks";
 import Button from "../ui/Button";
 import classNames from "../../utils/classNames";
 import getInitials from "../../utils/getInitials";
+import useActiveSection from "../../hooks/useActiveSection";
 import useAuth from "../../hooks/useAuth";
 import useT from "../../hooks/useT";
 import { PUBLIC_NAV_LINKS } from "../../data/navigation";
@@ -35,6 +36,11 @@ export default function Navbar() {
  
     const { user, isAuthenticated } = useAuth();
   const logout = useLogout();
+
+  // On the home page, the section being read ("how-it-works", "features") is marked in the bar.
+  const { pathname } = useLocation();
+  const sectionIds = PUBLIC_NAV_LINKS.filter((link) => link.to.includes("#")).map((link) => link.to.split("#")[1]);
+  const activeSection = useActiveSection(sectionIds, pathname === "/");
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -66,12 +72,20 @@ export default function Navbar() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
-  // Hash links (e.g. "/#destinations") use Link so they never show an
-  // "active" state; page links use NavLink so the current page is highlighted.
+  // Hash links (e.g. "/#features") are marked while their section is on screen;
+  // page links use NavLink so the current page is highlighted. "Home" gives way
+  // to the section being read.
   const renderLink = ({ label, to, end }) => {
     if (to.includes("#")) {
+      const current = activeSection === to.split("#")[1];
       return (
-        <Link key={label} to={to} className="navbar__link" onClick={closeMenu}>
+        <Link
+          key={label}
+          to={to}
+          className={classNames("navbar__link", current && "is-active")}
+          aria-current={current ? "location" : undefined}
+          onClick={closeMenu}
+        >
           {t(label)}
         </Link>
       );
@@ -83,7 +97,7 @@ export default function Navbar() {
         to={to}
         end={end}
         className={({ isActive }) =>
-          classNames("navbar__link", isActive && "is-active")
+          classNames("navbar__link", isActive && !(to === "/" && activeSection) && "is-active")
         }
         onClick={closeMenu}
       >

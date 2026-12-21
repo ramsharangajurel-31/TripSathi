@@ -3,7 +3,7 @@
    ========================================================================== */
 .chat {
   position: fixed;
-  right: var(--space-4);
+  right: var(--space-6);
   bottom: var(--space-4);
   z-index: var(--z-overlay);
 }

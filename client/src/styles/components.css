@@ -109,12 +109,13 @@
 }
 
 /* Light button for dark backgrounds (hero, CTA) */
+/* Used on dark or teal bands in both themes, so the colours are fixed, not theme tokens. */
 .btn--light {
-  background-color: var(--color-surface);
+  background-color: #ffffff;
   color: var(--color-navy);
 }
 .btn--light:hover {
-  background-color: var(--color-primary-soft);
+  background-color: #f0fdfa;
   color: var(--color-navy);
 }
 
@@ -183,6 +184,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-heading);
+  letter-spacing: 0.01em;
 }
 
 .form-label__required {
@@ -203,6 +205,7 @@
     box-shadow var(--transition-base), background-color var(--transition-base);
   appearance: none;
   -webkit-appearance: none;
+  box-shadow: inset 0 1px 0 rgba(11, 37, 56, 0.03);
 }
 
 .form-control::placeholder {
@@ -217,6 +220,7 @@
   outline: none;
   border-color: var(--color-primary);
   box-shadow: var(--shadow-focus);
+  background-color: var(--color-surface);
 }
 
 .form-control:disabled {
@@ -340,7 +344,7 @@ select.form-control {
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
@@ -424,7 +428,7 @@ select.form-control {
 }
 .badge--primary {
   background-color: var(--color-primary-light);
-  color: var(--color-primary-active);
+  color: var(--color-primary-text);
 }
 .badge--success {
   background-color: var(--color-success-soft);
@@ -493,7 +497,7 @@ select.form-control {
   height: 40px;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-active);
+  color: var(--color-primary-text);
   background-color: var(--color-primary-light);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -567,6 +571,15 @@ select.form-control {
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-1);
+}
+
+/* Delete stays an icon like the other actions, set a little apart and red when pointed at */
+.table__delete {
+  margin-inline-start: var(--space-2);
+}
+.table__delete:hover:not(:disabled),
+.table__delete:focus-visible {
+  color: var(--color-danger);
 }
 
 .table__empty {
@@ -781,7 +794,8 @@ select.form-control {
   inset: 0;
   z-index: var(--z-overlay);
   min-height: 100vh;
-  background-color: rgba(244, 247, 246, 0.92);
+  /* Follows the theme (light or dark) instead of a fixed light colour */
+  background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
 }
 
 .loading-inline {
@@ -898,6 +912,7 @@ select.form-control {
 
 .page-header__title {
   font-size: var(--font-size-2xl);
+  letter-spacing: -0.02em;
 }
 
 .page-header__subtitle {

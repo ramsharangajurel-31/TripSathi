@@ -5,6 +5,7 @@ import ErrorState from "../common/ErrorState";
 import SkeletonLoader from "../common/SkeletonLoader";
 import Badge from "../ui/Badge";
 import Pagination from "../ui/Pagination";
+import Input from "../ui/Input";
 import Select from "../ui/Select";
 import useServerQuery from "../../hooks/useServerQuery";
 import { toast } from "react-toastify";
@@ -22,6 +23,7 @@ const ENTITIES = [
   { value: "protected-area", label: "Park fees" },
   { value: "route-leg", label: "Route legs" },
   { value: "risk-profile", label: "Risk profiles" },
+  { value: "festival", label: "Festivals" },
   { value: "user", label: "Users" },
   { value: "audit-log", label: "Clean-ups of this history" },
 ];
@@ -96,10 +98,12 @@ export default function AuditLogTable() {
   const [page, setPage] = useState(1);
   const [entity, setEntity] = useState("");
   const [action, setAction] = useState("");
+  const [draft, setDraft] = useState(""); // what is typed in the search box
+  const [search, setSearch] = useState(""); // what is applied (on Enter or the Search button)
 
-  const key = `audit|${page}|${entity}|${action}`;
+  const key = `audit|${page}|${entity}|${action}|${search}`;
   const { data, loading, error, reload } = useServerQuery(key, (signal) =>
-    fetchAuditLog({ page, limit: 20, ...(entity && { entity }), ...(action && { action }) }, signal)
+    fetchAuditLog({ page, limit: 20, ...(entity && { entity }), ...(action && { action }), ...(search && { q: search }) }, signal)
   );
 
   const [exporting, setExporting] = useState(false);
@@ -107,7 +111,7 @@ export default function AuditLogTable() {
   const handleExport = async () => {
     setExporting(true);
     try {
-      const { blob, fileName, truncated } = await downloadAuditCsv({ ...(entity && { entity }), ...(action && { action }) });
+      const { blob, fileName, truncated } = await downloadAuditCsv({ ...(entity && { entity }), ...(action && { action }), ...(search && { q: search }) });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -124,6 +128,20 @@ export default function AuditLogTable() {
     }
   };
 
+  const applySearch = (event) => {
+    event.preventDefault();
+    setSearch(draft.trim());
+    setPage(1);
+  };
+
+  const clearFilters = () => {
+    setEntity("");
+    setAction("");
+    setDraft("");
+    setSearch("");
+    setPage(1);
+  };
+
   const change = (setter) => (event) => {
     setter(event.target.value);
     setPage(1);
@@ -131,13 +149,31 @@ export default function AuditLogTable() {
 
   return (
     <div>
-      <div className="audit-filters">
+      <form className="audit-filters" role="search" onSubmit={applySearch}>
+        <Input
+          className="audit-filters__search"
+          label="Search by name"
+          name="auditSearch"
+          type="search"
+          placeholder="For example a destination or an email"
+          autoComplete="off"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
         <Select label="Show" options={ENTITIES} value={entity} onChange={change(setEntity)} />
         <Select label="Action" options={ACTIONS} value={action} onChange={change(setAction)} />
+        <Button type="submit" variant="secondary">
+          Search
+        </Button>
+        {(search || entity || action) && (
+          <Button variant="ghost" onClick={clearFilters}>
+            Clear
+          </Button>
+        )}
         <Button variant="outline" leftIcon={<FiDownload />} loading={exporting} onClick={handleExport}>
           Export as CSV
         </Button>
-      </div>
+      </form>
 
       {error && !data ? (
         <ErrorState title="Could not load the change history" message={error.message} onRetry={reload} />

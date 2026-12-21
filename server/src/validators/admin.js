@@ -10,6 +10,8 @@ import {
   RECORD_STATUSES,
   TIME_SLOTS,
   VERIFICATION_STATUSES,
+  FESTIVAL_DATE_STATUSES,
+  FESTIVAL_REVIEW_STATES,
 } from "../constants.js";
 import { intParam, objectIdParam, pagingShape, slugOrIdParam, textParam } from "./common.js";
 
@@ -268,7 +270,7 @@ export const adminRiskProfilesQuery = z.strictObject({
 
 export const adminAuditQuery = z.strictObject({
   ...pagingShape(),
-  entity: z.enum(["user", "destination", "attraction", "activity", "protected-area", "route-leg", "risk-profile", "audit-log"]).optional(),
+  entity: z.enum(["user", "destination", "attraction", "activity", "protected-area", "route-leg", "risk-profile", "festival", "audit-log"]).optional(),
   action: z.enum(["create", "update", "delete", "status", "verify"]).optional(),
   entityId: text(80).optional(),
   actor: objectIdParam.optional(),
@@ -284,4 +286,51 @@ export const adminAuditExportQuery = z.strictObject({
   entityId: adminAuditQuery.shape.entityId,
   actor: adminAuditQuery.shape.actor,
   q: adminAuditQuery.shape.q,
+});
+
+// ---------- Festivals ----------
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use the format YYYY-MM-DD.");
+
+// The model (and utils/festivalRules.js) check the rules that link status, source and dates.
+const festivalOccurrence = z.strictObject({
+  year: z.number().int().min(2000).max(2100),
+  label: text(80).optional(),
+  scope: text(80).optional(),
+  startDate: isoDate.optional(),
+  endDate: isoDate.optional(),
+  status: z.enum(FESTIVAL_DATE_STATUSES),
+  sourceName: text(160).optional(),
+  sourceUrl: text(500).optional(),
+  checkedOn: isoDate.optional(),
+  reviewState: z.enum(FESTIVAL_REVIEW_STATES).optional(),
+  reviewedOn: isoDate.optional(),
+  note: text(300).optional(),
+});
+
+const festivalShape = {
+  name: required(80, 2),
+  nameNe: text(100).optional(),
+  usualTiming: required(120, 3),
+  months: z.array(z.number().int().min(1).max(12)).min(1).max(12),
+  blurb: required(400, 20),
+  tip: text(200).optional(),
+  places: z.array(slugText).max(8),
+  occurrences: z.array(festivalOccurrence).max(40),
+  status: z.enum(RECORD_STATUSES),
+};
+
+export const createFestivalBody = z.strictObject({
+  slug: slugText.optional(),
+  ...festivalShape,
+  places: festivalShape.places.optional(),
+  occurrences: festivalShape.occurrences.optional(),
+  status: festivalShape.status.optional(),
+});
+export const updateFestivalBody = nonEmpty(z.strictObject(festivalShape).partial());
+
+export const adminFestivalsQuery = z.strictObject({
+  ...pagingShape(),
+  status: z.enum(RECORD_STATUSES).optional(),
+  q: textParam.optional(),
 });

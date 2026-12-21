@@ -435,7 +435,7 @@ describe("the admin API against a real database", () => {
 
     assert.equal(data.thisMonth.trips, 3);
     assert.equal(data.thisMonth.users, 2);
-    for (const key of ["destinationsNoPhoto", "destinationsNoLocation", "attractionsNoLocation", "destinationsUnverified", "attractionsUnverified"]) {
+    for (const key of ["destinationsNoPhoto", "destinationsNoLocation", "attractionsNoLocation", "destinationsUnverified", "attractionsUnverified", "attractionsFeeUnknown", "routeLegsEstimated", "parkFeesUnverified", "riskProfilesTotal", "riskProfilesUnverified", "festivalDatesPending"]) {
       assert.ok(Number.isInteger(data.health[key]) && data.health[key] >= 0, key);
     }
     assert.equal(data.health.destinationsUnverified, await Destination.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }));

@@ -8,6 +8,8 @@ import useServerQuery from "../../hooks/useServerQuery";
 import usePageTitle from "../../hooks/usePageTitle";
 import { ADMIN_PATHS } from "../../data/adminNavigation";
 import { fetchAiUsage } from "../../services/adminApi";
+import { explainAiError } from "../../utils/aiErrors";
+import { formatDate, todayISO } from "../../utils/formatDate";
 
 const PERIODS = [
   { days: 1, label: "Last day" },
@@ -57,19 +59,19 @@ export default function AiUsage() {
           <p>
             <strong>{number(data.totals.calls)}</strong> calls · <strong>{number(data.totals.inputTokens)}</strong> input tokens ·{" "}
             <strong>{number(data.totals.outputTokens)}</strong> output tokens ·{" "}
-            {data.totals.estimatedCostUsd === null ? "cost not shown (no prices set in server/.env)" : `about $${data.totals.estimatedCostUsd} (estimate)`}
+            {data.totals.estimatedCostUsd === null ? "cost not shown (token prices have not been set up)" : `about $${data.totals.estimatedCostUsd} (estimate)`}
           </p>
 
           {data.items.length === 0 ? (
             <p className="health__note">No AI calls were recorded in this period.</p>
           ) : (
             <div className="table-wrapper">
-              <table className="cost-table">
+              <table className="cost-table cost-table--numeric">
                 <caption className="sr-only">AI calls by feature and result</caption>
                 <thead>
                   <tr>
                     <th scope="col">Feature</th>
-                    <th scope="col">Result</th>
+                    <th scope="col" className="cost-table__text">Result</th>
                     <th scope="col">Calls</th>
                     <th scope="col">Input tokens</th>
                     <th scope="col">Output tokens</th>
@@ -81,7 +83,7 @@ export default function AiUsage() {
                   {data.items.map((item) => (
                     <tr key={`${item.feature}-${item.status}`}>
                       <th scope="row">{FEATURE_LABELS[item.feature] ?? item.feature}</th>
-                      <td>{STATUS_LABELS[item.status] ?? item.status}</td>
+                      <td className="cost-table__text">{STATUS_LABELS[item.status] ?? item.status}</td>
                       <td>{number(item.calls)}</td>
                       <td>{number(item.inputTokens)}</td>
                       <td>{number(item.outputTokens)}</td>
@@ -92,6 +94,29 @@ export default function AiUsage() {
                 </tbody>
               </table>
             </div>
+          )}
+
+          {data.errors?.length > 0 && (
+            <>
+              <h3 className="admin-subhead">Why calls failed</h3>
+              <ul className="health">
+                {data.errors.map((item) => {
+                  const { meaning, action } = explainAiError(item.code);
+                  return (
+                    <li key={`${item.feature}-${item.code}`}>
+                      <span className="health__row">
+                        <span>
+                          <strong>{number(item.count)}</strong> {FEATURE_LABELS[item.feature] ?? item.feature}: {meaning} {action}{" "}
+                          <small>
+                            (code {item.code}, last on {formatDate(todayISO(new Date(item.lastAt)))})
+                          </small>
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
           )}
 
           <p className="health__note">{data.note}</p>

@@ -12,6 +12,8 @@ const text = (tag, content, className) => {
   return element;
 };
 
+// The catalog says "Karnali Province"; the map shapes say "Karnali".
+const shortProvince = (name) => String(name ?? "").replace(/ Province$/, "");
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 /**
@@ -56,12 +58,14 @@ export default function NepalMap({ places, attractions = [], getWeather, onPlan,
     // ----- Province panel: what is in the province under the pointer -----
     const counts = {};
     places.forEach((place) => {
-      counts[place.province] ??= { places: 0, attractions: 0 };
-      counts[place.province].places += 1;
+      const key = shortProvince(place.province);
+      counts[key] ??= { places: 0, attractions: 0 };
+      counts[key].places += 1;
     });
     attractions.forEach((attraction) => {
-      counts[attraction.province] ??= { places: 0, attractions: 0 };
-      counts[attraction.province].attractions += 1;
+      const key = shortProvince(attraction.province);
+      counts[key] ??= { places: 0, attractions: 0 };
+      counts[key].attractions += 1;
     });
 
     const info = L.control({ position: "topright" });
@@ -73,7 +77,7 @@ export default function NepalMap({ places, attractions = [], getWeather, onPlan,
         return;
       }
       const found = counts[name] ?? { places: 0, attractions: 0 };
-      infoBox.append(text("strong", name), text("span", plural(found.places, "destination")));
+      infoBox.append(text("strong", name), text("span", `${plural(found.places, "destination")} on the map`));
       if (found.attractions > 0) infoBox.append(text("span", `${plural(found.attractions, "attraction")} on the map`));
       infoBox.append(text("em", "Select to explore"));
     };
@@ -204,9 +208,9 @@ export default function NepalMap({ places, attractions = [], getWeather, onPlan,
         return wrapper;
       };
 
-      box.append(row(destinationLayer, "Destinations", places.length, ""));
+      box.append(row(destinationLayer, "Destinations on the map", places.length, ""));
       if (attractions.length > 0) {
-        box.append(row(attractionLayer, "Attractions", attractions.length, "map-legend__dot--attraction"));
+        box.append(row(attractionLayer, "Attractions on the map", attractions.length, "map-legend__dot--attraction"));
       }
       return box;
     };

@@ -58,7 +58,8 @@ export function estimateCost(inputTokens, outputTokens, prices = env.ai) {
 /** Counts per feature and status over the last `days` days, with token totals and average time. */
 export async function summarizeUsage({ days = 30, now = Date.now() } = {}) {
   const since = new Date(now - days * 24 * 60 * 60 * 1000);
-  const rows = await AiUsage.aggregate([
+  const [rows, errorRows] = await Promise.all([
+    AiUsage.aggregate([
     { $match: { createdAt: { $gte: since } } },
     {
       $group: {
@@ -70,6 +71,13 @@ export async function summarizeUsage({ days = 30, now = Date.now() } = {}) {
         fallbacks: { $sum: { $cond: ["$fallback", 1, 0] } },
       },
     },
+    ]),
+    // Why calls failed: the error code stored with each failed call (never any question or answer text).
+    AiUsage.aggregate([
+      { $match: { createdAt: { $gte: since }, status: "error" } },
+      { $group: { _id: { feature: "$feature", code: { $ifNull: ["$errorCode", "ERROR"] } }, count: { $sum: 1 }, lastAt: { $max: "$createdAt" } } },
+      { $sort: { lastAt: -1 } },
+    ]),
   ]);
 
   const items = rows
@@ -87,9 +95,12 @@ export async function summarizeUsage({ days = 30, now = Date.now() } = {}) {
   const inputTokens = items.reduce((sum, item) => sum + item.inputTokens, 0);
   const outputTokens = items.reduce((sum, item) => sum + item.outputTokens, 0);
 
+  const errors = errorRows.map((row) => ({ feature: row._id.feature, code: row._id.code, count: row.count, lastAt: row.lastAt }));
+
   return {
     days,
     items,
+    errors,
     totals: { calls: items.reduce((sum, item) => sum + item.calls, 0), inputTokens, outputTokens, estimatedCostUsd: estimateCost(inputTokens, outputTokens) },
     note: "Token counts come from the AI provider and are zero when it does not report them. Cost is an estimate, shown only when prices are set in server/.env. No question or answer text is stored.",
   };

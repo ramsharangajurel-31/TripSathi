@@ -16,6 +16,7 @@ export const MESSAGES = {
   "Activity not found.": "गतिविधि भेटिएन।",
   "Attraction not found.": "आकर्षण भेटिएन।",
   "Destination not found.": "गन्तव्य भेटिएन।",
+  "Festival not found.": "चाड भेटिएन।",
   "Notification not found.": "सूचना भेटिएन।",
   "Trip not found.": "यात्रा भेटिएन।",
   "User not found.": "प्रयोगकर्ता भेटिएन।",

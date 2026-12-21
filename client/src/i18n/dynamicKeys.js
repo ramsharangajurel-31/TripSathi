@@ -2,6 +2,7 @@
 // They cannot be found by scanning for t("..."), so they are listed here and the
 // tests require a Nepali version of each. Add a line when you add such a string.
 export const DYNAMIC_KEYS = [
+  "Official date", "Calculated date",
   "Account", "Explore", "Guide", "Home", "Log in", "My trips", "Plan",
   "Accommodation", "Activities", "Food", "Miscellaneous", "Park entry fees", "Transportation",
   "Budget", "Standard", "Premium",

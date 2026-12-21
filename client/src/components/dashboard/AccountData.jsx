@@ -63,13 +63,13 @@ export default function AccountData({ isAdmin = false }) {
   };
 
   return (
+    <>
     <Card title={t("Your data")} headingLevel="h2">
       <p>{t("Download a copy of your profile, favourites, trips, checklists, expenses and notifications. It does not include your password or share links.")}</p>
       <Button variant="secondary" leftIcon={<FiDownload size={16} />} onClick={handleExport} loading={exporting}>{t("Download my data")}</Button>
+    </Card>
 
-      <hr />
-
-      <h3>{t("Delete account")}</h3>
+    <Card title={t("Delete account")} headingLevel="h2" className="card--danger">
       {isAdmin ? (
         <p>{t("An administrator account cannot be deleted here. Ask another administrator to change your role first.")}</p>
       ) : (
@@ -107,5 +107,6 @@ export default function AccountData({ isAdmin = false }) {
         onCancel={() => setConfirming(false)}
       />
     </Card>
+    </>
   );
 }

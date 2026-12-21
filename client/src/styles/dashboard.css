@@ -15,6 +15,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(15, 118, 110, 0.06) 0%, rgba(15, 118, 110, 0) 45%),
+    var(--color-bg);
   min-width: 0; /* lets wide tables scroll inside instead of stretching the page */
 }
 
@@ -23,7 +26,8 @@
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-8) var(--space-12);
+  /* Extra room at the bottom so the floating Ask button never covers the last content. */
+  padding: var(--space-8) var(--space-8) 5rem;
 }
 .dashboard__content:focus-visible {
   outline: none;
@@ -47,7 +51,9 @@
   overflow-x: hidden;
   overflow-y: auto;
   color: #b6c7d4;
-  background-color: var(--color-navy);
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(15, 118, 110, 0.35) 0%, rgba(15, 118, 110, 0) 55%),
+    var(--color-navy);
   transition: width var(--transition-base);
 }
 
@@ -105,6 +111,7 @@
 .sidebar-nav__link.is-active {
   color: var(--color-white);
   background-color: var(--color-primary-solid);
+  box-shadow: 0 6px 16px -8px rgba(15, 118, 110, 0.9);
 }
 
 /* The default teal focus ring is invisible on navy, so use white here. */
@@ -212,6 +219,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px -20px rgba(11, 37, 56, 0.35);
 }
 
 .dashboard-topbar__left,
@@ -394,6 +402,7 @@ a.stat-card:hover {
   color: inherit;
   border-color: var(--color-primary-light);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .stat-card__icon {
@@ -406,6 +415,7 @@ a.stat-card:hover {
   font-size: 20px;
   color: var(--color-primary);
   background-color: var(--color-primary-soft);
+  background-image: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-primary-light) 100%);
   border-radius: var(--radius-md);
 }
 
@@ -415,6 +425,7 @@ a.stat-card:hover {
   font-weight: var(--font-weight-bold);
   line-height: 1.1;
   color: var(--color-heading);
+  letter-spacing: -0.02em;
 }
 .stat-card__label {
   display: block;
@@ -506,6 +517,7 @@ a.stat-card:hover {
   grid-template-columns: minmax(0, 1fr) 340px;
   align-items: start;
   gap: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .dashboard-grid__main,
@@ -597,7 +609,7 @@ a.stat-card:hover {
   color: var(--color-heading);
 }
 .trip-row__budget {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 
@@ -685,7 +697,7 @@ a.stat-card:hover {
 }
 .reco-item__text {
   display: block;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 
@@ -771,7 +783,7 @@ a.stat-card:hover {
 .filter-tab__count {
   min-width: 22px;
   padding: 0 6px;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
   text-align: center;
   color: var(--color-text-secondary);
@@ -779,7 +791,7 @@ a.stat-card:hover {
   border-radius: var(--radius-full);
 }
 .filter-tab.is-active .filter-tab__count {
-  color: var(--color-primary-active);
+  color: var(--color-primary-text);
   background-color: var(--color-surface);
 }
 
@@ -868,7 +880,7 @@ a.stat-card:hover {
   align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-3);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 
@@ -909,6 +921,14 @@ a.stat-card:hover {
   flex-direction: column;
   gap: var(--space-6);
   min-width: 0;
+}
+
+/* Delete account sits in its own card so it is not mistaken for part of "Your data". */
+.card--danger {
+  border-color: var(--color-danger);
+}
+.card--danger .card__title {
+  color: var(--color-danger);
 }
 
 .account-summary__top {
@@ -1154,7 +1174,7 @@ a.stat-card:hover {
 
 .next-trip__eyebrow {
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1423,12 +1443,13 @@ a.stat-card:hover {
   border-radius: 10px;
   background: #f1f5f9;
   color: #64748b;
-  font-size: 0.72rem;
+  font-size: var(--font-size-caption);
   line-height: 1.25;
   overflow: hidden;
 }
 .journey-tile strong {
-  font-size: 0.78rem;
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
 }
 .journey-tile--lit {
   background: var(--color-primary-solid);
@@ -1455,7 +1476,6 @@ a.stat-card:hover {
   padding: 0.5rem 0.6rem;
   border: 1px dashed #cbd5e1;
   border-radius: 10px;
-  opacity: 0.7;
 }
 .badge-tile--earned {
   border: 1px solid var(--color-primary);
@@ -1480,12 +1500,12 @@ a.stat-card:hover {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  font-size: 0.75rem;
+  font-size: var(--font-size-caption);
   line-height: 1.3;
   color: var(--color-text-muted, #64748b);
 }
 .badge-tile__text strong {
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   color: inherit;
 }
 
@@ -1515,7 +1535,7 @@ a.stat-card:hover {
 .reco-footer {
   margin: 0;
   padding: var(--space-3, 12px) var(--space-4, 16px);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
 }
 .reco-link {
   padding: 0;
@@ -1549,7 +1569,7 @@ fieldset.view-only:disabled {
 .trip-people__hint {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
 }
 .trip-people__subtitle {
   margin: var(--space-4, 16px) 0 var(--space-2, 8px);
@@ -1598,7 +1618,7 @@ fieldset.view-only:disabled {
 }
 .shared-trips__meta {
   display: block;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 
@@ -1610,7 +1630,7 @@ fieldset.view-only:disabled {
 }
 .trip-comments__meta {
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 .trip-comments__text {
@@ -1643,7 +1663,7 @@ fieldset.view-only:disabled {
 }
 .trip-comments__count {
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 
@@ -1673,7 +1693,7 @@ fieldset.view-only:disabled {
   text-align: left;
 }
 .eco__note {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }
 .eco__subtitle,
@@ -1693,6 +1713,6 @@ fieldset.view-only:disabled {
   border-bottom: 1px solid var(--color-border);
 }
 .local-list__meta {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-caption);
   color: var(--color-text-secondary);
 }

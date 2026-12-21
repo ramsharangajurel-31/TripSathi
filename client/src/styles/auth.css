@@ -16,7 +16,8 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--space-6);
-  padding: var(--space-16) var(--space-12);
+  /* The text sits in a centred block about 28rem wide instead of hugging the left edge */
+  padding: var(--space-16) max(var(--space-12), calc((100% - 28rem) / 2));
   color: var(--color-white);
   background-color: var(--color-navy);
 }
@@ -65,6 +66,27 @@
 .auth__card {
   width: 100%;
   max-width: 460px;
+  padding: var(--space-8);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Links on the form get a clear keyboard focus ring */
+.auth a:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Browser autofill keeps the field's own colours (it used to turn grey-blue) */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
 }
 
 .auth__header {
@@ -82,7 +104,7 @@
 .auth__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .auth__row {
@@ -179,6 +201,13 @@
   .auth__panel {
     align-items: flex-start;
     padding-block: var(--space-8);
+  }
+  /* On a phone the form uses the full width, without a frame */
+  .auth__card {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .auth__title {
     font-size: var(--font-size-2xl);

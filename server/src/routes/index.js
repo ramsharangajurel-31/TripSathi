@@ -7,6 +7,7 @@ import adminRoutes from "./admin.routes.js";
 import attractionRoutes from "./attractions.routes.js";
 import { createAuthRouter } from "./auth.routes.js";
 import destinationRoutes from "./destinations.routes.js";
+import festivalRoutes from "./festivals.routes.js";
 import mapsRoutes from "./maps.routes.js";
 import notificationRoutes from "./notifications.routes.js";
 import { createPlanRouter } from "./plan.routes.js";
@@ -34,6 +35,7 @@ export function createApiRouter({ authLimits } = {}) {
   router.use("/notifications", notificationRoutes);
   router.use("/admin", adminRoutes);
   router.use("/destinations", destinationRoutes);
+  router.use("/festivals", festivalRoutes);
   router.use("/attractions", attractionRoutes);
   router.use("/activities", activityRoutes);
   router.use("/weather", weatherRoutes);

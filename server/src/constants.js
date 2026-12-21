@@ -66,6 +66,13 @@ export const RECORD_STATUSES = ["active", "inactive"];
 export const VERIFICATION_STATUSES = ["estimated", "verified"];
 export const DEFAULT_SOURCE_NAME = "TripSathi sample estimate";
 
+// A festival date: "official" = in a government notice, "calculated" = worked out
+// from a published rule or almanac, "approximate" = may move, "unconfirmed" = no
+// date yet (only the usual months are known).
+export const FESTIVAL_DATE_STATUSES = ["official", "calculated", "approximate", "unconfirmed"];
+// "pending" = entered but not yet checked against the source by an administrator.
+export const FESTIVAL_REVIEW_STATES = ["pending", "approved"];
+
 // Display names for the interest ids (used in suggestions and summaries).
 export const INTEREST_LABELS = {
   adventure: "Adventure",

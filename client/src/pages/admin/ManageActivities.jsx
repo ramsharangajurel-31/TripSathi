@@ -217,6 +217,7 @@ export default function ManageActivities() {
               iconOnly
               onClick={() => openEditor({ mode: "edit", activity: row })}
               aria-label={`Edit ${row.name}`}
+              title="Edit"
             >
               <FiEdit2 aria-hidden="true" />
             </Button>
@@ -238,6 +239,8 @@ export default function ManageActivities() {
               disabled={busy}
               onClick={() => setPendingDelete(row)}
               aria-label={`Delete ${row.name}`}
+              title="Delete…"
+              className="table__delete"
             >
               <FiTrash2 aria-hidden="true" />
             </Button>

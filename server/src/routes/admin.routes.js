@@ -6,6 +6,7 @@ import {
   createDestination,
   aiUsage,
   exportAuditLog,
+  festivalHandlers,
   systemStatus,
   dataQuality,
   deleteDestination,
@@ -32,16 +33,19 @@ import {
   adminAuditExportQuery,
   aiUsageQuery,
   adminDestinationsQuery,
+  adminFestivalsQuery,
   adminProtectedAreasQuery,
   adminRiskProfilesQuery,
   adminRouteLegsQuery,
   createActivityBody,
   createAttractionBody,
   createDestinationBody,
+  createFestivalBody,
   createRouteLegBody,
   updateActivityBody,
   updateAttractionBody,
   updateDestinationBody,
+  updateFestivalBody,
   updateProtectedAreaBody,
   updateRiskProfileBody,
   updateRouteLegBody,
@@ -117,6 +121,12 @@ router.patch(
 router.get("/risk-profiles", validate({ query: adminRiskProfilesQuery }), riskProfileHandlers.list);
 router.get("/risk-profiles/:id", validate({ params: objectIdParams }), riskProfileHandlers.get);
 router.patch("/risk-profiles/:id", validate({ params: objectIdParams, body: updateRiskProfileBody }), riskProfileHandlers.update);
+
+// Festivals and their dated occurrences (no delete: set a festival to inactive to hide it)
+router.get("/festivals", validate({ query: adminFestivalsQuery }), festivalHandlers.list);
+router.post("/festivals", validate({ body: createFestivalBody }), festivalHandlers.create);
+router.get("/festivals/:id", validate({ params: slugOrIdParams }), festivalHandlers.get);
+router.patch("/festivals/:id", validate({ params: slugOrIdParams, body: updateFestivalBody }), festivalHandlers.update);
 
 // Route legs (travel between two destinations)
 router.get("/route-legs", validate({ query: adminRouteLegsQuery }), routeLegHandlers.list);

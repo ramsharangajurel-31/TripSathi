@@ -1,0 +1,413 @@
+{
+  "festivals": [
+    {
+      "slug": "maghe-sankranti",
+      "name": "Maghe Sankranti",
+      "usualTiming": "Around 14 January (fixed date)",
+      "months": [
+        1
+      ],
+      "blurb": "Holy baths at river meetings, sesame sweets and a big fair at Panauti.",
+      "places": [
+        "panauti",
+        "patan"
+      ],
+      "occurrences": [],
+      "status": "active"
+    },
+    {
+      "slug": "losar",
+      "name": "Losar",
+      "usualTiming": "Late December to March, depending on the community",
+      "months": [12, 1, 2, 3],
+      "blurb": "Each community keeps its own New Year: Tamu Lhosar (Gurung), Sonam Lhosar (Tamang) and Gyalpo Lhosar (Sherpa). Monasteries and the Boudhanath stupa fill with prayer flags and dancers.",
+      "places": [
+        "kathmandu",
+        "helambu"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Tamu Lhosar",
+          "scope": "National public holiday",
+          "startDate": "2026-12-30",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        },
+        {
+          "year": 2027,
+          "label": "Sonam Lhosar",
+          "scope": "National public holiday",
+          "startDate": "2027-02-07",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        },
+        {
+          "year": 2027,
+          "label": "Gyalpo Lhosar",
+          "scope": "National public holiday",
+          "startDate": "2027-03-09",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "shivaratri",
+      "name": "Maha Shivaratri",
+      "usualTiming": "February or March",
+      "months": [
+        2,
+        3
+      ],
+      "blurb": "A night of fires and chanting at Pashupatinath, with sadhus arriving from across South Asia.",
+      "places": [
+        "kathmandu"
+      ],
+      "occurrences": [
+        {
+          "year": 2027,
+          "label": "Maha Shivaratri (public holiday)",
+          "scope": "National public holiday",
+          "startDate": "2027-03-06",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "holi",
+      "name": "Holi (Fagu Purnima)",
+      "usualTiming": "March",
+      "months": [
+        3
+      ],
+      "blurb": "The festival of colours. The hills celebrate first; the Terai the day after.",
+      "places": [
+        "kathmandu",
+        "janakpur"
+      ],
+      "occurrences": [
+        {
+          "year": 2027,
+          "label": "Fagu Purnima, hill and mountain districts",
+          "scope": "56 hill and mountain districts",
+          "startDate": "2027-03-21",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        },
+        {
+          "year": 2027,
+          "label": "Fagu Purnima, Terai districts",
+          "scope": "21 Terai districts",
+          "startDate": "2027-03-22",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "bisket",
+      "name": "Nepali New Year and Bisket Jatra",
+      "usualTiming": "Around 14 April (fixed date)",
+      "months": [
+        4
+      ],
+      "blurb": "Bhaktapur pulls a huge chariot through its old streets for the New Year.",
+      "places": [
+        "bhaktapur"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Nepali New Year (public holiday)",
+          "scope": "National public holiday",
+          "startDate": "2026-04-14",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "buddha-jayanti",
+      "name": "Buddha Jayanti",
+      "usualTiming": "April or May, on the full moon",
+      "months": [
+        5
+      ],
+      "blurb": "The Buddha's birthday. Lumbini is full of pilgrims, and Swayambhunath lights up in Kathmandu.",
+      "places": [
+        "lumbini",
+        "tilaurakot"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Buddha Jayanti (public holiday)",
+          "scope": "National public holiday",
+          "startDate": "2026-05-01",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "tiji",
+      "name": "Tiji Festival",
+      "usualTiming": "Usually May",
+      "months": [
+        5,
+        6
+      ],
+      "blurb": "A three-day masked dance in the walled town of Lo Manthang, Upper Mustang.",
+      "places": [
+        "upper-mustang",
+        "mustang"
+      ],
+      "occurrences": [],
+      "status": "active"
+    },
+    {
+      "slug": "janai-purnima",
+      "name": "Janai Purnima",
+      "usualTiming": "August, on the full moon",
+      "months": [
+        8
+      ],
+      "blurb": "Pilgrims climb to the holy lake at Gosaikunda; in the valley, priests tie sacred threads.",
+      "places": [
+        "gosaikunda",
+        "kathmandu"
+      ],
+      "occurrences": [],
+      "status": "active"
+    },
+    {
+      "slug": "teej",
+      "name": "Teej",
+      "usualTiming": "August or September",
+      "months": [
+        8,
+        9
+      ],
+      "blurb": "Women in red saris sing and dance in the streets and at Pashupatinath.",
+      "places": [
+        "kathmandu"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Haritalika Teej (public holiday for women)",
+          "scope": "Women only",
+          "startDate": "2026-09-14",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "indra-jatra",
+      "name": "Indra Jatra",
+      "usualTiming": "September",
+      "months": [
+        9
+      ],
+      "blurb": "Eight days of masked dances and chariots, centred on Kathmandu Durbar Square.",
+      "places": [
+        "kathmandu"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Indra Jatra (public holiday)",
+          "scope": "Kathmandu Valley only",
+          "startDate": "2026-09-25",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "dashain",
+      "name": "Dashain",
+      "usualTiming": "September or October (about 15 days)",
+      "months": [
+        9,
+        10
+      ],
+      "blurb": "The biggest festival of the year. Buses and flights are full, and many shops close, but it is a wonderful time to see family life and Gorkha's Durbar.",
+      "tip": "Book transport early and expect crowds.",
+      "places": [
+        "gorkha",
+        "bhaktapur",
+        "manakamana"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Ghatasthapana (start of Dashain)",
+          "scope": "National public holiday",
+          "startDate": "2026-10-11",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        },
+        {
+          "year": 2026,
+          "label": "Public holidays, Fulpati to Dwadashi",
+          "scope": "National public holiday",
+          "startDate": "2026-10-17",
+          "endDate": "2026-10-23",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "tihar",
+      "name": "Tihar",
+      "usualTiming": "October or November (5 days)",
+      "months": [
+        10,
+        11
+      ],
+      "blurb": "The festival of lights: oil lamps in every window, marigold garlands and music in the streets.",
+      "places": [
+        "kathmandu",
+        "pokhara",
+        "bhaktapur"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Public holidays, Laxmi Puja to the day after Bhai Tika",
+          "scope": "National public holiday",
+          "startDate": "2026-11-08",
+          "endDate": "2026-11-12",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "chhath",
+      "name": "Chhath",
+      "usualTiming": "October or November",
+      "months": [
+        10,
+        11
+      ],
+      "blurb": "Families gather at river and pond banks at sunrise and sunset. Janakpur's ponds are the best place to see it.",
+      "places": [
+        "janakpur",
+        "dhanushadham",
+        "birgunj"
+      ],
+      "occurrences": [
+        {
+          "year": 2026,
+          "label": "Chhath (public holiday)",
+          "scope": "National public holiday",
+          "startDate": "2026-11-15",
+          "status": "official",
+          "sourceName": "Ministry of Home Affairs, List of Public Holidays 2083 BS (Nepal Gazette, 2082/11/18)",
+          "sourceUrl": "http://rajpatra.dop.gov.np/welcome/book/?ref=26242",
+          "checkedOn": "2026-12-20",
+          "reviewState": "pending",
+          "note": "Date read from published copies of the notice; the Gazette PDF itself has not been opened yet. Needs an admin check."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "slug": "mani-rimdu",
+      "name": "Mani Rimdu",
+      "usualTiming": "October or November",
+      "months": [
+        10,
+        11
+      ],
+      "blurb": "Sherpa masked dances at Tengboche monastery, in the Everest region.",
+      "places": [
+        "everest-region"
+      ],
+      "occurrences": [],
+      "status": "active"
+    },
+    {
+      "slug": "vivah-panchami",
+      "name": "Vivah Panchami",
+      "usualTiming": "November or December",
+      "months": [
+        11,
+        12
+      ],
+      "blurb": "Janakpur re-enacts the wedding of Ram and Sita at the Janaki temple.",
+      "places": [
+        "janakpur"
+      ],
+      "occurrences": [],
+      "status": "active"
+    }
+  ]
+}

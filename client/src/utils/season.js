@@ -53,6 +53,11 @@ export function inSeason(seasonText, month) {
   return months ? months.has(month) : null;
 }
 
+/** The current year in Nepal, whatever the visitor's own time zone. */
+export function currentYearInNepal(now = new Date()) {
+  return Number(new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Kathmandu" }).format(now));
+}
+
 /** The current month in Nepal (0 to 11), whatever the visitor's own time zone. */
 export function currentMonthInNepal(now = new Date()) {
   const month = Number(new Intl.DateTimeFormat("en", { month: "numeric", timeZone: "Asia/Kathmandu" }).format(now));

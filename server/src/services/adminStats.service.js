@@ -1,4 +1,4 @@
-import { Activity, Attraction, Destination, Trip, User } from "../models/index.js";
+import { Activity, Attraction, Destination, Festival, ProtectedArea, RiskProfile, RouteLeg, Trip, User } from "../models/index.js";
 
 // Numbers for the administrator's overview. Trips are private, so only
 // counts and groupings are returned here: never a trip's title or contents.
@@ -44,6 +44,12 @@ export async function getOverview(now = new Date()) {
     attractionsNoLocation,
     destinationsUnverified,
     attractionsUnverified,
+    attractionsFeeUnknown,
+    routeLegsEstimated,
+    parkFeesUnverified,
+    riskProfilesTotal,
+    riskProfilesUnverified,
+    festivalDateRows,
   ] = await Promise.all([
     User.aggregate(countBy("role")),
     User.aggregate(countBy("status")),
@@ -73,6 +79,19 @@ export async function getOverview(now = new Date()) {
     Attraction.countDocuments({ status: "active", location: { $exists: false } }),
     Destination.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
     Attraction.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
+    // Planner reference data: what is still only an estimate, or not loaded at all.
+    Attraction.countDocuments({ status: "active", entryFee: null }),
+    RouteLeg.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
+    ProtectedArea.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
+    RiskProfile.countDocuments({ status: "active" }),
+    RiskProfile.countDocuments({ status: "active", verificationStatus: { $ne: "verified" } }),
+    // Festival dates that have a day but no administrator has checked them against the source.
+    Festival.aggregate([
+      { $match: { status: "active" } },
+      { $unwind: "$occurrences" },
+      { $match: { "occurrences.startDate": { $exists: true }, "occurrences.reviewState": { $ne: "approved" } } },
+      { $count: "count" },
+    ]),
   ]);
 
   const roles = toMap(roleRows);
@@ -136,6 +155,12 @@ export async function getOverview(now = new Date()) {
       attractionsNoLocation,
       destinationsUnverified,
       attractionsUnverified,
+      attractionsFeeUnknown,
+      routeLegsEstimated,
+      parkFeesUnverified,
+      riskProfilesTotal,
+      riskProfilesUnverified,
+      festivalDatesPending: festivalDateRows[0]?.count ?? 0,
     },
     tripsPerMonth: months.map((month) => ({ month, value: perMonth.get(month) ?? 0 })),
     budgetLevels: ["budget", "standard", "premium"].map((level) => ({ level, value: budgets.get(level) ?? 0 })),

@@ -18,6 +18,7 @@ import HowItWorks from "../components/home/HowItWorks";
 import WhyTripSathi from "../components/home/WhyTripSathi";
 import Button from "../components/ui/Button";
 import { FAQ_JSON_LD } from "../data/faq";
+import useAuth from "../hooks/useAuth";
 import useSeo from "../hooks/useSeo";
 import useT from "../hooks/useT";
 
@@ -32,15 +33,29 @@ import useT from "../hooks/useT";
  */
 function CallToAction() {
   const { t } = useT();
+  const { isAuthenticated } = useAuth();
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container">
         <div className="cta-band">
           <h2 id="cta-title" className="cta-band__title">{t("Ready to plan your Nepal trip?")}</h2>
-          <p className="cta-band__text">{t("Start now and see your itinerary and its cost without an account. Create one later to save, compare and edit your plans.")}</p>
+          <p className="cta-band__text">
+            {isAuthenticated
+              ? t("Start a new plan, or open the trips you have saved.")
+              : t("Start now and see your itinerary and its cost without an account. Create one later to save, compare and edit your plans.")}
+          </p>
           <div className="cta-band__actions">
-            <Button to="/plan" variant="light" size="lg">{t("Plan a trip")}</Button>
-            <Button to="/register" variant="outline-light" size="lg">{t("Create an account")}</Button>
+            {isAuthenticated ? (
+              <>
+                <Button to="/dashboard/create-trip" variant="light" size="lg">{t("Plan a trip")}</Button>
+                <Button to="/dashboard/saved-trips" variant="outline-light" size="lg">{t("My trips")}</Button>
+              </>
+            ) : (
+              <>
+                <Button to="/plan" variant="light" size="lg">{t("Plan a trip")}</Button>
+                <Button to="/register" variant="outline-light" size="lg">{t("Create an account")}</Button>
+              </>
+            )}
           </div>
         </div>
       </div>

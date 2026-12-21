@@ -177,6 +177,12 @@ describe("the scenario board", () => {
 describe("budget sensitivity", () => {
   const result = getSensitivity(catalog, trip);
 
+  it("lists the broken rules that are not about the budget", () => {
+    assert.ok(Array.isArray(result.otherIssues));
+    for (const message of result.otherIssues) assert.equal(typeof message, "string");
+    assert.ok(!result.otherIssues.some((message) => /more than the budget/.test(message)));
+  });
+
   it("has one row per step, with the budget moved by that percent", () => {
     assert.deepEqual(result.rows.map((row) => row.changePercent), [...SENSITIVITY_STEPS]);
     assert.deepEqual(result.rows.map((row) => row.budget), [31500, 36000, 40500, 45000, 49500, 54000, 58500]);

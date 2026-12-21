@@ -54,6 +54,7 @@ const wasDismissed = (userId) => {
 /**
  * Traveler dashboard overview: the next trip with a countdown, four numbers,
  * the trip lists, and (beside them) favourite places and suggestions.
+ * Season, festivals, the journey map and badges come last: they are context, not tasks.
  * A new user is first asked what they like, once; "Not now" hides the
  * questions for good (they stay in Profile).
  */
@@ -178,19 +179,6 @@ export default function Dashboard() {
             provincesPlanned={provincesPlanned}
           />
 
-          <div className="dashboard-section">
-            <SeasonNow destinations={destinations} />
-          </div>
-
-          <div className="dashboard-section">
-            <FestivalCalendar planPath={DASHBOARD_PATHS.createTrip} compact />
-          </div>
-
-          <div className="dash-duo">
-            <JourneyMap counts={provinceCounts} />
-            <TravelBadges badges={badges} />
-          </div>
-
           <div className="dashboard-grid">
             <div className="dashboard-grid__main">
               <SharedTrips />
@@ -233,6 +221,19 @@ export default function Dashboard() {
               />
               <FavoritesPreview />
             </aside>
+          </div>
+
+          <div className="dashboard-section">
+            <SeasonNow destinations={destinations} />
+          </div>
+
+          <div className="dashboard-section">
+            <FestivalCalendar planPath={DASHBOARD_PATHS.createTrip} compact />
+          </div>
+
+          <div className="dash-duo">
+            <JourneyMap counts={provinceCounts} />
+            <TravelBadges badges={badges} />
           </div>
         </>
       )}

@@ -238,6 +238,14 @@ export const fetchRiskProfiles = (signal) => fetchAll("/admin/risk-profiles", {}
 export const updateRiskProfileRequest = async (id, changes) =>
   (await api.patch(`/admin/risk-profiles/${id}`, changes)).data.data;
 
+// ---------- Festivals ----------
+
+export const fetchAdminFestivals = (signal) => fetchAll("/admin/festivals", {}, signal);
+
+/** body: name, usualTiming, blurb, tip, months[1-12], places[], status, occurrences[] (see the server's Festival model) */
+export const createFestivalRequest = async (body) => (await api.post("/admin/festivals", body)).data.data;
+export const updateFestivalRequest = async (id, changes) => (await api.patch(`/admin/festivals/${id}`, changes)).data.data;
+
 // ---------- Phase 15: AI usage, system card, change history export ----------
 
 /** { days, items: [{ feature, status, calls, inputTokens, outputTokens, avgLatencyMs, fallbacks }], totals, note } */

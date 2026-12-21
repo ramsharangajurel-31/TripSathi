@@ -21,9 +21,9 @@ export const FESTIVALS = [
   {
     id: "losar",
     name: "Losar",
-    months: [1, 2],
-    when: "February or early March",
-    blurb: "New Year of the Tamang, Sherpa and Tibetan communities. Monasteries and the Boudhanath stupa fill with prayer flags and dancers.",
+    months: [12, 1, 2, 3],
+    when: "Late December to March, depending on the community",
+    blurb: "Each community keeps its own New Year: Tamu Lhosar (Gurung), Sonam Lhosar (Tamang) and Gyalpo Lhosar (Sherpa). Monasteries and the Boudhanath stupa fill with prayer flags and dancers.",
     places: ["kathmandu", "helambu"],
   },
   {

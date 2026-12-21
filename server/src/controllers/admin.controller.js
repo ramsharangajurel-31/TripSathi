@@ -1,5 +1,6 @@
 import * as catalog from "../services/adminCatalog.service.js";
 import * as data from "../services/adminData.service.js";
+import * as festivals from "../services/adminFestivals.service.js";
 import * as users from "../services/adminUsers.service.js";
 import { auditToCsv } from "../services/auditExport.js";
 import { exportAudit, listAudit, recordAudit } from "../services/audit.service.js";
@@ -194,6 +195,11 @@ export const routeLegHandlers = itemHandlers(
     remove: data.removeRouteLeg,
   },
   { entity: "route-leg", labelOf: legLabel }
+);
+
+export const festivalHandlers = itemHandlers(
+  { list: festivals.listFestivals, get: festivals.getFestival, create: festivals.createFestival, update: festivals.updateFestival },
+  { entity: "festival", labelOf: (item) => item.name }
 );
 
 export const riskProfileHandlers = itemHandlers(

@@ -1,4 +1,5 @@
 import { t } from "../i18n/lang";
+import { todayISO } from "./formatDate";
 
 // ==========================================================================
 // TripSathi – Form validation helpers
@@ -138,14 +139,13 @@ export function validateDateRange(departure, returnDate) {
 
   const start = new Date(`${departure}T00:00:00`);
   const end = new Date(`${returnDate}T00:00:00`);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
   if (Number.isNaN(start.getTime())) errors.departure = t("Enter a valid departure date.");
   if (Number.isNaN(end.getTime())) errors.returnDate = t("Enter a valid return date.");
   if (errors.departure || errors.returnDate) return errors;
 
-  if (start < today) errors.departure = t("Departure date cannot be in the past.");
+  // Both are "YYYY-MM-DD", so they compare as text. "Today" is the Nepal date, like the server.
+  if (departure < todayISO()) errors.departure = t("Departure date cannot be in the past.");
   if (end < start) errors.returnDate = t("Return date must be on or after the departure date.");
 
   return errors;

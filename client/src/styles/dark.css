@@ -77,6 +77,7 @@ html[data-theme="dark"] {
   --color-primary-solid-active: #134e4a;
   --color-primary-light: #134e4a;
   --color-primary-soft: #0f2f31;
+  --color-primary-text: #5eead4;
 
   --color-heading: #f1f5f9;
   --color-accent-soft: #3a2c0c;
@@ -109,6 +110,12 @@ html[data-theme="dark"] {
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
   --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.4);
+}
+
+/* Selected text: the light-mode colours (navy on dark teal) were nearly invisible here. */
+html[data-theme="dark"] ::selection {
+  color: #04201d;
+  background: #5eead4;
 }
 
 /* ---------- Fixed light colours that the tokens do not reach ---------- */

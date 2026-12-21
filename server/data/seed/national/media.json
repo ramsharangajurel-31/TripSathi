@@ -944,5 +944,19 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dadeldhura,_Nepal_-_panoramio.jpg",
     "matched": "Dadeldhura, Nepal - panoramio.jpg",
     "approved": true
+  },
+  "manang": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manang_village.jpg?width=1280",
+    "alt": "The village of Manang, Nepal",
+    "credit": "Schutz, CC BY-SA 3.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manang_village.jpg",
+    "approved": true
+  },
+  "annapurna-base-camp": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Annapurna_Base_camp_with_Machhapuchre_view.jpg?width=1280",
+    "alt": "Annapurna Base Camp with Machhapuchchhre in view, Nepal",
+    "credit": "Nepalkismat, CC BY-SA 4.0, via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annapurna_Base_camp_with_Machhapuchre_view.jpg",
+    "approved": true
   }
 }

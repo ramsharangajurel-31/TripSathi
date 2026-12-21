@@ -35,6 +35,7 @@ const PUBLIC_ROUTES = new Set([
   "GET /api/destinations/facets",
   "GET /api/destinations/:id/nearby",
   "GET /api/destinations/:id",
+  "GET /api/festivals",
   "GET /api/attractions",
   "GET /api/attractions/:id",
   "GET /api/activities",

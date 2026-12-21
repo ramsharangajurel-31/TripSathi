@@ -5,7 +5,7 @@ import { schemaOptions } from "./shared.js";
 const { Schema } = mongoose;
 
 export const AUDIT_ACTIONS = ["create", "update", "delete", "status", "verify"];
-export const AUDIT_ENTITIES = ["user", "destination", "attraction", "activity", "protected-area", "route-leg", "risk-profile", "audit-log"];
+export const AUDIT_ENTITIES = ["user", "destination", "attraction", "activity", "protected-area", "route-leg", "risk-profile", "festival", "audit-log"];
 
 const changeSchema = new Schema(
   {

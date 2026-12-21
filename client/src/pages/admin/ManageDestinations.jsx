@@ -194,6 +194,7 @@ export default function ManageDestinations() {
               iconOnly
               onClick={() => setViewingId(row.id)}
               aria-label={`View ${row.name}`}
+              title="View details"
             >
               <FiEye aria-hidden="true" />
             </Button>
@@ -203,6 +204,7 @@ export default function ManageDestinations() {
               iconOnly
               onClick={() => openEditor({ mode: "edit", destination: row })}
               aria-label={`Edit ${row.name}`}
+              title="Edit"
             >
               <FiEdit2 aria-hidden="true" />
             </Button>
@@ -224,6 +226,8 @@ export default function ManageDestinations() {
               disabled={busy}
               onClick={() => setPendingDelete(row)}
               aria-label={`Delete ${row.name}`}
+              title="Delete…"
+              className="table__delete"
             >
               <FiTrash2 aria-hidden="true" />
             </Button>

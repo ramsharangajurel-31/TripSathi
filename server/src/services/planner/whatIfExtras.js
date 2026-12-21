@@ -112,14 +112,19 @@ export function runScenarioBoard(catalog, trip, scenarios, request = {}) {
  * budget does, so the cost stays the same and only the fit moves.
  *   minimumBudget   the cheapest budget at which the plan is not over budget
  *   comfortBudget   the budget at which it is comfortably within it
+ *   otherIssues     the broken rules that have nothing to do with the budget (travel time, pace,
+ *                   interests, season, altitude). They are why the fit can stay "less suitable"
+ *                   at every budget.
  */
 export function getSensitivity(catalog, trip, request = {}) {
   const costs = getTripCosts(trip);
   const budget = Number(trip.budget?.total) || 0;
 
+  let otherIssues = [];
   const rows = SENSITIVITY_STEPS.map((percent) => {
     const total = Math.max(1, Math.round((budget * (100 + percent)) / 100));
     const fit = summarizeScore(scoreTrip(catalog, { ...trip, budget: { ...trip.budget, total } }, request));
+    if (percent === 0) otherIssues = fit.violations.filter((item) => item.code !== "OVER_BUDGET").map((item) => item.message);
     return {
       changePercent: percent,
       budget: total,
@@ -134,6 +139,7 @@ export function getSensitivity(catalog, trip, request = {}) {
     total: costs.total,
     minimumBudget: costs.total,
     comfortBudget: Math.ceil(costs.total / THRESHOLDS.budget.comfortRatio),
+    otherIssues,
     rows,
     note: "The same plan at other budgets. Other rules (travel time, pace, risk) can still make a plan less suitable. Costs are sample estimates.",
   };

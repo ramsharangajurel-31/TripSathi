@@ -6,6 +6,8 @@ import Card from "../ui/Card";
 import useServerQuery from "../../hooks/useServerQuery";
 import { fetchSystemStatus } from "../../services/adminApi";
 
+const ENVIRONMENT_LABELS = { production: "live site", development: "test setup", test: "automated test" };
+
 function uptimeText(seconds) {
   const days = Math.floor(seconds / 86400);
   const hours = Math.floor((seconds % 86400) / 3600);
@@ -41,7 +43,7 @@ export default function SystemStatusCard() {
               Database: <strong>{data.database}</strong>
             </Row>
             <Row ok>
-              Server running for <strong>{uptimeText(data.uptimeSeconds)}</strong> ({data.environment})
+              Running for <strong>{uptimeText(data.uptimeSeconds)}</strong> ({ENVIRONMENT_LABELS[data.environment] ?? data.environment})
             </Row>
             <Row ok={data.configured.email}>Email: {data.configured.email ? "configured" : "not configured (reset and verification emails are not sent)"}</Row>
             <Row ok={data.configured.aiAssistant}>
@@ -50,7 +52,7 @@ export default function SystemStatusCard() {
             <Row ok>Weather: {data.weatherSource}</Row>
           </ul>
 
-          <table className="cost-table">
+          <table className="cost-table cost-table--numeric">
             <caption className="sr-only">Counts since the server started</caption>
             <thead>
               <tr>

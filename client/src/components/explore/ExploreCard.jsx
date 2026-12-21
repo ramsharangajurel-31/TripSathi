@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiClock, FiMapPin, FiStar } from "react-icons/fi";
+import { FiClock, FiMapPin } from "react-icons/fi";
 
 import FavoriteButton from "../common/FavoriteButton";
 import SafeImage from "../common/SafeImage";
@@ -33,13 +33,6 @@ export default function ExploreCard({ destination }) {
             alt={`${destination.name}, Nepal`}
             fallbackLabel={destination.name}
           />
-          {destination.rating > 0 && (
-            <span className="destination-card__rating">
-              <FiStar size={12} aria-hidden="true" />
-              <span className="sr-only">{t("Rated")}</span>
-              {destination.rating.toFixed(1)}
-            </span>
-          )}
         </>
       }
     >

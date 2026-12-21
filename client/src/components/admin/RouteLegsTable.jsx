@@ -212,11 +212,19 @@ export default function RouteLegsTable({ legs, onSaved, onRemoved }) {
       hideLabel: true,
       render: (row) => (
         <div className="table__actions">
-          <Button size="sm" variant="secondary" leftIcon={<FiEdit2 />} onClick={() => setEditing(row)}>
-            Edit
+          <Button size="sm" variant="ghost" iconOnly onClick={() => setEditing(row)} aria-label="Edit this route leg" title="Edit">
+            <FiEdit2 aria-hidden="true" />
           </Button>
-          <Button size="sm" variant="outline-danger" leftIcon={<FiTrash2 />} onClick={() => setRemoving(row)}>
-            Delete
+          <Button
+            size="sm"
+            variant="ghost"
+            iconOnly
+            className="table__delete"
+            onClick={() => setRemoving(row)}
+            aria-label="Delete this route leg"
+            title="Delete…"
+          >
+            <FiTrash2 aria-hidden="true" />
           </Button>
         </div>
       ),
@@ -225,11 +233,11 @@ export default function RouteLegsTable({ legs, onSaved, onRemoved }) {
 
   return (
     <>
-      <p style={{ margin: "0 0 1rem" }}>
-        <Button leftIcon={<FiPlus />} onClick={() => setEditing(null)}>
+      <div className="admin-toolbar">
+        <Button size="sm" leftIcon={<FiPlus />} onClick={() => setEditing(null)}>
           Add route leg
         </Button>
-      </p>
+      </div>
 
       <DataTable
         caption="Route legs between destinations"

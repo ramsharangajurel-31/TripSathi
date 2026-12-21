@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 
 import Logo from "./Logo";
-import { FOOTER_LINK_GROUPS } from "../../data/navigation";
+import { FOOTER_LINK_GROUPS, SIGNED_IN_ACCOUNT_LINKS } from "../../data/navigation";
 import { CONTACT, hasContact } from "../../data/siteConfig";
+import useAuth from "../../hooks/useAuth";
 import useT from "../../hooks/useT";
 
 /**
@@ -12,7 +13,12 @@ import useT from "../../hooks/useT";
  */
 export default function Footer() {
   const { t } = useT();
+  const { isAuthenticated } = useAuth();
   const currentYear = new Date().getFullYear();
+  // Someone who is signed in should not be offered "Log in" or "Create account".
+  const groups = FOOTER_LINK_GROUPS.map((group) =>
+    group.title === "Account" && isAuthenticated ? { ...group, links: SIGNED_IN_ACCOUNT_LINKS } : group
+  );
 
   return (
     <footer className="footer">
@@ -27,7 +33,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {FOOTER_LINK_GROUPS.map((group) => (
+          {groups.map((group) => (
             <nav key={t(group.title)} aria-label={t(group.title)}>
               <h2 className="footer__heading">{t(group.title)}</h2>
               <ul className="footer__links">

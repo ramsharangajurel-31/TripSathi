@@ -8,6 +8,7 @@ import adminRoutes from "../../src/routes/admin.routes.js";
 import attractionRoutes from "../../src/routes/attractions.routes.js";
 import { createAuthRouter } from "../../src/routes/auth.routes.js";
 import destinationRoutes from "../../src/routes/destinations.routes.js";
+import festivalRoutes from "../../src/routes/festivals.routes.js";
 import mapsRoutes from "../../src/routes/maps.routes.js";
 import notificationRoutes from "../../src/routes/notifications.routes.js";
 import { createPlanRouter } from "../../src/routes/plan.routes.js";
@@ -31,6 +32,7 @@ export function mounts() {
     ["/notifications", notificationRoutes],
     ["/admin", adminRoutes],
     ["/destinations", destinationRoutes],
+    ["/festivals", festivalRoutes],
     ["/attractions", attractionRoutes],
     ["/activities", activityRoutes],
     ["/weather", weatherRoutes],

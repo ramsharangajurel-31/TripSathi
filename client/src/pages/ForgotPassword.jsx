@@ -71,7 +71,7 @@ export default function ForgotPassword() {
             type="email"
             required
             leftIcon={<FiMail size={18} />}
-            placeholder="you@example.com"
+            placeholder={t("Email address")}
             autoComplete="email"
             inputMode="email"
             value={email}

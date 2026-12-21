@@ -74,6 +74,11 @@ api.interceptors.response.use(
   }
 );
 
+// A server error with no message of ours in it usually means the API is not running or not
+// reachable (the dev proxy answers 500, 502 or 504 with an empty body), not a fault in the request.
+const fallbackMessage = (status) =>
+  status >= 500 ? "The server is not answering right now. Please try again in a moment." : "Something went wrong. Please try again.";
+
 /**
  * Turns any failed request into one plain object the pages can use:
  *   { message, code, status, fields: { email: "..." }, firstField }
@@ -106,7 +111,7 @@ export function toApiError(error) {
   const firstField = Object.keys(fields)[0] || null;
 
   return {
-    message: (firstField && fields[firstField]) || body?.message || "Something went wrong. Please try again.",
+    message: (firstField && fields[firstField]) || body?.message || fallbackMessage(error.response.status),
     code: body?.code || "UNKNOWN",
     status: error.response.status,
     fields,

@@ -306,6 +306,15 @@ button.progress__step:focus-visible {
   color: var(--color-primary);
 }
 
+/* A second meta line (the weather) sits directly under the first. Without this both lines
+   had margin-top: auto and shared the free space, so the lines drifted apart from card to card. */
+.option-card__meta + .option-card__meta {
+  margin-top: 0;
+  padding-top: var(--space-1);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+}
+
 /* Check mark in the corner, shown only when selected */
 .option-card__check {
   position: absolute;
@@ -416,7 +425,7 @@ button.progress__step:focus-visible {
   padding: 0 var(--space-2) 0 var(--space-4);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--color-primary-active);
+  color: var(--color-primary-text);
   background-color: var(--color-primary-soft);
   border: 1px solid var(--color-primary-light);
   border-radius: var(--radius-full);

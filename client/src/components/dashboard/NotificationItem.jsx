@@ -77,9 +77,13 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
           <Button
             variant="ghost"
             size="sm"
-            leftIcon={<FiCheck />}
+            iconOnly
             onClick={() => onMarkRead(id)}
-          >{t("Mark as read")}</Button>
+            aria-label={t("Mark as read")}
+            title={t("Mark as read")}
+          >
+            <FiCheck aria-hidden="true" />
+          </Button>
         )}
 
         <Button
@@ -88,6 +92,7 @@ export default function NotificationItem({ notification, onMarkRead, onDelete })
           iconOnly
           onClick={() => onDelete(notification)}
           aria-label={`Delete notification: ${title}`}
+          title={t("Delete")}
         >
           <FiTrash2 aria-hidden="true" />
         </Button>

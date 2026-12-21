@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiClock, FiMapPin, FiStar } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiMapPin } from "react-icons/fi";
 
 import ErrorState from "../common/ErrorState";
 import SafeImage from "../common/SafeImage";
@@ -43,11 +43,6 @@ function DestinationCard({ destination }) {
             alt={`${destination.name}, Nepal`}
             fallbackLabel={destination.name}
           />
-          <span className="destination-card__rating">
-            <FiStar size={12} aria-hidden="true" />
-            <span className="sr-only">{t("Rated")}</span>
-            {destination.rating.toFixed(1)}
-          </span>
         </>
       }
     >

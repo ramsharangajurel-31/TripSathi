@@ -16,6 +16,8 @@
   --color-primary-solid-hover: #0c5f59;
   --color-primary-solid-active: #094a46;
   --color-primary-light: #ccfbf1;
+  /* Text colour for text that sits on the soft or light primary surfaces. */
+  --color-primary-text: #094a46;
   --color-primary-soft: #f0fdfa;
 
   --color-heading: #0b2538; /* headings and strong text: navy here, near-white in dark mode */
@@ -67,6 +69,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --font-size-xs: 0.75rem; /* 12px */
+  --font-size-caption: 0.8125rem; /* 13px: small print on dashboard cards (12px was hard to read) */
   --font-size-sm: 0.875rem; /* 14px */
   --font-size-base: 1rem; /* 16px */
   --font-size-lg: 1.125rem; /* 18px */

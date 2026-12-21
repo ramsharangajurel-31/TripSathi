@@ -64,7 +64,7 @@ export default function ExploreMap() {
               attractions={attractions ?? []}
               getWeather={getFor}
               onPlan={(slug) => navigate(`/plan?destination=${encodeURIComponent(slug)}`)}
-              onProvince={(name) => navigate(`/destinations?province=${encodeURIComponent(name)}`)}
+              onProvince={(name) => navigate(`/destinations?province=${encodeURIComponent(`${name} Province`)}`)}
             />
           </Suspense>
         ) : (

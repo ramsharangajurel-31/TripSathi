@@ -104,6 +104,8 @@ export default function Register() {
   const handleBlur = (event) => {
     const { name } = event.target;
     if (!RULES[name]) return;
+    // An empty field is only reported when the form is submitted, not just for tabbing past it
+    if (!values[name]) return;
 
     setErrors((previous) => {
       const next = { ...previous, [name]: RULES[name](values) };
@@ -186,7 +188,7 @@ export default function Register() {
           name="fullName"
           required
           leftIcon={<FiUser size={18} />}
-          placeholder={t("e.g. Sita Sharma")}
+          placeholder={t("Your full name")}
           autoComplete="name"
           value={values.fullName}
           onChange={handleChange}
@@ -200,7 +202,7 @@ export default function Register() {
           type="email"
           required
           leftIcon={<FiMail size={18} />}
-          placeholder="you@example.com"
+          placeholder={t("Email address")}
           autoComplete="email"
           inputMode="email"
           value={values.email}
@@ -215,7 +217,7 @@ export default function Register() {
           type="tel"
           required
           leftIcon={<FiPhone size={18} />}
-          placeholder="98XXXXXXXX"
+          placeholder={t("10-digit mobile number")}
           autoComplete="tel"
           inputMode="tel"
           hint={t("Nepali mobile number, 10 digits.")}

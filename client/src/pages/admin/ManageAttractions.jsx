@@ -138,6 +138,7 @@ export default function ManageAttractions() {
               iconOnly
               onClick={() => openEditor({ mode: "edit", attraction: row })}
               aria-label={`Edit ${row.name}`}
+              title="Edit"
             >
               <FiEdit2 aria-hidden="true" />
             </Button>
@@ -159,6 +160,8 @@ export default function ManageAttractions() {
               disabled={busy}
               onClick={() => setPendingDelete(row)}
               aria-label={`Delete ${row.name}`}
+              title="Delete…"
+              className="table__delete"
             >
               <FiTrash2 aria-hidden="true" />
             </Button>
@@ -285,7 +288,7 @@ export default function ManageAttractions() {
           searchLabel="Search attractions"
           searchPlaceholder="Search by name, destination or type"
           filters={filters}
-          initialFilters={check ? { quality: check } : {}}
+          initialFilters={{ ...(check && { quality: check }), ...(searchParams.get("fee") && { fee: searchParams.get("fee") }) }}
           bulkActions={bulkActions}
           exportFile="attractions"
           exportColumns={exportColumns}

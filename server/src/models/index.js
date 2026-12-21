@@ -3,6 +3,7 @@ import AiUsage from "./AiUsage.js";
 import Attraction from "./Attraction.js";
 import AuditLog from "./AuditLog.js";
 import Destination from "./Destination.js";
+import Festival from "./Festival.js";
 import Notification from "./Notification.js";
 import ProtectedArea from "./ProtectedArea.js";
 import RefreshToken from "./RefreshToken.js";
@@ -14,12 +15,13 @@ import TripInvite from "./TripInvite.js";
 import TripVersion from "./TripVersion.js";
 import User from "./User.js";
 
-export { Activity, AiUsage, Attraction, AuditLog, Destination, Notification, ProtectedArea, RefreshToken, RiskProfile, RouteLeg, Trip, TripComment, TripInvite, TripVersion, User };
+export { Activity, AiUsage, Attraction, AuditLog, Destination, Festival, Notification, ProtectedArea, RefreshToken, RiskProfile, RouteLeg, Trip, TripComment, TripInvite, TripVersion, User };
 
 export const models = [
   User,
   RefreshToken,
   Destination,
+  Festival,
   Attraction,
   Activity,
   AuditLog,

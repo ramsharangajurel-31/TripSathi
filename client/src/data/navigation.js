@@ -9,6 +9,14 @@ export const PUBLIC_NAV_LINKS = [
   { label: "Features", to: "/#features" },
 ];
 
+/** The footer's Account links for someone who is already signed in. */
+export const SIGNED_IN_ACCOUNT_LINKS = [
+  { label: "Dashboard", to: "/dashboard" },
+  { label: "My trips", to: "/dashboard/saved-trips" },
+  { label: "Profile", to: "/dashboard/profile" },
+  { label: "Plan a trip", to: "/dashboard/create-trip" },
+];
+
 export const FOOTER_LINK_GROUPS = [
   {
     title: "Explore",

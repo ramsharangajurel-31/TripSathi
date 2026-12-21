@@ -69,7 +69,7 @@ export default function DataQualityPanel({ report }) {
 
   return (
     <Card title="Data quality" headingLevel="h2">
-      <table className="cost-table">
+      <table className="cost-table cost-table--numeric">
         <caption className="sr-only">Verified and estimated records in each collection</caption>
         <thead>
           <tr>

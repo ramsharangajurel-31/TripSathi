@@ -15,6 +15,7 @@
     "seed:activities": "node scripts/seedDerivedActivities.js",
     "seed:parks": "node scripts/seedProtectedAreas.js",
     "seed:risk": "node scripts/seedRiskProfiles.js",
+    "seed:festivals": "node scripts/seedFestivals.js",
     "seed:routes": "node scripts/seedRouteLegs.js",
     "routes:compute": "node scripts/computeRouteLegs.js",
     "data:quality": "node scripts/dataQuality.js",

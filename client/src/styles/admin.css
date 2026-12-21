@@ -213,10 +213,15 @@
   margin-bottom: var(--space-4);
 }
 .datatable__search {
-  flex: 1 1 260px;
+  flex: 2 1 260px;
 }
+/* Filters share the row equally, so a wrapped row never ends with one lonely filter */
 .datatable__filter {
-  flex: 0 1 190px;
+  flex: 1 1 160px;
+  max-width: 260px;
+}
+.datatable__toolbar > .btn {
+  flex: 0 0 auto;
 }
 /* The "Sort by" drop-down is for phones only; headers sort on larger screens */
 .datatable__sort-select {
@@ -239,6 +244,20 @@
 }
 .datatable .table tbody tr:last-child th.datatable__rowhead {
   border-bottom: none;
+}
+
+/* Column headings: readable size, normal case (the shared 12px capitals were hard to read) */
+.datatable .table th {
+  font-size: 0.8125rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* A name never gets squeezed into a tall, narrow column (phones use cards instead) */
+@media (min-width: 641px) {
+  .datatable .table th.datatable__rowhead {
+    min-width: 14rem;
+  }
 }
 
 .datatable__sort {
@@ -292,7 +311,7 @@
 }
 .cell-sub {
   max-width: 320px;
-  font-size: var(--font-size-xs);
+  font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
 
@@ -300,6 +319,7 @@
 @media (max-width: 640px) {
   .datatable__filter {
     flex: 1 1 100%;
+    max-width: none;
   }
   .datatable__sort-select {
     display: flex;
@@ -604,8 +624,12 @@
 .audit-filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
+}
+.audit-filters__search {
+  flex: 2 1 260px;
 }
 .audit-list {
   margin: 0 0 var(--space-4);
@@ -644,6 +668,12 @@
 .audit-line__details {
   margin-top: var(--space-3);
   overflow-x: auto;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-3);
 }
 
 .admin-subhead {
