@@ -89,11 +89,15 @@ Indexes: `trip+version` unique (descending); `user`.
 `user` (immutable), `type` (`trip`/`budget`/`tip`/`system`/`reminder`), `title`, `message`, `trip` (optional), `isRead`, `readAt`, `dedupeKey` (stops the same reminder being created twice).
 Indexes: `user+createdAt`; `user+isRead+createdAt`; `user+dedupeKey` unique (partial); `trip`.
 
+### festivals
+`slug` (unique, clean), `name`, `usualTiming` (text), `months` (1 to 12, no repeats), `blurb`, `places` (destination slugs), `status` (active/inactive), and `occurrences[]`: `year`, `label`, `scope`, `startDate`, `endDate` (date-only text, `YYYY-MM-DD`), `status` (official, calculated, approximate, unconfirmed), `sourceName`, `sourceUrl`, `checkedOn`, `reviewState` (pending/approved), `reviewedOn`, `note`.
+Rules (`utils/festivalRules.js`): an official or calculated date needs a named source and a check date; an unconfirmed festival has no dates; the end is not before the start and the stretch is at most a month; check and approval dates are not in the future (Nepal's today). Seed: `server/data/seed/festivals.json`, loaded by `npm run seed:festivals`. Dates in the seed are all `pending` until an administrator approves them.
+
 ## 3. Shared rules
 
 - Money is stored as whole rupees (validated).
 - A response never contains `passwordHash`, token hashes or `__v`; the model's JSON transform renames `_id` to `id`.
-- The same `addDataQuality` rule is used by destinations, attractions and activities: `verified` needs a real source name and a date that is not in the future.
+- The same `addDataQuality` rule is used by destinations, attractions, activities, park fees, risk profiles and route legs: `verified` needs a real source name and a date that is not in the future. It also adds optional provenance fields, all empty by default: `sourceType` (official, provider-confirmed, market-estimate, dynamic), `confidence` (low, medium, high), `validFrom`, `validUntil`, `reviewedBy`, `reviewedAt`. An `official` or `provider-confirmed` record needs a real source name and a check date; `validUntil` is not before `validFrom`; `reviewedAt` is not in the future.
 - The catalog sizes today: 100 destinations, 302 attractions, 40 seed activities for 10 destinations plus activities derived for others. All are `estimated`. 30 destinations and 198 attractions have no coordinates yet (`server/data/seed/missing-locations-*.csv`).
 
 ## 4. Known gaps (planned)

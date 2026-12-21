@@ -101,7 +101,7 @@ Only `active` records are returned.
 | POST | `/:id/simulate` | planning | What-if simulation (not saved); answer includes `scores: { before, after, scoreChange }`, `risk` and `emissions`. Scenario fields include `departureDate` and `destinationIds` (1 to 4). Optional body field `priority` |
 | POST | `/:id/simulate/save` | tripCreate | Save a what-if result as a new trip |
 | POST | `/:id/simulate/compare` | planning | Body `{ scenarios: [1 to 4 of { name?, ...scenario fields }], priority? }`. Returns `{ current, rows[] }`; each valid row has total, remaining, fitsBudget, classification, riskClass, riskChange, emissionsKg, reasons, warnings and `scenario` (ready for `/simulate/save`); an invalid row has `errors`. Nothing is saved |
-| GET | `/:id/sensitivity` | planning | The saved plan at -30% to +30% of its budget: `rows`, `minimumBudget`, `comfortBudget`, `note`. Optional `?priority=` |
+| GET | `/:id/sensitivity` | planning | The saved plan at -30% to +30% of its budget: `rows`, `minimumBudget`, `comfortBudget`, `otherIssues` (the broken rules that are not about the budget: travel time, pace, interests, season, altitude), `note`. Optional `?priority=` |
 | POST | `/:id/duplicate` | tripCreate | Copy on new dates |
 | POST | `/:id/regenerate` | planning | Re-plan the trip |
 | GET | `/:id/readiness` | planning | Trip readiness: `status` (ready, almost, not-ready, over), `summary`, `counts`, `daysAway`, `items` [{ key, label, status ready/todo/attention/info, reason, self?, confirmKey? }], `disclaimer`. No score. Weather is read only within 16 days of leaving |
@@ -148,6 +148,7 @@ Only `active` records are returned.
 | GET | `/weather/current` | public | Current weather for the main places |
 | GET | `/weather/destinations/:id` | user | Forecast or typical weather for a date range |
 | GET | `/maps/places` | public | Destination markers |
+| GET | `/festivals` | public | Active festivals with their dated occurrences (`year`, `label`, `scope`, `startDate`, `endDate`, `status`, source, `checkedOn`, `reviewState`). Dates are date-only text (YYYY-MM-DD, Nepal) |
 | GET | `/maps/attractions` | public | Attraction markers |
 | GET | `/maps/route` | user | Road route between up to 10 stops |
 
@@ -176,7 +177,9 @@ Visitors who run out receive `429` with a message that suggests signing in.
 | GET, PATCH, DELETE | `/attractions/:id` | Read, edit, delete |
 | GET, POST | `/activities` | List, create |
 | GET, PATCH, DELETE | `/activities/:id` | Read, edit, delete |
-| GET | `/ai-usage` | AI usage summary: `?days=1..90` (default 30). Calls, tokens, average time per feature; cost only if prices are set in `.env`. No text is stored |
+| GET | `/ai-usage` | AI usage summary: `?days=1..90` (default 30). Calls, tokens, average time per feature; `errors` (failed calls grouped by feature and error code, with count and last time); cost only if prices are set in `.env`. No text is stored |
+| GET, POST | `/festivals` | List (filters in `adminFestivalsQuery`), create a festival with its occurrences. No delete: set a festival to inactive to hide it |
+| GET, PATCH | `/festivals/:id` | Read, edit (`:id` = slug or id). An occurrence is checked by `utils/festivalRules.js`; an approved one needs the day it was approved (not in the future) |
 | GET | `/data-quality` | Verified and estimated counts per collection, missing coordinates and road legs |
 | GET | `/system` | Database state, uptime, whether email and the AI assistant are configured, and in-memory counters (requests, 5xx, 429, failed sign-ins) since the server started. No secrets |
 | GET | `/audit-log/export.csv` | The change history as CSV (same filters as the list, no paging; newest 10,000 lines; header `X-Export-Truncated: true` when cut) |

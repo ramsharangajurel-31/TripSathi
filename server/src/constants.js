@@ -66,6 +66,15 @@ export const RECORD_STATUSES = ["active", "inactive"];
 export const VERIFICATION_STATUSES = ["estimated", "verified"];
 export const DEFAULT_SOURCE_NAME = "TripSathi sample estimate";
 
+// What kind of source a figure comes from, and how sure we are. Both are optional: a record
+// without them is simply a sample estimate.
+//   official            a government notice or published tariff
+//   provider-confirmed  confirmed by the operator or provider
+//   market-estimate     worked out from market prices
+//   dynamic             changes often (weather, fares, road status)
+export const SOURCE_TYPES = ["official", "provider-confirmed", "market-estimate", "dynamic"];
+export const CONFIDENCE_LEVELS = ["low", "medium", "high"];
+
 // A festival date: "official" = in a government notice, "calculated" = worked out
 // from a published rule or almanac, "approximate" = may move, "unconfirmed" = no
 // date yet (only the usual months are known).

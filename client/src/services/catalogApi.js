@@ -29,6 +29,11 @@ export function toDestination(record) {
     images: record.images || [],
     verificationStatus: record.verificationStatus || "estimated",
     dataSource: record.dataSource || null,
+    // Optional provenance: empty on a sample estimate.
+    lastVerifiedAt: record.lastVerifiedAt || null,
+    sourceType: record.sourceType || null,
+    validUntil: record.validUntil || null,
+    confidence: record.confidence || null,
     counts: record.counts || null,
     interests: record.interests || [],
     bestSeason: record.bestSeason,

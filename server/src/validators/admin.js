@@ -9,6 +9,8 @@ import {
   PROVINCES,
   RECORD_STATUSES,
   TIME_SLOTS,
+  CONFIDENCE_LEVELS,
+  SOURCE_TYPES,
   VERIFICATION_STATUSES,
   FESTIVAL_DATE_STATUSES,
   FESTIVAL_REVIEW_STATES,
@@ -49,6 +51,12 @@ const dataQuality = {
   dataSource: z.strictObject({ name: text(120).optional(), url: text(500).optional() }).optional(),
   verificationStatus: z.enum(VERIFICATION_STATUSES).optional(),
   lastVerifiedAt: z.coerce.date().nullable().optional(),
+  sourceType: z.enum(SOURCE_TYPES).optional(),
+  validFrom: z.coerce.date().nullable().optional(),
+  validUntil: z.coerce.date().nullable().optional(),
+  confidence: z.enum(CONFIDENCE_LEVELS).optional(),
+  reviewedBy: text(120).optional(),
+  reviewedAt: z.coerce.date().nullable().optional(),
 };
 
 // ---------- Destinations ----------

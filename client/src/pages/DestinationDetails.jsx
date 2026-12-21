@@ -22,7 +22,18 @@ import {
   fetchNearbyDestinations,
 } from "../services/catalogApi";
 import { formatCurrency } from "../utils/formatCurrency";
+import { formatDate, todayISO } from "../utils/formatDate";
 import useT from "../hooks/useT";
+
+const sourceTypeLabel = (t, type) =>
+  ({
+    official: t("Official source"),
+    "provider-confirmed": t("Confirmed by the provider"),
+    "market-estimate": t("Market estimate"),
+    dynamic: t("Changes often"),
+  })[type] ?? type;
+
+const confidenceLabel = (t, level) => ({ low: t("Low"), medium: t("Medium"), high: t("High") })[level] ?? level;
 
 // The map library is large: it loads only when a destination page needs it.
 const PlaceMap = lazy(() => import("../components/explore/PlaceMap"));
@@ -304,6 +315,18 @@ export default function DestinationDetails() {
                   destination.dataSource.name
                 )}
               </p>
+            )}
+            {destination.sourceType && (
+              <p className="detail-muted">
+                {t("Kind of source")}: {sourceTypeLabel(t, destination.sourceType)}
+                {destination.confidence && ` · ${t("Confidence")}: ${confidenceLabel(t, destination.confidence)}`}
+              </p>
+            )}
+            {destination.lastVerifiedAt && (
+              <p className="detail-muted">{t("Checked on {date}", { date: formatDate(destination.lastVerifiedAt.slice(0, 10)) })}</p>
+            )}
+            {destination.validUntil && destination.validUntil.slice(0, 10) < todayISO() && (
+              <p className="detail-muted">{t("These details are past their valid-until date and need a new check.")}</p>
             )}
             {photo?.credit && <p className="detail-muted">Photo: {photo.credit}</p>}
           </Card>

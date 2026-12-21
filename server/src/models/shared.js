@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-import { DEFAULT_SOURCE_NAME, VERIFICATION_STATUSES } from "../constants.js";
+import { CONFIDENCE_LEVELS, DEFAULT_SOURCE_NAME, SOURCE_TYPES, VERIFICATION_STATUSES } from "../constants.js";
 
 const { Schema } = mongoose;
 
@@ -121,11 +121,37 @@ export function addDataQuality(schema) {
     },
     verificationStatus: { type: String, enum: VERIFICATION_STATUSES, default: "estimated" },
     lastVerifiedAt: { type: Date },
+    // Optional provenance (all may be left empty; none changes how a plan is costed).
+    sourceType: { type: String, enum: SOURCE_TYPES },
+    validFrom: { type: Date },
+    validUntil: { type: Date },
+    confidence: { type: String, enum: CONFIDENCE_LEVELS },
+    reviewedBy: { type: String, trim: true, maxlength: 120 },
+    reviewedAt: { type: Date },
   });
 
   schema.pre("validate", function () {
     if (this.lastVerifiedAt && this.lastVerifiedAt.getTime() > Date.now() + 5 * 60 * 1000) {
       this.invalidate("lastVerifiedAt", "The verification date cannot be in the future.");
+    }
+
+    if (this.validFrom && this.validUntil && this.validUntil.getTime() < this.validFrom.getTime()) {
+      this.invalidate("validUntil", "The valid-until date cannot be before the valid-from date.");
+    }
+
+    if (this.reviewedAt && this.reviewedAt.getTime() > Date.now() + 5 * 60 * 1000) {
+      this.invalidate("reviewedAt", "The review date cannot be in the future.");
+    }
+
+    // A figure called official or provider-confirmed must say where it comes from and when.
+    if (this.sourceType === "official" || this.sourceType === "provider-confirmed") {
+      const sourceName = this.dataSource?.name;
+      if (!sourceName || sourceName === DEFAULT_SOURCE_NAME) {
+        this.invalidate("dataSource.name", `A ${this.sourceType} record needs a real source name.`);
+      }
+      if (!this.lastVerifiedAt) {
+        this.invalidate("lastVerifiedAt", `A ${this.sourceType} record needs the date it was checked.`);
+      }
     }
 
     if (this.verificationStatus === "verified") {
